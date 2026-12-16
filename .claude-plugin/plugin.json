@@ -1,6 +1,6 @@
 {
   "name": "zcar-statusline",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "description": "A KITT-style scanner in the status line that sweeps faster the more tokens the last 5 seconds used",
   "author": {
     "name": "stepanowon"
