@@ -47,9 +47,18 @@ claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 - 다른 `statusLine` 설정이 없으면 추천 구성이 함께 표시됩니다.
 - 다른 `statusLine` 설정이 있으면 그 출력은 그대로 두고 아래에 스캐너만 추가합니다.
 
-### ccstatusline에서 옮겨 오기
+### 다른 statusline 도구를 쓰고 있었다면
 
-`~/.claude/settings.json`에서 `statusLine` 항목을 지우면 추천 구성이 표시됩니다. 그다음 `/zcar`로 원하는 항목을 고르세요.
+[ccstatusline](https://github.com/sirmalloc/ccstatusline) 같은 도구는 `~/.claude/settings.json`에 다음과 같은 항목을 넣어 동작합니다.
+
+```json
+"statusLine": {
+  "type": "command",
+  "command": "ccstatusline"
+}
+```
+
+이 항목이 있으면 내용이 겹치지 않도록 그 출력 아래에 스캐너만 추가합니다. 이 플러그인만 쓰려면 `statusLine` 항목을 지우고 Claude Code를 다시 시작하세요. 추천 구성이 표시되며, `/zcar`로 원하는 항목을 고를 수 있습니다. 이미 `/zcar`로 고른 적이 있으면 그 항목이 표시됩니다.
 
 ### 업데이트
 

@@ -47,9 +47,18 @@ claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 - ほかの `statusLine` 設定がなければ、おすすめの項目も表示されます。
 - ほかの `statusLine` 設定があれば、その出力はそのまま残り、下にスキャナーだけが追加されます。
 
-### ccstatusline からの移行
+### ほかのステータスラインツールを使っていた場合
 
-`~/.claude/settings.json` から `statusLine` の項目を削除すると、おすすめの項目が表示されます。続けて `/zcar` で好みの項目を選んでください。
+[ccstatusline](https://github.com/sirmalloc/ccstatusline) のようなツールは、`~/.claude/settings.json` に次のような項目を追加して動作します。
+
+```json
+"statusLine": {
+  "type": "command",
+  "command": "ccstatusline"
+}
+```
+
+この項目があると、内容が重複しないように、その出力の下にスキャナーだけを追加します。このプラグインだけを使うには、`statusLine` の項目を削除して Claude Code を再起動してください。おすすめの項目が表示され、`/zcar` で好みの項目を選べます。すでに `/zcar` で選んだことがある場合は、その項目が表示されます。
 
 ### アップデート
 

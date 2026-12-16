@@ -47,9 +47,18 @@ A scanner inside `[ ]` appears below the prompt. It is ready to use; see [Config
 - If you have no `statusLine` setting, the suggested items are shown too.
 - If you have one, its output stays as it is and only the scanner is added below it.
 
-### Moving from ccstatusline
+### If you already use another status line tool
 
-Remove the `statusLine` entry from `~/.claude/settings.json` and the suggested items appear. Then run `/zcar` to pick the ones you want.
+Tools such as [ccstatusline](https://github.com/sirmalloc/ccstatusline) work through an entry like this in `~/.claude/settings.json`.
+
+```json
+"statusLine": {
+  "type": "command",
+  "command": "ccstatusline"
+}
+```
+
+While it is there, only the scanner is added below that tool's output, so that nothing is shown twice. To use this plugin alone, remove the `statusLine` entry and restart Claude Code. The suggested items appear, and `/zcar` lets you pick the ones you want. If you have already picked items with `/zcar`, those are shown instead.
 
 ### Update
 
