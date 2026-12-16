@@ -162,7 +162,7 @@ The colors are in `LAMP` (the lamps) and `HOUSING` (the glow behind them) in the
 
 In a terminal where the `NO_COLOR` environment variable turns color off, brightness is drawn with shaded characters.
 
-![The scanner drawn with shaded characters and no color: working above, idle on the last line](images/no-color-snapshot.png)
+![The scanner drawn with shaded characters and no color while working](images/no-color-snapshot.png)
 
 ### Scanner speed
 

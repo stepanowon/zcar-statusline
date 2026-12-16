@@ -162,7 +162,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 
 `NO_COLOR` 환경 변수로 색을 끈 터미널에서는 밝기를 문자 농담으로 표시합니다.
 
-![색 없이 문자 농담으로 그린 스캐너. 위는 작업 중, 맨 아래 줄은 idle 상태](images/no-color-snapshot.png)
+![색 없이 문자 농담으로 그린 스캐너가 작업 중에 움직이는 상태 줄](images/no-color-snapshot.png)
 
 ### 스캐너 속도
 
