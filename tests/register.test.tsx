@@ -2,7 +2,7 @@ import type { On } from 'claude-code'
 import { expect, mock, test } from 'claude-code/testing'
 
 const SITE = {
-  plugin: 'zcar-meter',
+  plugin: 'zcar-statusline',
   component: 'StatusLine',
   surface: 'terminal',
   requestId: 'status-line',
@@ -241,7 +241,7 @@ test('the pane moves an item and hides the own status line', async ($, on) => {
   await $.command.run(run(''))
 
   const pane = await $.ui.mount({
-    plugin: 'zcar-meter',
+    plugin: 'zcar-statusline',
     component: 'Pane',
     surface: 'terminal',
     requestId: 'zcar-items',

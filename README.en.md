@@ -1,4 +1,4 @@
-# zcar-meter
+# zcar-statusline
 
 [한국어](README.md) | **English** | [日本語](README.ja.md)
 
@@ -27,7 +27,7 @@ You can also choose to show the model, context, Git, usage limits and more, so y
 ### From inside Claude Code
 
 ```
-/plugin install zcar-meter --marketplace stepanowon/zcar-meter
+/plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 ```
 
 Answer `y` to `Add marketplace?`, then pick a scope. Choose user to have it in every project.
@@ -35,7 +35,7 @@ Answer `y` to `Add marketplace?`, then pick a scope. Choose user to have it in e
 ### From a shell
 
 ```
-claude plugin install zcar-meter --marketplace stepanowon/zcar-meter
+claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 ```
 
 Restart any Claude Code session that was already open.
@@ -56,8 +56,8 @@ Remove the `statusLine` entry from `~/.claude/settings.json` and the suggested i
 Run these in a shell, then restart Claude Code.
 
 ```
-claude plugin marketplace update zcar-meter
-claude plugin update zcar-meter@zcar-meter
+claude plugin marketplace update zcar-statusline
+claude plugin update zcar-statusline@zcar-statusline
 ```
 
 ## Configure
@@ -182,15 +182,15 @@ In a terminal where the `NO_COLOR` environment variable turns color off, brightn
 Run this in a shell, then restart Claude Code. Use `enable` in place of `disable` to turn it back on.
 
 ```
-claude plugin disable zcar-meter@zcar-meter
+claude plugin disable zcar-statusline@zcar-statusline
 ```
 
 ### Remove it completely
 
-1. Uninstall the plugin. Inside Claude Code, `/plugin uninstall zcar-meter` works too.
+1. Uninstall the plugin. Inside Claude Code, `/plugin uninstall zcar-statusline` works too.
 
    ```
-   claude plugin uninstall zcar-meter@zcar-meter
+   claude plugin uninstall zcar-statusline@zcar-statusline
    ```
 
    If you installed it in a scope other than user, add `--scope project` or `--scope local`.
@@ -198,10 +198,10 @@ claude plugin disable zcar-meter@zcar-meter
 2. Remove the marketplace that was added with it.
 
    ```
-   claude plugin marketplace remove zcar-meter
+   claude plugin marketplace remove zcar-statusline
    ```
 
-3. What you saved with `/zcar` stays after the uninstall. If you do not need it, delete the file whose name starts with `zcar-meter_` in `~/.claude/plugins/store/`. If you keep it, your settings return when you install again.
+3. What you saved with `/zcar` stays after the uninstall. If you do not need it, delete the file whose name starts with `zcar-statusline_` in `~/.claude/plugins/store/`. If you keep it, your settings return when you install again.
 
 4. Restart any open Claude Code session.
 

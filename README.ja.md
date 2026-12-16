@@ -1,4 +1,4 @@
-# zcar-meter
+# zcar-statusline
 
 [한국어](README.md) | [English](README.en.md) | **日本語**
 
@@ -27,7 +27,7 @@
 ### Claude Code の中でインストール
 
 ```
-/plugin install zcar-meter --marketplace stepanowon/zcar-meter
+/plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 ```
 
 `Add marketplace?` と聞かれたら `y` を押し、インストール範囲（scope）を選びます。すべてのプロジェクトで使うなら user を選んでください。
@@ -35,7 +35,7 @@
 ### シェルからインストール
 
 ```
-claude plugin install zcar-meter --marketplace stepanowon/zcar-meter
+claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 ```
 
 すでに開いている Claude Code は、再起動すると反映されます。
@@ -56,8 +56,8 @@ claude plugin install zcar-meter --marketplace stepanowon/zcar-meter
 シェルで実行してから、Claude Code を再起動します。
 
 ```
-claude plugin marketplace update zcar-meter
-claude plugin update zcar-meter@zcar-meter
+claude plugin marketplace update zcar-statusline
+claude plugin update zcar-statusline@zcar-statusline
 ```
 
 ## 設定
@@ -182,15 +182,15 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 シェルで実行してから、Claude Code を再起動します。再びオンにするには `disable` を `enable` に替えます。
 
 ```
-claude plugin disable zcar-meter@zcar-meter
+claude plugin disable zcar-statusline@zcar-statusline
 ```
 
 ### 完全に削除する
 
-1. プラグインを削除します。Claude Code の中で `/plugin uninstall zcar-meter` と入力しても削除できます。
+1. プラグインを削除します。Claude Code の中で `/plugin uninstall zcar-statusline` と入力しても削除できます。
 
    ```
-   claude plugin uninstall zcar-meter@zcar-meter
+   claude plugin uninstall zcar-statusline@zcar-statusline
    ```
 
    user 以外の範囲にインストールした場合は、`--scope project` または `--scope local` を付けます。
@@ -198,10 +198,10 @@ claude plugin disable zcar-meter@zcar-meter
 2. インストール時に追加されたマーケットプレイスを削除します。
 
    ```
-   claude plugin marketplace remove zcar-meter
+   claude plugin marketplace remove zcar-statusline
    ```
 
-3. `/zcar` で保存した設定は、削除後も残ります。不要なら `~/.claude/plugins/store/` にある、名前が `zcar-meter_` で始まるファイルを削除してください。残しておくと、再インストールしたときに設定が引き継がれます。
+3. `/zcar` で保存した設定は、削除後も残ります。不要なら `~/.claude/plugins/store/` にある、名前が `zcar-statusline_` で始まるファイルを削除してください。残しておくと、再インストールしたときに設定が引き継がれます。
 
 4. 開いている Claude Code を再起動します。
 

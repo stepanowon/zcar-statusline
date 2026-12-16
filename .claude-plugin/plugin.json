@@ -1,11 +1,11 @@
 {
-  "name": "zcar-meter",
+  "name": "zcar-statusline",
   "version": "0.3.0",
   "description": "A KITT-style scanner in the status line that sweeps faster the more tokens the last 5 seconds used",
   "author": {
     "name": "stepanowon"
   },
-  "homepage": "https://github.com/stepanowon/zcar-meter",
-  "repository": "https://github.com/stepanowon/zcar-meter",
+  "homepage": "https://github.com/stepanowon/zcar-statusline",
+  "repository": "https://github.com/stepanowon/zcar-statusline",
   "license": "MIT"
 }

@@ -1,4 +1,4 @@
-# zcar-meter
+# zcar-statusline
 
 **한국어** | [English](README.en.md) | [日本語](README.ja.md)
 
@@ -27,7 +27,7 @@
 ### Claude Code 안에서 설치
 
 ```
-/plugin install zcar-meter --marketplace stepanowon/zcar-meter
+/plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 ```
 
 `Add marketplace?`라고 물으면 `y`를 누르고, 설치 범위(scope)를 선택합니다. 모든 프로젝트에서 쓰려면 user를 고르세요.
@@ -35,7 +35,7 @@
 ### 셸에서 설치
 
 ```
-claude plugin install zcar-meter --marketplace stepanowon/zcar-meter
+claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 ```
 
 이미 열려 있던 Claude Code는 다시 시작해야 적용됩니다.
@@ -56,8 +56,8 @@ claude plugin install zcar-meter --marketplace stepanowon/zcar-meter
 셸에서 실행한 뒤 Claude Code를 다시 시작합니다.
 
 ```
-claude plugin marketplace update zcar-meter
-claude plugin update zcar-meter@zcar-meter
+claude plugin marketplace update zcar-statusline
+claude plugin update zcar-statusline@zcar-statusline
 ```
 
 ## 설정
@@ -182,15 +182,15 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 셸에서 실행한 뒤 Claude Code를 다시 시작합니다. 다시 켜려면 `disable`을 `enable`로 바꿉니다.
 
 ```
-claude plugin disable zcar-meter@zcar-meter
+claude plugin disable zcar-statusline@zcar-statusline
 ```
 
 ### 완전히 삭제
 
-1. 플러그인을 삭제합니다. Claude Code 안에서는 `/plugin uninstall zcar-meter`를 입력해도 됩니다.
+1. 플러그인을 삭제합니다. Claude Code 안에서는 `/plugin uninstall zcar-statusline`을 입력해도 됩니다.
 
    ```
-   claude plugin uninstall zcar-meter@zcar-meter
+   claude plugin uninstall zcar-statusline@zcar-statusline
    ```
 
    user가 아닌 범위에 설치했다면 `--scope project` 또는 `--scope local`을 붙입니다.
@@ -198,10 +198,10 @@ claude plugin disable zcar-meter@zcar-meter
 2. 설치할 때 추가된 마켓플레이스를 삭제합니다.
 
    ```
-   claude plugin marketplace remove zcar-meter
+   claude plugin marketplace remove zcar-statusline
    ```
 
-3. `/zcar`로 저장한 설정은 삭제 후에도 남습니다. 필요 없으면 `~/.claude/plugins/store/`에서 `zcar-meter_`로 시작하는 파일을 지웁니다. 남겨 두면 다시 설치했을 때 설정이 이어집니다.
+3. `/zcar`로 저장한 설정은 삭제 후에도 남습니다. 필요 없으면 `~/.claude/plugins/store/`에서 `zcar-statusline_`로 시작하는 파일을 지웁니다. 남겨 두면 다시 설치했을 때 설정이 이어집니다.
 
 4. 열려 있는 Claude Code를 다시 시작합니다.
 

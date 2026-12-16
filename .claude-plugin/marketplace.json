@@ -1,9 +1,9 @@
 {
-  "name": "zcar-meter",
+  "name": "zcar-statusline",
   "owner": { "name": "stepanowon" },
   "plugins": [
     {
-      "name": "zcar-meter",
+      "name": "zcar-statusline",
       "source": "./",
       "description": "A KITT-style scanner in the status line that sweeps faster the more tokens the last 5 seconds used"
     }
