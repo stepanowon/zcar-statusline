@@ -4,8 +4,8 @@ import {
   WINDOW_MS,
   color,
   estimateTokens,
-  formatRate,
   glow,
+  halo,
   speedFor,
 } from './scanner'
 import { formatTokens, noteUsage, totalTokens } from './usage'
@@ -14,7 +14,9 @@ import { formatTokens, noteUsage, totalTokens } from './usage'
 const FRAME_MS = 100
 /** One read may answer 4 MiB at most. */
 const READ_BYTES = 2 * 1024 * 1024
-const HOUSING = '#0a0a0c'
+
+/** A red that reads on dark and light terminals alike. */
+const RATE_COLOR = '#f0443a'
 
 let timer: Timer | undefined
 let lastTick: number | undefined
@@ -61,17 +63,6 @@ async function tick($: EngineInterface) {
 
 function run($: EngineInterface) {
   timer ??= $.clock.every(FRAME_MS, () => void tick($))
-}
-
-function label(): string {
-  const parts = [
-    timer ? formatRate(rate) : ' idle',
-    `total ${formatTokens(sessionTokens)} tok`,
-  ]
-  // Marked as an estimate: the engine prices it locally, it is not the bill.
-  if (costUsd !== undefined) parts.push(`~$${costUsd.toFixed(2)}`)
-
-  return parts.join(' · ')
 }
 
 async function countFile(
@@ -191,18 +182,41 @@ export const register: Register = on => {
     if (maxRows < 1 || rows > maxRows) return next(e)
 
     const { Box, Text } = $.ui.resolve(e)
-    // Half blocks on black: a slim light strip set in a dark housing.
+    const lit = glow(distance, speed)
+    const behind = halo(lit)
+    const edge = halo([0])[0]
+    // Half blocks: a slim light strip, its glow on the housing above it.
     const scanner = (
       <Box flexShrink={0}>
         <Text>
-          <Text backgroundColor={HOUSING}> </Text>
-          {glow(distance, speed).map(level => (
-            <Text color={color(level)} backgroundColor={HOUSING}>
+          <Text color={edge}>▐</Text>
+          {lit.map((level, i) => (
+            <Text color={color(level)} backgroundColor={behind[i]}>
               ▄
             </Text>
           ))}
-          <Text backgroundColor={HOUSING}> </Text>
-          <Text dimColor>{label()}</Text>
+          <Text color={edge}>▌</Text>
+          {timer ? (
+            <Text>
+              <Text bold color={RATE_COLOR}>
+                {formatTokens(rate).padStart(6)}
+              </Text>
+              <Text dimColor> tok/s</Text>
+            </Text>
+          ) : (
+            // As wide as a rate, so the totals stay put.
+            <Text dimColor>{'idle'.padStart(12)}</Text>
+          )}
+          <Text dimColor> · total </Text>
+          <Text>{formatTokens(sessionTokens)}</Text>
+          <Text dimColor> tok</Text>
+          {costUsd !== undefined && (
+            // Marked as an estimate: priced locally, it is not the bill.
+            <Text>
+              <Text dimColor> · ~</Text>
+              <Text>${costUsd.toFixed(2)}</Text>
+            </Text>
+          )}
         </Text>
       </Box>
     )

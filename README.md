@@ -87,7 +87,7 @@ claude plugin install zcar-meter --marketplace stepanowon/zcar-meter
 | `MIN_SPEED` / `MAX_SPEED` | `4` / `44` | 최저 / 최고 속도 (초당 칸) |
 | `MAX_RATE` | `5000` | 최고 속도에 도달하는 `tok/s` |
 
-색은 같은 파일의 `LAMP`에서 바꿀 수 있습니다.
+색은 같은 파일의 `LAMP`(램프)와 `HOUSING`(램프 뒤로 번지는 빛)에서 바꿀 수 있습니다.
 
 ## 개발
 

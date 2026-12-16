@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { color, formatRate, glow, speedFor } from '../hooks/scanner'
+import { color, glow, halo, speedFor } from '../hooks/scanner'
 import { formatTokens } from '../hooks/usage'
 
 const brightest = (lit: number[]) => lit.indexOf(Math.max(...lit))
@@ -26,14 +26,17 @@ test('the light trails behind the head and goes out at rest', () => {
 })
 
 test('colors run from an unlit lamp to a hot core', () => {
-  expect(color(0)).toBe('#240406')
-  expect(color(0.75)).toBe('#ff1410')
-  expect(color(1)).toBe('#ff7a4c')
+  expect(color(0)).toBe('#2a0609')
+  expect(color(0.78)).toBe('#ff2418')
+  expect(color(1)).toBe('#ffd9b8')
 })
 
-test('rates keep one width', () => {
-  expect(formatRate(7)).toBe('    7 tok/s')
-  expect(formatRate(1234)).toBe(' 1.2k tok/s')
+test('the housing glows around the head and is dark elsewhere', () => {
+  const behind = halo([0, 0, 0, 1, 0])
+  expect(behind[0]).toBe('#0a0a0c')
+  expect(behind[2]).toBe(behind[4])
+  expect(behind[2]).not.toBe(behind[0])
+  expect(halo([1, 1, 1])[1]).toBe('#6e1010')
 })
 
 test('totals are short at every size', () => {
