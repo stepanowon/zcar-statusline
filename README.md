@@ -141,9 +141,9 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 
 ### 항목 색
 
-두 가지 색을 고르면 항목이 그 색으로 번갈아 칠해집니다. 처음에는 꺼져 있습니다. 패널의 `Colors` 버튼을 누를 때마다 다음 조합으로 바뀝니다.
+두 가지 색을 고르면 항목마다 배경색과 글자색이 그 색으로 번갈아 칠해지고, 구분선 `|`은 사라집니다. 기본값은 `cyan + pink`이고, 이전 버전에서 저장한 설정에 색이 없으면 꺼진 상태를 유지합니다. 패널의 `Colors` 버튼을 누를 때마다 다음 조합으로 바뀝니다.
 
-`off → cyan + pink → blue + pink → teal + purple → cyan + purple → blue + teal → off`
+`cyan + pink → blue + pink → teal + purple → cyan + purple → blue + teal → off → cyan + pink`
 
 명령으로는 `cyan`, `blue`, `teal`, `purple`, `pink` 중 아무 두 색이나 고를 수 있습니다.
 
@@ -151,7 +151,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 /zcar color teal pink
 ```
 
-사용률 경고(노란색, 빨간색)와 `diff`의 초록색, 빨간색은 그대로 유지됩니다. `NO_COLOR`를 설정한 터미널에서는 색을 칠하지 않습니다.
+사용률 경고(노란색, 빨간색)와 `diff`의 초록색, 빨간색은 배경 위에서도 글자색으로 유지됩니다. `NO_COLOR`를 설정한 터미널에서는 색을 칠하지 않습니다.
 
 ### 고를 수 있는 항목
 
@@ -291,7 +291,7 @@ claude plugin validate .    # 매니페스트와 모듈 검증
 | --- | --- |
 | `hooks/register.tsx` | 이벤트 연결, 토큰 집계, 화면 그리기 |
 | `hooks/items.ts` | 추가 항목의 목록과 표시 형식 |
-| `hooks/colors.ts` | 항목에 칠하는 두 색 조합 |
+| `hooks/colors.ts` | 항목에 칠하는 배경색, 글자색과 두 색 조합 |
 | `hooks/layout.ts` | 항목 배치와 `/zcar` 인자 해석 |
 | `hooks/limits.ts` | 모델별 주간 사용률 해석 |
 | `hooks/scanner.ts` | 스캐너의 속도, 잔광, 색 계산 |

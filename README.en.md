@@ -141,9 +141,9 @@ An item turned on in the pane joins the end of its line, so the command is easie
 
 ### Item colors
 
-Pick two colors and the items take them in turn. This is off at first. Each press of the `Colors` button in the pane moves on to the next pair:
+Pick two colors and the items take them in turn, each with its own background and text color in place of the `|` separators. The default is `cyan + pink`; settings saved by an earlier version without colors keep them off. Each press of the `Colors` button in the pane moves on to the next pair:
 
-`off → cyan + pink → blue + pink → teal + purple → cyan + purple → blue + teal → off`
+`cyan + pink → blue + pink → teal + purple → cyan + purple → blue + teal → off → cyan + pink`
 
 The command takes any two of `cyan`, `blue`, `teal`, `purple` and `pink`.
 
@@ -151,7 +151,7 @@ The command takes any two of `cyan`, `blue`, `teal`, `purple` and `pink`.
 /zcar color teal pink
 ```
 
-Usage warnings (yellow, red) and the green and red of `diff` stay as they are. Terminals with `NO_COLOR` set show no item colors.
+Usage warnings (yellow, red) and the green and red of `diff` stay as the text color on those backgrounds. Terminals with `NO_COLOR` set show no item colors.
 
 ### Available items
 
@@ -291,7 +291,7 @@ claude plugin validate .    # check the manifest and modules
 | --- | --- |
 | `hooks/register.tsx` | Hooks events, counts tokens, draws the display |
 | `hooks/items.ts` | The available items and how they are written |
-| `hooks/colors.ts` | The two-color pairs the items are drawn in |
+| `hooks/colors.ts` | The background and text colors of the items, and their pairs |
 | `hooks/layout.ts` | Places items on lines and reads the `/zcar` arguments |
 | `hooks/limits.ts` | Reads the weekly usage of single models |
 | `hooks/scanner.ts` | The scanner's speed, afterglow and colors |

@@ -1,6 +1,13 @@
 import { expect, test } from 'claude-code/testing'
 
-import { type ColorPair, nextPair, parseColors, tint } from '../hooks/colors'
+import {
+  COLORS,
+  type ColorPair,
+  TONES,
+  nextPair,
+  paint,
+  parseColors,
+} from '../hooks/colors'
 import {
   type Facts,
   ITEM_IDS,
@@ -91,9 +98,29 @@ test('two colors are chosen, kept and taken in turn', () => {
   expect(seen.size).toBe(5)
   expect(nextPair(['pink', 'teal'])?.join()).toBe('cyan,pink')
 
-  expect(tint(['teal', 'pink'], 0, 0)).toBe(tint(['teal', 'pink'], 1, 1))
-  expect(tint(['teal', 'pink'], 0, 0) === tint(['teal', 'pink'], 0, 1)).toBe(false)
-  expect(tint(undefined, 0, 0)).toBeUndefined()
+  expect(paint(['teal', 'pink'], 0, 0)).toBe(COLORS.teal)
+  expect(paint(['teal', 'pink'], 0, 1)).toBe(COLORS.pink)
+  expect(paint(['teal', 'pink'], 1, 1)).toBe(COLORS.teal)
+  expect(paint(undefined, 0, 0)).toBeUndefined()
+})
+
+test('text and warnings read on every background', () => {
+  const luminance = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map(at => {
+      const part = parseInt(hex.slice(at, at + 2), 16) / 255
+
+      return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4
+    })
+
+    return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+  }
+  for (const { back, text } of Object.values(COLORS)) {
+    for (const front of [text, ...Object.values(TONES)]) {
+      const contrast = (luminance(front) + 0.05) / (luminance(back) + 0.05)
+      // What WCAG asks of small text.
+      expect(contrast >= 4.5).toBe(true)
+    }
+  }
 })
 
 test('a model without a weekly limit is not shown as 0%', () => {

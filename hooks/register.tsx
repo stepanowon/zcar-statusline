@@ -1,6 +1,12 @@
 import type { EngineInterface, Register, Timer } from 'claude-code'
 
-import { nextPair, parseColors, tint } from './colors'
+import {
+  DEFAULT_COLORS,
+  TONES,
+  nextPair,
+  paint,
+  parseColors,
+} from './colors'
 import {
   type Facts,
   ITEMS,
@@ -191,7 +197,8 @@ async function loadLayout($: EngineInterface): Promise<Layout> {
     saved === undefined &&
     (await $.settings.read({ key: 'statusLine' }).catch(() => undefined))
   const stored = readLayout(
-    saved ?? (own ? undefined : { lines: SUGGESTED }),
+    // A saved layout without colors had them off, and keeps them off.
+    saved ?? { lines: own ? undefined : SUGGESTED, colors: DEFAULT_COLORS },
   )
   if (edits === before || layout === undefined) layout = stored
 
@@ -514,23 +521,38 @@ export const register: Register = on => {
         {own}
         {info.map((line, at) => (
           <Text wrap="truncate-end">
-            {line.map((parts, i) => (
-              <Text>
-                {i > 0 && <Text dimColor>{SEPARATOR}</Text>}
-                {parts.map(({ label, value, tone }, j) => (
-                  <Text>
-                    {j > 0 && ' '}
-                    {label && (
-                      <Text dimColor color={tint(pair, at, i)}>
-                        {label}{' '}
-                      </Text>
-                    )}
-                    {/* A tone warns, so it goes before the chosen colors. */}
-                    <Text color={tone ?? tint(pair, at, i)}>{value}</Text>
+            {line.map((parts, i) => {
+              const painted = paint(pair, at, i)
+              const words = parts.map(({ label, value, tone }, j) => (
+                <Text>
+                  {j > 0 && ' '}
+                  {label && (
+                    <Text dimColor={!painted} color={painted?.text}>
+                      {label}{' '}
+                    </Text>
+                  )}
+                  {/* A tone warns, so it goes before the chosen colors. */}
+                  <Text
+                    bold={painted !== undefined}
+                    color={
+                      painted ? (tone ? TONES[tone] : painted.text) : tone
+                    }
+                  >
+                    {value}
                   </Text>
-                ))}
-              </Text>
-            ))}
+                </Text>
+              ))
+
+              // Backgrounds that meet set the items apart without a separator.
+              return painted ? (
+                <Text backgroundColor={painted.back}> {words} </Text>
+              ) : (
+                <Text>
+                  {i > 0 && <Text dimColor>{SEPARATOR}</Text>}
+                  {words}
+                </Text>
+              )
+            })}
           </Text>
         ))}
         {scanner}
@@ -660,8 +682,15 @@ export const register: Register = on => {
           </Button>
           {shown.colors && !isColorless && (
             <Text>
-              <Text color={tint(shown.colors, 0, 0)}>■</Text>
-              <Text color={tint(shown.colors, 0, 1)}>■</Text>
+              {[0, 1].map(i => {
+                const sample = paint(shown.colors, 0, i)
+
+                return (
+                  <Text bold color={sample?.text} backgroundColor={sample?.back}>
+                    {' Aa '}
+                  </Text>
+                )
+              })}
             </Text>
           )}
         </Box>

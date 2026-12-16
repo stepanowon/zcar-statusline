@@ -1,6 +1,8 @@
 import type { On } from 'claude-code'
 import { expect, mock, test } from 'claude-code/testing'
 
+import { COLORS, TONES } from '../hooks/colors'
+
 const SITE = {
   plugin: 'zcar-statusline',
   component: 'StatusLine',
@@ -213,7 +215,8 @@ const PANE = {
 
 test('chosen items are drawn on their lines', async ($, on) => {
   const { ran } = richSession(on)
-  mock.store(on)
+  // Saved without colors, so they stay off.
+  mock.store(on, { layout: { lines: [], isOwnHidden: false } })
   drawOwn(on)
 
   await $.command.run(run('model effort branch diff cwd / 5h 5h-reset week-opus'))
@@ -279,8 +282,8 @@ test('the suggested items stand in for a missing status line', async ($, on) => 
   await $.command.run(run(''))
 
   const ui = await $.ui.mount({ ...SITE, props: { ...PROPS, text: null } })
-  expect(await ui.find({ type: 'Text', text: /^Opus 5\.5 \| / })).toBeDefined()
-  expect(await ui.find({ type: 'Text', text: /^ctx 46\.0k/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^ Opus 5\.5  effort/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^ ctx 46\.0k/ })).toBeDefined()
   expect(ran.some(one => one.startsWith('https:'))).toBe(false)
   await ui.unmount()
 })
@@ -349,13 +352,34 @@ test('items take the two chosen colors in turn, warnings aside', async ($, on) =
 
     return (found?.props as { color?: string } | undefined)?.color
   }
-  expect(await colorOf(/^Opus 5\.5$/)).toBeUndefined()
+  // Cyan and pink until the person chooses.
+  expect(await colorOf(/^Opus 5\.5$/)).toBe(COLORS.cyan.text)
+  expect(await colorOf(/^~\/app$/)).toBe(COLORS.pink.text)
 
   await $.command.run(run('color teal pink'))
-  expect(await colorOf(/^Opus 5\.5$/)).toBe('#12a594')
-  expect(await colorOf(/^~\/app$/)).toBe('#e0559f')
-  expect(await colorOf(/^v2\.1\.348$/)).toBe('#12a594')
-  expect(await colorOf(/^\+81$/)).toBe('success')
+  expect(await colorOf(/^Opus 5\.5$/)).toBe(COLORS.teal.text)
+  expect(await colorOf(/^~\/app$/)).toBe(COLORS.pink.text)
+  expect(await colorOf(/^v2\.1\.348$/)).toBe(COLORS.teal.text)
+  expect(await colorOf(/^\+81$/)).toBe(TONES.success)
+
+  // Each item has its background, padded, in place of the separators.
+  const ui = await $.ui.mount({ ...SITE, props: PROPS })
+  const backOf = async (text: RegExp) =>
+    (
+      (await ui.find({ type: 'Text', text }))?.props as
+        | { backgroundColor?: string }
+        | undefined
+    )?.backgroundColor
+  expect(await backOf(/^ Opus 5\.5 $/)).toBe(COLORS.teal.back)
+  expect(await backOf(/^ ~\/app $/)).toBe(COLORS.pink.back)
+  expect(await backOf(/^ \+81 -45 $/)).toBe(COLORS.pink.back)
+  expect(
+    await ui.find({
+      type: 'Text',
+      text: /^ Opus 5\.5  ~\/app  v2\.1\.348  \+81 -45 $/,
+    }),
+  ).toBeDefined()
+  await ui.unmount()
 
   expect((await $.command.run(run('color teal'))).text).toMatch(/two different/)
   await $.command.run(run(''))
@@ -365,11 +389,11 @@ test('items take the two chosen colors in turn, warnings aside', async ($, on) =
   ).toBeDefined()
   await pane.press({ key: 'colors' })
   await pane.unmount()
-  expect(await colorOf(/^Opus 5\.5$/)).toBe('#1fa8c9')
+  expect(await colorOf(/^Opus 5\.5$/)).toBe(COLORS.cyan.text)
 
   // Choosing other items keeps the colors.
   await $.command.run(run('default'))
-  expect(await colorOf(/^Opus 5\.5$/)).toBe('#1fa8c9')
+  expect(await colorOf(/^Opus 5\.5$/)).toBe(COLORS.cyan.text)
   await $.command.run(run('color off'))
   expect(await colorOf(/^Opus 5\.5$/)).toBeUndefined()
 })

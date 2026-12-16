@@ -141,9 +141,9 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 
 ### 項目の色
 
-2 色を選ぶと、項目がその色で交互に表示されます。最初はオフです。パネルの `Colors` ボタンを押すたびに、次の組み合わせに変わります。
+2 色を選ぶと、項目ごとに背景色と文字色がその色で交互に付き、区切りの `|` はなくなります。初期値は `cyan + pink` です。以前のバージョンで保存した設定に色がなければ、オフのままです。パネルの `Colors` ボタンを押すたびに、次の組み合わせに変わります。
 
-`off → cyan + pink → blue + pink → teal + purple → cyan + purple → blue + teal → off`
+`cyan + pink → blue + pink → teal + purple → cyan + purple → blue + teal → off → cyan + pink`
 
 コマンドでは `cyan`、`blue`、`teal`、`purple`、`pink` から好きな 2 色を選べます。
 
@@ -151,7 +151,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 /zcar color teal pink
 ```
 
-使用率の警告（黄、赤）と `diff` の緑、赤はそのままです。`NO_COLOR` を設定したターミナルでは色を付けません。
+使用率の警告（黄、赤）と `diff` の緑、赤は、背景の上でも文字色として残ります。`NO_COLOR` を設定したターミナルでは色を付けません。
 
 ### 選べる項目
 
@@ -291,7 +291,7 @@ claude plugin validate .    # マニフェストとモジュールの検証
 | --- | --- |
 | `hooks/register.tsx` | イベントの接続、トークンの集計、画面の描画 |
 | `hooks/items.ts` | 追加項目の一覧と表示形式 |
-| `hooks/colors.ts` | 項目に付ける 2 色の組み合わせ |
+| `hooks/colors.ts` | 項目に付ける背景色と文字色、2 色の組み合わせ |
 | `hooks/layout.ts` | 項目の配置と `/zcar` の引数の解釈 |
 | `hooks/limits.ts` | モデル別の週間使用率の解釈 |
 | `hooks/scanner.ts` | スキャナーの速度、残光、色の計算 |
