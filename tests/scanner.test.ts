@@ -1,0 +1,42 @@
+import { expect, test } from 'claude-code/testing'
+
+import { color, formatRate, glow, speedFor } from '../hooks/scanner'
+import { formatTokens } from '../hooks/usage'
+
+const brightest = (lit: number[]) => lit.indexOf(Math.max(...lit))
+
+test('the head bounces between both ends', () => {
+  const path = Array.from({ length: 9 }, (_, i) => brightest(glow(i, 10, 5)))
+  expect(path.join('')).toBe('012343210')
+})
+
+test('more tokens mean a faster sweep, up to a limit', () => {
+  const speeds = [0, 10, 100, 1000, 5000].map(speedFor)
+  expect([...speeds].sort((a, b) => a - b).join()).toBe(speeds.join())
+  expect(new Set(speeds).size).toBe(5)
+  expect(speedFor(1e9)).toBe(speedFor(5000))
+})
+
+test('the light trails behind the head and goes out at rest', () => {
+  const lit = glow(8, 10)
+  expect(lit[8]).toBe(1)
+  expect((lit[6] ?? 0) > (lit[4] ?? 0)).toBe(true)
+  expect((lit[6] ?? 0) > (lit[10] ?? 0)).toBe(true)
+  expect(Math.max(...glow(8, 0))).toBe(0)
+})
+
+test('colors run from an unlit lamp to a hot core', () => {
+  expect(color(0)).toBe('#240406')
+  expect(color(0.75)).toBe('#ff1410')
+  expect(color(1)).toBe('#ff7a4c')
+})
+
+test('rates keep one width', () => {
+  expect(formatRate(7)).toBe('    7 tok/s')
+  expect(formatRate(1234)).toBe(' 1.2k tok/s')
+})
+
+test('totals are short at every size', () => {
+  const shown = [999, 1500, 999_960, 2_160_441].map(formatTokens)
+  expect(shown.join()).toBe('999,1.5k,1.00M,2.16M')
+})
