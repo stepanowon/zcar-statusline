@@ -141,9 +141,9 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 
 ### 항목 색
 
-두 가지 색을 고르면 항목마다 배경색과 그 배경에 맞춘 글자색이 번갈아 칠해지고, 구분선 `|`은 사라집니다. 스캐너 줄의 `tok/s`, `total`, 비용에도 똑같이 적용됩니다. 기본값은 `cyan + pink`이고, 이전 버전에서 저장한 설정에 색이 없으면 꺼진 상태를 유지합니다. 패널의 `Colors` 버튼을 누를 때마다 다음 조합으로 바뀝니다.
+두 가지 색을 고르면 항목마다 배경색과 그 배경에 맞춘 글자색이 번갈아 칠해지고, 구분선 `|`은 사라집니다. 스캐너 줄의 `tok/s`, `total`, 비용에도 똑같이 적용됩니다. 기본값은 `amber + blue`이고, 이전 버전에서 저장한 설정에 색이 없으면 꺼진 상태를 유지합니다. 패널의 `Colors` 버튼을 누를 때마다 다음 조합으로 바뀝니다.
 
-`cyan + pink → amber + blue → teal + purple → amber + purple → teal + pink → cyan + purple → off → cyan + pink`
+`amber + blue → cyan + pink → teal + purple → amber + purple → teal + pink → cyan + purple → off → amber + blue`
 
 명령으로는 아무 두 색이나 고를 수 있습니다. 밝은 배경(어두운 글자)인 `cyan`, `teal`, `amber`와 짙은 배경(밝은 글자)인 `blue`, `purple`, `pink`에서 하나씩 고르면 가장 잘 구분됩니다.
 
@@ -198,7 +198,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 
 ## 화면 읽는 법
 
-![모델, effort, Git, 컨텍스트, 사용 한도가 두 줄로 나오고 그 아래에 붉은 스캐너와 초당 토큰 수, 총 토큰, 비용이 표시된 상태 줄](images/color-snapshot.png)
+![모델, effort, Git, 컨텍스트, 사용 한도, 토큰 내역이 배경색과 함께 세 줄로 나오고 그 아래에 붉은 스캐너와 초당 토큰 수, 총 토큰, 비용이 표시된 상태 줄](images/color-snapshot.png)
 
 | 표시 | 의미 |
 | --- | --- |

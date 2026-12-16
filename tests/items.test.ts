@@ -95,7 +95,7 @@ test('two colors are chosen, kept and taken in turn', () => {
     seen.add(pair.join())
   }
   expect(seen.size).toBe(6)
-  expect(nextPair(['pink', 'teal'])?.join()).toBe('cyan,pink')
+  expect(nextPair(['pink', 'teal'])?.join()).toBe('amber,blue')
 
   expect(paint(['teal', 'pink'], 0, 0)).toBe(COLORS.teal)
   expect(paint(['teal', 'pink'], 0, 1)).toBe(COLORS.pink)

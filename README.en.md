@@ -141,9 +141,9 @@ An item turned on in the pane joins the end of its line, so the command is easie
 
 ### Item colors
 
-Pick two colors and the items take them in turn, each with its own background and a text color chosen for it, in place of the `|` separators. The `tok/s`, `total` and cost on the scanner line take them too. The default is `cyan + pink`; settings saved by an earlier version without colors keep them off. Each press of the `Colors` button in the pane moves on to the next pair:
+Pick two colors and the items take them in turn, each with its own background and a text color chosen for it, in place of the `|` separators. The `tok/s`, `total` and cost on the scanner line take them too. The default is `amber + blue`; settings saved by an earlier version without colors keep them off. Each press of the `Colors` button in the pane moves on to the next pair:
 
-`cyan + pink → amber + blue → teal + purple → amber + purple → teal + pink → cyan + purple → off → cyan + pink`
+`amber + blue → cyan + pink → teal + purple → amber + purple → teal + pink → cyan + purple → off → amber + blue`
 
 The command takes any two colors. They stand apart best with one from the bright backgrounds with dark text (`cyan`, `teal`, `amber`) and one from the deep backgrounds with pale text (`blue`, `purple`, `pink`).
 
@@ -198,7 +198,7 @@ The colors are in `LAMP` (the lamps) and `HOUSING` (the glow behind them) in the
 
 ## Reading the display
 
-![A status line with the model, effort, Git, context and usage limits on two lines, above the red scanner, tokens per second, total tokens and cost](images/color-snapshot.png)
+![A status line with the model, effort, Git, context, usage limits and token breakdown on three lines with background colors, above the red scanner, tokens per second, total tokens and cost](images/color-snapshot.png)
 
 | Display | Meaning |
 | --- | --- |

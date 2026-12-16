@@ -390,7 +390,7 @@ export const register: Register = on => {
     await $.command.register({
       name: 'zcar',
       description: 'Choose what the status line shows',
-      argumentHint: '[model effort / context 5h | default | off | color cyan pink]',
+      argumentHint: '[model effort / context 5h | default | off | color amber blue]',
     })
 
     return result

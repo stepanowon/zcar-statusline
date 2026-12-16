@@ -35,8 +35,8 @@ export type ColorPair = [ColorName, ColorName]
 
 /** The pairs the settings pane offers, in order: a bright and a deep one. */
 const PAIRS: ColorPair[] = [
-  ['cyan', 'pink'],
   ['amber', 'blue'],
+  ['cyan', 'pink'],
   ['teal', 'purple'],
   ['amber', 'purple'],
   ['teal', 'pink'],
@@ -44,7 +44,7 @@ const PAIRS: ColorPair[] = [
 ]
 
 /** What the items take until the person chooses. */
-export const DEFAULT_COLORS: ColorPair = ['cyan', 'pink']
+export const DEFAULT_COLORS: ColorPair = ['amber', 'blue']
 
 /** Whether this is two different colors, as typed or as stored. */
 export function isPair(value: unknown): value is ColorPair {
@@ -65,7 +65,7 @@ export function nextPair(pair: ColorPair | undefined): ColorPair | undefined {
   return PAIRS[at + 1]
 }
 
-/** Reads `cyan pink`, or `off`. */
+/** Reads `amber blue`, or `off`. */
 export function parseColors(
   text: string,
 ): { colors: ColorPair | undefined } | { error: string } {

@@ -352,9 +352,9 @@ test('items take the two chosen colors in turn, warnings aside', async ($, on) =
 
     return (found?.props as { color?: string } | undefined)?.color
   }
-  // Cyan and pink until the person chooses.
-  expect(await colorOf(/^Opus 5\.5$/)).toBe(COLORS.cyan.text)
-  expect(await colorOf(/^~\/app$/)).toBe(COLORS.pink.text)
+  // Amber and blue until the person chooses.
+  expect(await colorOf(/^Opus 5\.5$/)).toBe(COLORS.amber.text)
+  expect(await colorOf(/^~\/app$/)).toBe(COLORS.blue.text)
 
   await $.command.run(run('color teal pink'))
   expect(await colorOf(/^Opus 5\.5$/)).toBe(COLORS.teal.text)
