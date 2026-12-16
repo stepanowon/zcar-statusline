@@ -1,35 +1,144 @@
 # zcar-meter
 
-**A KITT-style red scanner for the Claude Code status line. The more tokens you use, the faster it sweeps.**
+**한국어** | [English](README.en.md) | [日本語](README.ja.md)
 
 드라마 *전격 Z작전*에 나오는 키트의 붉은 눈을 Claude Code statusline에 띄우는 플러그인입니다.
 토큰을 많이 쓸수록 불빛이 빠르게 좌우로 움직이고, 세션의 총 토큰과 비용도 함께 보여줍니다.
+모델, 컨텍스트, Git, 사용 한도 같은 항목도 골라서 표시할 수 있어 별도의 statusline 도구 없이 쓸 수 있습니다.
 
 ![붉은 스캐너와 초당 토큰 수, 총 토큰, 비용이 표시된 상태 줄](images/color-snapshot.png)
 
+- [설치](#설치)
+- [설정](#설정)
+- [화면 읽는 법](#화면-읽는-법)
+- [삭제](#삭제)
+- [알아둘 점](#알아둘-점)
+- [개인정보](#개인정보)
+- [개발](#개발)
+
 ## 설치
-
-Claude Code 터미널 세션에서 입력합니다.
-
-```
-/plugin install zcar-meter --marketplace stepanowon/zcar-meter
-```
-
-`Add marketplace?`라고 물으면 `y`를 누르고, 설치 범위(scope)를 선택합니다.
-
-셸에서 바로 설치할 수도 있습니다.
-
-```
-claude plugin install zcar-meter --marketplace stepanowon/zcar-meter
-```
-
-설치 후 따로 설정할 것은 없습니다. 기존 `statusLine` 설정(`ccstatusline` 등)도 그대로 유지되며, 스캐너는 그 아래 줄에 표시됩니다.
 
 ### 요구 사항
 
 - Claude Code 2.1.348 이상 권장 (이 버전에서 개발하고 테스트했습니다)
 - 터미널에서 실행하는 Claude Code (데스크톱 앱과 VS Code 확장 화면에는 표시되지 않습니다)
 - 트루컬러를 지원하는 터미널 권장
+
+### Claude Code 안에서 설치
+
+```
+/plugin install zcar-meter --marketplace stepanowon/zcar-meter
+```
+
+`Add marketplace?`라고 물으면 `y`를 누르고, 설치 범위(scope)를 선택합니다. 모든 프로젝트에서 쓰려면 user를 고르세요.
+
+### 셸에서 설치
+
+```
+claude plugin install zcar-meter --marketplace stepanowon/zcar-meter
+```
+
+이미 열려 있던 Claude Code는 다시 시작해야 적용됩니다.
+
+### 설치 확인
+
+프롬프트 아래에 `[ ]`로 감싼 스캐너가 보이면 설치된 것입니다. 바로 쓸 수 있고, 표시할 항목은 [설정](#설정)에서 바꿉니다.
+
+- 다른 `statusLine` 설정이 없으면 추천 구성이 함께 표시됩니다.
+- 다른 `statusLine` 설정이 있으면 그 출력은 그대로 두고 아래에 스캐너만 추가합니다.
+
+### ccstatusline에서 옮겨 오기
+
+`~/.claude/settings.json`에서 `statusLine` 항목을 지우면 추천 구성이 표시됩니다. 그다음 `/zcar`로 원하는 항목을 고르세요.
+
+### 업데이트
+
+셸에서 실행한 뒤 Claude Code를 다시 시작합니다.
+
+```
+claude plugin marketplace update zcar-meter
+claude plugin update zcar-meter@zcar-meter
+```
+
+## 설정
+
+### 패널에서 고르기
+
+Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 내용은 statusline에 바로 반영되고 다음 세션에도 유지됩니다.
+
+| 키 | 동작 |
+| --- | --- |
+| ↑ ↓ 또는 Tab | 항목 이동 |
+| 스페이스바 | 선택한 항목을 `꺼짐 → 1번 줄 → 2번 줄 → 3번 줄` 순서로 변경 |
+| Esc | 패널 닫기 |
+
+항목 앞의 `[1]`, `[2]`, `[3]`은 표시되는 줄 번호이고 `[ ]`는 꺼진 상태입니다. 위쪽 버튼도 화살표로 이동해 스페이스바로 누릅니다.
+
+| 버튼 | 동작 |
+| --- | --- |
+| `Suggested` | 추천 구성으로 바꾸기 |
+| `Clear` | 추가한 항목 모두 끄기 |
+| `Hide own status line` / `Show own status line` | 기존 `statusLine` 출력 숨기기 / 다시 보이기 |
+
+### 명령으로 정하기
+
+항목 이름을 적으면 그 순서대로 표시됩니다. `/`로 줄을 나누며 최대 3줄입니다.
+
+```
+/zcar model effort branch diff / context 5h 5h-reset week
+```
+
+| 명령 | 동작 |
+| --- | --- |
+| `/zcar` | 설정 패널 열기 |
+| `/zcar <항목> … / <항목> …` | 적은 항목만 순서대로 표시 |
+| `/zcar default` | 추천 구성으로 바꾸기 |
+| `/zcar off` | 추가한 항목 모두 끄기 (스캐너는 남습니다) |
+
+패널에서 켠 항목은 줄의 맨 뒤에 붙으므로, 순서를 정하려면 명령이 편합니다.
+
+### 고를 수 있는 항목
+
+| 이름 | 표시 내용 | 예 |
+| --- | --- | --- |
+| `model` | 모델 | `Opus 5.5` |
+| `effort` | Thinking effort | `effort high` |
+| `context` | 컨텍스트 사용량과 비율 | `ctx 46.0k/200k 23%` |
+| `branch` | Git 브랜치 | `git main` |
+| `diff` | 커밋하지 않은 변경 (추적 중인 파일) | `+81 -45` |
+| `5h` / `5h-reset` | 5시간 블록 사용률 / 초기화까지 남은 시간 | `5h 7%` / `5h reset 1h 28m` |
+| `week` / `week-reset` | 주간 사용률 / 초기화까지 남은 시간 | `week 5%` / `week reset 3d 4h` |
+| `week-opus` / `week-sonnet` / `week-fable` | 모델별 주간 사용률 | `week opus 12%` |
+| `cwd` | 작업 폴더 | `~/app` |
+| `tokens` | 세션의 입력(캐시 쓰기 포함) / 출력 / 캐시 읽기 토큰 | `in 5.2k out 613 cached 39.8k` |
+| `cache-hit` | 입력 중 캐시에서 읽은 비율 | `cache hit 93%` |
+| `duration` | 세션 경과 시간 | `session 1h 5m` |
+| `turns` | 보낸 프롬프트 수 | `prompts 12` |
+| `version` | Claude Code 버전 | `v2.1.348` |
+
+추천 구성은 `model effort branch diff cwd / context 5h 5h-reset week week-reset`입니다.
+
+### 항목이 보이지 않을 때
+
+- **아직 값을 모르는 경우:** 값이 없는 항목은 숨깁니다. `context`는 첫 응답 뒤에 나타납니다. `effort`는 설정된 값이나 그 모델에서 마지막으로 쓴 값을 먼저 보여 주고, 둘 다 없으면 첫 요청 뒤에 나타납니다.
+- **자리가 부족한 경우:** statusline은 모두 합쳐 5줄까지입니다. 기존 `statusLine`이 3줄이면 스캐너 외에 1줄만 더 들어가고, 넘치면 뒤쪽 줄부터 숨겨집니다. 패널의 `Hide own status line`으로 자리를 만들 수 있습니다.
+- **모델 전용 한도가 없는 경우:** `week-opus`, `week-sonnet`, `week-fable`은 계정에 그 모델 전용 주간 한도가 있을 때만 나옵니다.
+- **구독 요금제가 아닌 경우:** `5h`와 `week` 계열은 claude.ai 구독으로 로그인했을 때만 나옵니다.
+
+사용률은 60%부터 노란색, 85%부터 빨간색입니다. 값은 요청 전후와 10초마다 갱신되고, 모델별 주간 사용률은 5분에 한 번 이하로 조회합니다.
+
+### 속도와 색 바꾸기
+
+저장소를 내려받아 `hooks/scanner.ts` 위쪽의 상수를 바꾸고 `claude --plugin-dir <폴더>`로 실행합니다.
+
+| 상수 | 기본값 | 의미 |
+| --- | --- | --- |
+| `WINDOW_MS` | `5000` | 속도를 정하는 집계 시간 (밀리초) |
+| `TRACK_CELLS` | `24` | 스캐너 폭 (칸) |
+| `MIN_SPEED` / `MAX_SPEED` | `4` / `44` | 최저 / 최고 속도 (초당 칸) |
+| `MAX_RATE` | `5000` | 최고 속도에 도달하는 `tok/s` |
+
+색은 같은 파일의 `LAMP`(램프)와 `HOUSING`(램프 뒤로 번지는 빛)에서 바꿀 수 있습니다.
 
 ## 화면 읽는 법
 
@@ -66,6 +175,38 @@ claude plugin install zcar-meter --marketplace stepanowon/zcar-meter
 - 캐시 읽기는 요청마다 대화 전체가 다시 잡히므로 `tok/s`에서 뺐습니다. 넣으면 스캐너가 늘 최고 속도로 움직입니다.
 - 생성 중인 출력은 글자 수로 추정하고, 응답이 끝나면 API가 알려준 값으로 보정합니다.
 
+## 삭제
+
+### 잠시 끄기
+
+셸에서 실행한 뒤 Claude Code를 다시 시작합니다. 다시 켜려면 `disable`을 `enable`로 바꿉니다.
+
+```
+claude plugin disable zcar-meter@zcar-meter
+```
+
+### 완전히 삭제
+
+1. 플러그인을 삭제합니다. Claude Code 안에서는 `/plugin uninstall zcar-meter`를 입력해도 됩니다.
+
+   ```
+   claude plugin uninstall zcar-meter@zcar-meter
+   ```
+
+   user가 아닌 범위에 설치했다면 `--scope project` 또는 `--scope local`을 붙입니다.
+
+2. 설치할 때 추가된 마켓플레이스를 삭제합니다.
+
+   ```
+   claude plugin marketplace remove zcar-meter
+   ```
+
+3. `/zcar`로 저장한 설정은 삭제 후에도 남습니다. 필요 없으면 `~/.claude/plugins/store/`에서 `zcar-meter_`로 시작하는 파일을 지웁니다. 남겨 두면 다시 설치했을 때 설정이 이어집니다.
+
+4. 열려 있는 Claude Code를 다시 시작합니다.
+
+`settings.json`에서 `statusLine`을 지웠다면 되돌리기 전까지 statusline이 비어 있습니다.
+
 ## 알아둘 점
 
 - **비용은 추정치이며 실제 청구 금액이 아닙니다.** 구독 요금제 안에서 쓴 만큼은 이 금액으로 청구되지 않습니다.
@@ -75,21 +216,10 @@ claude plugin install zcar-meter --marketplace stepanowon/zcar-meter
 
 ## 개인정보
 
-이 플러그인은 네트워크 요청을 보내지 않고 파일도 쓰지 않습니다.
-설치 전이나 이전 실행에서 쓴 토큰을 합산하려고 현재 세션과 서브에이전트의 기록 파일을 이 컴퓨터에서 읽으며, 그중 토큰 사용량만 사용합니다.
-
-## 조정하기
-
-`hooks/scanner.ts` 위쪽의 상수를 바꿉니다.
-
-| 상수 | 기본값 | 의미 |
-| --- | --- | --- |
-| `WINDOW_MS` | `5000` | 속도를 정하는 집계 시간 (밀리초) |
-| `TRACK_CELLS` | `24` | 스캐너 폭 (칸) |
-| `MIN_SPEED` / `MAX_SPEED` | `4` / `44` | 최저 / 최고 속도 (초당 칸) |
-| `MAX_RATE` | `5000` | 최고 속도에 도달하는 `tok/s` |
-
-색은 같은 파일의 `LAMP`(램프)와 `HOUSING`(램프 뒤로 번지는 빛)에서 바꿀 수 있습니다.
+- **네트워크:** 기본 구성에서는 요청을 보내지 않습니다. `week-opus`, `week-sonnet`, `week-fable` 중 하나를 켰을 때만 Anthropic 서버(`api.anthropic.com`)에 계정의 사용량을 조회합니다. 로그인 정보는 Claude Code가 직접 붙이며 플러그인은 볼 수 없습니다.
+- **저장:** `/zcar`로 고른 설정, 조회한 모델별 사용률, 모델별로 마지막에 쓴 effort만 이 컴퓨터에 저장합니다.
+- **읽기:** 설치 전이나 이전 실행에서 쓴 토큰을 합산하려고 현재 세션과 서브에이전트의 기록 파일을 읽으며, 그중 토큰 사용량만 사용합니다.
+- **명령 실행:** `branch`나 `diff`가 켜져 있거나 설정 패널이 열려 있으면 `git`을 실행합니다.
 
 ## 개발
 
@@ -102,15 +232,14 @@ claude plugin validate .    # 매니페스트와 모듈 검증
 | 파일 | 역할 |
 | --- | --- |
 | `hooks/register.tsx` | 이벤트 연결, 토큰 집계, 화면 그리기 |
+| `hooks/items.ts` | 추가 항목의 목록과 표시 형식 |
+| `hooks/layout.ts` | 항목 배치와 `/zcar` 인자 해석 |
+| `hooks/limits.ts` | 모델별 주간 사용률 해석 |
 | `hooks/scanner.ts` | 스캐너의 속도, 잔광, 색 계산 |
 | `hooks/usage.ts` | 사용량 합산과 숫자 표기 |
 | `tests/` | 테스트 |
 
-## 제거
-
-```
-/plugin uninstall zcar-meter
-```
+`--plugin-dir`로 실행할 때의 `/zcar` 설정은 설치한 플러그인의 설정과 따로 저장됩니다.
 
 ## 라이선스
 

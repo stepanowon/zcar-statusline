@@ -15,17 +15,28 @@ export function totalTokens(usage: Usage): number {
   )
 }
 
+export function addUsage(a: Usage, b: Usage): Usage {
+  const sum = (key: keyof Usage) => (a[key] ?? 0) + (b[key] ?? 0)
+
+  return {
+    input_tokens: sum('input_tokens'),
+    cache_creation_input_tokens: sum('cache_creation_input_tokens'),
+    cache_read_input_tokens: sum('cache_read_input_tokens'),
+    output_tokens: sum('output_tokens'),
+  }
+}
+
 /**
  * Notes one transcript line's usage under its response's id. A response is
  * written as several rows that repeat its usage, so the last one stands.
  */
-export function noteUsage(line: string, byResponse: Map<string, number>): void {
+export function noteUsage(line: string, byResponse: Map<string, Usage>): void {
   if (!line.includes('"usage"')) return
 
   try {
     const { message } = JSON.parse(line)
     if (message?.id && message.usage) {
-      byResponse.set(message.id, totalTokens(message.usage))
+      byResponse.set(message.id, message.usage)
     }
   } catch {
     // A line still being written: its response is counted as it streams.

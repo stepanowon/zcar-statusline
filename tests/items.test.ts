@@ -1,0 +1,89 @@
+import { expect, test } from 'claude-code/testing'
+
+import {
+  type Facts,
+  ITEM_IDS,
+  drawItem,
+  formatDuration,
+  modelName,
+  parseShortstat,
+  plain,
+  shortPath,
+} from '../hooks/items'
+import { modelLimits } from '../hooks/limits'
+import { EMPTY, cycle, parseLines, readLayout } from '../hooks/layout'
+
+const NONE: Facts = { now: 1, limits: [], tokens: {} }
+
+test('a figure not known leaves its item out', () => {
+  const drawn = ITEM_IDS.filter(id => drawItem(id, NONE) !== undefined)
+  expect(drawn.join()).toBe('tokens')
+})
+
+test('context shows tokens and percent, and warns as it fills', () => {
+  const at = (percent: number) =>
+    drawItem('context', {
+      ...NONE,
+      context: { tokens: 46_000, window: 200_000, percent },
+    }) ?? []
+  expect(plain(at(23))).toBe('ctx 46.0k/200k 23%')
+  expect([23, 60, 85].map(used => String(at(used)[1]?.tone)).join()).toBe(
+    'undefined,warning,error',
+  )
+})
+
+test('names, durations, paths and diffs are short', () => {
+  expect(modelName('claude-opus-5-5')).toBe('Opus 5.5')
+  expect(modelName('claude-haiku-4-5-20251001')).toBe('Haiku 4.5')
+  expect(modelName('Opus 5.5')).toBe('Opus 5.5')
+  expect([300, 5280, 273_600].map(s => formatDuration(s * 1000)).join()).toBe(
+    '5m,1h 28m,3d 4h',
+  )
+  expect(shortPath('C:\\Users\\me\\app', 'C:\\Users\\me')).toBe('~\\app')
+  expect(shortPath(`/${'deep/'.repeat(9)}my/app`, undefined)).toBe('…/my/app')
+  expect(shortPath('/home/meg', '/home/me')).toBe('/home/meg')
+  expect(parseShortstat('').added).toBe(0)
+  expect(parseShortstat(' 1 file changed, 1 insertion(+)').added).toBe(1)
+})
+
+test('an item cycles through the lines and off', () => {
+  let lines = EMPTY.lines
+  const seen: number[] = []
+  for (let i = 0; i < 4; i++) {
+    lines = cycle(lines, 'model')
+    seen.push(lines.findIndex(line => line.includes('model')))
+  }
+  expect(seen.join()).toBe('0,1,2,-1')
+})
+
+test('lines are read from words and from what was stored', () => {
+  expect(JSON.stringify(parseLines('model, effort / 5h'))).toBe(
+    '[["model","effort"],["5h"],[]]',
+  )
+  expect('error' in parseLines('model model')).toBe(true)
+  expect('error' in parseLines('model/effort/5h/week')).toBe(true)
+  expect(JSON.stringify(readLayout({ lines: [['gone', 'model'], 7] }))).toBe(
+    '{"lines":[["model"],[],[]],"isOwnHidden":false}',
+  )
+  expect(readLayout(undefined).lines.length).toBe(3)
+})
+
+test('a model without a weekly limit is not shown as 0%', () => {
+  const limits = modelLimits(
+    JSON.stringify({
+      seven_day_opus: null,
+      seven_day_sonnet: { utilization: 7, resets_at: 'x' },
+      limits: [
+        { kind: 'weekly_all', percent: 6, scope: null },
+        {
+          kind: 'weekly_scoped',
+          percent: 0,
+          scope: { model: { display_name: 'Fable' } },
+        },
+      ],
+    }),
+  )
+  expect(limits.map(one => `${one.kind} ${one.percentUsed}`).join()).toBe(
+    'seven_day_sonnet 7,seven_day_fable 0',
+  )
+})

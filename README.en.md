@@ -1,0 +1,250 @@
+# zcar-meter
+
+[한국어](README.md) | **English** | [日本語](README.ja.md)
+
+A plugin that puts KITT's red eye from *Knight Rider* in the Claude Code status line.
+The more tokens you use, the faster the light sweeps from side to side, with the session's total tokens and cost beside it.
+You can also choose to show the model, context, Git, usage limits and more, so you need no separate status line tool.
+
+![A status line with the red scanner, tokens per second, total tokens and cost](images/color-snapshot.png)
+
+- [Install](#install)
+- [Configure](#configure)
+- [Reading the display](#reading-the-display)
+- [Uninstall](#uninstall)
+- [Good to know](#good-to-know)
+- [Privacy](#privacy)
+- [Development](#development)
+
+## Install
+
+### Requirements
+
+- Claude Code 2.1.348 or later is recommended (the version it was built and tested on)
+- Claude Code running in a terminal (nothing is shown in the desktop app or the VS Code extension)
+- A terminal with true color is recommended
+
+### From inside Claude Code
+
+```
+/plugin install zcar-meter --marketplace stepanowon/zcar-meter
+```
+
+Answer `y` to `Add marketplace?`, then pick a scope. Choose user to have it in every project.
+
+### From a shell
+
+```
+claude plugin install zcar-meter --marketplace stepanowon/zcar-meter
+```
+
+Restart any Claude Code session that was already open.
+
+### Check that it works
+
+A scanner inside `[ ]` appears below the prompt. It is ready to use; see [Configure](#configure) to change what is shown.
+
+- If you have no `statusLine` setting, the suggested items are shown too.
+- If you have one, its output stays as it is and only the scanner is added below it.
+
+### Moving from ccstatusline
+
+Remove the `statusLine` entry from `~/.claude/settings.json` and the suggested items appear. Then run `/zcar` to pick the ones you want.
+
+### Update
+
+Run these in a shell, then restart Claude Code.
+
+```
+claude plugin marketplace update zcar-meter
+claude plugin update zcar-meter@zcar-meter
+```
+
+## Configure
+
+### Pick items in the pane
+
+Type `/zcar` in Claude Code to open the settings pane. Changes show in the status line at once and are kept for later sessions.
+
+| Key | Action |
+| --- | --- |
+| ↑ ↓ or Tab | Move between items |
+| Space | Move the selected item on: `off → line 1 → line 2 → line 3` |
+| Esc | Close the pane |
+
+`[1]`, `[2]` and `[3]` before an item give its line; `[ ]` means it is off. The buttons at the top are reached with the arrows and pressed with Space as well.
+
+| Button | Action |
+| --- | --- |
+| `Suggested` | Use the suggested items |
+| `Clear` | Turn all added items off |
+| `Hide own status line` / `Show own status line` | Hide or show the output of your own `statusLine` setting |
+
+### Set items with a command
+
+Items are shown in the order you type them. A `/` starts a new line, up to three lines.
+
+```
+/zcar model effort branch diff / context 5h 5h-reset week
+```
+
+| Command | Action |
+| --- | --- |
+| `/zcar` | Open the settings pane |
+| `/zcar <item> … / <item> …` | Show exactly these items, in this order |
+| `/zcar default` | Use the suggested items |
+| `/zcar off` | Turn all added items off (the scanner stays) |
+
+An item turned on in the pane joins the end of its line, so the command is easier when the order matters.
+
+### Available items
+
+| Name | Shows | Example |
+| --- | --- | --- |
+| `model` | Model | `Opus 5.5` |
+| `effort` | Thinking effort | `effort high` |
+| `context` | Context used, in tokens and percent | `ctx 46.0k/200k 23%` |
+| `branch` | Git branch | `git main` |
+| `diff` | Uncommitted changes (tracked files) | `+81 -45` |
+| `5h` / `5h-reset` | 5-hour block usage / time until it resets | `5h 7%` / `5h reset 1h 28m` |
+| `week` / `week-reset` | Weekly usage / time until it resets | `week 5%` / `week reset 3d 4h` |
+| `week-opus` / `week-sonnet` / `week-fable` | Weekly usage of a single model | `week opus 12%` |
+| `cwd` | Working directory | `~/app` |
+| `tokens` | Session tokens: input (with cache writes) / output / cache reads | `in 5.2k out 613 cached 39.8k` |
+| `cache-hit` | Share of the input that was read from the cache | `cache hit 93%` |
+| `duration` | Time since the session began | `session 1h 5m` |
+| `turns` | Prompts sent | `prompts 12` |
+| `version` | Claude Code version | `v2.1.348` |
+
+The suggested items are `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
+
+### When an item does not show
+
+- **Its value is not known yet.** An item without a value is hidden. `context` appears after the first response. `effort` starts with the level you have set, or the one this model last ran at; with neither, it appears after the first request.
+- **There is no room.** A status line has five rows in all. If your own `statusLine` takes three, one line fits besides the scanner, and the last lines are hidden first. `Hide own status line` in the pane makes room.
+- **The model has no limit of its own.** `week-opus`, `week-sonnet` and `week-fable` appear only if your account has a weekly limit for that model.
+- **You are not on a subscription.** The `5h` and `week` items appear only when you are signed in with a claude.ai subscription.
+
+Usage turns yellow at 60% and red at 85%. Values are refreshed around each request and every 10 seconds; the weekly usage of single models is requested at most once every 5 minutes.
+
+### Change the speed and colors
+
+Clone the repository, edit the constants at the top of `hooks/scanner.ts`, and run `claude --plugin-dir <folder>`.
+
+| Constant | Default | Meaning |
+| --- | --- | --- |
+| `WINDOW_MS` | `5000` | The stretch of usage that sets the speed, in milliseconds |
+| `TRACK_CELLS` | `24` | Width of the scanner, in cells |
+| `MIN_SPEED` / `MAX_SPEED` | `4` / `44` | Lowest / highest speed, in cells per second |
+| `MAX_RATE` | `5000` | The `tok/s` that reaches full speed |
+
+The colors are in `LAMP` (the lamps) and `HOUSING` (the glow behind them) in the same file.
+
+## Reading the display
+
+| Display | Meaning |
+| --- | --- |
+| Scanner | Sweeps faster the more tokens the last 5 seconds used. It slows down and goes dark when the work ends. |
+| `1.2k tok/s` | Average tokens per second over the last 5 seconds; `idle` at rest |
+| `total 2.73M tok` | All tokens this session used |
+| `~$3.41` | Estimated cost of this session, the same figure as `/cost` |
+
+In a terminal where the `NO_COLOR` environment variable turns color off, brightness is drawn with shaded characters.
+
+![The scanner drawn with shaded characters and no color: working above, idle below](images/no-color-snapshot.png)
+
+### Scanner speed
+
+| Average over 5 seconds | Speed |
+| --- | --- |
+| 0 tok/s (working, such as running a tool) | 4 cells per second |
+| 60 tok/s | about 23 cells per second |
+| 700 tok/s | about 35 cells per second |
+| 5,000 tok/s or more | 44 cells per second (full speed) |
+
+### What is counted
+
+| Tokens | `tok/s` | `total` |
+| --- | :---: | :---: |
+| Input | ✓ | ✓ |
+| Cache writes | ✓ | ✓ |
+| Output | ✓ | ✓ |
+| Cache reads | | ✓ |
+
+- Tokens used by subagents are included.
+- Cache reads are left out of `tok/s` because each request reads the whole conversation again, which would hold the scanner at full speed.
+- Output still being written is estimated from its length, then corrected with the API's count when the response ends.
+
+## Uninstall
+
+### Turn it off for now
+
+Run this in a shell, then restart Claude Code. Use `enable` in place of `disable` to turn it back on.
+
+```
+claude plugin disable zcar-meter@zcar-meter
+```
+
+### Remove it completely
+
+1. Uninstall the plugin. Inside Claude Code, `/plugin uninstall zcar-meter` works too.
+
+   ```
+   claude plugin uninstall zcar-meter@zcar-meter
+   ```
+
+   If you installed it in a scope other than user, add `--scope project` or `--scope local`.
+
+2. Remove the marketplace that was added with it.
+
+   ```
+   claude plugin marketplace remove zcar-meter
+   ```
+
+3. What you saved with `/zcar` stays after the uninstall. If you do not need it, delete the file whose name starts with `zcar-meter_` in `~/.claude/plugins/store/`. If you keep it, your settings return when you install again.
+
+4. Restart any open Claude Code session.
+
+If you removed `statusLine` from `settings.json`, the status line stays empty until you put it back.
+
+## Good to know
+
+- **The cost is an estimate, not your bill.** Usage covered by a subscription is not charged at this amount.
+- Input tokens are counted all at once when a response ends, so the speed can jump at that moment.
+- Requests the engine makes on its own, such as compacting the conversation, are not in `total`.
+- If the status line has no row to spare, the scanner is placed to the left of your own output or not shown.
+
+## Privacy
+
+- **Network:** With the suggested items, no request is sent. Only when `week-opus`, `week-sonnet` or `week-fable` is on does it ask Anthropic's server (`api.anthropic.com`) for your account's usage. Claude Code adds the credentials itself; the plugin cannot see them.
+- **Stored:** Only your `/zcar` settings, the usage of single models it asked for, and the effort each model last ran at are saved, on this computer.
+- **Read:** To count tokens used before it was installed or in earlier runs, it reads the transcripts of the current session and its subagents, and uses only their token counts.
+- **Commands:** It runs `git` while `branch` or `diff` is on, or while the settings pane is open.
+
+## Development
+
+```
+claude --plugin-dir .       # run from this folder without installing
+claude plugin test .        # run the tests
+claude plugin validate .    # check the manifest and modules
+```
+
+| File | Role |
+| --- | --- |
+| `hooks/register.tsx` | Hooks events, counts tokens, draws the display |
+| `hooks/items.ts` | The available items and how they are written |
+| `hooks/layout.ts` | Places items on lines and reads the `/zcar` arguments |
+| `hooks/limits.ts` | Reads the weekly usage of single models |
+| `hooks/scanner.ts` | The scanner's speed, afterglow and colors |
+| `hooks/usage.ts` | Adds up usage and formats numbers |
+| `tests/` | Tests |
+
+With `--plugin-dir`, `/zcar` settings are stored apart from those of the installed plugin.
+
+## License
+
+[MIT](LICENSE)
+
+---
+
+An unofficial fan project, not affiliated with the rights holders of *Knight Rider* or with Anthropic.
