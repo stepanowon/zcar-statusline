@@ -65,6 +65,7 @@ const earlierSession = (on: On) => {
 
 test('usage shows as a rate, then leaves after five seconds', async ($, on) => {
   const clock = mock.clock(on)
+  mock.env(on, {})
   drawOwn(on)
   earlierSession(on)
   on('turn.step', async function* (_, e) {
@@ -116,6 +117,7 @@ test('usage shows as a rate, then leaves after five seconds', async ($, on) => {
 })
 
 test('with no row to spare the own status line stays', async ($, on) => {
+  mock.env(on, {})
   drawOwn(on)
   const ui = await $.ui.mount({ ...SITE, props: { ...PROPS, maxRows: 1 } })
   expect(await ui.find({ type: 'Text', text: /my own status/ })).toBeDefined()
@@ -126,4 +128,13 @@ test('with no row to spare the own status line stays', async ($, on) => {
   expect(await none.find({ type: 'Text', text: /my own status/ })).toBeDefined()
   expect(await none.find({ type: 'Text', text: /idle/ })).toBeUndefined()
   await none.unmount()
+})
+
+test('NO_COLOR draws the lamps as shades', async ($, on) => {
+  mock.env(on, { NO_COLOR: '1' })
+  drawOwn(on)
+  const ui = await $.ui.mount({ ...SITE, props: PROPS })
+  expect(await ui.find({ type: 'Text', text: /\[·{24}\]/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /▄/ })).toBeUndefined()
+  await ui.unmount()
 })

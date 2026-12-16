@@ -1,6 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
-import { color, glow, halo, speedFor } from '../hooks/scanner'
+import { color, glow, halo, shade, speedFor } from '../hooks/scanner'
 import { formatTokens } from '../hooks/usage'
 
 const brightest = (lit: number[]) => lit.indexOf(Math.max(...lit))
@@ -37,6 +37,11 @@ test('the housing glows around the head and is dark elsewhere', () => {
   expect(behind[2]).toBe(behind[4])
   expect(behind[2]).not.toBe(behind[0])
   expect(halo([1, 1, 1])[1]).toBe('#6e1010')
+})
+
+test('without color the light still shows its head and tail', () => {
+  expect(glow(8, 10, 12).map(shade).join('')).toBe('··░░░▒▒▓█░··')
+  expect(glow(8, 0, 5).map(shade).join('')).toBe('·····')
 })
 
 test('totals are short at every size', () => {

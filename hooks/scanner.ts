@@ -92,6 +92,15 @@ export function halo(lit: number[]): string[] {
   )
 }
 
+/** A lamp drawn by density alone, for terminals that show no color. */
+export function shade(level: number): string {
+  if (level < 0.12) return '·'
+  if (level < 0.35) return '░'
+  if (level < 0.6) return '▒'
+
+  return level < 0.85 ? '▓' : '█'
+}
+
 /** A rough count for text still streaming; the API's own count corrects it. */
 export function estimateTokens(text: string): number {
   let ascii = 0

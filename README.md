@@ -5,9 +5,7 @@
 드라마 *전격 Z작전*에 나오는 키트의 붉은 눈을 Claude Code statusline에 띄우는 플러그인입니다.
 토큰을 많이 쓸수록 불빛이 빠르게 좌우로 움직이고, 세션의 총 토큰과 비용도 함께 보여줍니다.
 
-```
-▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄▄   1.2k tok/s · total 2.73M tok · ~$3.41
-```
+![붉은 스캐너와 초당 토큰 수, 총 토큰, 비용이 표시된 상태 줄](images/color-snapshot.png)
 
 ## 설치
 
@@ -41,6 +39,10 @@ claude plugin install zcar-meter --marketplace stepanowon/zcar-meter
 | `1.2k tok/s` | 최근 5초의 초당 평균 토큰 수. 쉬고 있을 때는 `idle`로 표시됩니다. |
 | `total 2.73M tok` | 이번 세션에서 쓴 총 토큰 수 |
 | `~$3.41` | 이번 세션의 비용 추정치. `/cost`와 같은 값입니다. |
+
+`NO_COLOR` 환경 변수로 색을 끈 터미널에서는 밝기를 문자 농담으로 표시합니다.
+
+![색 없이 문자 농담으로 그린 스캐너. 위는 작업 중, 아래는 idle 상태](images/no-color-snapshot.png)
 
 ### 스캐너 속도
 

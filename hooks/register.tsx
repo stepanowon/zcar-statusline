@@ -6,6 +6,7 @@ import {
   estimateTokens,
   glow,
   halo,
+  shade,
   speedFor,
 } from './scanner'
 import { formatTokens, noteUsage, totalTokens } from './usage'
@@ -31,6 +32,7 @@ let distance = 0
 let countedPath: string | undefined
 let sessionTokens = 0
 let costUsd: number | undefined
+let isColorless: boolean | undefined
 
 async function tick($: EngineInterface) {
   const now = await $.clock.now()
@@ -181,21 +183,31 @@ export const register: Register = on => {
     // No room without cutting the person's own status line.
     if (maxRows < 1 || rows > maxRows) return next(e)
 
+    // By convention, any value but an empty one turns color off.
+    isColorless ??= Boolean(await $.env.get('NO_COLOR'))
+
     const { Box, Text } = $.ui.resolve(e)
     const lit = glow(distance, speed)
     const behind = halo(lit)
     const edge = halo([0])[0]
-    // Half blocks: a slim light strip, its glow on the housing above it.
+    const lamps = isColorless ? (
+      <Text>[{lit.map(shade).join('')}]</Text>
+    ) : (
+      // Half blocks: a slim light strip, its glow on the housing above it.
+      <Text>
+        <Text color={edge}>▐</Text>
+        {lit.map((level, i) => (
+          <Text color={color(level)} backgroundColor={behind[i]}>
+            ▄
+          </Text>
+        ))}
+        <Text color={edge}>▌</Text>
+      </Text>
+    )
     const scanner = (
       <Box flexShrink={0}>
         <Text>
-          <Text color={edge}>▐</Text>
-          {lit.map((level, i) => (
-            <Text color={color(level)} backgroundColor={behind[i]}>
-              ▄
-            </Text>
-          ))}
-          <Text color={edge}>▌</Text>
+          {lamps}
           {timer ? (
             <Text>
               <Text bold color={RATE_COLOR}>
