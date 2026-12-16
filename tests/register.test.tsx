@@ -1,7 +1,7 @@
 import type { On } from 'claude-code'
 import { expect, mock, test } from 'claude-code/testing'
 
-import { COLORS, TONES } from '../hooks/colors'
+import { COLORS } from '../hooks/colors'
 
 const SITE = {
   plugin: 'zcar-statusline',
@@ -101,7 +101,7 @@ test('usage shows as a rate, then leaves after five seconds', async ($, on) => {
   // Earlier usage is read back, a response's repeated rows counted once.
   await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
   await clock.settle()
-  expect(await shown(/total 4\.5k tok \| ~\$1\.23/)).toBe(true)
+  expect(await shown(/ total 4\.5k tok  ~\$1\.23 $/)).toBe(true)
 
   const kinds: string[] = []
   for await (const chunk of $.turn.step(STEP)) kinds.push(chunk.kind)
@@ -109,7 +109,7 @@ test('usage shows as a rate, then leaves after five seconds', async ($, on) => {
 
   // (1000 + 2000 + 500) / 5s: the estimate is corrected, cache reads left out.
   await clock.advance(1000)
-  expect(await shown(/700 tok\/s \| total 908\.0k tok \| ~\$1\.23/)).toBe(true)
+  expect(await shown(/700 tok\/s  total 908\.0k tok  ~\$1\.23 $/)).toBe(true)
 
   await clock.advance(3500)
   expect(await shown(/700 tok\/s/)).toBe(true)
@@ -360,7 +360,7 @@ test('items take the two chosen colors in turn, warnings aside', async ($, on) =
   expect(await colorOf(/^Opus 5\.5$/)).toBe(COLORS.teal.text)
   expect(await colorOf(/^~\/app$/)).toBe(COLORS.pink.text)
   expect(await colorOf(/^v2\.1\.348$/)).toBe(COLORS.teal.text)
-  expect(await colorOf(/^\+81$/)).toBe(TONES.success)
+  expect(await colorOf(/^\+81$/)).toBe(COLORS.pink.tones.success)
 
   // Each item has its background, padded, in place of the separators.
   const ui = await $.ui.mount({ ...SITE, props: PROPS })
@@ -373,6 +373,9 @@ test('items take the two chosen colors in turn, warnings aside', async ($, on) =
   expect(await backOf(/^ Opus 5\.5 $/)).toBe(COLORS.teal.back)
   expect(await backOf(/^ ~\/app $/)).toBe(COLORS.pink.back)
   expect(await backOf(/^ \+81 -45 $/)).toBe(COLORS.pink.back)
+  // The scanner's figures go on in turn, as the second line.
+  expect(await backOf(/^ +idle $/)).toBe(COLORS.pink.back)
+  expect(await backOf(/^ total .* tok $/)).toBe(COLORS.teal.back)
   expect(
     await ui.find({
       type: 'Text',
@@ -396,6 +399,11 @@ test('items take the two chosen colors in turn, warnings aside', async ($, on) =
   expect(await colorOf(/^Opus 5\.5$/)).toBe(COLORS.cyan.text)
   await $.command.run(run('color off'))
   expect(await colorOf(/^Opus 5\.5$/)).toBeUndefined()
+  const off = await $.ui.mount({ ...SITE, props: PROPS })
+  expect(
+    await off.find({ type: 'Text', text: /idle \| total .* tok/ }),
+  ).toBeDefined()
+  await off.unmount()
 })
 
 test('NO_COLOR leaves the chosen colors out', async ($, on) => {

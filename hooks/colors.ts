@@ -1,39 +1,46 @@
-/** How an item is painted: its background and the text on it. */
-export type Paint = { back: string; text: string }
+type Tones = { success: string; warning: string; error: string }
 
-/**
- * Deep backgrounds under pale text, set together so that an item reads the
- * same on dark and light terminals.
- */
-export const COLORS = {
-  cyan: { back: '#0c4f63', text: '#d5f6ff' },
-  blue: { back: '#1d4a94', text: '#dce9ff' },
-  teal: { back: '#0a5247', text: '#d0fbf1' },
-  purple: { back: '#4b3394', text: '#ebe2ff' },
-  pink: { back: '#7a2257', text: '#ffe0f0' },
-} satisfies Record<string, Paint>
+/** How an item is painted: its background, the text on it and its warnings. */
+export type Paint = { back: string; text: string; tones: Tones }
 
-/**
- * The warning colors on those backgrounds. The theme's own are made for the
- * terminal's background, and a light theme's would be too dark here.
- */
-export const TONES = {
+/** The theme's own tones are made for the terminal's background, not these. */
+const ON_BRIGHT: Tones = {
+  success: '#0b4a1c',
+  warning: '#7a3300',
+  error: '#8f0018',
+}
+const ON_DEEP: Tones = {
   success: '#7ee787',
-  warning: '#ffd75f',
+  warning: '#ffb02e',
   error: '#ffa8a8',
 }
+
+/**
+ * Bright backgrounds under dark text and deep ones under pale text, the text
+ * in a hue away from its background's. One of each side by side stands apart
+ * by lightness as well as by hue.
+ */
+export const COLORS = {
+  cyan: { back: '#56cfee', text: '#0a1f4d', tones: ON_BRIGHT },
+  teal: { back: '#5fe0b8', text: '#3b0a45', tones: ON_BRIGHT },
+  amber: { back: '#ffc53d', text: '#1f1147', tones: ON_BRIGHT },
+  blue: { back: '#1e3a9e', text: '#fff0c2', tones: ON_DEEP },
+  purple: { back: '#54249c', text: '#c8fff0', tones: ON_DEEP },
+  pink: { back: '#8a1a56', text: '#d8f7ff', tones: ON_DEEP },
+} satisfies Record<string, Paint>
 
 export type ColorName = keyof typeof COLORS
 /** The two colors the items take in turn. */
 export type ColorPair = [ColorName, ColorName]
 
-/** The pairs the settings pane offers, in order. */
+/** The pairs the settings pane offers, in order: a bright and a deep one. */
 const PAIRS: ColorPair[] = [
   ['cyan', 'pink'],
-  ['blue', 'pink'],
+  ['amber', 'blue'],
   ['teal', 'purple'],
+  ['amber', 'purple'],
+  ['teal', 'pink'],
   ['cyan', 'purple'],
-  ['blue', 'teal'],
 ]
 
 /** What the items take until the person chooses. */

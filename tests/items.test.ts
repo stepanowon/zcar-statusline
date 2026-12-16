@@ -3,7 +3,6 @@ import { expect, test } from 'claude-code/testing'
 import {
   COLORS,
   type ColorPair,
-  TONES,
   nextPair,
   paint,
   parseColors,
@@ -95,7 +94,7 @@ test('two colors are chosen, kept and taken in turn', () => {
     expect(seen.has(pair.join())).toBe(false)
     seen.add(pair.join())
   }
-  expect(seen.size).toBe(5)
+  expect(seen.size).toBe(6)
   expect(nextPair(['pink', 'teal'])?.join()).toBe('cyan,pink')
 
   expect(paint(['teal', 'pink'], 0, 0)).toBe(COLORS.teal)
@@ -104,22 +103,37 @@ test('two colors are chosen, kept and taken in turn', () => {
   expect(paint(undefined, 0, 0)).toBeUndefined()
 })
 
+const luminance = (hex: string) => {
+  const [r, g, b] = [1, 3, 5].map(at => {
+    const part = parseInt(hex.slice(at, at + 2), 16) / 255
+
+    return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4
+  })
+
+  return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
+}
+
+const contrast = (one: string, other: string) => {
+  const [a, b] = [luminance(one), luminance(other)]
+
+  return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05)
+}
+
 test('text and warnings read on every background', () => {
-  const luminance = (hex: string) => {
-    const [r, g, b] = [1, 3, 5].map(at => {
-      const part = parseInt(hex.slice(at, at + 2), 16) / 255
-
-      return part <= 0.04045 ? part / 12.92 : ((part + 0.055) / 1.055) ** 2.4
-    })
-
-    return 0.2126 * r! + 0.7152 * g! + 0.0722 * b!
-  }
-  for (const { back, text } of Object.values(COLORS)) {
-    for (const front of [text, ...Object.values(TONES)]) {
-      const contrast = (luminance(front) + 0.05) / (luminance(back) + 0.05)
-      // What WCAG asks of small text.
-      expect(contrast >= 4.5).toBe(true)
+  for (const { back, text, tones } of Object.values(COLORS)) {
+    // What WCAG asks of small text.
+    expect(contrast(text, back) >= 7).toBe(true)
+    for (const tone of Object.values(tones)) {
+      expect(contrast(tone, back) >= 4.5).toBe(true)
     }
+  }
+})
+
+test('the backgrounds of every offered pair stand apart', () => {
+  let pair: ColorPair | undefined
+  while ((pair = nextPair(pair))) {
+    const [one, other] = pair
+    expect(contrast(COLORS[one].back, COLORS[other].back) >= 4.5).toBe(true)
   }
 })
 

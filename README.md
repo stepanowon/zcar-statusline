@@ -141,17 +141,17 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 
 ### 항목 색
 
-두 가지 색을 고르면 항목마다 배경색과 글자색이 그 색으로 번갈아 칠해지고, 구분선 `|`은 사라집니다. 기본값은 `cyan + pink`이고, 이전 버전에서 저장한 설정에 색이 없으면 꺼진 상태를 유지합니다. 패널의 `Colors` 버튼을 누를 때마다 다음 조합으로 바뀝니다.
+두 가지 색을 고르면 항목마다 배경색과 그 배경에 맞춘 글자색이 번갈아 칠해지고, 구분선 `|`은 사라집니다. 스캐너 줄의 `tok/s`, `total`, 비용에도 똑같이 적용됩니다. 기본값은 `cyan + pink`이고, 이전 버전에서 저장한 설정에 색이 없으면 꺼진 상태를 유지합니다. 패널의 `Colors` 버튼을 누를 때마다 다음 조합으로 바뀝니다.
 
-`cyan + pink → blue + pink → teal + purple → cyan + purple → blue + teal → off → cyan + pink`
+`cyan + pink → amber + blue → teal + purple → amber + purple → teal + pink → cyan + purple → off → cyan + pink`
 
-명령으로는 `cyan`, `blue`, `teal`, `purple`, `pink` 중 아무 두 색이나 고를 수 있습니다.
+명령으로는 아무 두 색이나 고를 수 있습니다. 밝은 배경(어두운 글자)인 `cyan`, `teal`, `amber`와 짙은 배경(밝은 글자)인 `blue`, `purple`, `pink`에서 하나씩 고르면 가장 잘 구분됩니다.
 
 ```
 /zcar color teal pink
 ```
 
-사용률 경고(노란색, 빨간색)와 `diff`의 초록색, 빨간색은 배경 위에서도 글자색으로 유지됩니다. `NO_COLOR`를 설정한 터미널에서는 색을 칠하지 않습니다.
+사용률 경고(노란색, 빨간색)와 `diff`의 초록색, 빨간색은 배경에 맞춘 색조의 글자색으로 유지됩니다. `NO_COLOR`를 설정한 터미널에서는 색을 칠하지 않습니다.
 
 ### 고를 수 있는 항목
 

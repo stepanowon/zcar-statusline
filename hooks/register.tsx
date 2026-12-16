@@ -1,8 +1,13 @@
-import type { EngineInterface, Register, Timer } from 'claude-code'
+import type {
+  EngineInterface,
+  Register,
+  RenderChildren,
+  Timer,
+} from 'claude-code'
 
 import {
   DEFAULT_COLORS,
-  TONES,
+  type Paint,
   nextPair,
   paint,
   parseColors,
@@ -473,34 +478,6 @@ export const register: Register = on => {
         <Text dimColor>]</Text>
       </Text>
     )
-    const scanner = (
-      <Box flexShrink={0}>
-        <Text>
-          {lamps}
-          {timer ? (
-            <Text>
-              <Text bold color={RATE_COLOR}>
-                {formatTokens(rate).padStart(6)}
-              </Text>
-              <Text dimColor> tok/s</Text>
-            </Text>
-          ) : (
-            // As wide as a rate, so the totals stay put.
-            <Text dimColor>{'idle'.padStart(12)}</Text>
-          )}
-          <Text dimColor>{SEPARATOR}total </Text>
-          <Text>{formatTokens(totalTokens(sessionUsage))}</Text>
-          <Text dimColor> tok</Text>
-          {costUsd !== undefined && (
-            // Marked as an estimate: priced locally, it is not the bill.
-            <Text>
-              <Text dimColor>{SEPARATOR}~</Text>
-              <Text>${costUsd.toFixed(2)}</Text>
-            </Text>
-          )}
-        </Text>
-      </Box>
-    )
 
     const now = current()
     const chosen = lines
@@ -514,6 +491,73 @@ export const register: Register = on => {
     hiddenLines = chosen.length - info.length
 
     const pair = isColorless ? undefined : colors
+    /** Sets an item apart: by its background, or else by a separator. */
+    const frame = (
+      painted: Paint | undefined,
+      place: number,
+      words: RenderChildren,
+    ) =>
+      // Backgrounds that meet need no separator.
+      painted ? (
+        <Text color={painted.text} backgroundColor={painted.back}>
+          {' '}
+          {words}{' '}
+        </Text>
+      ) : (
+        <Text>
+          {place > 0 && <Text dimColor>{SEPARATOR}</Text>}
+          {words}
+        </Text>
+      )
+
+    // The scanner's figures take their turn as the line below the items.
+    const [first, second, third] = [0, 1, 2].map(i =>
+      paint(pair, info.length, i),
+    )
+    const isPlain = pair === undefined
+    const scanner = (
+      <Box flexShrink={0}>
+        <Text>
+          {lamps}
+          {frame(
+            first,
+            0,
+            timer ? (
+              <Text>
+                <Text bold color={first?.text ?? RATE_COLOR}>
+                  {formatTokens(rate).padStart(6)}
+                </Text>
+                <Text dimColor={isPlain}> tok/s</Text>
+              </Text>
+            ) : (
+              // As wide as a rate, so the totals stay put.
+              <Text dimColor={isPlain}>{'idle'.padStart(12)}</Text>
+            ),
+          )}
+          {frame(
+            second,
+            1,
+            <Text>
+              <Text dimColor={isPlain}>total </Text>
+              <Text bold={!isPlain}>
+                {formatTokens(totalTokens(sessionUsage))}
+              </Text>
+              <Text dimColor={isPlain}> tok</Text>
+            </Text>,
+          )}
+          {costUsd !== undefined &&
+            // Marked as an estimate: priced locally, it is not the bill.
+            frame(
+              third,
+              2,
+              <Text>
+                <Text dimColor={isPlain}>~</Text>
+                <Text bold={!isPlain}>${costUsd.toFixed(2)}</Text>
+              </Text>,
+            )}
+        </Text>
+      </Box>
+    )
     const own = rows === 0 ? undefined : await next(e)
 
     return rows < maxRows ? (
@@ -535,7 +579,9 @@ export const register: Register = on => {
                   <Text
                     bold={painted !== undefined}
                     color={
-                      painted ? (tone ? TONES[tone] : painted.text) : tone
+                      painted && tone
+                        ? painted.tones[tone]
+                        : (painted?.text ?? tone)
                     }
                   >
                     {value}
@@ -543,15 +589,7 @@ export const register: Register = on => {
                 </Text>
               ))
 
-              // Backgrounds that meet set the items apart without a separator.
-              return painted ? (
-                <Text backgroundColor={painted.back}> {words} </Text>
-              ) : (
-                <Text>
-                  {i > 0 && <Text dimColor>{SEPARATOR}</Text>}
-                  {words}
-                </Text>
-              )
+              return frame(painted, i, words)
             })}
           </Text>
         ))}

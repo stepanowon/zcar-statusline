@@ -141,17 +141,17 @@ An item turned on in the pane joins the end of its line, so the command is easie
 
 ### Item colors
 
-Pick two colors and the items take them in turn, each with its own background and text color in place of the `|` separators. The default is `cyan + pink`; settings saved by an earlier version without colors keep them off. Each press of the `Colors` button in the pane moves on to the next pair:
+Pick two colors and the items take them in turn, each with its own background and a text color chosen for it, in place of the `|` separators. The `tok/s`, `total` and cost on the scanner line take them too. The default is `cyan + pink`; settings saved by an earlier version without colors keep them off. Each press of the `Colors` button in the pane moves on to the next pair:
 
-`cyan + pink → blue + pink → teal + purple → cyan + purple → blue + teal → off → cyan + pink`
+`cyan + pink → amber + blue → teal + purple → amber + purple → teal + pink → cyan + purple → off → cyan + pink`
 
-The command takes any two of `cyan`, `blue`, `teal`, `purple` and `pink`.
+The command takes any two colors. They stand apart best with one from the bright backgrounds with dark text (`cyan`, `teal`, `amber`) and one from the deep backgrounds with pale text (`blue`, `purple`, `pink`).
 
 ```
 /zcar color teal pink
 ```
 
-Usage warnings (yellow, red) and the green and red of `diff` stay as the text color on those backgrounds. Terminals with `NO_COLOR` set show no item colors.
+Usage warnings (yellow, red) and the green and red of `diff` stay as the text color, in a shade that suits each background. Terminals with `NO_COLOR` set show no item colors.
 
 ### Available items
 
