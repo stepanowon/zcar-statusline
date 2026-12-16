@@ -6,7 +6,7 @@ A plugin that puts KITT's red eye from *Knight Rider* in the Claude Code status 
 The more tokens you use, the faster the light sweeps from side to side, with the session's total tokens and cost beside it.
 You can also choose to show the model, context, Git, usage limits and more, so you need no separate status line tool.
 
-![A status line with the red scanner, tokens per second, total tokens and cost](images/color-snapshot.png)
+![A status line with the model, effort, Git, context and usage limits on two lines, above the red scanner, tokens per second, total tokens and cost](images/color-snapshot.png)
 
 - [Install](#install)
 - [Configure](#configure)
@@ -160,7 +160,7 @@ The colors are in `LAMP` (the lamps) and `HOUSING` (the glow behind them) in the
 
 In a terminal where the `NO_COLOR` environment variable turns color off, brightness is drawn with shaded characters.
 
-![The scanner drawn with shaded characters and no color: working above, idle below](images/no-color-snapshot.png)
+![The scanner drawn with shaded characters and no color: working above, idle on the last line](images/no-color-snapshot.png)
 
 ### Scanner speed
 
