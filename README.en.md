@@ -60,13 +60,43 @@ Tools such as [ccstatusline](https://github.com/sirmalloc/ccstatusline) work thr
 
 While it is there, only the scanner is added below that tool's output, so that nothing is shown twice. To use this plugin alone, remove the `statusLine` entry and restart Claude Code. The suggested items appear, and `/zcar` lets you pick the ones you want. If you have already picked items with `/zcar`, those are shown instead.
 
-### Update
+### Upgrade from an earlier version
 
-Run these in a shell, then restart Claude Code.
+What you saved with `/zcar` is kept when you upgrade.
+
+**Inside Claude Code**
+
+1. Type `/plugin`, go to the **Marketplaces** tab and select `zcar-statusline`.
+2. Choose **Update marketplace**. It refreshes the listing and updates the plugin.
+3. Type `/reload-plugins` to apply it to an open session. Otherwise it applies the next time you start Claude Code.
+
+Turn on auto-update in the same menu to get later versions automatically.
+
+**From a shell**
+
+Run both commands in order, then restart Claude Code. The first one only refreshes the listing, so the second is needed too.
 
 ```
 claude plugin marketplace update zcar-statusline
 claude plugin update zcar-statusline@zcar-statusline
+```
+
+**Check the version**
+
+This shows the version you have installed.
+
+```
+claude plugin list
+```
+
+**If you installed it under its old name, `zcar-meter`**
+
+The plugin was renamed, so remove the old one and install the new one. Saved settings do not carry over in this case; pick them again with `/zcar`.
+
+```
+claude plugin uninstall zcar-meter@zcar-meter
+claude plugin marketplace remove zcar-meter
+claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 ```
 
 ## Configure
@@ -81,13 +111,14 @@ Type `/zcar` in Claude Code to open the settings pane. Changes show in the statu
 | Space | Move the selected item on: `off → line 1 → line 2 → line 3` |
 | Esc | Close the pane |
 
-`[1]`, `[2]` and `[3]` before an item give its line; `[ ]` means it is off. The buttons at the top are reached with the arrows and pressed with Space as well.
+`[1]`, `[2]` and `[3]` before an item give its line; `[ ]` means it is off. The buttons at the top are reached with the arrows and pressed with Space as well. The pane shows this order at the top, and a link to star the repository on GitHub below the buttons.
 
 | Button | Action |
 | --- | --- |
 | `Suggested` | Use the suggested items |
 | `Clear` | Turn all added items off |
 | `Hide own status line` / `Show own status line` | Hide or show the output of your own `statusLine` setting |
+| `Colors: …` | Change the two colors the items take in turn |
 
 ### Set items with a command
 
@@ -103,8 +134,24 @@ Items are shown in the order you type them. A `/` starts a new line, up to three
 | `/zcar <item> … / <item> …` | Show exactly these items, in this order |
 | `/zcar default` | Use the suggested items |
 | `/zcar off` | Turn all added items off (the scanner stays) |
+| `/zcar color <color> <color>` | Set the two colors the items take in turn |
+| `/zcar color off` | Turn the item colors off |
 
 An item turned on in the pane joins the end of its line, so the command is easier when the order matters.
+
+### Item colors
+
+Pick two colors and the items take them in turn. This is off at first. Each press of the `Colors` button in the pane moves on to the next pair:
+
+`off → cyan + pink → blue + pink → teal + purple → cyan + purple → blue + teal → off`
+
+The command takes any two of `cyan`, `blue`, `teal`, `purple` and `pink`.
+
+```
+/zcar color teal pink
+```
+
+Usage warnings (yellow, red) and the green and red of `diff` stay as they are. Terminals with `NO_COLOR` set show no item colors.
 
 ### Available items
 
@@ -244,6 +291,7 @@ claude plugin validate .    # check the manifest and modules
 | --- | --- |
 | `hooks/register.tsx` | Hooks events, counts tokens, draws the display |
 | `hooks/items.ts` | The available items and how they are written |
+| `hooks/colors.ts` | The two-color pairs the items are drawn in |
 | `hooks/layout.ts` | Places items on lines and reads the `/zcar` arguments |
 | `hooks/limits.ts` | Reads the weekly usage of single models |
 | `hooks/scanner.ts` | The scanner's speed, afterglow and colors |

@@ -60,13 +60,43 @@ claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 
 この項目があると、内容が重複しないように、その出力の下にスキャナーだけを追加します。このプラグインだけを使うには、`statusLine` の項目を削除して Claude Code を再起動してください。おすすめの項目が表示され、`/zcar` で好みの項目を選べます。すでに `/zcar` で選んだことがある場合は、その項目が表示されます。
 
-### アップデート
+### 以前のバージョンからのアップグレード
 
-シェルで実行してから、Claude Code を再起動します。
+`/zcar` で保存した設定は、アップグレードしてもそのまま残ります。
+
+**Claude Code の中で**
+
+1. `/plugin` と入力し、**Marketplaces** タブで `zcar-statusline` を選びます。
+2. **Update marketplace** を選ぶと、一覧が更新され、プラグインも新しいバージョンになります。
+3. 開いているセッションにすぐ反映するには `/reload-plugins` と入力します。次に Claude Code を起動したときは自動で反映されます。
+
+同じメニューで自動アップデート（auto-update）をオンにすると、次からは新しいバージョンが自動で入ります。
+
+**シェルから**
+
+次の 2 つのコマンドを順に実行してから、Claude Code を再起動します。最初のコマンドは一覧を更新するだけなので、2 つ目も必要です。
 
 ```
 claude plugin marketplace update zcar-statusline
 claude plugin update zcar-statusline@zcar-statusline
+```
+
+**バージョンの確認**
+
+インストール済みのバージョンは、次のコマンドで確認できます。
+
+```
+claude plugin list
+```
+
+**以前の名前 `zcar-meter` でインストールした場合**
+
+プラグインの名前が変わったので、古いものを削除してから新しくインストールします。この場合、保存した設定は引き継がれないため、`/zcar` で選び直してください。
+
+```
+claude plugin uninstall zcar-meter@zcar-meter
+claude plugin marketplace remove zcar-meter
+claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 ```
 
 ## 設定
@@ -81,13 +111,14 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | スペース | 選んだ項目を `オフ → 1 行目 → 2 行目 → 3 行目` の順に切り替え |
 | Esc | パネルを閉じる |
 
-項目の前の `[1]`、`[2]`、`[3]` は表示される行の番号で、`[ ]` はオフの状態です。上部のボタンも矢印キーで移動し、スペースで押します。
+項目の前の `[1]`、`[2]`、`[3]` は表示される行の番号で、`[ ]` はオフの状態です。上部のボタンも矢印キーで移動し、スペースで押します。この順番はパネルの上部にも表示され、ボタンの下には GitHub リポジトリにスターを付けるためのリンクがあります。
 
 | ボタン | 動作 |
 | --- | --- |
 | `Suggested` | おすすめの項目にする |
 | `Clear` | 追加した項目をすべてオフにする |
 | `Hide own status line` / `Show own status line` | 既存の `statusLine` の出力を隠す / 再び表示する |
+| `Colors: …` | 項目に交互に付ける 2 色の組み合わせを変える |
 
 ### コマンドで指定する
 
@@ -103,8 +134,24 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | `/zcar <項目> … / <項目> …` | 書いた項目だけを、その順に表示 |
 | `/zcar default` | おすすめの項目にする |
 | `/zcar off` | 追加した項目をすべてオフにする（スキャナーは残ります） |
+| `/zcar color <色> <色>` | 項目に交互に付ける 2 色を決める |
+| `/zcar color off` | 項目の色をオフにする |
 
 パネルでオンにした項目は行の末尾に追加されるので、順番を決めたいときはコマンドが便利です。
+
+### 項目の色
+
+2 色を選ぶと、項目がその色で交互に表示されます。最初はオフです。パネルの `Colors` ボタンを押すたびに、次の組み合わせに変わります。
+
+`off → cyan + pink → blue + pink → teal + purple → cyan + purple → blue + teal → off`
+
+コマンドでは `cyan`、`blue`、`teal`、`purple`、`pink` から好きな 2 色を選べます。
+
+```
+/zcar color teal pink
+```
+
+使用率の警告（黄、赤）と `diff` の緑、赤はそのままです。`NO_COLOR` を設定したターミナルでは色を付けません。
 
 ### 選べる項目
 
@@ -244,6 +291,7 @@ claude plugin validate .    # マニフェストとモジュールの検証
 | --- | --- |
 | `hooks/register.tsx` | イベントの接続、トークンの集計、画面の描画 |
 | `hooks/items.ts` | 追加項目の一覧と表示形式 |
+| `hooks/colors.ts` | 項目に付ける 2 色の組み合わせ |
 | `hooks/layout.ts` | 項目の配置と `/zcar` の引数の解釈 |
 | `hooks/limits.ts` | モデル別の週間使用率の解釈 |
 | `hooks/scanner.ts` | スキャナーの速度、残光、色の計算 |

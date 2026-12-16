@@ -145,13 +145,13 @@ test('NO_COLOR draws the lamps as shades', async ($, on) => {
 })
 
 /** Stands for a session whose every figure is known. */
-const richSession = (on: On, settings: object = {}) => {
+const richSession = (on: On, settings: object = {}, env: object = {}) => {
   const NOW = 1_800_000_000_000
   const iso = (ms: number) => new Date(NOW + ms).toISOString()
   const ran: string[] = []
 
   mock.clock(on, { now: NOW })
-  mock.env(on, { HOME: '/home/me' })
+  mock.env(on, { HOME: '/home/me', ...env })
   on('session.model', () => ({ value: 'claude-opus-5-5' }) as never)
   on('session.cwd', () => ({ value: '/home/me/app' }) as never)
   on('session.turns', () => ({ value: 3 }) as never)
@@ -195,6 +195,21 @@ const run = (args: string) => ({
   origin: { kind: 'composer' } as const,
   presentation: { isFullscreen: false, columns: 100 },
 })
+
+const PANE = {
+  plugin: 'zcar-statusline',
+  component: 'Pane',
+  surface: 'terminal',
+  requestId: 'zcar-items',
+  props: {
+    title: 'Status line',
+    isFocused: true,
+    bodyColumns: 60,
+    placement: 'dock',
+    scroll: { offset: 0, bodyRows: 30 },
+    view: {},
+  },
+} as const
 
 test('chosen items are drawn on their lines', async ($, on) => {
   const { ran } = richSession(on)
@@ -240,20 +255,13 @@ test('the pane moves an item and hides the own status line', async ($, on) => {
   drawOwn(on)
   await $.command.run(run(''))
 
-  const pane = await $.ui.mount({
-    plugin: 'zcar-statusline',
-    component: 'Pane',
-    surface: 'terminal',
-    requestId: 'zcar-items',
-    props: {
-      title: 'Status line',
-      isFocused: true,
-      bodyColumns: 60,
-      placement: 'dock',
-      scroll: { offset: 0, bodyRows: 30 },
-      view: {},
-    },
-  })
+  const pane = await $.ui.mount(PANE)
+  expect(
+    await pane.find({ type: 'Text', text: /\[1\] 1st line → \[2\] 2nd line/ }),
+  ).toBeDefined()
+  expect(
+    await pane.find({ type: 'Link', text: /Star zcar-statusline on GitHub/ }),
+  ).toBeDefined()
   await pane.press({ key: 'version' })
   await pane.press({ key: 'own' })
   expect(await pane.find({ type: 'Text', text: /^v2\.1\.348$/ })).toBeDefined()
@@ -327,4 +335,54 @@ test('the effort is the last one the model ran at, then what is set', async ($, 
   for await (const _ of $.turn.step(step));
   await $.command.run(run('effort'))
   expect(await shows(/^effort low$/)).toBe(true)
+})
+
+test('items take the two chosen colors in turn, warnings aside', async ($, on) => {
+  richSession(on)
+  mock.store(on)
+  drawOwn(on)
+  await $.command.run(run('model cwd version diff'))
+  const colorOf = async (text: RegExp) => {
+    const ui = await $.ui.mount({ ...SITE, props: PROPS })
+    const found = (await ui.findAll({ type: 'Text', text })).at(-1)
+    await ui.unmount()
+
+    return (found?.props as { color?: string } | undefined)?.color
+  }
+  expect(await colorOf(/^Opus 5\.5$/)).toBeUndefined()
+
+  await $.command.run(run('color teal pink'))
+  expect(await colorOf(/^Opus 5\.5$/)).toBe('#12a594')
+  expect(await colorOf(/^~\/app$/)).toBe('#e0559f')
+  expect(await colorOf(/^v2\.1\.348$/)).toBe('#12a594')
+  expect(await colorOf(/^\+81$/)).toBe('success')
+
+  expect((await $.command.run(run('color teal'))).text).toMatch(/two different/)
+  await $.command.run(run(''))
+  const pane = await $.ui.mount(PANE)
+  expect(
+    await pane.find({ type: 'Button', text: /Colors: teal \+ pink/ }),
+  ).toBeDefined()
+  await pane.press({ key: 'colors' })
+  await pane.unmount()
+  expect(await colorOf(/^Opus 5\.5$/)).toBe('#1fa8c9')
+
+  // Choosing other items keeps the colors.
+  await $.command.run(run('default'))
+  expect(await colorOf(/^Opus 5\.5$/)).toBe('#1fa8c9')
+  await $.command.run(run('color off'))
+  expect(await colorOf(/^Opus 5\.5$/)).toBeUndefined()
+})
+
+test('NO_COLOR leaves the chosen colors out', async ($, on) => {
+  richSession(on, {}, { NO_COLOR: '1' })
+  mock.store(on, {
+    layout: { lines: [['cwd']], isOwnHidden: true, colors: ['teal', 'pink'] },
+  })
+  await $.command.run(run('cwd'))
+  const ui = await $.ui.mount({ ...SITE, props: PROPS })
+  const found = (await ui.findAll({ type: 'Text', text: /app$/ })).at(-1)
+  expect(found).toBeDefined()
+  expect((found?.props as { color?: string }).color).toBeUndefined()
+  await ui.unmount()
 })

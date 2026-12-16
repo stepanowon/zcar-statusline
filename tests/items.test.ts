@@ -1,5 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
+import { type ColorPair, nextPair, parseColors, tint } from '../hooks/colors'
 import {
   type Facts,
   ITEM_IDS,
@@ -66,6 +67,33 @@ test('lines are read from words and from what was stored', () => {
     '{"lines":[["model"],[],[]],"isOwnHidden":false}',
   )
   expect(readLayout(undefined).lines.length).toBe(3)
+})
+
+test('two colors are chosen, kept and taken in turn', () => {
+  expect(JSON.stringify(parseColors('teal pink'))).toBe(
+    '{"colors":["teal","pink"]}',
+  )
+  expect('error' in parseColors('off')).toBe(false)
+  for (const bad of ['', 'teal', 'teal teal', 'teal nope', 'teal toString']) {
+    expect('error' in parseColors(bad)).toBe(true)
+  }
+  expect(readLayout({ colors: ['teal', 'gone'] }).colors).toBeUndefined()
+  expect(readLayout({ colors: ['teal', 'pink'] }).colors?.join()).toBe(
+    'teal,pink',
+  )
+
+  let pair: ColorPair | undefined
+  const seen = new Set<string>()
+  while ((pair = nextPair(pair))) {
+    expect(seen.has(pair.join())).toBe(false)
+    seen.add(pair.join())
+  }
+  expect(seen.size).toBe(5)
+  expect(nextPair(['pink', 'teal'])?.join()).toBe('cyan,pink')
+
+  expect(tint(['teal', 'pink'], 0, 0)).toBe(tint(['teal', 'pink'], 1, 1))
+  expect(tint(['teal', 'pink'], 0, 0) === tint(['teal', 'pink'], 0, 1)).toBe(false)
+  expect(tint(undefined, 0, 0)).toBeUndefined()
 })
 
 test('a model without a weekly limit is not shown as 0%', () => {

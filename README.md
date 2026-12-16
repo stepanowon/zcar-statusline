@@ -60,13 +60,43 @@ claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 
 이 항목이 있으면 내용이 겹치지 않도록 그 출력 아래에 스캐너만 추가합니다. 이 플러그인만 쓰려면 `statusLine` 항목을 지우고 Claude Code를 다시 시작하세요. 추천 구성이 표시되며, `/zcar`로 원하는 항목을 고를 수 있습니다. 이미 `/zcar`로 고른 적이 있으면 그 항목이 표시됩니다.
 
-### 업데이트
+### 기존 버전에서 업그레이드
 
-셸에서 실행한 뒤 Claude Code를 다시 시작합니다.
+`/zcar`로 저장한 설정은 업그레이드해도 그대로 유지됩니다.
+
+**Claude Code 안에서**
+
+1. `/plugin`을 입력하고 **Marketplaces** 탭에서 `zcar-statusline`을 선택합니다.
+2. **Update marketplace**를 고르면 목록을 새로 받고 플러그인도 새 버전으로 바뀝니다.
+3. 열려 있는 세션에 바로 적용하려면 `/reload-plugins`를 입력합니다. 다음에 Claude Code를 시작할 때는 자동으로 적용됩니다.
+
+같은 메뉴에서 자동 업데이트(auto-update)를 켜 두면 다음부터는 새 버전을 알아서 받습니다.
+
+**셸에서**
+
+아래 두 명령을 순서대로 실행한 뒤 Claude Code를 다시 시작합니다. 첫 명령은 목록만 새로 받으므로 두 번째 명령까지 실행해야 합니다.
 
 ```
 claude plugin marketplace update zcar-statusline
 claude plugin update zcar-statusline@zcar-statusline
+```
+
+**버전 확인**
+
+설치된 버전은 다음 명령으로 확인합니다.
+
+```
+claude plugin list
+```
+
+**예전 이름 `zcar-meter`로 설치했다면**
+
+플러그인 이름이 바뀌었으므로 예전 것을 지우고 새로 설치합니다. 이때는 저장한 설정이 이어지지 않으니 `/zcar`에서 다시 고르세요.
+
+```
+claude plugin uninstall zcar-meter@zcar-meter
+claude plugin marketplace remove zcar-meter
+claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 ```
 
 ## 설정
@@ -81,13 +111,14 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | 스페이스바 | 선택한 항목을 `꺼짐 → 1번 줄 → 2번 줄 → 3번 줄` 순서로 변경 |
 | Esc | 패널 닫기 |
 
-항목 앞의 `[1]`, `[2]`, `[3]`은 표시되는 줄 번호이고 `[ ]`는 꺼진 상태입니다. 위쪽 버튼도 화살표로 이동해 스페이스바로 누릅니다.
+항목 앞의 `[1]`, `[2]`, `[3]`은 표시되는 줄 번호이고 `[ ]`는 꺼진 상태입니다. 위쪽 버튼도 화살표로 이동해 스페이스바로 누릅니다. 이 순서는 패널 위쪽에도 안내되며, 버튼 아래에는 GitHub 저장소에 스타를 줄 수 있는 링크가 있습니다.
 
 | 버튼 | 동작 |
 | --- | --- |
 | `Suggested` | 추천 구성으로 바꾸기 |
 | `Clear` | 추가한 항목 모두 끄기 |
 | `Hide own status line` / `Show own status line` | 기존 `statusLine` 출력 숨기기 / 다시 보이기 |
+| `Colors: …` | 항목에 번갈아 칠할 두 색 조합 바꾸기 |
 
 ### 명령으로 정하기
 
@@ -103,8 +134,24 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | `/zcar <항목> … / <항목> …` | 적은 항목만 순서대로 표시 |
 | `/zcar default` | 추천 구성으로 바꾸기 |
 | `/zcar off` | 추가한 항목 모두 끄기 (스캐너는 남습니다) |
+| `/zcar color <색> <색>` | 항목에 번갈아 칠할 두 색 정하기 |
+| `/zcar color off` | 항목 색 끄기 |
 
 패널에서 켠 항목은 줄의 맨 뒤에 붙으므로, 순서를 정하려면 명령이 편합니다.
+
+### 항목 색
+
+두 가지 색을 고르면 항목이 그 색으로 번갈아 칠해집니다. 처음에는 꺼져 있습니다. 패널의 `Colors` 버튼을 누를 때마다 다음 조합으로 바뀝니다.
+
+`off → cyan + pink → blue + pink → teal + purple → cyan + purple → blue + teal → off`
+
+명령으로는 `cyan`, `blue`, `teal`, `purple`, `pink` 중 아무 두 색이나 고를 수 있습니다.
+
+```
+/zcar color teal pink
+```
+
+사용률 경고(노란색, 빨간색)와 `diff`의 초록색, 빨간색은 그대로 유지됩니다. `NO_COLOR`를 설정한 터미널에서는 색을 칠하지 않습니다.
 
 ### 고를 수 있는 항목
 
@@ -244,6 +291,7 @@ claude plugin validate .    # 매니페스트와 모듈 검증
 | --- | --- |
 | `hooks/register.tsx` | 이벤트 연결, 토큰 집계, 화면 그리기 |
 | `hooks/items.ts` | 추가 항목의 목록과 표시 형식 |
+| `hooks/colors.ts` | 항목에 칠하는 두 색 조합 |
 | `hooks/layout.ts` | 항목 배치와 `/zcar` 인자 해석 |
 | `hooks/limits.ts` | 모델별 주간 사용률 해석 |
 | `hooks/scanner.ts` | 스캐너의 속도, 잔광, 색 계산 |

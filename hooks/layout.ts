@@ -1,3 +1,4 @@
+import { type ColorPair, isPair } from './colors'
 import { ITEM_IDS, type ItemId } from './items'
 
 /** The engine gives a status line five rows; the scanner and one more need room. */
@@ -8,6 +9,8 @@ export type Layout = {
   lines: ItemId[][]
   /** Whether the person's own `statusLine` output is left out. */
   isOwnHidden: boolean
+  /** The colors the items take in turn; absent, they are not colored. */
+  colors?: ColorPair
 }
 
 export const EMPTY: Layout = { lines: [[], [], []], isOwnHidden: false }
@@ -23,7 +26,7 @@ const isItem = (id: unknown): id is ItemId =>
 
 /** What the store holds, which another version may have written. */
 export function readLayout(stored: unknown): Layout {
-  const { lines, isOwnHidden } = (stored ?? {}) as Partial<Layout>
+  const { lines, isOwnHidden, colors } = (stored ?? {}) as Partial<Layout>
 
   return {
     lines: EMPTY.lines.map((_, i) => {
@@ -32,6 +35,7 @@ export function readLayout(stored: unknown): Layout {
       return Array.isArray(line) ? line.filter(isItem) : []
     }),
     isOwnHidden: isOwnHidden === true,
+    colors: isPair(colors) ? colors : undefined,
   }
 }
 

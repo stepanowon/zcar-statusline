@@ -1,5 +1,6 @@
 import type { EngineInterface, Register, Timer } from 'claude-code'
 
+import { nextPair, parseColors, tint } from './colors'
 import {
   type Facts,
   ITEMS,
@@ -52,9 +53,13 @@ const POLL_MS = 10_000
 const USAGE_URL = 'https://api.anthropic.com/api/oauth/usage'
 const MODEL_LIMITS: ItemId[] = ['week-opus', 'week-sonnet', 'week-fable']
 const PANE = 'zcar-items'
+const REPOSITORY_URL = 'https://github.com/stepanowon/zcar-statusline'
 const SEPARATOR = ' | '
 /** The pane's buttons from top to bottom, the order the arrows walk. */
-const STOPS: string[] = ['suggested', 'clear', 'own', ...ITEM_IDS]
+const STOPS: string[] = ['suggested', 'clear', 'own', 'colors', ...ITEM_IDS]
+
+/** The pane's rows: its stops, two of help, the star link and a warning. */
+const PANE_ROWS = STOPS.length + 5
 
 /** A red that reads on dark and light terminals alike. */
 const RATE_COLOR = '#f0443a'
@@ -212,6 +217,8 @@ async function choose($: EngineInterface, stop: string) {
     await saveLayout($, { ...shown, lines: EMPTY.lines })
   } else if (stop === 'own') {
     await saveLayout($, { ...shown, isOwnHidden: !shown.isOwnHidden })
+  } else if (stop === 'colors') {
+    await saveLayout($, { ...shown, colors: nextPair(shown.colors) })
   } else {
     const lines = cycle(shown.lines, stop as ItemId)
     await saveLayout($, { ...shown, lines })
@@ -371,7 +378,7 @@ export const register: Register = on => {
     await $.command.register({
       name: 'zcar',
       description: 'Choose what the status line shows',
-      argumentHint: '[model effort / context 5h | default | off]',
+      argumentHint: '[model effort / context 5h | default | off | color cyan pink]',
     })
 
     return result
@@ -432,7 +439,7 @@ export const register: Register = on => {
     if (isWorking) run($)
 
     const { text, maxRows } = e.props
-    const { lines, isOwnHidden } = layout ?? (await loadLayout($))
+    const { lines, isOwnHidden, colors } = layout ?? (await loadLayout($))
     const rows =
       text && !isOwnHidden ? text.trimEnd().split('\n').length : 0
 
@@ -499,12 +506,13 @@ export const register: Register = on => {
     const info = chosen.slice(0, Math.max(0, maxRows - rows - 1))
     hiddenLines = chosen.length - info.length
 
+    const pair = isColorless ? undefined : colors
     const own = rows === 0 ? undefined : await next(e)
 
     return rows < maxRows ? (
       <Box flexDirection="column">
         {own}
-        {info.map(line => (
+        {info.map((line, at) => (
           <Text wrap="truncate-end">
             {line.map((parts, i) => (
               <Text>
@@ -512,8 +520,13 @@ export const register: Register = on => {
                 {parts.map(({ label, value, tone }, j) => (
                   <Text>
                     {j > 0 && ' '}
-                    {label && <Text dimColor>{label} </Text>}
-                    <Text color={tone}>{value}</Text>
+                    {label && (
+                      <Text dimColor color={tint(pair, at, i)}>
+                        {label}{' '}
+                      </Text>
+                    )}
+                    {/* A tone warns, so it goes before the chosen colors. */}
+                    <Text color={tone ?? tint(pair, at, i)}>{value}</Text>
                   </Text>
                 ))}
               </Text>
@@ -549,12 +562,21 @@ export const register: Register = on => {
         title: 'Status line',
         focus: true,
         closeOnEscape: true,
-        rows: STOPS.length + 3,
+        rows: PANE_ROWS,
       })
       isPaneDrawn = true
       void gather($)
 
       return { text: 'Choose the status line items in the pane.' }
+    }
+
+    const color = /^colors?(?:\s+(.*))?$/s.exec(args)
+    if (color) {
+      const read = parseColors(color[1] ?? '')
+      if ('error' in read) return { text: read.error }
+      await saveLayout($, { ...(await loadLayout($)), ...read })
+
+      return { text: 'Status line colors updated.' }
     }
 
     const lines =
@@ -603,15 +625,19 @@ export const register: Register = on => {
   })
 
   on('ui.render', { component: 'Pane', requestId: PANE }, async ($, e) => {
-    const { Box, Button, Text } = $.ui.resolve(e)
+    const { Box, Button, Link, Text } = $.ui.resolve(e)
     isPaneDrawn = true
     const shown = layout ?? (await loadLayout($))
     const now = current()
+    isColorless ??= Boolean(await $.env.get('NO_COLOR'))
 
     return (
       <Box flexDirection="column">
         <Text dimColor>
-          Space: off, line 1, 2, 3 · Up/Down: move · Esc: close
+          Space: change line · Up/Down: move · Esc: close
+        </Text>
+        <Text dimColor>
+          {'[ ] off → [1] 1st line → [2] 2nd line → [3] 3rd line → off'}
         </Text>
         {/* Above the items: a low pane cuts the list, not the buttons. */}
         {hiddenLines > 0 && (
@@ -629,7 +655,21 @@ export const register: Register = on => {
           <Button key="own" onPress={() => choose($, 'own')}>
             {shown.isOwnHidden ? 'Show own status line' : 'Hide own status line'}
           </Button>
+          <Button key="colors" onPress={() => choose($, 'colors')}>
+            {`Colors: ${shown.colors?.join(' + ') ?? 'off'}`}
+          </Button>
+          {shown.colors && !isColorless && (
+            <Text>
+              <Text color={tint(shown.colors, 0, 0)}>■</Text>
+              <Text color={tint(shown.colors, 0, 1)}>■</Text>
+            </Text>
+          )}
         </Box>
+        <Text>
+          <Text color="warning">★ </Text>
+          <Text dimColor>Like it? </Text>
+          <Link href={REPOSITORY_URL}>Star zcar-statusline on GitHub</Link>
+        </Text>
         {ITEM_IDS.map(id => {
           const line = shown.lines.findIndex(one => one.includes(id)) + 1
           const parts = drawItem(id, now)
