@@ -11,6 +11,7 @@ import {
 } from '../shared/items'
 import {
   EMPTY,
+  LIGHTS,
   type Layout,
   MAX_LINES,
   SUGGESTED,
@@ -20,7 +21,7 @@ import {
 const REPOSITORY_URL = 'https://github.com/stepanowon/zcar-statusline'
 
 /** The pane's buttons from top to bottom, the order the arrows walk. */
-const STOPS = ['suggested', 'clear', 'own', 'colors', ...ITEM_IDS] as const
+const STOPS = ['suggested', 'clear', 'own', 'colors', 'light', ...ITEM_IDS] as const
 export type Stop = (typeof STOPS)[number]
 
 /** The pane's rows: its stops, two of help, the star link and a warning. */
@@ -45,6 +46,11 @@ export function press(layout: Layout, stop: Stop): Layout {
       return { ...layout, lines: EMPTY.lines }
     case 'own':
       return { ...layout, isOwnHidden: !layout.isOwnHidden }
+    case 'light':
+      return {
+        ...layout,
+        light: LIGHTS[(LIGHTS.indexOf(layout.light) + 1) % LIGHTS.length]!,
+      }
     case 'colors':
       return { ...layout, colors: nextPair(layout.colors) }
     default:
@@ -164,6 +170,9 @@ export function drawPane(
             })}
           </Text>
         )}
+        <Button key="light" onPress={() => onPress('light')}>
+          {`Light: ${layout.light}`}
+        </Button>
       </Box>
       <Text>
         <Text color="warning">★ </Text>

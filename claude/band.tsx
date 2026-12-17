@@ -8,6 +8,8 @@ import { THEME_TONES } from './theme'
 
 export type Band = {
   lit: number[]
+  /** The campfire's or candle's dots, two rows to a line, in place of the scanner. */
+  fire: (string | undefined)[][] | undefined
   colors: ColorPair | undefined
   lines: Part[][][]
   figures: Figure[]
@@ -19,7 +21,7 @@ export type Band = {
  */
 export function drawBand(
   { Box, Text }: Pick<Elements['desktop'], 'Box' | 'Text'>,
-  { lit, colors, lines, figures }: Band,
+  { lit, fire, colors, lines, figures }: Band,
 ) {
   const behind = halo(lit)
   const lamps = (
@@ -52,10 +54,10 @@ export function drawBand(
     </Box>
   )
 
-  return (
+  const body = (
     <Box flexDirection="column">
       {lines.map((line, at) => (
-        <Box flexWrap="wrap">
+        <Box flexWrap="wrap" minHeight={fire && 1}>
           {line.map((parts, place) => {
             const painted = paint(colors, at, place)
 
@@ -78,7 +80,7 @@ export function drawBand(
         </Box>
       ))}
       <Box flexWrap="wrap" alignItems="center">
-        {lamps}
+        {!fire && lamps}
         {figures.map((figure, i) =>
           frame(
             // The figures take their turn as the line below the items.
@@ -87,6 +89,22 @@ export function drawBand(
           ),
         )}
       </Box>
+    </Box>
+  )
+  if (!fire) return body
+
+  return (
+    <Box gap={1} alignItems="flex-end">
+      <Box flexDirection="column" flexShrink={0}>
+        {fire.map(row => (
+          <Box>
+            {row.map(dot => (
+              <Box width={1} height={0.5} flexShrink={0} backgroundColor={dot} />
+            ))}
+          </Box>
+        ))}
+      </Box>
+      {body}
     </Box>
   )
 }

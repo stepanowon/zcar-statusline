@@ -1,5 +1,6 @@
 import type { Elements, RenderChildren } from 'claude-code'
 
+import type { Cell } from '../shared/scene'
 import { type ColorPair, type Paint, paint } from '../shared/colors'
 import {
   ALERT_COLOR,
@@ -15,21 +16,23 @@ import { THEME_TONES } from './theme'
 
 export type StatusLine = {
   lit: number[]
+  /** The campfire's or candle's rows, drawn in place of the scanner; shades if colorless. */
+  fire: Cell[][] | string[] | undefined
   /** NO_COLOR: the lamps are told apart by shape alone. */
   isColorless: boolean
   colors: ColorPair | undefined
   lines: Part[][][]
   figures: Figure[]
-  /** The person's own status line, if it is shown. */
+  /** The person's own status line, if it is shown, and other mods' rows. */
   own: RenderChildren
-  /** Whether a row is left for the scanner; else it goes beside `own`. */
+  /** Whether a row is left for the figures; else they go beside `own`. */
   isStacked: boolean
 }
 
 /** The status line for the terminal. */
 export function drawStatusLine(
   { Box, Text }: Pick<Elements['terminal'], 'Box' | 'Text'>,
-  { lit, isColorless, colors, lines, figures, own, isStacked }: StatusLine,
+  { lit, fire, isColorless, colors, lines, figures, own, isStacked }: StatusLine,
 ) {
   const pair = isColorless ? undefined : colors
   const isPlain = pair === undefined
@@ -116,7 +119,7 @@ export function drawStatusLine(
   const scanner = (
     <Box flexShrink={0}>
       <Text>
-        {lamps}
+        {!fire && lamps}
         {figures.map((figure, i) => {
           // The figures take their turn as the line below the items.
           const painted = paint(pair, lines.length, i)
@@ -131,11 +134,13 @@ export function drawStatusLine(
     </Box>
   )
 
-  return isStacked ? (
+  const body = isStacked ? (
     <Box flexDirection="column">
       {own}
       {lines.map((line, at) => (
         <Text wrap="truncate-end">
+          {/* Beside the fire an empty line keeps its row. */}
+          {line.length === 0 && ' '}
           {line.map((parts, i) => {
             const painted = paint(pair, at, i)
 
@@ -149,6 +154,26 @@ export function drawStatusLine(
     <Box gap={1}>
       {scanner}
       {own}
+    </Box>
+  )
+  if (!fire) return body
+
+  return (
+    <Box gap={1} alignItems="flex-end">
+      <Box flexDirection="column" flexShrink={0}>
+        {fire.map(row => (
+          <Text>
+            {typeof row === 'string'
+              ? row
+              : row.map(({ glyph, color, back }) => (
+                  <Text color={color} backgroundColor={back}>
+                    {glyph}
+                  </Text>
+                ))}
+          </Text>
+        ))}
+      </Box>
+      {body}
     </Box>
   )
 }

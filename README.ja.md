@@ -4,9 +4,14 @@
 
 ドラマ『ナイトライダー』に登場するキットの赤い目を、Claude Code のステータスラインに表示するプラグインです。
 トークンを多く使うほど光が速く左右に動き、セッションの合計トークン数とコストも一緒に表示します。
+スキャナーの代わりに[焚き火やろうそく](#焚き火とろうそく)を灯して、炎を眺めることもできます。
 モデル、コンテキスト、Git、使用量の上限などの項目も選んで表示できるので、別のステータスラインツールは必要ありません。
 
 ![赤い光が左右に動き、トークンが増えると速くなり、作業が終わると消えるアニメーション](images/scanner.gif)
+
+| 焚き火 `/zcar fire` | ろうそく `/zcar candle` |
+| --- | --- |
+| ![薪の上で燃える焚き火が、作業が終わると残り火になるアニメーション](images/campfire.gif) | ![揺れながら燃えるろうそくが、作業が終わると消えて赤い芯だけが残るアニメーション](images/candle.gif) |
 
 [![キットのボンネットに腰かけて親指を立てるデビッド・ハッセルホフ (クリックすると韓国語のナムウィキへ移動)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -43,27 +48,6 @@ claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 
 すでに開いている Claude Code は、再起動すると反映されます。
 
-### インストールの確認
-
-プロンプトの下に `[ ]` で囲まれたスキャナーが表示されれば完了です。すぐに使えます。表示する項目は[設定](#設定)で変更できます。
-
-- ほかの `statusLine` 設定がなければ、おすすめの項目も表示されます。
-- ほかの `statusLine` 設定があれば、その出力はそのまま残り、下にスキャナーだけが追加されます。
-- デスクトップアプリと VS Code では、入力欄のすぐ上に表示されます。ほかの `statusLine` 設定の出力はターミナルにだけ表示されます。
-
-### ほかのステータスラインツールを使っていた場合
-
-[ccstatusline](https://github.com/sirmalloc/ccstatusline) のようなツールは、`~/.claude/settings.json` に次のような項目を追加して動作します。
-
-```json
-"statusLine": {
-  "type": "command",
-  "command": "ccstatusline"
-}
-```
-
-この項目があると、内容が重複しないように、その出力の下にスキャナーだけを追加します。このプラグインだけを使うには、`statusLine` の項目を削除して Claude Code を再起動してください。おすすめの項目が表示され、`/zcar` で好みの項目を選べます。すでに `/zcar` で選んだことがある場合は、その項目が表示されます。
-
 ### 以前のバージョンからのアップグレード
 
 `/zcar` で保存した設定は、アップグレードしてもそのまま残ります。
@@ -93,16 +77,6 @@ claude plugin update zcar-statusline@zcar-statusline
 claude plugin list
 ```
 
-**以前の名前 `zcar-meter` でインストールした場合**
-
-プラグインの名前が変わったので、古いものを削除してから新しくインストールします。この場合、保存した設定は引き継がれないため、`/zcar` で選び直してください。
-
-```
-claude plugin uninstall zcar-meter@zcar-meter
-claude plugin marketplace remove zcar-meter
-claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
-```
-
 ## 設定
 
 ### パネルで選ぶ
@@ -123,6 +97,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | `Clear` | 追加した項目をすべてオフにする |
 | `Hide own status line` / `Show own status line` | 既存の `statusLine` の出力を隠す / 再び表示する |
 | `Colors: …` | 項目に交互に付ける 2 色の組み合わせを変える |
+| `Light: …` | `scanner → fire → candle` の順に切り替える |
 
 ### コマンドで指定する
 
@@ -137,15 +112,29 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | `/zcar` | 設定パネルを開く |
 | `/zcar <項目> … / <項目> …` | 書いた項目だけを、その順に表示 |
 | `/zcar default` | おすすめの項目にする |
-| `/zcar off` | 追加した項目をすべてオフにする（スキャナーは残ります） |
+| `/zcar off` | 追加した項目をすべてオフにする（スキャナー、焚き火、ろうそくは残ります） |
+| `/zcar fire` / `/zcar candle` / `/zcar scanner` | 焚き火 / ろうそく / スキャナーに切り替える |
 | `/zcar color <色> <色>` | 項目に交互に付ける 2 色を決める |
 | `/zcar color off` | 項目の色をオフにする |
 
 パネルでオンにした項目は行の末尾に追加されるので、順番を決めたいときはコマンドが便利です。
 
+### 焚き火とろうそく
+
+`/zcar fire` と入力すると、スキャナーの代わりに左側の 4 行で焚き火が燃えます。選んだ項目は右側の 1〜3 行目に、`tok/s`、合計トークン数、コストは 4 行目に表示されます。`/zcar candle` と入力すると、幅が半分ほどのろうそくが灯ります。`/zcar scanner` で元に戻ります。パネルの `Light` ボタンでも切り替えられます。
+
+![焚き火が燃えているステータスライン](images/campfire.gif)
+
+![ろうそくが燃えているステータスライン](images/candle.gif)
+
+- トークンを多く使うほど炎が高く、速くなります。作業が終わると徐々に弱まり、焚き火は薪と残り火だけ、ろうそくは赤い芯だけになります。
+- 自分の `statusLine` の出力は火の右側の一番上に表示され、残りの行に項目が入ります。
+- 使える行が 4 行より少ないと、火も小さくなります。
+- Codex CLI では `~/.codex/zcar.json` の `light` で選びます。Codex はステータスラインを 3 行までしか表示しないため、3 行の大きさになります。
+
 ### 項目の色
 
-2 色を選ぶと、項目ごとに背景色と、その背景に合わせた文字色が交互に付き、区切りの `|` はなくなります。スキャナーの行の `tok/s`、`total`、コストにも同じように付きます。初期値は `amber + blue` です。以前のバージョンで保存した設定に色がなければ、オフのままです。パネルの `Colors` ボタンを押すたびに、次の組み合わせに変わります。
+2 色を選ぶと、項目ごとに背景色と、その背景に合わせた文字色が交互に付き、区切りの `|` はなくなります。一番下の行の `tok/s`、`total`、コストにも同じように付きます。初期値は `amber + blue` です。以前のバージョンで保存した設定に色がなければ、オフのままです。パネルの `Colors` ボタンを押すたびに、次の組み合わせに変わります。
 
 `amber + blue → cyan + pink → teal + purple → amber + purple → teal + pink → cyan + purple → off → amber + blue`
 
@@ -189,16 +178,20 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 
 ### 速度と色を変える
 
-リポジトリをクローンして `shared/scanner.ts` の上部にある定数を変更し、`claude --plugin-dir <フォルダー>` で起動します。
+リポジトリをクローンして次の定数を変更し、`claude --plugin-dir <フォルダー>` で起動します。
 
 | 定数 | 既定値 | 意味 |
 | --- | --- | --- |
-| `WINDOW_MS` | `5000` | 速度を決める集計時間（ミリ秒） |
-| `TRACK_CELLS` | `24` | スキャナーの幅（マス） |
-| `MIN_SPEED` / `MAX_SPEED` | `4` / `44` | 最低 / 最高速度（毎秒のマス数） |
-| `MAX_RATE` | `5000` | 最高速度に達する `tok/s` |
+| `shared/rate.ts` の `WINDOW_MS` | `5000` | 速度を決める集計時間（ミリ秒） |
+| `shared/scanner.ts` の `TRACK_CELLS` | `24` | スキャナーの幅（マス） |
+| `shared/scanner.ts` の `MIN_SPEED` / `MAX_SPEED` | `4` / `44` | 最低 / 最高速度（毎秒のマス数） |
+| `shared/scanner.ts` の `MAX_RATE` | `5000` | スキャナーが最高速度に達する `tok/s` |
+| `shared/scene.ts` の `BASE_HEAT` | `0.75` | 作業中でトークンがないときの火の強さ（0〜1） |
+| `shared/scene.ts` の `MIN_PACE` / `MAX_PACE` | `0.8` / `1.7` | 炎が動く速さ |
+| `shared/scene.ts` の `MAX_RATE` | `5000` | 火が最も大きくなる `tok/s` |
+| `shared/campfire.ts` の `columns` | `13` | 焚き火の幅（マス） |
 
-色は同じファイルの `LAMP`（ランプ）と `HOUSING`（ランプの後ろに広がる光）で変更できます。
+スキャナーの色は `shared/scanner.ts` の `LAMP`（ランプ）と `HOUSING`（ランプの後ろに広がる光）、炎の色は `shared/scene.ts` の `FLAME` で変更できます。
 
 ## 表示の見方
 
@@ -207,22 +200,23 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | 表示 | 意味 |
 | --- | --- |
 | スキャナー | 直近 5 秒間に使ったトークンが多いほど速く動きます。作業が終わると、減速して消えます。 |
+| 焚き火、ろうそく | 直近 5 秒間に使ったトークンが多いほど炎が高く、速くなります。作業が終わると弱まって消えます。 |
 | `1.2k tok/s` | 直近 5 秒間の毎秒平均トークン数。待機中は `idle` と表示されます。 |
 | `total 2.73M tok` | このセッションで使った合計トークン数 |
 | `~$3.41` | このセッションの推定コスト。`/cost` と同じ値です。 |
 
-環境変数 `NO_COLOR` で色をオフにしたターミナルでは、明るさを文字の濃淡で表示します。
+環境変数 `NO_COLOR` で色をオフにしたターミナルでは、明るさを文字の濃淡で表示します。焚き火とろうそくも同じです。
 
 ![色を使わず文字の濃淡で描いたスキャナーが作業中に動いているステータスライン](images/no-color-snapshot.png)
 
-### スキャナーの速度
+### スキャナーの速度と火の強さ
 
-| 直近 5 秒間の平均 | 速度 |
-| --- | --- |
-| 0 tok/s（ツールの実行など作業中） | 毎秒 4 マス |
-| 60 tok/s | 毎秒約 23 マス |
-| 700 tok/s | 毎秒約 35 マス |
-| 5,000 tok/s 以上 | 毎秒 44 マス（最高速度） |
+| 直近 5 秒間の平均 | スキャナーの速度 | 焚き火、ろうそくの強さ |
+| --- | --- | --- |
+| 0 tok/s（ツールの実行など作業中） | 毎秒 4 マス | 75% |
+| 60 tok/s | 毎秒約 23 マス | 約 87% |
+| 700 tok/s | 毎秒約 35 マス | 約 94% |
+| 5,000 tok/s 以上 | 毎秒 44 マス（最高速度） | 100% |
 
 ### 集計の基準
 
@@ -255,7 +249,8 @@ Codex を再起動し、`/statusline` → **Choose a status line provider** → 
 ```json
 {
   "items": "model effort branch / context 5h week",
-  "colors": "amber blue"
+  "colors": "amber blue",
+  "light": "fire"
 }
 ```
 
@@ -277,10 +272,15 @@ Codex を再起動し、`/statusline` → **Choose a status line provider** → 
 | `version` | Codex のバージョン |
 
 - 色: `cyan teal amber blue purple pink` のうち異なる 2 色、または `off`
-- 項目名や色名が間違っていると、ステータスラインの下に `zcar: Unknown item: …` のような案内が出ます。項目名が間違っている場合は、おすすめの項目が代わりに表示されます。
+- 明かり（`light`）: `scanner`（既定）、`fire`（焚き火）、`candle`（ろうそく）
+- 項目名や色名が間違っていると、2 行目の項目の位置に `zcar: Unknown item: …` のような案内が出ます。項目名が間違っている場合は、おすすめの項目が代わりに表示されます。
 - Codex が値を送らない項目は自動的に省かれます。
 
-Codex はステータスラインを 1 秒に 1 回しか描き直さないため、光はトークンを使っている間、一定の速度で段階的に動きます。`/zcar` の設定パネルはありません。詳細と削除方法は [codex/README.md](codex/README.md)（韓国語）にあります。
+![Codex CLI で焚き火が燃えている 3 行のステータスライン](images/codex-campfire.png)
+
+![Codex CLI でろうそくが燃えている 3 行のステータスライン](images/codex-candle.png)
+
+Codex はステータスラインを 1 秒に 1 回しか描き直さないため、スキャナーの光はトークンを使っている間、一定の速度で段階的に動き、焚き火とろうそくは 1 秒ごとに形が変わります。表示されるのは 3 行までなので、3 行目の項目はコストの後ろに続きます。`/zcar` の設定パネルはありません。詳細と削除方法は [codex/README.md](codex/README.md)（韓国語）にあります。
 
 ## アンインストール
 
@@ -319,7 +319,7 @@ claude plugin disable zcar-statusline@zcar-statusline
 - **コストは推定値で、実際の請求額ではありません。** サブスクリプションの範囲内の使用分が、この金額で請求されることはありません。
 - 入力トークンは応答が終わるときにまとめて集計されるため、その瞬間に速度が大きく上がることがあります。
 - 会話の圧縮など、エンジンが独自に送るリクエストは `total` に含まれません。
-- ステータスラインに行を追加する余裕がない場合、スキャナーは既存の内容の左側に並ぶか、表示されません。
+- ステータスラインに行を追加する余裕がない場合、スキャナーや火は既存の内容の左側に並ぶか、表示されません。
 
 ## プライバシー
 
@@ -355,6 +355,7 @@ npx -p typescript@5 tsc -p .  # 型検査。最初のコマンドを一度実行
 | **`codex/`** | **Codex CLI 用** |
 | `codex/statusline.mjs`, `codex/provider.ts` | ステータスラインを提供する MCP サーバーと画面の構成 |
 | `codex/resolve.mjs` | Node が共用モジュールを見つけるための設定 |
+| `codex/fire.ts` | 焚き火とろうそくを Codex の表示形式に変換 |
 | `codex/mcp.json` | サーバーの起動設定 |
 | **`shared/`** | **両方のプラグインが使うコード** |
 | `shared/items.ts` | 追加項目の一覧と表示形式 |
@@ -364,6 +365,9 @@ npx -p typescript@5 tsc -p .  # 型検査。最初のコマンドを一度実行
 | `shared/rate.ts` | 直近 5 秒の毎秒トークンの計算 |
 | `shared/git.ts` | ブランチと変更行数の読み取り |
 | `shared/scanner.ts` | スキャナーの速度、残光、色の計算 |
+| `shared/campfire.ts` | 焚き火の炎、薪、火の粉の描画 |
+| `shared/candle.ts` | ろうそくと炎の描画 |
+| `shared/scene.ts` | 焚き火とろうそくを文字と色に変換、火の強さの計算 |
 | `shared/usage.ts` | 使用量の合算と数値の表記 |
 | `*/tests/` | 各フォルダーのテスト |
 | `.claude-plugin/`, `.codex-plugin/`, `.agents/` | マニフェスト。インストール時にこの場所が参照されるため、ルートに置きます。 |

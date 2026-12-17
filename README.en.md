@@ -4,9 +4,14 @@
 
 A plugin that puts KITT's red eye from *Knight Rider* in the Claude Code status line.
 The more tokens you use, the faster the light sweeps from side to side, with the session's total tokens and cost beside it.
+Instead of the scanner you can light a [campfire or a candle](#campfire-and-candle) and watch it burn while Claude works.
 You can also choose to show the model, context, Git, usage limits and more, so you need no separate status line tool.
 
 ![Animation: the red light sweeps from side to side, speeds up as tokens are used, and goes dark when the work ends](images/scanner.gif)
+
+| Campfire `/zcar fire` | Candle `/zcar candle` |
+| --- | --- |
+| ![Animation: a campfire blazes over its logs and dies down to embers when the work ends](images/campfire.gif) | ![Animation: a candle flickers and goes out when the work ends, leaving a red wick](images/candle.gif) |
 
 [![David Hasselhoff sitting on the hood of KITT with his thumb up (links to Namuwiki, in Korean)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -43,27 +48,6 @@ claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 
 Restart any Claude Code session that was already open.
 
-### Check that it works
-
-A scanner inside `[ ]` appears below the prompt. It is ready to use; see [Configure](#configure) to change what is shown.
-
-- If you have no `statusLine` setting, the suggested items are shown too.
-- If you have one, its output stays as it is and only the scanner is added below it.
-- In the desktop app and VS Code it appears right above the prompt box. The output of your own `statusLine` setting shows in the terminal only.
-
-### If you already use another status line tool
-
-Tools such as [ccstatusline](https://github.com/sirmalloc/ccstatusline) work through an entry like this in `~/.claude/settings.json`.
-
-```json
-"statusLine": {
-  "type": "command",
-  "command": "ccstatusline"
-}
-```
-
-While it is there, only the scanner is added below that tool's output, so that nothing is shown twice. To use this plugin alone, remove the `statusLine` entry and restart Claude Code. The suggested items appear, and `/zcar` lets you pick the ones you want. If you have already picked items with `/zcar`, those are shown instead.
-
 ### Upgrade from an earlier version
 
 What you saved with `/zcar` is kept when you upgrade.
@@ -93,16 +77,6 @@ This shows the version you have installed.
 claude plugin list
 ```
 
-**If you installed it under its old name, `zcar-meter`**
-
-The plugin was renamed, so remove the old one and install the new one. Saved settings do not carry over in this case; pick them again with `/zcar`.
-
-```
-claude plugin uninstall zcar-meter@zcar-meter
-claude plugin marketplace remove zcar-meter
-claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
-```
-
 ## Configure
 
 ### Pick items in the pane
@@ -123,6 +97,7 @@ Type `/zcar` in Claude Code to open the settings pane. Changes show in the statu
 | `Clear` | Turn all added items off |
 | `Hide own status line` / `Show own status line` | Hide or show the output of your own `statusLine` setting |
 | `Colors: …` | Change the two colors the items take in turn |
+| `Light: …` | Step through `scanner → fire → candle` |
 
 ### Set items with a command
 
@@ -137,15 +112,29 @@ Items are shown in the order you type them. A `/` starts a new line, up to three
 | `/zcar` | Open the settings pane |
 | `/zcar <item> … / <item> …` | Show exactly these items, in this order |
 | `/zcar default` | Use the suggested items |
-| `/zcar off` | Turn all added items off (the scanner stays) |
+| `/zcar off` | Turn all added items off (the scanner, campfire or candle stays) |
+| `/zcar fire` / `/zcar candle` / `/zcar scanner` | Switch to the campfire / the candle / the scanner |
 | `/zcar color <color> <color>` | Set the two colors the items take in turn |
 | `/zcar color off` | Turn the item colors off |
 
 An item turned on in the pane joins the end of its line, so the command is easier when the order matters.
 
+### Campfire and candle
+
+`/zcar fire` burns a campfire in the left four rows in place of the scanner. Your items go in rows 1 to 3 beside it, and `tok/s`, the total and the cost in row 4. `/zcar candle` lights a candle instead, about half as wide. `/zcar scanner` switches back. The `Light` button in the pane changes it too.
+
+![A status line with the campfire burning](images/campfire.gif)
+
+![A status line with the candle burning](images/candle.gif)
+
+- The more tokens you use, the taller and livelier the flames. When the work ends the campfire dies down to logs and embers, and the candle to a red wick.
+- The output of a `statusLine` of your own goes at the top, right of the fire, and the items take the rows that are left.
+- With fewer than four rows to spare, the fire is drawn smaller.
+- In Codex CLI, choose it with `light` in `~/.codex/zcar.json`. Codex shows three rows of a status line at most, so the fire is three rows tall there.
+
 ### Item colors
 
-Pick two colors and the items take them in turn, each with its own background and a text color chosen for it, in place of the `|` separators. The `tok/s`, `total` and cost on the scanner line take them too. The default is `amber + blue`; settings saved by an earlier version without colors keep them off. Each press of the `Colors` button in the pane moves on to the next pair:
+Pick two colors and the items take them in turn, each with its own background and a text color chosen for it, in place of the `|` separators. The `tok/s`, `total` and cost on the last line take them too. The default is `amber + blue`; settings saved by an earlier version without colors keep them off. Each press of the `Colors` button in the pane moves on to the next pair:
 
 `amber + blue → cyan + pink → teal + purple → amber + purple → teal + pink → cyan + purple → off → amber + blue`
 
@@ -189,16 +178,20 @@ Usage turns yellow at 60% and red at 85%. Values are refreshed around each reque
 
 ### Change the speed and colors
 
-Clone the repository, edit the constants at the top of `shared/scanner.ts`, and run `claude --plugin-dir <folder>`.
+Clone the repository, edit the constants below, and run `claude --plugin-dir <folder>`.
 
 | Constant | Default | Meaning |
 | --- | --- | --- |
-| `WINDOW_MS` | `5000` | The stretch of usage that sets the speed, in milliseconds |
-| `TRACK_CELLS` | `24` | Width of the scanner, in cells |
-| `MIN_SPEED` / `MAX_SPEED` | `4` / `44` | Lowest / highest speed, in cells per second |
-| `MAX_RATE` | `5000` | The `tok/s` that reaches full speed |
+| `WINDOW_MS` in `shared/rate.ts` | `5000` | The stretch of usage that sets the speed, in milliseconds |
+| `TRACK_CELLS` in `shared/scanner.ts` | `24` | Width of the scanner, in cells |
+| `MIN_SPEED` / `MAX_SPEED` in `shared/scanner.ts` | `4` / `44` | Lowest / highest speed, in cells per second |
+| `MAX_RATE` in `shared/scanner.ts` | `5000` | The `tok/s` at which the scanner reaches full speed |
+| `BASE_HEAT` in `shared/scene.ts` | `0.75` | Heat of the fire while working without tokens, 0 to 1 |
+| `MIN_PACE` / `MAX_PACE` in `shared/scene.ts` | `0.8` / `1.7` | How fast the flames move |
+| `MAX_RATE` in `shared/scene.ts` | `5000` | The `tok/s` at which the fire is tallest |
+| `columns` in `shared/campfire.ts` | `13` | Width of the campfire, in cells |
 
-The colors are in `LAMP` (the lamps) and `HOUSING` (the glow behind them) in the same file.
+The scanner's colors are in `LAMP` (the lamps) and `HOUSING` (the glow behind them) in `shared/scanner.ts`, and the flames' in `FLAME` in `shared/scene.ts`.
 
 ## Reading the display
 
@@ -207,22 +200,23 @@ The colors are in `LAMP` (the lamps) and `HOUSING` (the glow behind them) in the
 | Display | Meaning |
 | --- | --- |
 | Scanner | Sweeps faster the more tokens the last 5 seconds used. It slows down and goes dark when the work ends. |
+| Campfire, candle | Burns taller and livelier the more tokens the last 5 seconds used. It dies down when the work ends. |
 | `1.2k tok/s` | Average tokens per second over the last 5 seconds; `idle` at rest |
 | `total 2.73M tok` | All tokens this session used |
 | `~$3.41` | Estimated cost of this session, the same figure as `/cost` |
 
-In a terminal where the `NO_COLOR` environment variable turns color off, brightness is drawn with shaded characters.
+In a terminal where the `NO_COLOR` environment variable turns color off, brightness is drawn with shaded characters, for the campfire and the candle as well.
 
 ![The scanner drawn with shaded characters and no color while working](images/no-color-snapshot.png)
 
-### Scanner speed
+### Scanner speed and heat of the fire
 
-| Average over 5 seconds | Speed |
-| --- | --- |
-| 0 tok/s (working, such as running a tool) | 4 cells per second |
-| 60 tok/s | about 23 cells per second |
-| 700 tok/s | about 35 cells per second |
-| 5,000 tok/s or more | 44 cells per second (full speed) |
+| Average over 5 seconds | Scanner speed | Heat of the campfire or candle |
+| --- | --- | --- |
+| 0 tok/s (working, such as running a tool) | 4 cells per second | 75% |
+| 60 tok/s | about 23 cells per second | about 87% |
+| 700 tok/s | about 35 cells per second | about 94% |
+| 5,000 tok/s or more | 44 cells per second (full speed) | 100% |
 
 ### What is counted
 
@@ -255,7 +249,8 @@ Choose the items in `~/.codex/zcar.json`. A `/` starts a new line, and a saved c
 ```json
 {
   "items": "model effort branch / context 5h week",
-  "colors": "amber blue"
+  "colors": "amber blue",
+  "light": "fire"
 }
 ```
 
@@ -277,10 +272,15 @@ Choose the items in `~/.codex/zcar.json`. A `/` starts a new line, and a saved c
 | `version` | Codex version |
 
 - Colors: two different ones of `cyan teal amber blue purple pink`, or `off`
-- If an item or color name is wrong, a note such as `zcar: Unknown item: …` appears below the status line. With a wrong item, the suggested items are shown instead.
+- Light (`light`): `scanner` (the default), `fire` or `candle`
+- If an item or color name is wrong, a note such as `zcar: Unknown item: …` takes the place of the second line of items. With a wrong item, the suggested items are shown instead.
 - Items Codex sends no value for are left out.
 
-Codex redraws the status line only once a second, so the light moves in steps, at one speed, while tokens are used. There is no `/zcar` pane. Details and how to remove it are in [codex/README.md](codex/README.md) (in Korean).
+![A three-row status line in Codex CLI with the campfire burning](images/codex-campfire.png)
+
+![A three-row status line in Codex CLI with the candle burning](images/codex-candle.png)
+
+Codex redraws the status line only once a second, so the scanner's light moves in steps, at one speed, while tokens are used, and the campfire and candle change shape once a second. Only three rows are shown, so items on the third line follow the cost. There is no `/zcar` pane. Details and how to remove it are in [codex/README.md](codex/README.md) (in Korean).
 
 ## Uninstall
 
@@ -319,7 +319,7 @@ If you removed `statusLine` from `settings.json`, the status line stays empty un
 - **The cost is an estimate, not your bill.** Usage covered by a subscription is not charged at this amount.
 - Input tokens are counted all at once when a response ends, so the speed can jump at that moment.
 - Requests the engine makes on its own, such as compacting the conversation, are not in `total`.
-- If the status line has no row to spare, the scanner is placed to the left of your own output or not shown.
+- If the status line has no row to spare, the scanner or fire is placed to the left of your own output or not shown.
 
 ## Privacy
 
@@ -355,6 +355,7 @@ npx -p typescript@5 tsc -p .  # check the types, once the first command has writ
 | **`codex/`** | **For Codex CLI** |
 | `codex/statusline.mjs`, `codex/provider.ts` | The MCP server behind the status line, and what it draws |
 | `codex/resolve.mjs` | Lets Node find the shared modules |
+| `codex/fire.ts` | Draws the campfire and the candle the way Codex takes them |
 | `codex/mcp.json` | How the server is started |
 | **`shared/`** | **Code both plugins use** |
 | `shared/items.ts` | The available items and how they are written |
@@ -364,6 +365,9 @@ npx -p typescript@5 tsc -p .  # check the types, once the first command has writ
 | `shared/rate.ts` | Tokens a second over the last 5 seconds |
 | `shared/git.ts` | Reads the branch and the diff |
 | `shared/scanner.ts` | The scanner's speed, afterglow and colors |
+| `shared/campfire.ts` | Draws the campfire's flames, logs and sparks |
+| `shared/candle.ts` | Draws the candle and its flame |
+| `shared/scene.ts` | Turns both fires into characters and colors, and sets their heat |
 | `shared/usage.ts` | Adds up usage and formats numbers |
 | `*/tests/` | Each folder's tests |
 | `.claude-plugin/`, `.codex-plugin/`, `.agents/` | The manifests, kept at the root because installing looks for them there |

@@ -8,13 +8,16 @@ export const SEPARATOR = ' | '
 /** A red that reads on dark and light terminals alike. */
 export const ALERT_COLOR = '#f0443a'
 
+/** The chosen lines in their places, without the items that have no value. */
+export function placeLines(lines: ItemId[][], facts: Facts): Part[][][] {
+  return lines.map(line =>
+    line.map(id => drawItem(id, facts)).filter(parts => parts !== undefined),
+  )
+}
+
 /** The chosen lines, without the items and lines that have no value. */
 export function drawLines(lines: ItemId[][], facts: Facts): Part[][][] {
-  return lines
-    .map(line =>
-      line.map(id => drawItem(id, facts)).filter(parts => parts !== undefined),
-    )
-    .filter(line => line.length > 0)
+  return placeLines(lines, facts).filter(line => line.length > 0)
 }
 
 /**

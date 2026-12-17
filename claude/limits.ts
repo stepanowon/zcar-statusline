@@ -74,14 +74,17 @@ export async function readModelLimits($: EngineInterface, now: number) {
   // Only a claude.ai sign-in has weekly limits.
   if (auth?.kind !== 'bearer') return undefined
 
-  const { ok, text } = await $.http.fetch(USAGE_URL, {
-    auth: auth.handle,
-    headers: { 'anthropic-beta': 'oauth-2025-04-20' },
-    timeoutMs: 10_000,
-  })
-  if (!ok) return standing
+  // Rejects when offline or too slow, which says no more than a bad status.
+  const answer = await $.http
+    .fetch(USAGE_URL, {
+      auth: auth.handle,
+      headers: { 'anthropic-beta': 'oauth-2025-04-20' },
+      timeoutMs: 10_000,
+    })
+    .catch(() => undefined)
+  if (!answer?.ok) return standing
 
-  const limits = modelLimits(text)
+  const limits = modelLimits(answer.text)
   await $.store.set('modelLimits', { limits, readAt: now, triedAt: now })
 
   return limits

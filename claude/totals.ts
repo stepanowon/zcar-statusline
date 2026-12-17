@@ -40,12 +40,16 @@ async function countTranscripts(
   if (path !== '' && (await $.fs.exists(path))) {
     await countFile($, path, byResponse, until)
 
+    // A subagent's file that cannot be read is left out alone.
     const folder = `${path.replace(/\.jsonl$/, '')}/subagents`
-    if (await $.fs.exists(folder)) {
-      for (const { name } of await $.fs.list(folder)) {
-        if (name.endsWith('.jsonl')) {
-          await countFile($, `${folder}/${name}`, byResponse, until)
-        }
+    const files = (await $.fs.exists(folder).catch(() => false))
+      ? await $.fs.list(folder).catch(() => [])
+      : []
+    for (const { name } of files) {
+      if (name.endsWith('.jsonl')) {
+        await countFile($, `${folder}/${name}`, byResponse, until).catch(
+          () => undefined,
+        )
       }
     }
   }
@@ -62,9 +66,16 @@ export async function countSession($: EngineInterface) {
 
   countedPath = transcriptPath
   usage = {}
-  const earlier = await countTranscripts($, transcriptPath, now).catch(() => ({}))
+  const earlier = await countTranscripts($, transcriptPath, now).catch(
+    () => undefined,
+  )
   // Another session may have begun while the files were read.
   if (transcriptPath !== countedPath) return
+  if (!earlier) {
+    // Counted anew at the next refresh.
+    countedPath = undefined
+    return
+  }
   // Added, not assigned: a response may finish while the files are read.
   usage = addUsage(usage, earlier)
 }

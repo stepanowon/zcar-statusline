@@ -4,9 +4,14 @@
 
 드라마 *전격 Z작전*에 나오는 키트의 붉은 눈을 Claude Code statusline에 띄우는 플러그인입니다.
 토큰을 많이 쓸수록 불빛이 빠르게 좌우로 움직이고, 세션의 총 토큰과 비용도 함께 보여줍니다.
+스캐너 대신 타오르는 [모닥불이나 촛불](#모닥불과-촛불-불멍)을 켜 두고 불멍을 즐길 수도 있습니다.
 모델, 컨텍스트, Git, 사용 한도 같은 항목도 골라서 표시할 수 있어 별도의 statusline 도구 없이 쓸 수 있습니다.
 
 ![스캐너의 붉은 불빛이 좌우로 움직이다가 토큰이 늘면 빨라지고, 작업이 끝나면 꺼지는 애니메이션](images/scanner.gif)
+
+| 모닥불 `/zcar fire` | 촛불 `/zcar candle` |
+| --- | --- |
+| ![장작 위에서 타오르던 모닥불이 작업이 끝나자 잔불로 사그라드는 애니메이션](images/campfire.gif) | ![흔들리며 타던 촛불이 작업이 끝나자 꺼지고 심지만 붉게 남는 애니메이션](images/candle.gif) |
 
 [![키트의 보닛에 걸터앉아 엄지를 든 데이빗 핫셀호프 (클릭하면 나무위키로 이동)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -43,27 +48,6 @@ claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 
 이미 열려 있던 Claude Code는 다시 시작해야 적용됩니다.
 
-### 설치 확인
-
-프롬프트 아래에 `[ ]`로 감싼 스캐너가 보이면 설치된 것입니다. 바로 쓸 수 있고, 표시할 항목은 [설정](#설정)에서 바꿉니다.
-
-- 다른 `statusLine` 설정이 없으면 추천 구성이 함께 표시됩니다.
-- 다른 `statusLine` 설정이 있으면 그 출력은 그대로 두고 아래에 스캐너만 추가합니다.
-- 데스크톱 앱과 VS Code에서는 입력창 바로 위에 표시됩니다. 다른 `statusLine` 설정의 출력은 터미널에만 나옵니다.
-
-### 다른 statusline 도구를 쓰고 있었다면
-
-[ccstatusline](https://github.com/sirmalloc/ccstatusline) 같은 도구는 `~/.claude/settings.json`에 다음과 같은 항목을 넣어 동작합니다.
-
-```json
-"statusLine": {
-  "type": "command",
-  "command": "ccstatusline"
-}
-```
-
-이 항목이 있으면 내용이 겹치지 않도록 그 출력 아래에 스캐너만 추가합니다. 이 플러그인만 쓰려면 `statusLine` 항목을 지우고 Claude Code를 다시 시작하세요. 추천 구성이 표시되며, `/zcar`로 원하는 항목을 고를 수 있습니다. 이미 `/zcar`로 고른 적이 있으면 그 항목이 표시됩니다.
-
 ### 기존 버전에서 업그레이드
 
 `/zcar`로 저장한 설정은 업그레이드해도 그대로 유지됩니다.
@@ -93,16 +77,6 @@ claude plugin update zcar-statusline@zcar-statusline
 claude plugin list
 ```
 
-**예전 이름 `zcar-meter`로 설치했다면**
-
-플러그인 이름이 바뀌었으므로 예전 것을 지우고 새로 설치합니다. 이때는 저장한 설정이 이어지지 않으니 `/zcar`에서 다시 고르세요.
-
-```
-claude plugin uninstall zcar-meter@zcar-meter
-claude plugin marketplace remove zcar-meter
-claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
-```
-
 ## 설정
 
 ### 패널에서 고르기
@@ -123,6 +97,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | `Clear` | 추가한 항목 모두 끄기 |
 | `Hide own status line` / `Show own status line` | 기존 `statusLine` 출력 숨기기 / 다시 보이기 |
 | `Colors: …` | 항목에 번갈아 칠할 두 색 조합 바꾸기 |
+| `Light: …` | `scanner → fire → candle` 순서로 바꾸기 |
 
 ### 명령으로 정하기
 
@@ -137,15 +112,29 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | `/zcar` | 설정 패널 열기 |
 | `/zcar <항목> … / <항목> …` | 적은 항목만 순서대로 표시 |
 | `/zcar default` | 추천 구성으로 바꾸기 |
-| `/zcar off` | 추가한 항목 모두 끄기 (스캐너는 남습니다) |
+| `/zcar off` | 추가한 항목 모두 끄기 (스캐너, 모닥불, 촛불은 남습니다) |
+| `/zcar fire` / `/zcar candle` / `/zcar scanner` | 모닥불 / 촛불 / 스캐너로 바꾸기 |
 | `/zcar color <색> <색>` | 항목에 번갈아 칠할 두 색 정하기 |
 | `/zcar color off` | 항목 색 끄기 |
 
 패널에서 켠 항목은 줄의 맨 뒤에 붙으므로, 순서를 정하려면 명령이 편합니다.
 
+### 모닥불과 촛불 (불멍)
+
+`/zcar fire`를 입력하면 스캐너 대신 왼쪽 네 줄에 모닥불이 타오릅니다. 고른 항목은 오른쪽 1~3번째 줄에, `tok/s`와 총 토큰, 비용은 4번째 줄에 나옵니다. `/zcar candle`을 입력하면 폭이 절반쯤인 촛불이 켜집니다. `/zcar scanner`로 되돌립니다. 패널의 `Light` 버튼으로도 바꿀 수 있습니다.
+
+![모닥불이 타오르는 상태 줄](images/campfire.gif)
+
+![촛불이 타오르는 상태 줄](images/candle.gif)
+
+- 토큰을 많이 쓸수록 불길이 높고 빨라지며, 작업이 끝나면 서서히 사그라들어 모닥불은 장작과 잔불만, 촛불은 붉은 심지만 남습니다.
+- 기존 `statusLine` 출력이 함께 나오면 불 오른쪽 맨 위에 놓이고, 남은 줄에 항목이 들어갑니다.
+- 쓸 수 있는 줄이 4줄보다 적으면 불도 작아집니다.
+- Codex CLI에서는 `~/.codex/zcar.json`의 `light`로 고릅니다. Codex가 상태 줄을 세 줄까지만 보여 주어 세 줄 크기로 나옵니다.
+
 ### 항목 색
 
-두 가지 색을 고르면 항목마다 배경색과 그 배경에 맞춘 글자색이 번갈아 칠해지고, 구분선 `|`은 사라집니다. 스캐너 줄의 `tok/s`, `total`, 비용에도 똑같이 적용됩니다. 기본값은 `amber + blue`이고, 이전 버전에서 저장한 설정에 색이 없으면 꺼진 상태를 유지합니다. 패널의 `Colors` 버튼을 누를 때마다 다음 조합으로 바뀝니다.
+두 가지 색을 고르면 항목마다 배경색과 그 배경에 맞춘 글자색이 번갈아 칠해지고, 구분선 `|`은 사라집니다. 맨 아랫줄의 `tok/s`, `total`, 비용에도 똑같이 적용됩니다. 기본값은 `amber + blue`이고, 이전 버전에서 저장한 설정에 색이 없으면 꺼진 상태를 유지합니다. 패널의 `Colors` 버튼을 누를 때마다 다음 조합으로 바뀝니다.
 
 `amber + blue → cyan + pink → teal + purple → amber + purple → teal + pink → cyan + purple → off → amber + blue`
 
@@ -189,16 +178,20 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 
 ### 속도와 색 바꾸기
 
-저장소를 내려받아 `shared/scanner.ts` 위쪽의 상수를 바꾸고 `claude --plugin-dir <폴더>`로 실행합니다.
+저장소를 내려받아 아래 상수를 바꾸고 `claude --plugin-dir <폴더>`로 실행합니다.
 
 | 상수 | 기본값 | 의미 |
 | --- | --- | --- |
-| `WINDOW_MS` | `5000` | 속도를 정하는 집계 시간 (밀리초) |
-| `TRACK_CELLS` | `24` | 스캐너 폭 (칸) |
-| `MIN_SPEED` / `MAX_SPEED` | `4` / `44` | 최저 / 최고 속도 (초당 칸) |
-| `MAX_RATE` | `5000` | 최고 속도에 도달하는 `tok/s` |
+| `shared/rate.ts`의 `WINDOW_MS` | `5000` | 속도를 정하는 집계 시간 (밀리초) |
+| `shared/scanner.ts`의 `TRACK_CELLS` | `24` | 스캐너 폭 (칸) |
+| `shared/scanner.ts`의 `MIN_SPEED` / `MAX_SPEED` | `4` / `44` | 최저 / 최고 속도 (초당 칸) |
+| `shared/scanner.ts`의 `MAX_RATE` | `5000` | 스캐너가 최고 속도에 도달하는 `tok/s` |
+| `shared/scene.ts`의 `BASE_HEAT` | `0.75` | 작업 중 토큰이 없을 때의 불 세기 (0~1) |
+| `shared/scene.ts`의 `MIN_PACE` / `MAX_PACE` | `0.8` / `1.7` | 불꽃이 움직이는 빠르기 |
+| `shared/scene.ts`의 `MAX_RATE` | `5000` | 불이 가장 커지는 `tok/s` |
+| `shared/campfire.ts`의 `columns` | `13` | 모닥불 폭 (칸) |
 
-색은 같은 파일의 `LAMP`(램프)와 `HOUSING`(램프 뒤로 번지는 빛)에서 바꿀 수 있습니다.
+스캐너 색은 `shared/scanner.ts`의 `LAMP`(램프)와 `HOUSING`(램프 뒤로 번지는 빛)에서, 불꽃 색은 `shared/scene.ts`의 `FLAME`에서 바꿀 수 있습니다.
 
 ## 화면 읽는 법
 
@@ -207,22 +200,23 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | 표시 | 의미 |
 | --- | --- |
 | 스캐너 | 최근 5초 동안 쓴 토큰이 많을수록 빠르게 움직입니다. 작업이 끝나면 느려지다가 꺼집니다. |
+| 모닥불, 촛불 | 최근 5초 동안 쓴 토큰이 많을수록 불길이 높고 빨라집니다. 작업이 끝나면 사그라듭니다. |
 | `1.2k tok/s` | 최근 5초의 초당 평균 토큰 수. 쉬고 있을 때는 `idle`로 표시됩니다. |
 | `total 2.73M tok` | 이번 세션에서 쓴 총 토큰 수 |
 | `~$3.41` | 이번 세션의 비용 추정치. `/cost`와 같은 값입니다. |
 
-`NO_COLOR` 환경 변수로 색을 끈 터미널에서는 밝기를 문자 농담으로 표시합니다.
+`NO_COLOR` 환경 변수로 색을 끈 터미널에서는 밝기를 문자 농담으로 표시합니다. 모닥불과 촛불도 같습니다.
 
 ![색 없이 문자 농담으로 그린 스캐너가 작업 중에 움직이는 상태 줄](images/no-color-snapshot.png)
 
-### 스캐너 속도
+### 스캐너 속도와 불의 세기
 
-| 최근 5초 평균 | 속도 |
-| --- | --- |
-| 0 tok/s (도구 실행 등 작업 중) | 초당 4칸 |
-| 60 tok/s | 초당 약 23칸 |
-| 700 tok/s | 초당 약 35칸 |
-| 5,000 tok/s 이상 | 초당 44칸 (최고 속도) |
+| 최근 5초 평균 | 스캐너 속도 | 모닥불, 촛불 세기 |
+| --- | --- | --- |
+| 0 tok/s (도구 실행 등 작업 중) | 초당 4칸 | 75% |
+| 60 tok/s | 초당 약 23칸 | 약 87% |
+| 700 tok/s | 초당 약 35칸 | 약 94% |
+| 5,000 tok/s 이상 | 초당 44칸 (최고 속도) | 100% |
 
 ### 집계 기준
 
@@ -255,7 +249,8 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 ```json
 {
   "items": "model effort branch / context 5h week",
-  "colors": "amber blue"
+  "colors": "amber blue",
+  "light": "fire"
 }
 ```
 
@@ -277,10 +272,15 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 | `version` | Codex 버전 |
 
 - 색상: `cyan teal amber blue purple pink` 중 서로 다른 두 가지 또는 `off`
-- 항목이나 색상 이름이 틀리면 상태 줄 아래에 `zcar: Unknown item: …` 같은 안내가 나옵니다. 항목이 틀렸을 때는 추천 구성이 대신 표시됩니다.
+- 불빛(`light`): `scanner`(기본값), `fire`(모닥불), `candle`(촛불)
+- 항목이나 색상 이름이 틀리면 두 번째 항목 줄 자리에 `zcar: Unknown item: …` 같은 안내가 나옵니다. 항목이 틀렸을 때는 추천 구성이 대신 표시됩니다.
 - Codex가 값을 보내지 않은 항목은 자동으로 빠집니다.
 
-Codex가 상태 줄을 1초에 한 번만 다시 그려서, 불빛은 토큰을 쓰는 동안 일정한 속도로 끊어지듯 움직입니다. `/zcar` 설정 창은 없습니다. 자세한 내용과 삭제 방법은 [codex/README.md](codex/README.md)에 있습니다.
+![Codex CLI에서 모닥불이 타오르는 세 줄짜리 상태 줄](images/codex-campfire.png)
+
+![Codex CLI에서 촛불이 타오르는 세 줄짜리 상태 줄](images/codex-candle.png)
+
+Codex가 상태 줄을 1초에 한 번만 다시 그려서, 스캐너의 불빛은 토큰을 쓰는 동안 일정한 속도로 끊어지듯 움직이고 모닥불과 촛불은 1초마다 모양이 바뀝니다. 상태 줄은 세 줄까지만 보이므로 세 번째 줄의 항목은 비용 뒤에 이어집니다. `/zcar` 설정 창은 없습니다. 자세한 내용과 삭제 방법은 [codex/README.md](codex/README.md)에 있습니다.
 
 ## 삭제
 
@@ -319,7 +319,7 @@ claude plugin disable zcar-statusline@zcar-statusline
 - **비용은 추정치이며 실제 청구 금액이 아닙니다.** 구독 요금제 안에서 쓴 만큼은 이 금액으로 청구되지 않습니다.
 - 입력 토큰은 응답이 끝날 때 한꺼번에 집계되므로, 그 순간 속도가 확 올라갈 수 있습니다.
 - 대화 압축처럼 엔진이 따로 보내는 요청은 `total`에 포함되지 않습니다.
-- statusline에 줄을 추가할 공간이 없으면 스캐너가 기존 내용의 왼쪽에 붙거나 표시되지 않습니다.
+- statusline에 줄을 추가할 공간이 없으면 스캐너나 불이 기존 내용의 왼쪽에 붙거나 표시되지 않습니다.
 
 ## 개인정보
 
@@ -354,6 +354,7 @@ npx -p typescript@5 tsc -p .  # 타입 검사. 첫 명령을 한 번 실행해�
 | `claude/limits.ts` | 모델별 주간 사용률 조회와 해석 |
 | **`codex/`** | **Codex CLI용** |
 | `codex/statusline.mjs`, `codex/provider.ts` | 상태 줄을 제공하는 MCP 서버와 화면 구성 |
+| `codex/fire.ts` | 모닥불과 촛불을 Codex 화면 형식으로 옮기기 |
 | `codex/resolve.mjs` | Node가 공용 모듈을 찾게 하는 설정 |
 | `codex/mcp.json` | 서버 실행 설정 |
 | **`shared/`** | **두 플러그인이 함께 쓰는 코드** |
@@ -364,6 +365,9 @@ npx -p typescript@5 tsc -p .  # 타입 검사. 첫 명령을 한 번 실행해�
 | `shared/rate.ts` | 최근 5초의 초당 토큰 계산 |
 | `shared/git.ts` | 브랜치와 변경 줄 수 읽기 |
 | `shared/scanner.ts` | 스캐너의 속도, 잔광, 색 계산 |
+| `shared/campfire.ts` | 모닥불의 불꽃, 장작, 불씨 그리기 |
+| `shared/candle.ts` | 촛불의 불꽃과 초 그리기 |
+| `shared/scene.ts` | 모닥불과 촛불을 문자와 색으로 옮기기, 불의 세기 |
 | `shared/usage.ts` | 사용량 합산과 숫자 표기 |
 | `*/tests/` | 각 폴더의 테스트 |
 | `.claude-plugin/`, `.codex-plugin/`, `.agents/` | 매니페스트. 설치할 때 이 위치를 찾으므로 루트에 둡니다. |

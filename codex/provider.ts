@@ -19,6 +19,7 @@ import {
   drawFigures,
   drawLines,
   figureValue,
+  placeLines,
   toneColor,
 } from '../shared/display'
 import { GIT_MS, type RunGit, readBranch, readDiff } from '../shared/git'
@@ -29,23 +30,32 @@ import {
   type Part,
   shortPath,
 } from '../shared/items'
-import { SUGGESTED, parseLines } from '../shared/layout'
+import {
+  LIGHTS,
+  type Light,
+  SCENES,
+  SUGGESTED,
+  isLight,
+  parseLines,
+} from '../shared/layout'
 import { createRate } from '../shared/rate'
 import { TRACK_CELLS, color, glow, shade } from '../shared/scanner'
+import { type Burning, burn } from '../shared/scene'
 import { type Usage, totalTokens } from '../shared/usage'
+import { countNodes, drawFire } from './fire'
 
 /** The parts read here of the snapshot Codex sends; any may be absent. */
 type Window = {
-  used_percent: number
-  window_minutes: number | null
-  resets_at: number | null
+  used_percent?: number | null
+  window_minutes?: number | null
+  resets_at?: number | null
 }
 export type State = {
   account?: {
     rate_limits?: {
       limit_id: string
-      primary_limit: Window | null
-      secondary_limit: Window | null
+      primary_limit?: Window | null
+      secondary_limit?: Window | null
     }[]
   }
   app?: { cli_version?: string }
@@ -83,6 +93,10 @@ const GIT_EVERY_MS = 5000
 const CELLS_PER_SECOND = 4
 /** The speed whose afterglow the light has: long enough to bridge a step. */
 const GLOW = 20
+/** Codex cuts a status line below its third row, however tall the window. */
+const MAX_ROWS = 3
+/** Codex refuses a larger tree. */
+const MAX_NODES = 256
 /** Limits are told apart by their length, in minutes. */
 const KINDS: Record<number, string> = { 300: 'five_hour', 10080: 'seven_day' }
 const TONES: Tones = { success: 'green', warning: 'yellow', error: 'red' }
@@ -93,22 +107,35 @@ const text = (props: Props, ...children: Node[]): Node => ({
   children,
 })
 
-/** Reads the settings file's `items` and `colors`, as `/zcar` takes them. */
+/** Reads the settings file's `items`, `colors` and `light`, as `/zcar` takes them. */
 export function readConfig(json: string | undefined): {
   lines: ItemId[][]
   colors: ColorPair | undefined
+  light: Light
   error?: string
 } {
-  const fallback = { lines: SUGGESTED, colors: DEFAULT_COLORS }
+  const fallback = {
+    lines: SUGGESTED,
+    colors: DEFAULT_COLORS,
+    light: 'scanner' as Light,
+  }
   if (json === undefined) return fallback
 
-  let saved: { items?: unknown; colors?: unknown } | null
+  let saved: { items?: unknown; colors?: unknown; light?: unknown } | null
   try {
-    saved = JSON.parse(json)
+    // Some Windows editors open a file with a byte order mark.
+    saved = JSON.parse(json.replace(/^\uFEFF/, ''))
   } catch {
     return { ...fallback, error: 'zcar.json is not valid JSON' }
   }
-  const { items, colors } = saved ?? {}
+  const { items, colors, light = 'scanner' } = saved ?? {}
+  if (!isLight(light)) {
+    return {
+      ...fallback,
+      error: `Unknown light: ${String(light)} (${LIGHTS.join(', ')})`,
+    }
+  }
+  fallback.light = light
   const lines =
     items === undefined ? SUGGESTED : items === 'off' ? [] : parseLines(String(items))
   if ('error' in lines) return { ...fallback, error: lines.error.split('\n')[0]! }
@@ -120,7 +147,7 @@ export function readConfig(json: string | undefined): {
     colors === undefined ? { colors: DEFAULT_COLORS } : parseColors(String(colors))
   if ('error' in pair) return { ...fallback, lines, error: pair.error.split('\n')[0]! }
 
-  return { lines, colors: pair.colors }
+  return { lines, colors: pair.colors, light }
 }
 
 /** Moves the light along the track at one speed for as long as tokens are used. */
@@ -139,6 +166,19 @@ export function createLight() {
     last = now
 
     return glow(distance, GLOW)
+  }
+}
+
+/** Keeps the fire burning from one read to the next. */
+export function createFire() {
+  let last: number | undefined
+  let fire: Burning = { heat: 0, burnt: 0 }
+
+  return (isActive: boolean, rate: number, now: number): Burning => {
+    fire = burn(fire, isActive, rate, Math.min(2000, now - (last ?? now)))
+    last = now
+
+    return fire
   }
 }
 
@@ -169,15 +209,15 @@ function readLimits(state: State): Facts['limits'] {
 
   return [own?.primary_limit, own?.secondary_limit].flatMap(window => {
     const kind = KINDS[window?.window_minutes ?? 0]
-    if (!window || !kind) return []
+    if (typeof window?.used_percent !== 'number' || !kind) return []
 
     return {
       kind,
       percentUsed: window.used_percent,
       resetsAt:
-        window.resets_at === null
-          ? undefined
-          : new Date(window.resets_at * 1000).toISOString(),
+        typeof window.resets_at === 'number'
+          ? new Date(window.resets_at * 1000).toISOString()
+          : undefined,
     }
   })
 }
@@ -214,18 +254,40 @@ function block(parts: Part[], painted: Paint | undefined, place: number): Node {
   }
 }
 
-const line = (children: Node[]): Node => ({
+const line = (children: Node[], wrap = 'wrap'): Node => ({
   type: 'row',
-  props: { gap: 0, rowGap: 0, wrap: 'wrap' },
+  props: { gap: 0, rowGap: 0, wrap },
   children,
 })
 
 export function render(
   facts: Facts,
-  { rate, lit, costUsd }: { rate?: number; lit: number[]; costUsd?: number },
-  { lines, colors, error }: ReturnType<typeof readConfig>,
+  {
+    rate,
+    lit,
+    fire,
+    isColorless,
+    costUsd,
+  }: {
+    rate?: number
+    lit: number[]
+    fire: Burning
+    isColorless: boolean
+    costUsd?: number
+  },
+  { lines, colors, light, error }: ReturnType<typeof readConfig>,
 ): Node {
-  const rows = drawLines(lines, facts)
+  const scene = SCENES[light]
+  // Beside a fire each line stands in its own row, and the figures in the last.
+  const drawn = scene
+    ? placeLines(
+        Array.from({ length: MAX_ROWS }, (_, at) => lines[at] ?? []),
+        facts,
+      )
+    : drawLines(lines, facts)
+  const rows = drawn.slice(0, MAX_ROWS - 1)
+  // A line with no row of its own goes on after the figures.
+  const rest = drawn.slice(MAX_ROWS - 1).flat()
   const figures = drawFigures(rate, totalTokens(facts.tokens), costUsd)
   const lamps = text(
     {},
@@ -236,21 +298,38 @@ export function render(
     ']',
   )
 
-  return {
+  const body: Node = {
     type: 'col',
     props: { gap: 0 },
     children: [
-      ...rows.map((row, at) =>
-        line(row.map((parts, i) => block(parts, paint(colors, at, i), i))),
+      ...rows.slice(0, error ? 1 : undefined).map((row, at) =>
+        row.length === 0
+          ? text({ preserveWhitespace: true }, ' ')
+          : line(
+              row.map((parts, i) => block(parts, paint(colors, at, i), i)),
+              // A second row of it would push the figures out of sight.
+              scene && 'nowrap',
+            ),
       ),
+      // Takes the second line's row, as there is none below the figures.
+      ...(error ? [text({ color: ALERT_COLOR, maxLines: 1 }, `zcar: ${error}`)] : []),
       line([
-        lamps,
-        ...figures.map((figure, i) =>
-          block([asPart(figure, i)], paint(colors, rows.length, i), i),
+        ...(scene ? [] : [lamps]),
+        ...[...figures.map((figure, i) => [asPart(figure, i)]), ...rest].map(
+          (parts, i) => block(parts, paint(colors, rows.length, i), i),
         ),
       ]),
-      ...(error ? [text({ color: ALERT_COLOR }, `zcar: ${error}`)] : []),
     ],
+  }
+  if (!scene) return body
+
+  // The row that holds both takes one node itself.
+  const room = MAX_NODES - 1 - countNodes(body)
+
+  return {
+    type: 'row',
+    props: { gap: 1 },
+    children: [drawFire(scene, fire, MAX_ROWS, room, isColorless), body],
   }
 }
 
@@ -331,6 +410,7 @@ function readConfigFile(): string | undefined {
 export function createProvider(clock: () => number = Date.now) {
   const measure = createMeter()
   const light = createLight()
+  const fire = createFire()
   // Codex passes this on only when the server's `env_vars` names it.
   const isColorless = Boolean(process.env.NO_COLOR)
   const git = createGit()
@@ -368,6 +448,8 @@ export function createProvider(clock: () => number = Date.now) {
       {
         rate: isActive ? rate : undefined,
         lit: light(isActive, now),
+        fire: fire(isActive, rate, now),
+        isColorless,
         costUsd: usage?.cost?.total_cost_usd,
       },
       config,

@@ -176,19 +176,70 @@ test('stays within the node limit with every item', async () => {
   configure({ items: 'model effort context branch diff 5h / 5h-reset week week-reset cwd tokens / cache-hit duration version', colors: 'cyan pink' })
   const tree = await read(state())
   assert.ok(nodes(tree) <= 256, String(nodes(tree)))
+  assert.equal(tree.children.length, 3)
   assert.match(words(tree), /cache hit 60%/)
   assert.match(words(tree), /session \d+d/)
 })
 
+for (const [light, columns] of [['fire', 10], ['candle', 7]]) {
+  test(`${light} burns beside the items, dies down and fits the limits`, () => {
+    const everything = 'model effort context branch diff 5h / 5h-reset week week-reset cwd tokens / cache-hit duration version'
+    for (const [items, colors] of [['model / / 5h', 'off'], [everything, 'cyan pink'], ['off', 'off']]) {
+      configure({ items, colors, light })
+      let now = Date.now()
+      const draw = createProvider(() => now)
+      let lit = ''
+      for (let i = 0; i < 60; i++) {
+        const tree = draw(state(1000 + i * 4000, light))
+        assert.ok(nodes(tree) <= 256, String(nodes(tree)))
+        assert.ok(JSON.stringify(tree).length < 64 * 1024)
+        const [flames, body] = tree.children
+        const rows = flames.children.map(words)
+        assert.equal(rows.length, 3)
+        assert.ok(rows.every(row => row.length === columns), rows.join('|'))
+        assert.equal(body.children.length, 3)
+        assert.match(words(body.children[2]), items === 'off' ? /total/ : /total.*(5h|version|v0)/)
+        lit = rows.slice(0, 2).join('')
+        now += 1000
+      }
+      assert.match(lit, /[▀-▟]/)
+      for (let i = 0; i < 20; i++) {
+        draw(state(1000, light, 'ready'))
+        now += 1000
+      }
+      const [embers] = draw(state(1000, light, 'ready')).children
+      assert.equal(words(embers.children[0]).trim(), '')
+      assert.notEqual(words(embers.children[2]).trim(), '')
+    }
+  })
+}
+
 test('reports settings it cannot use', async () => {
   configure({ items: 'model turns' })
   assert.match(words(await read(state())), /Not available in Codex: turns/)
+  configure({ light: 'torch' })
+  assert.match(words(await read(state())), /Unknown light: torch/)
   configure({ items: 'model on' })
   assert.match(words(await read(state())), /Unknown item: on/)
   configure('{')
   assert.match(words(await read(state())), /not valid JSON/)
   configure({ items: 'off', colors: 'off' })
   assert.equal((await read(state())).children.length, 1)
+})
+
+test('reads settings that open with a byte order mark', async () => {
+  configure('\uFEFF{"items":"model"}')
+  assert.doesNotMatch(words(await read(state())), /zcar:/)
+})
+
+test('a limit that leaves figures out does not break the line', async () => {
+  configure({ items: '5h 5h-reset week' })
+  const partial = state()
+  partial.account.rate_limits[0].primary_limit = { used_percent: 7, window_minutes: 300 }
+  partial.account.rate_limits[0].secondary_limit = { window_minutes: 10080 }
+  const shown = words(await read(partial))
+  assert.match(shown, /5h 7%/)
+  assert.doesNotMatch(shown, /5h reset|week/)
 })
 
 test('draws an empty snapshot', async () => {

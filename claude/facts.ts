@@ -14,13 +14,21 @@ import { loadLayout } from './settings'
 import { readTotals, setCost } from './totals'
 
 let facts: Facts = { now: 0, limits: [], tokens: {} }
+/** Kept apart from the engine's own limits, which are read far more often. */
+let modelLimits: Facts['limits'] = []
 /** The main conversation's effort: its last request's, or a later `/effort`. */
 let effort: string | undefined
-let isGathering = false
-/** Asked for while a gathering ran: what it read may be out of date. */
-let isDue = false
+let isGitRunning = false
+/** What was asked of git last and has not been read yet. */
+let gitDue: ReadonlySet<ItemId> | undefined
 /** The settings pane previews every item, so all are read while it shows. */
 let isPreviewing = false
+
+/** Shows what was just read, without waiting for what is still being read. */
+function put($: EngineInterface, read: Partial<Facts>) {
+  facts = { ...facts, ...read }
+  $.ui.invalidate('ui.render')
+}
 
 function gitOf($: EngineInterface): RunGit {
   return async args => {
@@ -30,19 +38,8 @@ function gitOf($: EngineInterface): RunGit {
   }
 }
 
-async function readFacts($: EngineInterface) {
-  const isEveryItemWanted = isPreviewing
-  const usage = await $.session.usage().catch(() => undefined)
-  if (usage) {
-    setCost(usage.cost?.usd)
-    $.ui.invalidate('ui.render')
-  }
-
-  const { lines } = await loadLayout($)
-  const chosen = lines.flat()
-  const wanted = new Set(isEveryItemWanted ? ITEM_IDS : chosen)
-  if (wanted.size === 0) return
-
+/** What the engine answers at once. */
+async function readSession($: EngineInterface, wanted: ReadonlySet<ItemId>) {
   /** Each item is left out alone when reading it fails. */
   const when = async <T,>(id: ItemId, readIt: () => Promise<T>) =>
     wanted.has(id) ? readIt().catch(() => undefined) : undefined
@@ -51,59 +48,84 @@ async function readFacts($: EngineInterface) {
   const home =
     (await $.env.get('HOME').catch(() => undefined)) ||
     (await $.env.get('USERPROFILE').catch(() => undefined))
-  const git = gitOf($)
-  const [model, level, branch, diff, saved, cwd, turns, version] =
-    await Promise.all([
-      when('model', () => $.session.model()),
-      when('effort', async () => effort ?? (await configuredEffort($))),
-      when('branch', () => readBranch(git)),
-      when('diff', () => readDiff(git)),
-      // A request goes out only for an item that was chosen, not for a preview.
-      chosen.some(id => MODEL_LIMIT_IDS.includes(id))
-        ? readModelLimits($, now).catch(() => undefined)
-        : undefined,
-      when('cwd', () => $.session.cwd()),
-      when('turns', () => $.session.turns()),
-      when('version', async () => (await $.session.version()).version),
-    ])
+  const [usage, model, level, cwd, turns, version] = await Promise.all([
+    // Read for the cost as well, which is shown whatever the items are.
+    $.session.usage().catch(() => undefined),
+    when('model', () => $.session.model()),
+    when('effort', async () => effort ?? (await configuredEffort($))),
+    when('cwd', () => $.session.cwd()),
+    when('turns', () => $.session.turns()),
+    when('version', async () => (await $.session.version()).version),
+  ])
 
-  facts = {
+  if (usage) setCost(usage.cost?.usd)
+  put($, {
     now,
     model,
     effort: level,
     context: usage?.context,
-    // The engine's own figures come first, should it report these one day.
-    limits: [...(usage?.rateLimits ?? []), ...(saved ?? [])],
-    branch,
-    diff,
+    limits: usage?.rateLimits ?? [],
     cwd: cwd && shortPath(cwd, home),
-    tokens: {},
     startedAt: usage?.startedAt,
     turns,
     version,
+  })
+}
+
+/** Git may take seconds, so one reading runs at a time, then the last due. */
+async function readGit($: EngineInterface, wanted: ReadonlySet<ItemId>) {
+  gitDue = wanted
+  if (isGitRunning) return
+  isGitRunning = true
+
+  try {
+    const git = gitOf($)
+    while (gitDue) {
+      const due: ReadonlySet<ItemId> = gitDue
+      gitDue = undefined
+      const readIf = async <T,>(id: ItemId, readIt: () => Promise<T>) =>
+        due.has(id) ? readIt().catch(() => undefined) : undefined
+
+      await Promise.all([
+        readIf('branch', () => readBranch(git)).then(branch =>
+          put($, { branch }),
+        ),
+        readIf('diff', () => readDiff(git)).then(diff => put($, { diff })),
+      ])
+    }
+  } finally {
+    isGitRunning = false
   }
+}
+
+/** Asks the account, which may take seconds or fail. */
+async function readAccount($: EngineInterface, chosen: ItemId[]) {
+  // A request goes out only for an item that was chosen, not for a preview.
+  if (!chosen.some(id => MODEL_LIMIT_IDS.includes(id))) return
+  const now = await $.clock.now()
+  modelLimits = (await readModelLimits($, now).catch(() => undefined)) ?? []
   $.ui.invalidate('ui.render')
 }
 
-/** Reads what the chosen items are drawn from. */
+/**
+ * Reads what the chosen items are drawn from. The three sources are read side
+ * by side, so that a slow one holds up neither the others nor the next reading.
+ */
 export async function gatherFacts($: EngineInterface) {
-  if (isGathering) {
-    isDue = true
-    return
-  }
-  isGathering = true
+  const isEveryItemWanted = isPreviewing
+  const { lines } = await loadLayout($)
+  const chosen = lines.flat()
+  const wanted = new Set(isEveryItemWanted ? ITEM_IDS : chosen)
 
-  try {
-    do {
-      isDue = false
-      await readFacts($)
-    } while (isDue)
-  } finally {
-    isGathering = false
-  }
+  await Promise.all([
+    readSession($, wanted),
+    readGit($, wanted),
+    readAccount($, chosen),
+  ])
 }
 
-export function setEffort(level: string) {
+/** Without a level, as after `/effort auto`, the one set is read anew. */
+export function setEffort(level: string | undefined) {
   effort = level
 }
 
@@ -114,5 +136,7 @@ export function setPreviewing(isNowPreviewing: boolean) {
 /** The items' facts, with the token counts as they stand now. */
 export const currentFacts = (): Facts => ({
   ...facts,
+  // The engine's own figures come first, should it report these one day.
+  limits: [...facts.limits, ...modelLimits],
   tokens: readTotals().usage,
 })

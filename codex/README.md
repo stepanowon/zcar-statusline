@@ -1,7 +1,12 @@
 # zcar-statusline: Codex CLI용 (실험)
 
 Codex CLI의 사용자 지정 상태 줄에 움직이는 불빛, 토큰 속도와 세션 정보를 표시하는 MCP 서버입니다.
+스캐너 대신 모닥불이나 촛불을 켤 수도 있습니다.
 Codex의 해당 기능이 아직 실험 단계라 규격이 바뀔 수 있습니다.
+
+![Codex CLI에서 모닥불이 타오르는 상태 줄](../images/codex-campfire.png)
+
+![Codex CLI에서 촛불이 타오르는 상태 줄](../images/codex-candle.png)
 
 ## 설치
 
@@ -24,7 +29,8 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 ```json
 {
   "items": "model effort branch / context 5h week",
-  "colors": "amber blue"
+  "colors": "amber blue",
+  "light": "fire"
 }
 ```
 
@@ -45,18 +51,20 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 | `duration` | 대화를 만든 뒤 지난 시간 |
 | `version` | Codex 버전 |
 
-- `items`: `/`로 줄을 나누며 최대 세 줄입니다. `off`면 불빛 줄만 표시합니다.
+- `items`: `/`로 줄을 나누며 최대 세 줄입니다. Codex가 상태 줄을 세 줄까지만 보여 주므로, 세 번째 줄의 항목은 비용 뒤에 이어집니다. `off`면 불빛과 토큰, 비용만 표시합니다.
 - `colors`: 서로 다른 두 색 또는 `off`. `cyan teal amber blue purple pink`
-- 항목이나 색상 이름이 틀리면 상태 줄 아래에 `zcar: Unknown item: …` 같은 안내가 나옵니다. 항목이 틀렸을 때는 추천 구성이 대신 표시됩니다.
+- `light`: `scanner`(기본값), `fire`(모닥불), `candle`(촛불). 모닥불과 촛불은 왼쪽 세 줄에, 항목은 오른쪽 1~2번째 줄에, 토큰과 비용은 3번째 줄에 나옵니다.
+- 항목이나 색상 이름이 틀리면 상태 줄의 두 번째 항목 줄 자리에 `zcar: Unknown item: …` 같은 안내가 나옵니다. 항목이 틀렸을 때는 추천 구성이 대신 표시됩니다.
 - Codex가 값을 보내지 않은 항목은 자동으로 빠집니다.
 
 ### 색 없이 쓰기
 
-`NO_COLOR`를 쓰는 터미널에서는 배경색 대신 `|`로 항목을 구분하고, 불빛은 글자 모양(`·░▒▓█`)으로 구분합니다.
+`NO_COLOR`를 쓰는 터미널에서는 배경색 대신 `|`로 항목을 구분하고, 불빛은 글자 모양(`·░▒▓█`)으로 구분합니다. 모닥불과 촛불도 같습니다.
 
 ## Claude Code용과 다른 점
 
-- Codex가 상태 줄을 약 1초마다 갱신하므로, 불빛이 부드럽게 흐르지 않고 1초에 4칸씩 움직입니다. Codex에 고정된 간격이라 더 자주 그릴 수 없습니다. 속도는 일정하며, 토큰을 쓰는 동안에만 움직입니다.
+- Codex가 상태 줄을 약 1초마다 갱신하므로, 불빛이 부드럽게 흐르지 않고 1초에 4칸씩 움직입니다. Codex에 고정된 간격이라 더 자주 그릴 수 없습니다. 속도는 일정하며, 토큰을 쓰는 동안에만 움직입니다. 모닥불과 촛불도 1초에 한 번씩 모양이 바뀝니다.
+- Codex가 상태 줄을 세 줄까지만 보여 주므로, 네 줄인 모닥불과 촛불이 세 줄 크기로 나옵니다.
 - 초당 토큰은 누적 토큰이 최근 5초 동안 늘어난 양으로 계산합니다. 캐시 읽기는 뺍니다.
 - `duration`은 스레드를 만든 때부터 잰 시간이라, 이어서 연 스레드는 길게 나옵니다.
 - `turns`, `week-opus`, `week-sonnet`, `week-fable`과 설정 창은 없습니다.

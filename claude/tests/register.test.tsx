@@ -46,7 +46,11 @@ const file = (files: Record<string, string>, path: string) =>
   files[path.replace(/^[A-Z]:/, '').replaceAll('\\', '/')] ?? ''
 
 /** Stands for a session with an earlier response and a subagent's. */
-const earlierSession = (on: On, files = FILES) => {
+const earlierSession = (
+  on: On,
+  files = FILES,
+  isLocked: (path: string) => boolean = () => false,
+) => {
   mock.store(on)
   on('command.register', () => ({ value: { command: 'zcar' } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
@@ -60,9 +64,13 @@ const earlierSession = (on: On, files = FILES) => {
     },
   }) as never)
   on('fs.exists', () => ({ value: true }))
-  on('fs.stat', (_, e) => ({
-    value: { kind: 'file', size: file(files, e.path).length },
-  }) as never)
+  on('fs.stat', (_, e) => {
+    if (isLocked(e.path)) throw new Error('locked')
+
+    return {
+      value: { kind: 'file', size: file(files, e.path).length },
+    } as never
+  })
   on('fs.read', (_, e) => ({ value: file(files, e.path) }) as never)
   on('fs.list', () => ({ value: [{ name: 'agent-1.jsonl' }] }) as never)
 }
@@ -147,7 +155,12 @@ test('NO_COLOR draws the lamps as shades', async ($, on) => {
 })
 
 /** Stands for a session whose every figure is known. */
-const richSession = (on: On, settings: object = {}, env: object = {}) => {
+const richSession = (
+  on: On,
+  settings: object = {},
+  env: object = {},
+  isOffline = false,
+) => {
   const NOW = 1_800_000_000_000
   const iso = (ms: number) => new Date(NOW + ms).toISOString()
   const ran: string[] = []
@@ -182,6 +195,7 @@ const richSession = (on: On, settings: object = {}, env: object = {}) => {
   }) as never)
   on('http.fetch', (_, e) => {
     ran.push(e.url)
+    if (isOffline) throw new Error('offline')
     const text = JSON.stringify({ seven_day_opus: { utilization: 12 } })
 
     return { value: { status: 200, ok: true, headers: {}, text } } as never
@@ -306,7 +320,9 @@ test('the effort is the last one the model ran at, then what is set', async ($, 
     layout: { lines: [['effort']], isOwnHidden: true },
     efforts: { 'Opus 5.5': 'medium' },
   })
-  on('command.run', { command: 'effort' }, () => ({ text: 'Done' }))
+  on('command.run', { command: 'effort' }, (_, e) => ({
+    text: e.args === 'nope' ? 'Invalid. Use low, medium, high or max' : 'Done',
+  }))
   on('session.info', () => ({ value: { transcriptPath: '' } }) as never)
   on('turn.step', async function* (_, e) {
     yield { kind: 'text', index: 0, text: 'x', ref: 1 } as const
@@ -333,6 +349,14 @@ test('the effort is the last one the model ran at, then what is set', async ($, 
 
   await $.command.run({ ...run('max'), command: 'effort' })
   expect(await shows(/^effort max$/)).toBe(true)
+
+  // Refused, in an answer that names the valid levels.
+  await $.command.run({ ...run('nope'), command: 'effort' })
+  expect(await shows(/^effort max$/)).toBe(true)
+
+  await $.command.run({ ...run('auto'), command: 'effort' })
+  await $.command.run(run('effort'))
+  expect(await shows(/^effort/)).toBe(false)
 
   const step = { ...STEP, model: 'claude-opus-5-5', effort: 'low' } as const
   for await (const _ of $.turn.step(step));
@@ -416,6 +440,65 @@ test('NO_COLOR leaves the chosen colors out', async ($, on) => {
   const found = (await ui.findAll({ type: 'Text', text: /app$/ })).at(-1)
   expect(found).toBeDefined()
   expect((found?.props as { color?: string }).color).toBeUndefined()
+  await ui.unmount()
+})
+
+test('a campfire takes four rows, with the items and figures beside it', async ($, on) => {
+  richSession(on)
+  mock.store(on)
+  drawOwn(on)
+  await $.command.run(run('model / / 5h'))
+  await $.command.run(run('color off'))
+  expect((await $.command.run(run('fire'))).text).toMatch(/campfire is lit/)
+
+  const texts = async (props: object) => {
+    const ui = await $.ui.mount({ ...SITE, props: { ...PROPS, ...props } })
+    const found = (await ui.findAll({ type: 'Text' })).map(one => one.text)
+    await ui.unmount()
+
+    return found
+  }
+  const isFireRow = (text: string) => /^[ ·▁-█▌▐▖-▟]{13}$/.test(text)
+
+  // Without a status line of one's own, each item stands in its chosen row.
+  const alone = await texts({ text: null })
+  expect(alone.filter(isFireRow).length).toBe(4)
+  expect(alone.some(text => /\[▄+\]/.test(text))).toBe(false)
+  const rows = alone.filter(text => /^(Opus 5\.5| |5h 90%|.*idle \| total.*)$/.test(text))
+  const at = (pattern: RegExp) => rows.findIndex(text => pattern.test(text))
+  expect(at(/^5h/) > at(/^Opus/)).toBe(true)
+  expect(at(/idle/) > at(/^5h/)).toBe(true)
+
+  // Fewer rows make a smaller fire, and one row still shows the figures.
+  const low = await texts({ maxRows: 1 })
+  expect(low.some(text => /idle/.test(text))).toBe(true)
+  expect(low.filter(isFireRow).length).toBe(0)
+
+  // Other settings leave the fire burning; the pane's button puts it out.
+  await $.command.run(run('default'))
+  expect((await texts({})).filter(isFireRow).length).toBe(4)
+  const pane = await $.ui.mount(PANE)
+  expect(await pane.find({ type: 'Button', text: /Light: fire/ })).toBeDefined()
+  await pane.press({ key: 'light' })
+  expect(await pane.find({ type: 'Button', text: /Light: candle/ })).toBeDefined()
+  expect((await texts({})).filter(text => /^[ ▁-█▌▐▖-▟]{7}$/.test(text)).length).toBe(4)
+  await pane.press({ key: 'light' })
+  await pane.unmount()
+  expect((await texts({})).filter(isFireRow).length).toBe(0)
+  expect((await texts({})).some(text => /\[▄+\]/.test(text))).toBe(true)
+})
+
+test('the desktop app draws the campfire in boxes', async ($, on) => {
+  richSession(on)
+  mock.store(on, { layout: { lines: [['model']] } })
+  emptyBand(on)
+  await $.command.run(run('fire'))
+  const ui = await $.ui.mount({ ...BAND, surface: 'desktop', props: BAND_PROPS })
+  expect(await ui.find({ type: 'Text', text: /^Opus 5\.5$/ })).toBeDefined()
+  const dots = (await ui.findAll({ type: 'Box' })).filter(
+    one => (one.props as { height?: number }).height === 0.5,
+  )
+  expect(dots.length).toBe(13 * 8)
   await ui.unmount()
 })
 
@@ -548,4 +631,100 @@ test('the items are read even when the session tells nothing of itself', async (
   const ui = await $.ui.mount({ ...SITE, props: PROPS })
   expect(await ui.find({ type: 'Text', text: /^Opus 5\.5$/ })).toBeDefined()
   await ui.unmount()
+})
+
+test('what other mods draw stays, and a hidden own status line stays hidden', async ($, on) => {
+  richSession(on)
+  mock.store(on, { layout: { lines: [['model']], isOwnHidden: true } })
+  on('ui.render', { component: 'StatusLine' }, ($, e) => {
+    const { Text } = $.ui.resolve(e)
+
+    return <Text>{`${e.props.text ?? ''} other mod`}</Text>
+  })
+
+  for (const maxRows of [5, 0]) {
+    const ui = await $.ui.mount({ ...SITE, props: { ...PROPS, maxRows } })
+    expect(await ui.find({ type: 'Text', text: /other mod/ })).toBeDefined()
+    expect(await ui.find({ type: 'Text', text: /my own/ })).toBeUndefined()
+    await ui.unmount()
+  }
+})
+
+test('a slow git or account holds up neither the cost nor the other items', async ($, on) => {
+  const clock = mock.clock(on)
+  const never = new Promise<never>(() => undefined)
+  let model = 'claude-opus-5-5'
+  let usd = 1
+  mock.env(on, {})
+  mock.store(on, {
+    layout: { lines: [['model', 'branch', 'week-opus']], isOwnHidden: true },
+  })
+  drawOwn(on)
+  on('session.model', () => ({ value: model }) as never)
+  on('session.usage', () => ({
+    value: { startedAt: 0, context: {}, rateLimits: [], cost: { usd } },
+  }) as never)
+  on('session.authorize', () => ({ value: { handle: 'h', kind: 'bearer' } }) as never)
+  on('process.run', () => never)
+  on('http.fetch', () => never)
+  on('command.run', { command: 'effort' }, () => ({ text: '' }))
+
+  const gather = async () => {
+    await $.command.run({ ...run(''), command: 'effort' })
+    await clock.settle()
+  }
+  await gather()
+  model = 'claude-haiku-5-5'
+  usd = 2
+  await gather()
+
+  const ui = await $.ui.mount({ ...SITE, props: PROPS })
+  expect(await ui.find({ type: 'Text', text: /^Haiku 5\.5$/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /~\$2\.00/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('saved model limits stand when the account cannot be reached', async ($, on) => {
+  richSession(on, {}, {}, true)
+  const before = 1_800_000_000_000 - 6 * 60_000
+  mock.store(on, {
+    modelLimits: {
+      triedAt: before,
+      readAt: before,
+      limits: [{ kind: 'seven_day_opus', percentUsed: 34 }],
+    },
+  })
+  drawOwn(on)
+  await $.command.run(run('week-opus'))
+
+  const ui = await $.ui.mount({ ...SITE, props: PROPS })
+  expect(await ui.find({ type: 'Text', text: /week opus 34%/ })).toBeDefined()
+  await ui.unmount()
+})
+
+test('a file that cannot be read loses only its own tokens', async ($, on) => {
+  const clock = mock.clock(on)
+  let broken = /agent-1/
+  mock.env(on, {})
+  drawOwn(on)
+  earlierSession(on, FILES, path => broken.test(path))
+  const start = async () => {
+    await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+    await clock.settle()
+  }
+  const shows = async (text: RegExp) => {
+    const ui = await $.ui.mount({ ...SITE, props: PROPS })
+    const found = await ui.find({ type: 'Text', text })
+    await ui.unmount()
+
+    return found !== undefined
+  }
+
+  // The main transcript is tried again, a subagent's is left out.
+  broken = /s\.jsonl$/
+  await start()
+  expect(await shows(/ total 0 tok /)).toBe(true)
+  broken = /agent-1/
+  await start()
+  expect(await shows(/ total 4\.0k tok /)).toBe(true)
 })

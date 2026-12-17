@@ -1,13 +1,26 @@
 import type { EngineInterface, Register, Timer } from 'claude-code'
 
 import { parseColors } from '../shared/colors'
-import { drawFigures, drawLines } from '../shared/display'
+import { drawFigures, drawLines, placeLines } from '../shared/display'
 import type { ItemId } from '../shared/items'
-import { EMPTY, type Layout, SUGGESTED, parseLines } from '../shared/layout'
+import {
+  EMPTY,
+  type Layout,
+  SCENES,
+  SUGGESTED,
+  isLight,
+  parseLines,
+} from '../shared/layout'
 import { estimateTokens } from '../shared/scanner'
+import {
+  FIRE_ROWS,
+  drawCells,
+  drawDots,
+  drawShades,
+} from '../shared/scene'
 import { totalTokens } from '../shared/usage'
 import { drawBand } from './band'
-import { namedEffort, rememberEffort } from './effort'
+import { forgetEffort, namedEffort, rememberEffort } from './effort'
 import { currentFacts, gatherFacts, setEffort, setPreviewing } from './facts'
 import { addTokens, beginStep, endStep, readMeter, setWorking } from './meter'
 import {
@@ -25,6 +38,12 @@ import { addResponse, countSession, readTotals } from './totals'
 /** How often the items are read again while nothing happens. */
 const POLL_MS = 10_000
 const PANE = 'zcar-items'
+/** What the command answers once a light is chosen. */
+const LIT = {
+  scanner: 'The scanner is back.',
+  fire: 'The campfire is lit. /zcar scanner brings the scanner back.',
+  candle: 'The candle is lit. /zcar scanner brings the scanner back.',
+}
 
 let poll: Timer | undefined
 let isColorless: boolean | undefined
@@ -69,12 +88,29 @@ function fitLines(lines: ItemId[][], rows: number) {
   return shown
 }
 
+/**
+ * The chosen lines beside a fire, whose last row is the figures'. Each line
+ * stands in the row it was chosen for, unless `taken` rows leave too few.
+ */
+function fitBeside(lines: ItemId[][], rows: number, taken: number) {
+  const room = rows - taken - 1
+  if (taken === 0 && room >= lines.length) {
+    hiddenLines = 0
+
+    return placeLines(lines, currentFacts())
+  }
+  const shown = fitLines(lines, room)
+  const spare = Math.min(FIRE_ROWS, rows) - 1 - taken - shown.length
+
+  return [...shown, ...Array.from({ length: Math.max(0, spare) }, () => [])]
+}
+
 /** The light and the figures beside it, as they stand now. */
 function readScanner() {
-  const { lit, rate } = readMeter()
+  const { lit, fire, rate } = readMeter()
   const { usage, costUsd } = readTotals()
 
-  return { lit, figures: drawFigures(rate, totalTokens(usage), costUsd) }
+  return { lit, burning: fire, figures: drawFigures(rate, totalTokens(usage), costUsd) }
 }
 
 export const register: Register = on => {
@@ -90,7 +126,7 @@ export const register: Register = on => {
     await $.command.register({
       name: 'zcar',
       description: 'Choose what the status line shows',
-      argumentHint: '[model effort / context 5h | default | off | color amber blue]',
+      argumentHint: '[model effort / context 5h | default | off | fire | candle | scanner | color amber blue]',
     })
 
     return result
@@ -151,19 +187,39 @@ export const register: Register = on => {
     setWorking($, e.props.isWorking)
 
     const { text, maxRows } = e.props
-    const { lines, isOwnHidden, colors } = await currentLayout($)
+    const { lines, isOwnHidden, light, colors } = await currentLayout($)
     const rows =
       text && !isOwnHidden ? text.trimEnd().split('\n').length : 0
 
+    // Every mod shares this site, so what is beneath is always asked for, only
+    // without the person's own text if that is hidden.
+    const beneath = await next(
+      isOwnHidden ? { ...e, props: { ...e.props, text: null } } : e,
+    )
+
     // No room without cutting the person's own status line.
-    if (maxRows < 1 || rows > maxRows) return next(e)
+    if (maxRows < 1 || rows > maxRows) return beneath
+
+    const { burning, ...scanner } = readScanner()
+    const isColorless = await readColorless($)
+    const scene = SCENES[light]
 
     return drawStatusLine($.ui.resolve(e), {
-      ...readScanner(),
-      isColorless: await readColorless($),
+      ...scanner,
+      fire: scene
+        ? (isColorless ? drawShades : drawCells)(
+            scene,
+            burning.burnt,
+            burning.heat,
+            Math.min(FIRE_ROWS, maxRows),
+          )
+        : undefined,
+      isColorless,
       colors,
-      lines: fitLines(lines, maxRows - rows - 1),
-      own: rows === 0 ? undefined : await next(e),
+      lines: scene
+        ? fitBeside(lines, maxRows, rows)
+        : fitLines(lines, maxRows - rows - 1),
+      own: beneath,
       isStacked: rows < maxRows,
     })
   })
@@ -175,19 +231,37 @@ export const register: Register = on => {
     setWorking($, e.props.isWorking)
     if (e.props.hasSurvey || e.props.maxRows < 1) return next(e)
 
-    const { lines, colors } = await currentLayout($)
+    const { lines, light, colors } = await currentLayout($)
+    const { burning, ...scanner } = readScanner()
+    const { maxRows } = e.props
+    const scene = SCENES[light]
 
     return drawBand($.ui.resolve(e), {
-      ...readScanner(),
+      ...scanner,
+      fire: scene
+        ? drawDots(
+            scene,
+            burning.burnt,
+            burning.heat,
+            Math.min(FIRE_ROWS, maxRows),
+          )
+        : undefined,
       colors,
-      lines: fitLines(lines, e.props.maxRows - 1),
+      lines: scene
+        ? fitBeside(lines, maxRows, 0)
+        : fitLines(lines, maxRows - 1),
     })
   })
 
   on('command.run', { command: 'effort' }, async ($, e, next) => {
     const result = await next(e)
     const level = namedEffort(e.args, result.text)
-    if (level) setEffort(level)
+    if (level === 'auto') {
+      setEffort(undefined)
+      await forgetEffort($).catch(() => undefined)
+    } else if (level) {
+      setEffort(level)
+    }
     void gather($)
 
     return result
@@ -216,6 +290,12 @@ export const register: Register = on => {
       await save($, { ...(await loadLayout($)), ...read })
 
       return { text: 'Status line colors updated.' }
+    }
+
+    if (isLight(args)) {
+      await save($, { ...(await loadLayout($)), light: args })
+
+      return { text: LIT[args] }
     }
 
     const lines =

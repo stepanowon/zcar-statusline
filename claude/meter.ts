@@ -1,5 +1,6 @@
 import type { EngineInterface, Timer } from 'claude-code'
 
+import { type Burning, burn } from '../shared/scene'
 import { createRate } from '../shared/rate'
 import { glow, speedFor } from '../shared/scanner'
 
@@ -16,6 +17,7 @@ let isWorking = false
 let rate = 0
 let speed = 0
 let distance = 0
+let fire: Burning = { heat: 0, burnt: 0 }
 
 async function tick($: EngineInterface) {
   const now = await $.clock.now()
@@ -34,8 +36,9 @@ async function tick($: EngineInterface) {
   // Ease toward the target, so the scanner speeds up and coasts down.
   speed += (target - speed) * (1 - Math.exp(-elapsed / 300))
   distance += (speed * elapsed) / 1000
+  fire = burn(fire, isBusy, rate, elapsed)
 
-  if (!isBusy && speed < 0.5) {
+  if (!isBusy && speed < 0.5 && fire.heat === 0) {
     speed = 0
     timer?.cancel()
     timer = undefined
@@ -67,8 +70,9 @@ export function setWorking($: EngineInterface, isNowWorking: boolean) {
   if (isWorking) run($)
 }
 
-/** Each lamp's brightness, and the tokens a second or undefined while idle. */
+/** Each lamp's brightness, the fire's state, and the tokens a second or undefined while idle. */
 export const readMeter = () => ({
   lit: glow(distance, speed),
+  fire,
   rate: timer ? rate : undefined,
 })

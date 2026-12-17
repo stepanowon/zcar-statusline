@@ -1,3 +1,5 @@
+import { CAMPFIRE } from './campfire'
+import { CANDLE } from './candle'
 import { type ColorPair, isPair } from './colors'
 import { ITEM_IDS, type ItemId } from './items'
 
@@ -8,11 +10,19 @@ export const MAX_LINES = 3
 const fill = (line: (at: number) => ItemId[] | undefined): ItemId[][] =>
   Array.from({ length: MAX_LINES }, (_, at) => line(at) ?? [])
 
+export const LIGHTS = ['scanner', 'fire', 'candle'] as const
+export type Light = (typeof LIGHTS)[number]
+
+export const isLight = (value: unknown): value is Light =>
+  (LIGHTS as readonly unknown[]).includes(value)
+
 export type Layout = {
   /** Always `MAX_LINES` long; an empty line is not drawn. */
   lines: ItemId[][]
   /** Whether the person's own `statusLine` output is left out. */
   isOwnHidden: boolean
+  /** What burns beside the figures: the scanner, a campfire or a candle. */
+  light: Light
   /** The colors the items take in turn; absent, they are not colored. */
   colors?: ColorPair
 }
@@ -20,7 +30,11 @@ export type Layout = {
 export const EMPTY: Layout = {
   lines: fill(() => []),
   isOwnHidden: false,
+  light: 'scanner',
 }
+
+/** What each light draws beside the lines; the scanner has a row instead. */
+export const SCENES = { scanner: undefined, fire: CAMPFIRE, candle: CANDLE }
 
 const SUGGESTED_LINES: ItemId[][] = [
   ['model', 'effort', 'branch', 'diff', 'cwd'],
@@ -33,7 +47,7 @@ const isItem = (id: unknown): id is ItemId =>
 
 /** What the store holds, which another version may have written. */
 export function readLayout(stored: unknown): Layout {
-  const { lines, isOwnHidden, colors } = (stored ?? {}) as Partial<Layout>
+  const { lines, isOwnHidden, light, colors } = (stored ?? {}) as Partial<Layout>
 
   return {
     lines: fill(i => {
@@ -42,6 +56,7 @@ export function readLayout(stored: unknown): Layout {
       return Array.isArray(line) ? line.filter(isItem) : undefined
     }),
     isOwnHidden: isOwnHidden === true,
+    light: isLight(light) ? light : 'scanner',
     colors: isPair(colors) ? colors : undefined,
   }
 }

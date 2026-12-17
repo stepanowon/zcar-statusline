@@ -33,6 +33,10 @@ test('context shows tokens and percent, and warns as it fills', () => {
       context: { tokens: 46_000, window: 200_000, percent },
     }) ?? []
   expect(plain(at(23))).toBe('ctx 46.0k/200k 23%')
+  const uneven = { tokens: 5000, window: 1_047_576, percent: 1 }
+  expect(plain(drawItem('context', { ...NONE, context: uneven }) ?? [])).toBe(
+    'ctx 5.0k/1.05M 1%',
+  )
   expect([23, 60, 85].map(used => String(at(used)[1]?.tone)).join()).toBe(
     'undefined,warning,error',
   )
@@ -69,7 +73,7 @@ test('lines are read from words and from what was stored', () => {
   expect('error' in parseLines('model model')).toBe(true)
   expect('error' in parseLines('model/effort/5h/week')).toBe(true)
   expect(JSON.stringify(readLayout({ lines: [['gone', 'model'], 7] }))).toBe(
-    '{"lines":[["model"],[],[]],"isOwnHidden":false}',
+    '{"lines":[["model"],[],[]],"isOwnHidden":false,"light":"scanner"}',
   )
   expect(readLayout(undefined).lines.length).toBe(3)
 })

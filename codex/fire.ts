@@ -1,0 +1,61 @@
+import { type Burning, type Cell, type Scene, drawCells, drawShades } from '../shared/scene'
+import type { Node } from './provider'
+
+export const countNodes = (node: Node): number =>
+  typeof node === 'string'
+    ? 1
+    : node.children.reduce((sum, child) => sum + countNodes(child), 1)
+
+const column = (children: Node[]): Node => ({
+  type: 'col',
+  props: { gap: 0 },
+  children,
+})
+
+const words = (glyphs: string, color?: string): Node => ({
+  type: 'text',
+  props: { preserveWhitespace: true, ...(color && { color }) },
+  children: [glyphs],
+})
+
+/** A row of cells, those alike drawn as one: nodes are few. */
+function drawRow(cells: Cell[]): Node {
+  const runs: Cell[] = []
+  for (const cell of cells) {
+    const run = runs.at(-1)
+    if (run && run.color === cell.color && run.back === cell.back) {
+      run.glyph += cell.glyph
+    } else {
+      runs.push({ ...cell })
+    }
+  }
+
+  return {
+    type: 'row',
+    props: { gap: 0 },
+    children: runs.map(({ glyph, color, back }): Node =>
+      // Only a row can have a background.
+      back
+        ? {
+            type: 'row',
+            props: { gap: 0, background: back },
+            children: [words(glyph, color)],
+          }
+        : words(glyph, color),
+    ),
+  }
+}
+
+/** The fire, in shades alone if its colors would take more than `room` nodes. */
+export function drawFire(
+  scene: Scene,
+  { heat, burnt }: Burning,
+  rows: number,
+  room: number,
+  isColorless: boolean,
+): Node {
+  const drawn = column(drawCells(scene, burnt, heat, rows).map(drawRow))
+  if (!isColorless && countNodes(drawn) <= room) return drawn
+
+  return column(drawShades(scene, burnt, heat, rows).map(row => words(row)))
+}

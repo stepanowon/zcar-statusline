@@ -208,7 +208,7 @@ export function modelName(model: string): string {
 
 function formatWindow(tokens: number): string {
   return tokens >= 1_000_000
-    ? `${tokens / 1_000_000}M`
+    ? `${Number((tokens / 1_000_000).toFixed(2))}M`
     : `${Math.round(tokens / 1000)}k`
 }
 

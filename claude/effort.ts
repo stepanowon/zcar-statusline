@@ -31,9 +31,20 @@ export async function rememberEffort(
   }
 }
 
-/** The level `/effort` was given, or the one its answer names if picked there. */
-export function namedEffort(args: string, answer: string | undefined) {
-  const level = /\b(low|medium|high|xhigh|max)\b/
+/** Forgets what this model last ran at: on `auto` it may run at another. */
+export async function forgetEffort($: EngineInterface) {
+  const { [modelName(await $.session.model())]: _, ...others } =
+    await lastEfforts($)
+  await $.store.set('efforts', others)
+}
 
-  return (level.exec(args) ?? level.exec(answer ?? ''))?.[1]
+/**
+ * The level `/effort` was given, or the one its answer names if picked there;
+ * `auto` is the model's default. An argument that is no level was refused, in
+ * an answer that may list the valid ones, so that answer is not read.
+ */
+export function namedEffort(args: string, answer: string | undefined) {
+  const text = args.trim() === '' ? (answer ?? '') : args
+
+  return /\b(low|medium|high|xhigh|max|auto)\b/.exec(text)?.[1]
 }
