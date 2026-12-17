@@ -31,6 +31,7 @@ import {
   parseLines,
   readLayout,
 } from '../shared/layout'
+import { drawBand } from './band'
 import {
   ASK_MS,
   STALE_MS,
@@ -377,6 +378,17 @@ async function rememberEffort($: EngineInterface, model: string, level: string) 
 /** The items' facts, with the token counts as they stand now. */
 const current = (): Facts => ({ ...facts, tokens: sessionUsage })
 
+/** The chosen lines, without the items and lines that have no value. */
+function drawLines(lines: ItemId[][]) {
+  const now = current()
+
+  return lines
+    .map(line =>
+      line.map(id => drawItem(id, now)).filter(parts => parts !== undefined),
+    )
+    .filter(line => line.length > 0)
+}
+
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const result = await next(e)
@@ -479,14 +491,7 @@ export const register: Register = on => {
       </Text>
     )
 
-    const now = current()
-    const chosen = lines
-      .map(line =>
-        line
-          .map(id => drawItem(id, now))
-          .filter(parts => parts !== undefined),
-      )
-      .filter(line => line.length > 0)
+    const chosen = drawLines(lines)
     const info = chosen.slice(0, Math.max(0, maxRows - rows - 1))
     hiddenLines = chosen.length - info.length
 
@@ -601,6 +606,26 @@ export const register: Register = on => {
         {own}
       </Box>
     )
+  })
+
+  // The desktop app and VS Code raise no StatusLine, so it goes above the prompt.
+  on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if (e.surface !== 'desktop' && e.surface !== 'vscode') return next(e)
+
+    isWorking = e.props.isWorking
+    if (isWorking) run($)
+    if (e.props.hasSurvey || e.props.maxRows < 1) return next(e)
+
+    const { lines, colors } = layout ?? (await loadLayout($))
+
+    return drawBand($.ui.resolve(e), {
+      lit: glow(distance, speed),
+      colors,
+      lines: drawLines(lines).slice(0, e.props.maxRows - 1),
+      rate: timer ? rate : undefined,
+      total: totalTokens(sessionUsage),
+      costUsd,
+    })
   })
 
   on('command.run', { command: 'effort' }, async ($, e, next) => {

@@ -24,7 +24,7 @@
 ### 요구 사항
 
 - Claude Code 2.1.348 이상 권장 (이 버전에서 개발하고 테스트했습니다)
-- 터미널에서 실행하는 Claude Code (데스크톱 앱과 VS Code 확장 화면에는 표시되지 않습니다)
+- 터미널에서 실행하는 Claude Code 또는 데스크톱 앱의 Code 탭 (로컬 세션). VS Code 확장도 지원하지만 실제 화면에서는 아직 확인하지 않았습니다
 - 트루컬러를 지원하는 터미널 권장
 
 ### Claude Code 안에서 설치
@@ -49,6 +49,7 @@ claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 
 - 다른 `statusLine` 설정이 없으면 추천 구성이 함께 표시됩니다.
 - 다른 `statusLine` 설정이 있으면 그 출력은 그대로 두고 아래에 스캐너만 추가합니다.
+- 데스크톱 앱과 VS Code에서는 입력창 바로 위에 표시됩니다. 다른 `statusLine` 설정의 출력은 터미널에만 나옵니다.
 
 ### 다른 statusline 도구를 쓰고 있었다면
 
@@ -341,6 +342,7 @@ node --test codex/tests/check.mjs  # Codex용 검사
 | **`claude/`** | **Claude Code용** |
 | `claude/hooks.json` | Claude Code가 불러올 모듈 지정 |
 | `claude/register.tsx` | 이벤트 연결, 토큰 집계, 화면 그리기 |
+| `claude/band.tsx` | 데스크톱 앱과 VS Code용 화면 그리기 |
 | `claude/limits.ts` | 모델별 주간 사용률 해석 |
 | **`codex/`** | **Codex CLI용** |
 | `codex/statusline.mjs`, `codex/provider.ts` | 상태 줄을 제공하는 MCP 서버와 화면 구성 |

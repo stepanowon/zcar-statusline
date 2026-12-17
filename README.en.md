@@ -24,7 +24,7 @@ You can also choose to show the model, context, Git, usage limits and more, so y
 ### Requirements
 
 - Claude Code 2.1.348 or later is recommended (the version it was built and tested on)
-- Claude Code running in a terminal (nothing is shown in the desktop app or the VS Code extension)
+- Claude Code running in a terminal, or the desktop app's Code tab (local sessions). The VS Code extension is supported too, but has not been checked on a real screen yet
 - A terminal with true color is recommended
 
 ### From inside Claude Code
@@ -49,6 +49,7 @@ A scanner inside `[ ]` appears below the prompt. It is ready to use; see [Config
 
 - If you have no `statusLine` setting, the suggested items are shown too.
 - If you have one, its output stays as it is and only the scanner is added below it.
+- In the desktop app and VS Code it appears right above the prompt box. The output of your own `statusLine` setting shows in the terminal only.
 
 ### If you already use another status line tool
 
@@ -341,6 +342,7 @@ node --test codex/tests/check.mjs  # check the Codex version
 | **`claude/`** | **For Claude Code** |
 | `claude/hooks.json` | Names the module Claude Code loads |
 | `claude/register.tsx` | Hooks events, counts tokens, draws the display |
+| `claude/band.tsx` | Draws the display for the desktop app and VS Code |
 | `claude/limits.ts` | Reads the weekly usage of single models |
 | **`codex/`** | **For Codex CLI** |
 | `codex/statusline.mjs`, `codex/provider.ts` | The MCP server behind the status line, and what it draws |

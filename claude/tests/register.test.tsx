@@ -418,3 +418,78 @@ test('NO_COLOR leaves the chosen colors out', async ($, on) => {
   expect((found?.props as { color?: string }).color).toBeUndefined()
   await ui.unmount()
 })
+
+const BAND = {
+  plugin: 'zcar-statusline',
+  component: 'AbovePrompt',
+  requestId: 'band',
+} as const
+const BAND_PROPS = {
+  hasSurvey: false,
+  isCollapsed: false,
+  isWorking: false,
+  maxRows: 20,
+  bodyColumns: 100,
+  scroll: { offset: 0, bodyRows: 20 },
+  view: {},
+}
+
+/** Stands for the engine, which draws nothing of its own in the band. */
+const emptyBand = (on: On) =>
+  on('ui.render', { component: 'AbovePrompt' }, ($, e) => {
+    const { Text } = $.ui.resolve(e)
+
+    return <Text>no band</Text>
+  })
+
+for (const surface of ['desktop', 'vscode'] as const) {
+  test(`${surface} draws the line above the prompt`, async ($, on) => {
+    richSession(on)
+    mock.store(on)
+    emptyBand(on)
+    await $.command.run(run('model / 5h'))
+
+    const ui = await $.ui.mount({ ...BAND, surface, props: BAND_PROPS })
+    const has = async (text: RegExp) =>
+      (await ui.find({ type: 'Text', text })) !== undefined
+    expect(await has(/^Opus 5\.5$/)).toBe(true)
+    expect(await has(/^5h 90%$/)).toBe(true)
+    expect(await has(/^idle$/)).toBe(true)
+    expect(await has(/^total 0 tok$/)).toBe(true)
+    expect(await has(/▄/)).toBe(false)
+    await ui.unmount()
+
+    // The lines give way to the scanner, and all of it to a survey.
+    const low = await $.ui.mount({
+      ...BAND,
+      surface,
+      props: { ...BAND_PROPS, maxRows: 2 },
+    })
+    expect(await low.find({ type: 'Text', text: /Opus/ })).toBeDefined()
+    expect(await low.find({ type: 'Text', text: /5h/ })).toBeUndefined()
+    await low.unmount()
+
+    const survey = await $.ui.mount({
+      ...BAND,
+      surface,
+      props: { ...BAND_PROPS, hasSurvey: true },
+    })
+    expect(await survey.find({ type: 'Text', text: /no band/ })).toBeDefined()
+    await survey.unmount()
+  })
+}
+
+test('the terminal keeps its band free', async ($, on) => {
+  richSession(on)
+  mock.store(on)
+  emptyBand(on)
+
+  const ui = await $.ui.mount({
+    ...BAND,
+    surface: 'terminal',
+    props: BAND_PROPS,
+  })
+  expect(await ui.find({ type: 'Text', text: /no band/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /idle/ })).toBeUndefined()
+  await ui.unmount()
+})

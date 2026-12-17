@@ -24,7 +24,7 @@
 ### 必要な環境
 
 - Claude Code 2.1.348 以降を推奨（このバージョンで開発、テストしています）
-- ターミナルで動かす Claude Code（デスクトップアプリと VS Code 拡張機能の画面には表示されません）
+- ターミナルで動かす Claude Code、またはデスクトップアプリの Code タブ（ローカルセッション）。VS Code 拡張機能にも対応していますが、実際の画面ではまだ確認していません
 - トゥルーカラー対応のターミナルを推奨
 
 ### Claude Code の中でインストール
@@ -49,6 +49,7 @@ claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 
 - ほかの `statusLine` 設定がなければ、おすすめの項目も表示されます。
 - ほかの `statusLine` 設定があれば、その出力はそのまま残り、下にスキャナーだけが追加されます。
+- デスクトップアプリと VS Code では、入力欄のすぐ上に表示されます。ほかの `statusLine` 設定の出力はターミナルにだけ表示されます。
 
 ### ほかのステータスラインツールを使っていた場合
 
@@ -341,6 +342,7 @@ node --test codex/tests/check.mjs  # Codex 用の検査
 | **`claude/`** | **Claude Code 用** |
 | `claude/hooks.json` | Claude Code が読み込むモジュールの指定 |
 | `claude/register.tsx` | イベントの接続、トークンの集計、画面の描画 |
+| `claude/band.tsx` | デスクトップアプリと VS Code 用の画面の描画 |
 | `claude/limits.ts` | モデル別の週間使用率の解釈 |
 | **`codex/`** | **Codex CLI 用** |
 | `codex/statusline.mjs`, `codex/provider.ts` | ステータスラインを提供する MCP サーバーと画面の構成 |
