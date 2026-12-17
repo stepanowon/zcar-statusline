@@ -1,0 +1,17 @@
+{
+  "name": "zcar-statusline",
+  "version": "0.1.0",
+  "description": "A custom status line for Codex CLI: a light that moves while tokens are used, token totals and session details",
+  "author": { "name": "stepanowon" },
+  "homepage": "https://github.com/stepanowon/zcar-statusline",
+  "repository": "https://github.com/stepanowon/zcar-statusline",
+  "license": "MIT",
+  "mcpServers": "./codex/mcp.json",
+  "interface": {
+    "displayName": "zcar statusline",
+    "shortDescription": "Token speed, totals and session details in the footer",
+    "developerName": "stepanowon",
+    "category": "Developer Tools",
+    "websiteURL": "https://github.com/stepanowon/zcar-statusline"
+  }
+}

@@ -13,6 +13,7 @@
 - [インストール](#インストール)
 - [設定](#設定)
 - [表示の見方](#表示の見方)
+- [Codex CLI で使う（実験的）](#codex-cli-で使う実験的)
 - [アンインストール](#アンインストール)
 - [知っておきたいこと](#知っておきたいこと)
 - [プライバシー](#プライバシー)
@@ -187,7 +188,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 
 ### 速度と色を変える
 
-リポジトリをクローンして `hooks/scanner.ts` の上部にある定数を変更し、`claude --plugin-dir <フォルダー>` で起動します。
+リポジトリをクローンして `shared/scanner.ts` の上部にある定数を変更し、`claude --plugin-dir <フォルダー>` で起動します。
 
 | 定数 | 既定値 | 意味 |
 | --- | --- | --- |
@@ -234,6 +235,51 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 - サブエージェントが使ったトークンも含みます。
 - キャッシュ読み取りは、リクエストのたびに会話全体が数えられるため `tok/s` から除いています。含めるとスキャナーが常に最高速度で動いてしまいます。
 - 生成中の出力は文字数から推定し、応答が終わると API が返した値に補正します。
+
+## Codex CLI で使う（実験的）
+
+同じリポジトリを Codex CLI のプラグインとしてもインストールできます。Codex のカスタムステータスラインはまだ実験的な機能で、変更される可能性があります。
+Codex CLI 0.173 以降と Node.js 22.18 以降が必要です。
+
+```
+codex features enable tui_extensions_statusline
+codex plugin marketplace add stepanowon/zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+Codex を再起動し、`/statusline` → **Choose a status line provider** → **zcar statusline** を選びます。
+
+表示する項目は `~/.codex/zcar.json` で変更します。`/` で行を分け、保存すると約 1 秒後に反映されます。
+
+```json
+{
+  "items": "model effort branch / context 5h week",
+  "colors": "amber blue"
+}
+```
+
+| 項目 | 表示内容 |
+| --- | --- |
+| `model` | モデル |
+| `effort` | 推論の強さ |
+| `context` | コンテキストの使用量と割合 |
+| `branch` | Git ブランチ |
+| `diff` | 未コミットの変更で追加・削除された行数 |
+| `5h` | 5 時間の上限の使用率 |
+| `5h-reset` | 5 時間の上限がリセットされるまでの時間 |
+| `week` | 週間の上限の使用率 |
+| `week-reset` | 週間の上限がリセットされるまでの時間 |
+| `cwd` | 作業フォルダー |
+| `tokens` | 入力・出力・キャッシュのトークン |
+| `cache-hit` | キャッシュのヒット率 |
+| `duration` | 会話を作成してからの経過時間 |
+| `version` | Codex のバージョン |
+
+- 色: `cyan teal amber blue purple pink` のうち異なる 2 色、または `off`
+- 項目名や色名が間違っていると、ステータスラインの下に `zcar: Unknown item: …` のような案内が出ます。項目名が間違っている場合は、おすすめの項目が代わりに表示されます。
+- Codex が値を送らない項目は自動的に省かれます。
+
+Codex はステータスラインを 1 秒に 1 回しか描き直さないため、光はトークンを使っている間、一定の速度で段階的に動きます。`/zcar` の設定パネルはありません。詳細と削除方法は [codex/README.md](codex/README.md)（韓国語）にあります。
 
 ## アンインストール
 
@@ -287,18 +333,26 @@ claude plugin disable zcar-statusline@zcar-statusline
 claude --plugin-dir .       # インストールせずにこのフォルダーから実行
 claude plugin test .        # テスト
 claude plugin validate .    # マニフェストとモジュールの検証
+node --test codex/tests/check.mjs  # Codex 用の検査
 ```
 
 | ファイル | 役割 |
 | --- | --- |
-| `hooks/register.tsx` | イベントの接続、トークンの集計、画面の描画 |
-| `hooks/items.ts` | 追加項目の一覧と表示形式 |
-| `hooks/colors.ts` | 項目に付ける背景色と文字色、2 色の組み合わせ |
-| `hooks/layout.ts` | 項目の配置と `/zcar` の引数の解釈 |
-| `hooks/limits.ts` | モデル別の週間使用率の解釈 |
-| `hooks/scanner.ts` | スキャナーの速度、残光、色の計算 |
-| `hooks/usage.ts` | 使用量の合算と数値の表記 |
-| `tests/` | テスト |
+| **`claude/`** | **Claude Code 用** |
+| `claude/hooks.json` | Claude Code が読み込むモジュールの指定 |
+| `claude/register.tsx` | イベントの接続、トークンの集計、画面の描画 |
+| `claude/limits.ts` | モデル別の週間使用率の解釈 |
+| **`codex/`** | **Codex CLI 用** |
+| `codex/statusline.mjs`, `codex/provider.ts` | ステータスラインを提供する MCP サーバーと画面の構成 |
+| `codex/mcp.json` | サーバーの起動設定 |
+| **`shared/`** | **両方のプラグインが使うコード** |
+| `shared/items.ts` | 追加項目の一覧と表示形式 |
+| `shared/colors.ts` | 項目に付ける背景色と文字色、2 色の組み合わせ |
+| `shared/layout.ts` | 項目の配置と `/zcar` の引数の解釈 |
+| `shared/scanner.ts` | スキャナーの速度、残光、色の計算 |
+| `shared/usage.ts` | 使用量の合算と数値の表記 |
+| `*/tests/` | 各フォルダーのテスト |
+| `.claude-plugin/`, `.codex-plugin/`, `.agents/` | マニフェスト。インストール時にこの場所が参照されるため、ルートに置きます。 |
 
 `--plugin-dir` で実行したときの `/zcar` の設定は、インストールしたプラグインの設定とは別に保存されます。
 
@@ -308,4 +362,4 @@ claude plugin validate .    # マニフェストとモジュールの検証
 
 ---
 
-個人による非公式のファンプロジェクトであり、『ナイトライダー』の権利者や Anthropic とは関係ありません。
+個人による非公式のファンプロジェクトであり、『ナイトライダー』の権利者や Anthropic、OpenAI とは関係ありません。

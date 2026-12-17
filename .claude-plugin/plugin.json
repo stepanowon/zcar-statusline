@@ -7,5 +7,6 @@
   },
   "homepage": "https://github.com/stepanowon/zcar-statusline",
   "repository": "https://github.com/stepanowon/zcar-statusline",
-  "license": "MIT"
+  "license": "MIT",
+  "hooks": "./claude/hooks.json"
 }

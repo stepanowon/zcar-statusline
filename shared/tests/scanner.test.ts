@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
-import { color, glow, halo, shade, speedFor } from '../hooks/scanner'
-import { formatTokens } from '../hooks/usage'
+import { color, glow, halo, shade, speedFor } from '../scanner'
+import { formatTokens } from '../usage'
 
 const brightest = (lit: number[]) => lit.indexOf(Math.max(...lit))
 

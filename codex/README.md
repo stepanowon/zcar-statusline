@@ -1,0 +1,84 @@
+# zcar-statusline: Codex CLI용 (실험)
+
+Codex CLI의 사용자 지정 상태 줄에 움직이는 불빛, 토큰 속도와 세션 정보를 표시하는 MCP 서버입니다.
+Codex의 해당 기능이 아직 실험 단계라 규격이 바뀔 수 있습니다.
+
+## 설치
+
+Codex CLI 0.173 이상과 Node.js 22.18 이상이 필요합니다.
+
+```
+codex features enable tui_extensions_statusline
+codex plugin marketplace add stepanowon/zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+Codex를 다시 시작하고 `/statusline` → **Choose a status line provider** → **zcar statusline**을 선택합니다.
+
+새 버전은 `codex plugin marketplace upgrade zcar-statusline` 뒤에 `codex plugin add`를 다시 실행해 받습니다.
+
+## 설정
+
+`~/.codex/zcar.json`(`CODEX_HOME`을 쓰면 그 폴더)을 만들면 1초쯤 뒤에 반영됩니다. 파일이 없으면 추천 구성을 씁니다.
+
+```json
+{
+  "items": "model effort branch / context 5h week",
+  "colors": "amber blue"
+}
+```
+
+| 항목 | 표시 내용 |
+| --- | --- |
+| `model` | 모델 |
+| `effort` | 추론 강도 |
+| `context` | 컨텍스트 사용량과 비율 |
+| `branch` | Git 브랜치 |
+| `diff` | 커밋하지 않은 변경의 추가·삭제 줄 수 |
+| `5h` | 5시간 한도 사용률 |
+| `5h-reset` | 5시간 한도 초기화까지 남은 시간 |
+| `week` | 주간 한도 사용률 |
+| `week-reset` | 주간 한도 초기화까지 남은 시간 |
+| `cwd` | 작업 폴더 |
+| `tokens` | 입력·출력·캐시 토큰 |
+| `cache-hit` | 캐시 적중률 |
+| `duration` | 대화를 만든 뒤 지난 시간 |
+| `version` | Codex 버전 |
+
+- `items`: `/`로 줄을 나누며 최대 세 줄입니다. `off`면 불빛 줄만 표시합니다.
+- `colors`: 서로 다른 두 색 또는 `off`. `cyan teal amber blue purple pink`
+- 항목이나 색상 이름이 틀리면 상태 줄 아래에 `zcar: Unknown item: …` 같은 안내가 나옵니다. 항목이 틀렸을 때는 추천 구성이 대신 표시됩니다.
+- Codex가 값을 보내지 않은 항목은 자동으로 빠집니다.
+
+### 색 없이 쓰기
+
+`NO_COLOR`를 쓰는 터미널에서는 배경색 대신 `|`로 항목을 구분하고, 불빛은 글자 모양(`·░▒▓█`)으로 구분합니다.
+
+## Claude Code용과 다른 점
+
+- Codex가 상태 줄을 약 1초마다 갱신하므로, 불빛이 부드럽게 흐르지 않고 1초에 4칸씩 움직입니다. Codex에 고정된 간격이라 더 자주 그릴 수 없습니다. 속도는 일정하며, 토큰을 쓰는 동안에만 움직입니다.
+- 초당 토큰은 누적 토큰이 최근 5초 동안 늘어난 양으로 계산합니다. 캐시 읽기는 뺍니다.
+- `duration`은 스레드를 만든 때부터 잰 시간이라, 이어서 연 스레드는 길게 나옵니다.
+- `turns`, `week-opus`, `week-sonnet`, `week-fable`과 설정 창은 없습니다.
+- 비용은 Codex가 값을 줄 때만 표시합니다.
+
+## 개발
+
+```
+node --test codex/tests/check.mjs          # 검사
+codex plugin marketplace add ./            # 받아 둔 저장소를 마켓플레이스로 추가
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+설치하면 파일이 Codex의 캐시로 복사되므로, 고친 뒤에는 `.codex-plugin/plugin.json`의 버전을 올리고 다시 설치합니다.
+
+## 삭제
+
+`/statusline`에서 다른 항목을 고른 뒤 실행합니다.
+
+```
+codex plugin remove zcar-statusline@zcar-statusline
+codex plugin marketplace remove zcar-statusline
+```
+
+`~/.codex/zcar.json`은 남으므로 필요 없으면 지웁니다.

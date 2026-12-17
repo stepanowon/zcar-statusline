@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "zcar-statusline": {
+      "command": "node",
+      "args": ["./codex/statusline.mjs"],
+      "cwd": ".",
+      "env_vars": ["NO_COLOR", "CODEX_HOME"]
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import type { On } from 'claude-code'
 import { expect, mock, test } from 'claude-code/testing'
 
-import { COLORS } from '../hooks/colors'
+import { COLORS } from '../../shared/colors'
 
 const SITE = {
   plugin: 'zcar-statusline',

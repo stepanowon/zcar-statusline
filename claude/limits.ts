@@ -1,4 +1,4 @@
-import type { Facts } from './items'
+import type { Facts } from '../shared/items'
 
 type Limits = Facts['limits']
 

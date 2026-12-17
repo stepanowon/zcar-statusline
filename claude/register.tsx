@@ -11,7 +11,7 @@ import {
   nextPair,
   paint,
   parseColors,
-} from './colors'
+} from '../shared/colors'
 import {
   type Facts,
   ITEMS,
@@ -22,7 +22,7 @@ import {
   parseShortstat,
   plain,
   shortPath,
-} from './items'
+} from '../shared/items'
 import {
   EMPTY,
   type Layout,
@@ -30,7 +30,7 @@ import {
   cycle,
   parseLines,
   readLayout,
-} from './layout'
+} from '../shared/layout'
 import {
   ASK_MS,
   STALE_MS,
@@ -45,14 +45,14 @@ import {
   halo,
   shade,
   speedFor,
-} from './scanner'
+} from '../shared/scanner'
 import {
   type Usage,
   addUsage,
   formatTokens,
   noteUsage,
   totalTokens,
-} from './usage'
+} from '../shared/usage'
 
 /** The engine redraws a status line ten times a second at most. */
 const FRAME_MS = 100

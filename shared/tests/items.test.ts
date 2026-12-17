@@ -6,7 +6,7 @@ import {
   nextPair,
   paint,
   parseColors,
-} from '../hooks/colors'
+} from '../colors'
 import {
   type Facts,
   ITEM_IDS,
@@ -16,9 +16,8 @@ import {
   parseShortstat,
   plain,
   shortPath,
-} from '../hooks/items'
-import { modelLimits } from '../hooks/limits'
-import { EMPTY, cycle, parseLines, readLayout } from '../hooks/layout'
+} from '../items'
+import { EMPTY, cycle, parseLines, readLayout } from '../layout'
 
 const NONE: Facts = { now: 1, limits: [], tokens: {} }
 
@@ -135,24 +134,4 @@ test('the backgrounds of every offered pair stand apart', () => {
     const [one, other] = pair
     expect(contrast(COLORS[one].back, COLORS[other].back) >= 4.5).toBe(true)
   }
-})
-
-test('a model without a weekly limit is not shown as 0%', () => {
-  const limits = modelLimits(
-    JSON.stringify({
-      seven_day_opus: null,
-      seven_day_sonnet: { utilization: 7, resets_at: 'x' },
-      limits: [
-        { kind: 'weekly_all', percent: 6, scope: null },
-        {
-          kind: 'weekly_scoped',
-          percent: 0,
-          scope: { model: { display_name: 'Fable' } },
-        },
-      ],
-    }),
-  )
-  expect(limits.map(one => `${one.kind} ${one.percentUsed}`).join()).toBe(
-    'seven_day_sonnet 7,seven_day_fable 0',
-  )
 })

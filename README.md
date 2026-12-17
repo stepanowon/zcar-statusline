@@ -13,6 +13,7 @@
 - [설치](#설치)
 - [설정](#설정)
 - [화면 읽는 법](#화면-읽는-법)
+- [Codex CLI에서 쓰기 (실험)](#codex-cli에서-쓰기-실험)
 - [삭제](#삭제)
 - [알아둘 점](#알아둘-점)
 - [개인정보](#개인정보)
@@ -187,7 +188,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 
 ### 속도와 색 바꾸기
 
-저장소를 내려받아 `hooks/scanner.ts` 위쪽의 상수를 바꾸고 `claude --plugin-dir <폴더>`로 실행합니다.
+저장소를 내려받아 `shared/scanner.ts` 위쪽의 상수를 바꾸고 `claude --plugin-dir <폴더>`로 실행합니다.
 
 | 상수 | 기본값 | 의미 |
 | --- | --- | --- |
@@ -234,6 +235,51 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 - 서브에이전트가 쓴 토큰도 포함됩니다.
 - 캐시 읽기는 요청마다 대화 전체가 다시 잡히므로 `tok/s`에서 뺐습니다. 넣으면 스캐너가 늘 최고 속도로 움직입니다.
 - 생성 중인 출력은 글자 수로 추정하고, 응답이 끝나면 API가 알려준 값으로 보정합니다.
+
+## Codex CLI에서 쓰기 (실험)
+
+같은 저장소를 Codex CLI 플러그인으로도 설치할 수 있습니다. Codex의 사용자 지정 상태 줄은 아직 실험 기능이라 바뀔 수 있습니다.
+Codex CLI 0.173 이상과 Node.js 22.18 이상이 필요합니다.
+
+```
+codex features enable tui_extensions_statusline
+codex plugin marketplace add stepanowon/zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+Codex를 다시 시작하고 `/statusline` → **Choose a status line provider** → **zcar statusline**을 선택합니다.
+
+표시할 항목은 `~/.codex/zcar.json`에서 바꿉니다. `/`로 줄을 나누며, 저장하면 1초쯤 뒤에 반영됩니다.
+
+```json
+{
+  "items": "model effort branch / context 5h week",
+  "colors": "amber blue"
+}
+```
+
+| 항목 | 표시 내용 |
+| --- | --- |
+| `model` | 모델 |
+| `effort` | 추론 강도 |
+| `context` | 컨텍스트 사용량과 비율 |
+| `branch` | Git 브랜치 |
+| `diff` | 커밋하지 않은 변경의 추가·삭제 줄 수 |
+| `5h` | 5시간 한도 사용률 |
+| `5h-reset` | 5시간 한도 초기화까지 남은 시간 |
+| `week` | 주간 한도 사용률 |
+| `week-reset` | 주간 한도 초기화까지 남은 시간 |
+| `cwd` | 작업 폴더 |
+| `tokens` | 입력·출력·캐시 토큰 |
+| `cache-hit` | 캐시 적중률 |
+| `duration` | 대화를 만든 뒤 지난 시간 |
+| `version` | Codex 버전 |
+
+- 색상: `cyan teal amber blue purple pink` 중 서로 다른 두 가지 또는 `off`
+- 항목이나 색상 이름이 틀리면 상태 줄 아래에 `zcar: Unknown item: …` 같은 안내가 나옵니다. 항목이 틀렸을 때는 추천 구성이 대신 표시됩니다.
+- Codex가 값을 보내지 않은 항목은 자동으로 빠집니다.
+
+Codex가 상태 줄을 1초에 한 번만 다시 그려서, 불빛은 토큰을 쓰는 동안 일정한 속도로 끊어지듯 움직입니다. `/zcar` 설정 창은 없습니다. 자세한 내용과 삭제 방법은 [codex/README.md](codex/README.md)에 있습니다.
 
 ## 삭제
 
@@ -287,18 +333,26 @@ claude plugin disable zcar-statusline@zcar-statusline
 claude --plugin-dir .       # 설치하지 않고 이 폴더에서 실행
 claude plugin test .        # 테스트
 claude plugin validate .    # 매니페스트와 모듈 검증
+node --test codex/tests/check.mjs  # Codex용 검사
 ```
 
 | 파일 | 역할 |
 | --- | --- |
-| `hooks/register.tsx` | 이벤트 연결, 토큰 집계, 화면 그리기 |
-| `hooks/items.ts` | 추가 항목의 목록과 표시 형식 |
-| `hooks/colors.ts` | 항목에 칠하는 배경색, 글자색과 두 색 조합 |
-| `hooks/layout.ts` | 항목 배치와 `/zcar` 인자 해석 |
-| `hooks/limits.ts` | 모델별 주간 사용률 해석 |
-| `hooks/scanner.ts` | 스캐너의 속도, 잔광, 색 계산 |
-| `hooks/usage.ts` | 사용량 합산과 숫자 표기 |
-| `tests/` | 테스트 |
+| **`claude/`** | **Claude Code용** |
+| `claude/hooks.json` | Claude Code가 불러올 모듈 지정 |
+| `claude/register.tsx` | 이벤트 연결, 토큰 집계, 화면 그리기 |
+| `claude/limits.ts` | 모델별 주간 사용률 해석 |
+| **`codex/`** | **Codex CLI용** |
+| `codex/statusline.mjs`, `codex/provider.ts` | 상태 줄을 제공하는 MCP 서버와 화면 구성 |
+| `codex/mcp.json` | 서버 실행 설정 |
+| **`shared/`** | **두 플러그인이 함께 쓰는 코드** |
+| `shared/items.ts` | 추가 항목의 목록과 표시 형식 |
+| `shared/colors.ts` | 항목에 칠하는 배경색, 글자색과 두 색 조합 |
+| `shared/layout.ts` | 항목 배치와 `/zcar` 인자 해석 |
+| `shared/scanner.ts` | 스캐너의 속도, 잔광, 색 계산 |
+| `shared/usage.ts` | 사용량 합산과 숫자 표기 |
+| `*/tests/` | 각 폴더의 테스트 |
+| `.claude-plugin/`, `.codex-plugin/`, `.agents/` | 매니페스트. 설치할 때 이 위치를 찾으므로 루트에 둡니다. |
 
 `--plugin-dir`로 실행할 때의 `/zcar` 설정은 설치한 플러그인의 설정과 따로 저장됩니다.
 
@@ -308,4 +362,4 @@ claude plugin validate .    # 매니페스트와 모듈 검증
 
 ---
 
-개인이 만든 비공식 팬 프로젝트이며, *전격 Z작전(Knight Rider)*의 권리자나 Anthropic과 관련이 없습니다.
+개인이 만든 비공식 팬 프로젝트이며, *전격 Z작전(Knight Rider)*의 권리자나 Anthropic, OpenAI와 관련이 없습니다.

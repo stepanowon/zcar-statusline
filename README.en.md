@@ -13,6 +13,7 @@ You can also choose to show the model, context, Git, usage limits and more, so y
 - [Install](#install)
 - [Configure](#configure)
 - [Reading the display](#reading-the-display)
+- [Use it in Codex CLI (experimental)](#use-it-in-codex-cli-experimental)
 - [Uninstall](#uninstall)
 - [Good to know](#good-to-know)
 - [Privacy](#privacy)
@@ -187,7 +188,7 @@ Usage turns yellow at 60% and red at 85%. Values are refreshed around each reque
 
 ### Change the speed and colors
 
-Clone the repository, edit the constants at the top of `hooks/scanner.ts`, and run `claude --plugin-dir <folder>`.
+Clone the repository, edit the constants at the top of `shared/scanner.ts`, and run `claude --plugin-dir <folder>`.
 
 | Constant | Default | Meaning |
 | --- | --- | --- |
@@ -234,6 +235,51 @@ In a terminal where the `NO_COLOR` environment variable turns color off, brightn
 - Tokens used by subagents are included.
 - Cache reads are left out of `tok/s` because each request reads the whole conversation again, which would hold the scanner at full speed.
 - Output still being written is estimated from its length, then corrected with the API's count when the response ends.
+
+## Use it in Codex CLI (experimental)
+
+The same repository also installs as a Codex CLI plugin. Custom status lines are still an experimental Codex feature and may change.
+It needs Codex CLI 0.173 or later and Node.js 22.18 or later.
+
+```
+codex features enable tui_extensions_statusline
+codex plugin marketplace add stepanowon/zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+Restart Codex, then choose `/statusline` → **Choose a status line provider** → **zcar statusline**.
+
+Choose the items in `~/.codex/zcar.json`. A `/` starts a new line, and a saved change shows in about a second.
+
+```json
+{
+  "items": "model effort branch / context 5h week",
+  "colors": "amber blue"
+}
+```
+
+| Item | Shows |
+| --- | --- |
+| `model` | Model |
+| `effort` | Reasoning effort |
+| `context` | Context used, and its share of the window |
+| `branch` | Git branch |
+| `diff` | Lines added and removed since the last commit |
+| `5h` | Usage of the 5-hour limit |
+| `5h-reset` | Time until the 5-hour limit resets |
+| `week` | Usage of the weekly limit |
+| `week-reset` | Time until the weekly limit resets |
+| `cwd` | Working directory |
+| `tokens` | Input, output and cached tokens |
+| `cache-hit` | Prompt cache hit rate |
+| `duration` | Time since the conversation was created |
+| `version` | Codex version |
+
+- Colors: two different ones of `cyan teal amber blue purple pink`, or `off`
+- If an item or color name is wrong, a note such as `zcar: Unknown item: …` appears below the status line. With a wrong item, the suggested items are shown instead.
+- Items Codex sends no value for are left out.
+
+Codex redraws the status line only once a second, so the light moves in steps, at one speed, while tokens are used. There is no `/zcar` pane. Details and how to remove it are in [codex/README.md](codex/README.md) (in Korean).
 
 ## Uninstall
 
@@ -287,18 +333,26 @@ If you removed `statusLine` from `settings.json`, the status line stays empty un
 claude --plugin-dir .       # run from this folder without installing
 claude plugin test .        # run the tests
 claude plugin validate .    # check the manifest and modules
+node --test codex/tests/check.mjs  # check the Codex version
 ```
 
 | File | Role |
 | --- | --- |
-| `hooks/register.tsx` | Hooks events, counts tokens, draws the display |
-| `hooks/items.ts` | The available items and how they are written |
-| `hooks/colors.ts` | The background and text colors of the items, and their pairs |
-| `hooks/layout.ts` | Places items on lines and reads the `/zcar` arguments |
-| `hooks/limits.ts` | Reads the weekly usage of single models |
-| `hooks/scanner.ts` | The scanner's speed, afterglow and colors |
-| `hooks/usage.ts` | Adds up usage and formats numbers |
-| `tests/` | Tests |
+| **`claude/`** | **For Claude Code** |
+| `claude/hooks.json` | Names the module Claude Code loads |
+| `claude/register.tsx` | Hooks events, counts tokens, draws the display |
+| `claude/limits.ts` | Reads the weekly usage of single models |
+| **`codex/`** | **For Codex CLI** |
+| `codex/statusline.mjs`, `codex/provider.ts` | The MCP server behind the status line, and what it draws |
+| `codex/mcp.json` | How the server is started |
+| **`shared/`** | **Code both plugins use** |
+| `shared/items.ts` | The available items and how they are written |
+| `shared/colors.ts` | The background and text colors of the items, and their pairs |
+| `shared/layout.ts` | Places items on lines and reads the `/zcar` arguments |
+| `shared/scanner.ts` | The scanner's speed, afterglow and colors |
+| `shared/usage.ts` | Adds up usage and formats numbers |
+| `*/tests/` | Each folder's tests |
+| `.claude-plugin/`, `.codex-plugin/`, `.agents/` | The manifests, kept at the root because installing looks for them there |
 
 With `--plugin-dir`, `/zcar` settings are stored apart from those of the installed plugin.
 
@@ -308,4 +362,4 @@ With `--plugin-dir`, `/zcar` settings are stored apart from those of the install
 
 ---
 
-An unofficial fan project, not affiliated with the rights holders of *Knight Rider* or with Anthropic.
+An unofficial fan project, not affiliated with the rights holders of *Knight Rider*, Anthropic or OpenAI.
