@@ -335,22 +335,34 @@ claude --plugin-dir .       # run from this folder without installing
 claude plugin test .        # run the tests
 claude plugin validate .    # check the manifest and modules
 node --test codex/tests/check.mjs  # check the Codex version
+npx -p typescript@5 tsc -p .  # check the types, once the first command has written them
 ```
 
 | File | Role |
 | --- | --- |
 | **`claude/`** | **For Claude Code** |
 | `claude/hooks.json` | Names the module Claude Code loads |
-| `claude/register.tsx` | Hooks events, counts tokens, draws the display |
+| `claude/register.tsx` | Hooks events, counts tokens, runs `/zcar` |
+| `claude/statusline.tsx` | Draws the display for the terminal |
 | `claude/band.tsx` | Draws the display for the desktop app and VS Code |
-| `claude/limits.ts` | Reads the weekly usage of single models |
+| `claude/pane.tsx` | The settings pane: its buttons and keys |
+| `claude/meter.ts` | Measures the speed and moves the light |
+| `claude/totals.ts` | Adds up the session's tokens and cost |
+| `claude/facts.ts`, `claude/effort.ts` | Gather what the items show |
+| `claude/settings.ts` | Keeps the chosen layout |
+| `claude/theme.ts` | The warning colors where nothing is painted |
+| `claude/limits.ts` | Asks for and reads the weekly usage of single models |
 | **`codex/`** | **For Codex CLI** |
 | `codex/statusline.mjs`, `codex/provider.ts` | The MCP server behind the status line, and what it draws |
+| `codex/resolve.mjs` | Lets Node find the shared modules |
 | `codex/mcp.json` | How the server is started |
 | **`shared/`** | **Code both plugins use** |
 | `shared/items.ts` | The available items and how they are written |
 | `shared/colors.ts` | The background and text colors of the items, and their pairs |
 | `shared/layout.ts` | Places items on lines and reads the `/zcar` arguments |
+| `shared/display.ts` | What both displays show: lines, figures and warning colors |
+| `shared/rate.ts` | Tokens a second over the last 5 seconds |
+| `shared/git.ts` | Reads the branch and the diff |
 | `shared/scanner.ts` | The scanner's speed, afterglow and colors |
 | `shared/usage.ts` | Adds up usage and formats numbers |
 | `*/tests/` | Each folder's tests |

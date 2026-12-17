@@ -66,6 +66,8 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 
 ```
 node --test codex/tests/check.mjs          # 검사
+npm --prefix codex install                 # 타입 검사 도구 설치(한 번만)
+npm --prefix codex run types               # 타입 검사
 codex plugin marketplace add ./            # 받아 둔 저장소를 마켓플레이스로 추가
 codex plugin add zcar-statusline@zcar-statusline
 ```

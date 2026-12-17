@@ -335,22 +335,34 @@ claude --plugin-dir .       # インストールせずにこのフォルダー�
 claude plugin test .        # テスト
 claude plugin validate .    # マニフェストとモジュールの検証
 node --test codex/tests/check.mjs  # Codex 用の検査
+npx -p typescript@5 tsc -p .  # 型検査。最初のコマンドを一度実行すると型ファイルが作られる
 ```
 
 | ファイル | 役割 |
 | --- | --- |
 | **`claude/`** | **Claude Code 用** |
 | `claude/hooks.json` | Claude Code が読み込むモジュールの指定 |
-| `claude/register.tsx` | イベントの接続、トークンの集計、画面の描画 |
+| `claude/register.tsx` | イベントの接続、トークンの計数、`/zcar` の実行 |
+| `claude/statusline.tsx` | ターミナル用の画面の描画 |
 | `claude/band.tsx` | デスクトップアプリと VS Code 用の画面の描画 |
-| `claude/limits.ts` | モデル別の週間使用率の解釈 |
+| `claude/pane.tsx` | 設定パネルのボタンとキー操作 |
+| `claude/meter.ts` | 速度の測定と光の移動 |
+| `claude/totals.ts` | セッションのトークンと費用の合算 |
+| `claude/facts.ts`, `claude/effort.ts` | 項目に表示する情報の収集 |
+| `claude/settings.ts` | 選んだ構成の保存 |
+| `claude/theme.ts` | 背景色がないときの警告色 |
+| `claude/limits.ts` | モデル別の週間使用率の取得と解釈 |
 | **`codex/`** | **Codex CLI 用** |
 | `codex/statusline.mjs`, `codex/provider.ts` | ステータスラインを提供する MCP サーバーと画面の構成 |
+| `codex/resolve.mjs` | Node が共用モジュールを見つけるための設定 |
 | `codex/mcp.json` | サーバーの起動設定 |
 | **`shared/`** | **両方のプラグインが使うコード** |
 | `shared/items.ts` | 追加項目の一覧と表示形式 |
 | `shared/colors.ts` | 項目に付ける背景色と文字色、2 色の組み合わせ |
 | `shared/layout.ts` | 項目の配置と `/zcar` の引数の解釈 |
+| `shared/display.ts` | 両方の画面に共通の行、数値、警告色 |
+| `shared/rate.ts` | 直近 5 秒の毎秒トークンの計算 |
+| `shared/git.ts` | ブランチと変更行数の読み取り |
 | `shared/scanner.ts` | スキャナーの速度、残光、色の計算 |
 | `shared/usage.ts` | 使用量の合算と数値の表記 |
 | `*/tests/` | 各フォルダーのテスト |

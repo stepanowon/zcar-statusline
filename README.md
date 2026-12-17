@@ -335,22 +335,34 @@ claude --plugin-dir .       # 설치하지 않고 이 폴더에서 실행
 claude plugin test .        # 테스트
 claude plugin validate .    # 매니페스트와 모듈 검증
 node --test codex/tests/check.mjs  # Codex용 검사
+npx -p typescript@5 tsc -p .  # 타입 검사. 첫 명령을 한 번 실행해야 타입 파일이 생김
 ```
 
 | 파일 | 역할 |
 | --- | --- |
 | **`claude/`** | **Claude Code용** |
 | `claude/hooks.json` | Claude Code가 불러올 모듈 지정 |
-| `claude/register.tsx` | 이벤트 연결, 토큰 집계, 화면 그리기 |
+| `claude/register.tsx` | 이벤트 연결, 토큰 세기, `/zcar` 실행 |
+| `claude/statusline.tsx` | 터미널용 화면 그리기 |
 | `claude/band.tsx` | 데스크톱 앱과 VS Code용 화면 그리기 |
-| `claude/limits.ts` | 모델별 주간 사용률 해석 |
+| `claude/pane.tsx` | 설정 패널의 버튼과 키 조작 |
+| `claude/meter.ts` | 속도 측정과 불빛 이동 |
+| `claude/totals.ts` | 세션의 토큰과 비용 합산 |
+| `claude/facts.ts`, `claude/effort.ts` | 항목에 표시할 정보 수집 |
+| `claude/settings.ts` | 고른 구성 저장 |
+| `claude/theme.ts` | 배경색이 없을 때의 경고 색 |
+| `claude/limits.ts` | 모델별 주간 사용률 조회와 해석 |
 | **`codex/`** | **Codex CLI용** |
 | `codex/statusline.mjs`, `codex/provider.ts` | 상태 줄을 제공하는 MCP 서버와 화면 구성 |
+| `codex/resolve.mjs` | Node가 공용 모듈을 찾게 하는 설정 |
 | `codex/mcp.json` | 서버 실행 설정 |
 | **`shared/`** | **두 플러그인이 함께 쓰는 코드** |
 | `shared/items.ts` | 추가 항목의 목록과 표시 형식 |
 | `shared/colors.ts` | 항목에 칠하는 배경색, 글자색과 두 색 조합 |
 | `shared/layout.ts` | 항목 배치와 `/zcar` 인자 해석 |
+| `shared/display.ts` | 두 화면에 공통인 줄, 수치, 경고 색 |
+| `shared/rate.ts` | 최근 5초의 초당 토큰 계산 |
+| `shared/git.ts` | 브랜치와 변경 줄 수 읽기 |
 | `shared/scanner.ts` | 스캐너의 속도, 잔광, 색 계산 |
 | `shared/usage.ts` | 사용량 합산과 숫자 표기 |
 | `*/tests/` | 각 폴더의 테스트 |
