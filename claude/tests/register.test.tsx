@@ -42,11 +42,11 @@ const FILES: Record<string, string> = {
 }
 
 /** Windows hands paths on as `C:\\p\\s.jsonl`. */
-const file = (path: string) =>
-  FILES[path.replace(/^[A-Z]:/, '').replaceAll('\\', '/')] ?? ''
+const file = (files: Record<string, string>, path: string) =>
+  files[path.replace(/^[A-Z]:/, '').replaceAll('\\', '/')] ?? ''
 
 /** Stands for a session with an earlier response and a subagent's. */
-const earlierSession = (on: On) => {
+const earlierSession = (on: On, files = FILES) => {
   mock.store(on)
   on('command.register', () => ({ value: { command: 'zcar' } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
@@ -61,9 +61,9 @@ const earlierSession = (on: On) => {
   }) as never)
   on('fs.exists', () => ({ value: true }))
   on('fs.stat', (_, e) => ({
-    value: { kind: 'file', size: file(e.path).length },
+    value: { kind: 'file', size: file(files, e.path).length },
   }) as never)
-  on('fs.read', (_, e) => ({ value: file(e.path) }) as never)
+  on('fs.read', (_, e) => ({ value: file(files, e.path) }) as never)
   on('fs.list', () => ({ value: [{ name: 'agent-1.jsonl' }] }) as never)
 }
 
@@ -152,7 +152,7 @@ const richSession = (on: On, settings: object = {}, env: object = {}) => {
   const iso = (ms: number) => new Date(NOW + ms).toISOString()
   const ran: string[] = []
 
-  mock.clock(on, { now: NOW })
+  const clock = mock.clock(on, { now: NOW })
   mock.env(on, { HOME: '/home/me', ...env })
   on('session.model', () => ({ value: 'claude-opus-5-5' }) as never)
   on('session.cwd', () => ({ value: '/home/me/app' }) as never)
@@ -188,7 +188,7 @@ const richSession = (on: On, settings: object = {}, env: object = {}) => {
   })
   on('ui.open', () => ({ value: { isPlaced: true } }) as never)
 
-  return { ran }
+  return { ran, clock }
 }
 
 const run = (args: string) => ({
@@ -491,5 +491,61 @@ test('the terminal keeps its band free', async ($, on) => {
   })
   expect(await ui.find({ type: 'Text', text: /no band/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /idle/ })).toBeUndefined()
+  await ui.unmount()
+})
+
+test('the pane says when the band had no room for a line', async ($, on) => {
+  richSession(on)
+  mock.store(on)
+  emptyBand(on)
+  await $.command.run(run('model / 5h / week'))
+  const band = await $.ui.mount({
+    ...BAND,
+    surface: 'desktop',
+    props: { ...BAND_PROPS, maxRows: 2 },
+  })
+  await band.unmount()
+
+  await $.command.run(run(''))
+  const pane = await $.ui.mount(PANE)
+  expect(
+    await pane.find({ type: 'Text', text: /^No room for 2 line/ }),
+  ).toBeDefined()
+  await pane.unmount()
+})
+
+test('a response recorded while the transcript is read is not counted twice', async ($, on) => {
+  const NOW = 1_800_000_000_000
+  const recorded = (id: string, at: number, output_tokens: number) =>
+    `${JSON.stringify({
+      timestamp: new Date(at).toISOString(),
+      message: { id, usage: { output_tokens } },
+    })}\n`
+  const text = recorded('old', NOW - 1000, 2000) + recorded('new', NOW + 1000, 500)
+  const clock = mock.clock(on, { now: NOW })
+  mock.env(on, {})
+  drawOwn(on)
+  earlierSession(on, { '/p/s.jsonl': text })
+
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  await clock.settle()
+  const ui = await $.ui.mount({ ...SITE, props: PROPS })
+  expect(await ui.find({ type: 'Text', text: / total 2\.0k tok / })).toBeDefined()
+  await ui.unmount()
+})
+
+test('the items are read even when the session tells nothing of itself', async ($, on) => {
+  const { clock } = richSession(on)
+  mock.store(on, { layout: { lines: [['model']], isOwnHidden: true } })
+  on('command.register', () => ({ value: { command: 'zcar' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('session.info', () => {
+    throw new Error('no session')
+  })
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  await clock.settle()
+
+  const ui = await $.ui.mount({ ...SITE, props: PROPS })
+  expect(await ui.find({ type: 'Text', text: /^Opus 5\.5$/ })).toBeDefined()
   await ui.unmount()
 })

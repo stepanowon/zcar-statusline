@@ -1,12 +1,17 @@
-// Runs the provider as Codex does. Usage: node --test codex/tests/check.mjs
+// Runs the server as Codex does, and what depends on time under a clock of its
+// own. Usage: node --test codex/tests/check.mjs
 import assert from 'node:assert/strict'
 import { spawn } from 'node:child_process'
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
 import { after, before, test } from 'node:test'
 import { fileURLToPath } from 'node:url'
+
+import '../resolve.mjs'
+
+const { createProvider } = await import('../provider.ts')
 
 const home = mkdtempSync(join(tmpdir(), 'zcar-'))
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -17,6 +22,9 @@ let lines
 let id = 0
 
 before(() => {
+  // Where a provider in this process looks for its settings.
+  process.env.CODEX_HOME = home
+  delete process.env.NO_COLOR
   server = spawn(process.execPath, [join(root, 'codex/statusline.mjs')], {
     env: { ...process.env, CODEX_HOME: home },
     stdio: ['pipe', 'pipe', 'inherit'],
@@ -78,8 +86,23 @@ const words = node =>
   typeof node === 'string' ? node : node.children.map(words).join(node.type === 'col' ? '\n' : '')
 const nodes = node => (typeof node === 'string' ? 1 : 1 + node.children.reduce((n, c) => n + nodes(c), 0))
 
+/** A provider in this process, whose clock moves only when told to. */
+function provider() {
+  let now = Date.now()
+  const draw = createProvider(() => now)
+
+  return {
+    show: snapshot => words(draw(snapshot)),
+    wait: ms => {
+      now += ms
+    },
+  }
+}
+
 test('advertises one status line', async () => {
-  await call('initialize', {})
+  const { serverInfo } = (await call('initialize', {})).result
+  const manifest = JSON.parse(readFileSync(join(root, '.codex-plugin/plugin.json'), 'utf8'))
+  assert.deepEqual(serverInfo, { name: manifest.name, version: manifest.version })
   const { tools } = (await call('tools/list')).result
   assert.equal(tools.length, 1)
   assert.equal(tools[0]._meta['openai/ui'].entrypoints[0].resourceUri, 'ui://zcar-statusline/footer')
@@ -87,38 +110,43 @@ test('advertises one status line', async () => {
 })
 
 test('draws the suggested items and measures the rate', async () => {
-  await read(state())
-  await new Promise(resolve => setTimeout(resolve, 1500))
-  const shown = words(await read(state(6000)))
+  const { show, wait } = provider()
+  // Git answers behind the reads, in its own time.
+  for (let i = 0; i < 250 && !show(state()).includes('git '); i++) {
+    await new Promise(resolve => setTimeout(resolve, 20))
+  }
+  wait(1500)
+  const shown = show(state(6000))
   for (const part of ['test-model', 'effort high', 'git ', 'ctx 50.0k/200k', '25%', '5h 42%', '5h reset 1h 30m', 'week 90%', '1.0k tok/s', 'total 16.0k tok', '~$1.23']) {
     assert.ok(shown.includes(part), `${part} in\n${shown}`)
   }
   assert.ok(!shown.includes('week reset'))
 })
 
-test('the light keeps one speed however many tokens are used', async () => {
-  const head = async output => {
-    const track = /\[(.{24})\]/.exec(words(await read(state(output, 'speed'))))[1]
-    return Math.max(...['█', '▓'].map(lamp => track.lastIndexOf(lamp)))
+test('the light keeps one speed however many tokens are used', () => {
+  const { show, wait } = provider()
+  const head = output => {
+    const track = /\[(.{24})\]/.exec(show(state(output)))[1]
+    return track.indexOf('█')
   }
   const heads = []
   for (const output of [1000, 1000, 500000]) {
-    heads.push(await head(output))
-    await new Promise(resolve => setTimeout(resolve, 1000))
+    heads.push(head(output))
+    wait(1000)
   }
   for (const i of [1, 2]) {
-    const step = Math.abs(heads[i] - heads[i - 1])
-    assert.ok(step >= 3 && step <= 5, heads.join())
+    assert.equal(Math.abs(heads[i] - heads[i - 1]), 4, heads.join())
   }
 })
 
-test('the light moves while working and goes out when idle', async () => {
-  const track = async agent => /\[(.{24})\]/.exec(words(await read(state(1000, 'light', agent))))[1]
-  const first = await track('working')
+test('the light moves while working and goes out when idle', () => {
+  const { show, wait } = provider()
+  const track = agent => /\[(.{24})\]/.exec(show(state(1000, 'light', agent)))[1]
+  const first = track('working')
   assert.match(first, /█/)
-  await new Promise(resolve => setTimeout(resolve, 1000))
-  assert.notEqual(await track('working'), first)
-  assert.equal(await track('ready'), '·'.repeat(24))
+  wait(1000)
+  assert.notEqual(track('working'), first)
+  assert.equal(track('ready'), '·'.repeat(24))
 })
 
 test('counts the first response of a new thread', async () => {
@@ -127,6 +155,17 @@ test('counts the first response of a new thread', async () => {
   await read(fresh)
   // 3000 input, 1000 cache writes and 1000 output over five seconds.
   assert.match(words(await read(state(1000, 'fresh'))), /1\.0k tok\/s/)
+})
+
+test('the rate leaves after five seconds', () => {
+  const { show, wait } = provider()
+  show(state(1000, 'rate', 'ready'))
+  wait(1000)
+  assert.match(show(state(6000, 'rate', 'ready')), /1\.0k tok\/s/)
+  wait(4999)
+  assert.match(show(state(6000, 'rate', 'ready')), /1\.0k tok\/s/)
+  wait(1)
+  assert.match(show(state(6000, 'rate', 'ready')), /idle/)
 })
 
 test('keeps threads apart and goes idle', async () => {

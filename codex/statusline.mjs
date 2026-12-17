@@ -1,16 +1,14 @@
 // A Codex CLI status line provider: newline-delimited MCP over stdio.
-import { registerHooks } from 'node:module'
+import { readFileSync } from 'node:fs'
 import { createInterface } from 'node:readline'
 
-// The modules shared with the Claude Code plugin import each other without an
-// extension, which Node does not resolve by itself.
-registerHooks({
-  resolve: (specifier, context, next) =>
-    next(/^\.{1,2}\/(?:[\w-]+\/)*[\w-]+$/.test(specifier) ? `${specifier}.ts` : specifier, context),
-})
+import './resolve.mjs'
 
 const { createProvider } = await import('./provider.ts')
 
+const { name, version } = JSON.parse(
+  readFileSync(new URL('../.codex-plugin/plugin.json', import.meta.url), 'utf8'),
+)
 const URI = 'ui://zcar-statusline/footer'
 const TOOL = {
   name: 'statusline',
@@ -36,7 +34,7 @@ function respond(method, params) {
       return {
         protocolVersion: '2025-06-18',
         capabilities: { tools: {}, resources: {} },
-        serverInfo: { name: 'zcar-statusline', version: '0.1.0' },
+        serverInfo: { name, version },
       }
     case 'ping':
       return {}

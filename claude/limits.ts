@@ -1,14 +1,17 @@
+import type { EngineInterface } from 'claude-code'
+
 import type { Facts } from '../shared/items'
 
 type Limits = Facts['limits']
 
 /** What the sessions on this machine share, so that one asks for them all. */
-export type SavedLimits = { triedAt: number; readAt: number; limits: Limits }
+type SavedLimits = { triedAt: number; readAt: number; limits: Limits }
 
 /** How long an answer, or a failure, stands before the next request. */
-export const ASK_MS = 5 * 60_000
+const ASK_MS = 5 * 60_000
 /** Figures read longer ago than this are not shown. */
-export const STALE_MS = 30 * 60_000
+const STALE_MS = 30 * 60_000
+const USAGE_URL = 'https://api.anthropic.com/api/oauth/usage'
 
 type Window = { utilization?: unknown; resets_at?: unknown } | null
 type Scoped = {
@@ -49,6 +52,37 @@ export function modelLimits(text: string): Limits {
       add(name.toLowerCase(), one.percent, one.resets_at)
     }
   }
+
+  return limits
+}
+
+/**
+ * The weekly limits of single models. The engine reports only the overall
+ * ones, so the account's usage is asked for, with the session's own sign-in:
+ * the engine adds the credential, which this module never sees.
+ */
+export async function readModelLimits($: EngineInterface, now: number) {
+  const saved = (await $.store.get('modelLimits')) as SavedLimits | undefined
+  const standing =
+    saved && now - saved.readAt < STALE_MS ? saved.limits : undefined
+  if (saved && now - saved.triedAt < ASK_MS) return standing
+
+  // Noted before asking, so that other sessions do not ask as well.
+  const tried = { limits: [], readAt: 0, ...saved, triedAt: now }
+  await $.store.set('modelLimits', tried)
+  const auth = await $.session.authorize()
+  // Only a claude.ai sign-in has weekly limits.
+  if (auth?.kind !== 'bearer') return undefined
+
+  const { ok, text } = await $.http.fetch(USAGE_URL, {
+    auth: auth.handle,
+    headers: { 'anthropic-beta': 'oauth-2025-04-20' },
+    timeoutMs: 10_000,
+  })
+  if (!ok) return standing
+
+  const limits = modelLimits(text)
+  await $.store.set('modelLimits', { limits, readAt: now, triedAt: now })
 
   return limits
 }

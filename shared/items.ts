@@ -23,7 +23,14 @@ export type Part = {
   tone?: 'success' | 'warning' | 'error'
 }
 
-type Item = { name: string; draw: (facts: Facts) => Part[] | undefined }
+type Item = {
+  name: string
+  draw: (facts: Facts) => Part[] | undefined
+  /** Whether Codex has nothing to draw it from. */
+  isClaudeOnly?: boolean
+  /** Whether its figure is asked of the account, as a request of its own. */
+  isModelLimit?: boolean
+}
 
 const limit = (facts: Facts, kind: string) =>
   facts.limits.find(one => one.kind === kind)
@@ -41,6 +48,19 @@ function reset(label: string, facts: Facts, kind: string): Part[] | undefined {
   if (!(at > facts.now)) return undefined
 
   return [{ label, value: formatDuration(at - facts.now) }]
+}
+
+/** The weekly limit of a single model, which the engine does not report. */
+const modelWeek = (model: string): Item => {
+  const id = model.toLowerCase()
+
+  return {
+    name: `Weekly usage (${model})`,
+    draw: facts =>
+      percent(`week ${id}`, limit(facts, `seven_day_${id}`)?.percentUsed),
+    isClaudeOnly: true,
+    isModelLimit: true,
+  }
 }
 
 /** Every item a line can hold, in the order the settings pane lists them. */
@@ -96,21 +116,9 @@ export const ITEMS = {
     name: 'Weekly reset timer',
     draw: facts => reset('week reset', facts, 'seven_day'),
   },
-  'week-opus': {
-    name: 'Weekly usage (Opus)',
-    draw: facts =>
-      percent('week opus', limit(facts, 'seven_day_opus')?.percentUsed),
-  },
-  'week-sonnet': {
-    name: 'Weekly usage (Sonnet)',
-    draw: facts =>
-      percent('week sonnet', limit(facts, 'seven_day_sonnet')?.percentUsed),
-  },
-  'week-fable': {
-    name: 'Weekly usage (Fable)',
-    draw: facts =>
-      percent('week fable', limit(facts, 'seven_day_fable')?.percentUsed),
-  },
+  'week-opus': modelWeek('Opus'),
+  'week-sonnet': modelWeek('Sonnet'),
+  'week-fable': modelWeek('Fable'),
   cwd: {
     name: 'Working directory',
     draw: ({ cwd }) => (cwd ? [{ value: cwd }] : undefined),
@@ -156,6 +164,7 @@ export const ITEMS = {
   },
   turns: {
     name: 'Prompts sent',
+    isClaudeOnly: true,
     draw: ({ turns }) =>
       turns === undefined
         ? undefined
@@ -169,6 +178,12 @@ export const ITEMS = {
 
 export type ItemId = keyof typeof ITEMS
 export const ITEM_IDS = Object.keys(ITEMS) as ItemId[]
+
+const having = (flag: 'isClaudeOnly' | 'isModelLimit') =>
+  ITEM_IDS.filter(id => (ITEMS[id] as Item)[flag])
+
+export const CLAUDE_ONLY_IDS = having('isClaudeOnly')
+export const MODEL_LIMIT_IDS = having('isModelLimit')
 
 export function drawItem(id: ItemId, facts: Facts): Part[] | undefined {
   return (ITEMS[id] as Item).draw(facts)

@@ -1,5 +1,3 @@
-/** The stretch of recent usage that sets the speed. */
-export const WINDOW_MS = 5000
 export const TRACK_CELLS = 24
 
 /** Cells per second while working with no tokens moving, and at full speed. */

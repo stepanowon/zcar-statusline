@@ -7,20 +7,32 @@ import {
   type ColorPair,
   DEFAULT_COLORS,
   type Paint,
+  type Tones,
   paint,
   parseColors,
 } from '../shared/colors'
 import {
+  ALERT_COLOR,
+  type Figure,
+  RATE_COLUMNS,
+  SEPARATOR,
+  drawFigures,
+  drawLines,
+  figureValue,
+  toneColor,
+} from '../shared/display'
+import { GIT_MS, type RunGit, readBranch, readDiff } from '../shared/git'
+import {
+  CLAUDE_ONLY_IDS,
   type Facts,
   type ItemId,
   type Part,
-  drawItem,
-  parseShortstat,
   shortPath,
 } from '../shared/items'
 import { SUGGESTED, parseLines } from '../shared/layout'
-import { TRACK_CELLS, WINDOW_MS, color, glow, shade } from '../shared/scanner'
-import { type Usage, formatTokens, totalTokens } from '../shared/usage'
+import { createRate } from '../shared/rate'
+import { TRACK_CELLS, color, glow, shade } from '../shared/scanner'
+import { type Usage, totalTokens } from '../shared/usage'
 
 /** The parts read here of the snapshot Codex sends; any may be absent. */
 type Window = {
@@ -62,7 +74,8 @@ export type State = {
 type Props = Record<string, unknown>
 export type Node = string | { type: string; props?: Props; children: Node[] }
 
-const GIT_MS = 5000
+/** How often git is asked again. */
+const GIT_EVERY_MS = 5000
 /**
  * Codex reads once a second and offers no way to draw more often, so each step
  * is this many cells: few enough that the light overlaps where it just was.
@@ -72,11 +85,7 @@ const CELLS_PER_SECOND = 4
 const GLOW = 20
 /** Limits are told apart by their length, in minutes. */
 const KINDS: Record<number, string> = { 300: 'five_hour', 10080: 'seven_day' }
-/** What Codex does not report, or does not have. */
-const UNSUPPORTED: ItemId[] = ['week-opus', 'week-sonnet', 'week-fable', 'turns']
-
-const RED = '#f0443a'
-const TONES = { success: 'green', warning: 'yellow', error: 'red' }
+const TONES: Tones = { success: 'green', warning: 'yellow', error: 'red' }
 
 const text = (props: Props, ...children: Node[]): Node => ({
   type: 'text',
@@ -103,7 +112,7 @@ export function readConfig(json: string | undefined): {
   const lines =
     items === undefined ? SUGGESTED : items === 'off' ? [] : parseLines(String(items))
   if ('error' in lines) return { ...fallback, error: lines.error.split('\n')[0]! }
-  const missing = lines.flat().filter(id => UNSUPPORTED.includes(id))
+  const missing = lines.flat().filter(id => CLAUDE_ONLY_IDS.includes(id))
   if (missing.length > 0) {
     return { ...fallback, error: `Not available in Codex: ${missing.join(', ')}` }
   }
@@ -173,7 +182,13 @@ function readLimits(state: State): Facts['limits'] {
   })
 }
 
-/** An item, or one of the gauge's figures. */
+/** One of the light's figures, as an item's part. */
+const asPart = (figure: Figure, at: number): Part => ({
+  label: figure.label,
+  value: figureValue(figure).padStart(at === 0 ? RATE_COLUMNS : 0),
+})
+
+/** An item, or one of the light's figures. */
 function block(parts: Part[], painted: Paint | undefined, place: number): Node {
   const words = parts.flatMap(({ label, value, tone }, i): Node[] => [
     ...(i > 0 ? [' '] : []),
@@ -181,13 +196,13 @@ function block(parts: Part[], painted: Paint | undefined, place: number): Node {
     text(
       {
         weight: painted ? 'bold' : 'normal',
-        color: tone && (painted ? painted.tones[tone] : TONES[tone]),
+        color: toneColor(tone, painted, TONES),
       },
       value,
     ),
   ])
   if (!painted) {
-    return text({ preserveWhitespace: true }, ...(place > 0 ? [' | '] : []), ...words)
+    return text({ preserveWhitespace: true }, ...(place > 0 ? [SEPARATOR] : []), ...words)
   }
 
   return {
@@ -207,19 +222,11 @@ const line = (children: Node[]): Node => ({
 
 export function render(
   facts: Facts,
-  figures: { rate: number; isBusy: boolean; lit: number[]; costUsd?: number },
+  { rate, lit, costUsd }: { rate?: number; lit: number[]; costUsd?: number },
   { lines, colors, error }: ReturnType<typeof readConfig>,
 ): Node {
-  const rows = lines
-    .map(ids => ids.map(id => drawItem(id, facts)).filter(parts => parts !== undefined))
-    .filter(row => row.length > 0)
-  const { rate, isBusy, lit, costUsd } = figures
-  const last: Part[][] = [
-    [{ value: isBusy || rate > 0 ? `${formatTokens(rate)} tok/s`.padStart(12) : 'idle'.padStart(12) }],
-    [{ label: 'total', value: `${formatTokens(totalTokens(facts.tokens))} tok` }],
-    // Marked as an estimate: it is not the bill.
-    ...(costUsd === undefined ? [] : [[{ value: `~$${costUsd.toFixed(2)}` }]]),
-  ]
+  const rows = drawLines(lines, facts)
+  const figures = drawFigures(rate, totalTokens(facts.tokens), costUsd)
   const lamps = text(
     {},
     '[',
@@ -238,16 +245,21 @@ export function render(
       ),
       line([
         lamps,
-        ...last.map((parts, i) => block(parts, paint(colors, rows.length, i), i)),
+        ...figures.map((figure, i) =>
+          block([asPart(figure, i)], paint(colors, rows.length, i), i),
+        ),
       ]),
-      ...(error ? [text({ color: RED }, `zcar: ${error}`)] : []),
+      ...(error ? [text({ color: ALERT_COLOR }, `zcar: ${error}`)] : []),
     ],
   }
 }
 
 /** Counts each thread's recent tokens from how its totals grow between reads. */
 export function createMeter() {
-  const threads = new Map<string, { seen: number; samples: { at: number; tokens: number }[] }>()
+  const threads = new Map<
+    string,
+    { seen: number; recent: ReturnType<typeof createRate> }
+  >()
 
   return (
     id: string,
@@ -260,52 +272,44 @@ export function createMeter() {
     const before = threads.get(id)
     if (seen === undefined) {
       // A new thread has no totals until its first response, which counts whole.
-      if (isBusy && !before) threads.set(id, { seen: 0, samples: [] })
+      if (isBusy && !before) threads.set(id, { seen: 0, recent: createRate() })
       return 0
     }
     if (!before) {
       // What was used before the first read says nothing about speed.
-      threads.set(id, { seen, samples: [] })
+      threads.set(id, { seen, recent: createRate() })
       return 0
     }
-    if (seen > before.seen) before.samples.push({ at: now, tokens: seen - before.seen })
+    if (seen > before.seen) before.recent.add(now, seen - before.seen)
     before.seen = seen
-    before.samples = before.samples.filter(sample => now - sample.at < WINDOW_MS)
 
-    return before.samples.reduce((sum, one) => sum + one.tokens, 0) / (WINDOW_MS / 1000)
+    return before.recent.read(now) ?? 0
   }
 }
 
 /** Git runs behind the reads, which show what it last said. */
 function createGit() {
   const known = new Map<string, Pick<Facts, 'branch' | 'diff'> & { at: number }>()
-  const run = (cwd: string, args: string[]) =>
-    new Promise<string | undefined>(resolve => {
-      execFile(
-        'git',
-        ['--no-optional-locks', ...args],
-        { cwd, timeout: GIT_MS, windowsHide: true },
-        (error, stdout) => resolve(error ? undefined : stdout.trim()),
-      )
-    })
+  const runIn =
+    (cwd: string): RunGit =>
+    args =>
+      new Promise(resolve => {
+        execFile(
+          'git',
+          args,
+          { cwd, timeout: GIT_MS, windowsHide: true },
+          (error, stdout) => resolve(error ? undefined : stdout.trim()),
+        )
+      })
 
   return (cwd: string, now: number): Pick<Facts, 'branch' | 'diff'> => {
     const last = known.get(cwd)
-    if (!last || now - last.at >= GIT_MS) {
+    if (!last || now - last.at >= GIT_EVERY_MS) {
       known.set(cwd, { ...last, at: now })
       void (async () => {
-        const [branch, shortstat] = await Promise.all([
-          run(cwd, ['branch', '--show-current']).then(
-            // A detached head has no branch.
-            name => name || run(cwd, ['rev-parse', '--short', 'HEAD']),
-          ),
-          run(cwd, ['diff', '--no-ext-diff', '--shortstat', 'HEAD']),
-        ])
-        known.set(cwd, {
-          at: now,
-          branch,
-          diff: shortstat === undefined ? undefined : parseShortstat(shortstat),
-        })
+        const run = runIn(cwd)
+        const [branch, diff] = await Promise.all([readBranch(run), readDiff(run)])
+        known.set(cwd, { at: now, branch, diff })
       })()
     }
 
@@ -324,7 +328,7 @@ function readConfigFile(): string | undefined {
   }
 }
 
-export function createProvider() {
+export function createProvider(clock: () => number = Date.now) {
   const measure = createMeter()
   const light = createLight()
   // Codex passes this on only when the server's `env_vars` names it.
@@ -332,7 +336,7 @@ export function createProvider() {
   const git = createGit()
 
   return (state: State): Node => {
-    const now = Date.now()
+    const now = clock()
     // Read every time, so that a change shows within a second.
     const config = readConfig(readConfigFile())
     if (isColorless) config.colors = undefined
@@ -342,6 +346,7 @@ export function createProvider() {
     const isBusy = agent?.state === 'working' || agent?.state === 'thinking'
     const wantsGit = config.lines.flat().some(one => one === 'branch' || one === 'diff')
     const rate = measure(id, tokens, now, isBusy)
+    const isActive = isBusy || rate > 0
     const { context_window_size: window, used_tokens, used_percentage } =
       usage?.context ?? {}
 
@@ -361,9 +366,8 @@ export function createProvider() {
         version: state.app?.cli_version,
       },
       {
-        rate,
-        isBusy,
-        lit: light(isBusy || rate > 0, now),
+        rate: isActive ? rate : undefined,
+        lit: light(isActive, now),
         costUsd: usage?.cost?.total_cost_usd,
       },
       config,

@@ -28,13 +28,19 @@ export function addUsage(a: Usage, b: Usage): Usage {
 
 /**
  * Notes one transcript line's usage under its response's id. A response is
- * written as several rows that repeat its usage, so the last one stands.
+ * written as several rows that repeat its usage, so the last one stands. Rows
+ * written at `until` or later are left out: their response was counted live.
  */
-export function noteUsage(line: string, byResponse: Map<string, Usage>): void {
+export function noteUsage(
+  line: string,
+  byResponse: Map<string, Usage>,
+  until = Infinity,
+): void {
   if (!line.includes('"usage"')) return
 
   try {
-    const { message } = JSON.parse(line)
+    const { message, timestamp } = JSON.parse(line)
+    if (Date.parse(timestamp) >= until) return
     if (message?.id && message.usage) {
       byResponse.set(message.id, message.usage)
     }

@@ -1,4 +1,9 @@
-type Tones = { success: string; warning: string; error: string }
+/** The color of each warning, good news included. */
+export type Tones<T extends string = string> = {
+  success: T
+  warning: T
+  error: T
+}
 
 /** How an item is painted: its background, the text on it and its warnings. */
 export type Paint = { back: string; text: string; tones: Tones }

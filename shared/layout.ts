@@ -4,6 +4,10 @@ import { ITEM_IDS, type ItemId } from './items'
 /** The engine gives a status line five rows; the scanner and one more need room. */
 export const MAX_LINES = 3
 
+/** Makes it `MAX_LINES` lines, each what `line` gives for its place. */
+const fill = (line: (at: number) => ItemId[] | undefined): ItemId[][] =>
+  Array.from({ length: MAX_LINES }, (_, at) => line(at) ?? [])
+
 export type Layout = {
   /** Always `MAX_LINES` long; an empty line is not drawn. */
   lines: ItemId[][]
@@ -13,13 +17,16 @@ export type Layout = {
   colors?: ColorPair
 }
 
-export const EMPTY: Layout = { lines: [[], [], []], isOwnHidden: false }
+export const EMPTY: Layout = {
+  lines: fill(() => []),
+  isOwnHidden: false,
+}
 
-export const SUGGESTED: ItemId[][] = [
+const SUGGESTED_LINES: ItemId[][] = [
   ['model', 'effort', 'branch', 'diff', 'cwd'],
   ['context', '5h', '5h-reset', 'week', 'week-reset'],
-  [],
 ]
+export const SUGGESTED = fill(at => SUGGESTED_LINES[at])
 
 const isItem = (id: unknown): id is ItemId =>
   (ITEM_IDS as unknown[]).includes(id)
@@ -29,17 +36,17 @@ export function readLayout(stored: unknown): Layout {
   const { lines, isOwnHidden, colors } = (stored ?? {}) as Partial<Layout>
 
   return {
-    lines: EMPTY.lines.map((_, i) => {
+    lines: fill(i => {
       const line: unknown = Array.isArray(lines) ? lines[i] : undefined
 
-      return Array.isArray(line) ? line.filter(isItem) : []
+      return Array.isArray(line) ? line.filter(isItem) : undefined
     }),
     isOwnHidden: isOwnHidden === true,
     colors: isPair(colors) ? colors : undefined,
   }
 }
 
-/** Moves an item on: off, line 1, line 2, line 3, off. It joins a line's end. */
+/** Moves an item on: off, line 1 to the last, off. It joins a line's end. */
 export function cycle(lines: ItemId[][], id: ItemId): ItemId[][] {
   const next = lines.findIndex(line => line.includes(id)) + 1
 
@@ -70,5 +77,5 @@ export function parseLines(text: string): ItemId[][] | { error: string } {
     return { error: `At most ${MAX_LINES} lines fit.` }
   }
 
-  return EMPTY.lines.map((_, i) => (lines[i] ?? []) as ItemId[])
+  return fill(i => lines[i] as ItemId[] | undefined)
 }

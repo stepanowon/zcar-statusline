@@ -1,20 +1,16 @@
 import type { Elements, RenderChildren } from 'claude-code'
 
 import { type ColorPair, type Paint, paint } from '../shared/colors'
-import type { drawItem } from '../shared/items'
+import { type Figure, figureValue, toneColor } from '../shared/display'
+import type { Part } from '../shared/items'
 import { color, halo } from '../shared/scanner'
-import { formatTokens } from '../shared/usage'
-
-type Parts = NonNullable<ReturnType<typeof drawItem>>
+import { THEME_TONES } from './theme'
 
 export type Band = {
   lit: number[]
   colors: ColorPair | undefined
-  lines: Parts[][]
-  /** Tokens a second, or undefined while idle. */
-  rate: number | undefined
-  total: number
-  costUsd: number | undefined
+  lines: Part[][][]
+  figures: Figure[]
 }
 
 /**
@@ -23,7 +19,7 @@ export type Band = {
  */
 export function drawBand(
   { Box, Text }: Pick<Elements['desktop'], 'Box' | 'Text'>,
-  { lit, colors, lines, rate, total, costUsd }: Band,
+  { lit, colors, lines, figures }: Band,
 ) {
   const behind = halo(lit)
   const lamps = (
@@ -55,7 +51,6 @@ export function drawBand(
       </Text>
     </Box>
   )
-  const scannerPaint = (place: number) => paint(colors, lines.length, place)
 
   return (
     <Box flexDirection="column">
@@ -72,11 +67,7 @@ export function drawBand(
                   {label && `${label} `}
                   <Text
                     bold={painted !== undefined}
-                    color={
-                      painted && tone
-                        ? painted.tones[tone]
-                        : (painted?.text ?? tone)
-                    }
+                    color={toneColor(tone, painted, THEME_TONES) ?? painted?.text}
                   >
                     {value}
                   </Text>
@@ -88,13 +79,13 @@ export function drawBand(
       ))}
       <Box flexWrap="wrap" alignItems="center">
         {lamps}
-        {frame(
-          scannerPaint(0),
-          rate === undefined ? 'idle' : `${formatTokens(rate)} tok/s`,
+        {figures.map((figure, i) =>
+          frame(
+            // The figures take their turn as the line below the items.
+            paint(colors, lines.length, i),
+            `${figure.label ? `${figure.label} ` : ''}${figureValue(figure)}`,
+          ),
         )}
-        {frame(scannerPaint(1), `total ${formatTokens(total)} tok`)}
-        {costUsd !== undefined &&
-          frame(scannerPaint(2), `~$${costUsd.toFixed(2)}`)}
       </Box>
     </Box>
   )

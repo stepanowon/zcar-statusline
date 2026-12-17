@@ -1,0 +1,154 @@
+import type { Elements, RenderChildren } from 'claude-code'
+
+import { type ColorPair, type Paint, paint } from '../shared/colors'
+import {
+  ALERT_COLOR,
+  type Figure,
+  RATE_COLUMNS,
+  SEPARATOR,
+  figureValue,
+  toneColor,
+} from '../shared/display'
+import type { Part } from '../shared/items'
+import { color, halo, shade } from '../shared/scanner'
+import { THEME_TONES } from './theme'
+
+export type StatusLine = {
+  lit: number[]
+  /** NO_COLOR: the lamps are told apart by shape alone. */
+  isColorless: boolean
+  colors: ColorPair | undefined
+  lines: Part[][][]
+  figures: Figure[]
+  /** The person's own status line, if it is shown. */
+  own: RenderChildren
+  /** Whether a row is left for the scanner; else it goes beside `own`. */
+  isStacked: boolean
+}
+
+/** The status line for the terminal. */
+export function drawStatusLine(
+  { Box, Text }: Pick<Elements['terminal'], 'Box' | 'Text'>,
+  { lit, isColorless, colors, lines, figures, own, isStacked }: StatusLine,
+) {
+  const pair = isColorless ? undefined : colors
+  const isPlain = pair === undefined
+  const behind = halo(lit)
+  const lamps = isColorless ? (
+    <Text>[{lit.map(shade).join('')}]</Text>
+  ) : (
+    // Half blocks: a slim light strip, its glow on the housing above it.
+    <Text>
+      <Text dimColor>[</Text>
+      {lit.map((level, i) => (
+        <Text color={color(level)} backgroundColor={behind[i]}>
+          ▄
+        </Text>
+      ))}
+      <Text dimColor>]</Text>
+    </Text>
+  )
+
+  /** Sets an item apart: by its background, or else by a separator. */
+  const frame = (
+    painted: Paint | undefined,
+    place: number,
+    words: RenderChildren,
+  ) =>
+    // Backgrounds that meet need no separator.
+    painted ? (
+      <Text color={painted.text} backgroundColor={painted.back}>
+        {' '}
+        {words}{' '}
+      </Text>
+    ) : (
+      <Text>
+        {place > 0 && <Text dimColor>{SEPARATOR}</Text>}
+        {words}
+      </Text>
+    )
+
+  const item = (parts: Part[], painted: Paint | undefined) =>
+    parts.map(({ label, value, tone }, i) => (
+      <Text>
+        {i > 0 && ' '}
+        {label && (
+          <Text dimColor={!painted} color={painted?.text}>
+            {label}{' '}
+          </Text>
+        )}
+        {/* A tone warns, so it goes before the chosen colors. */}
+        <Text
+          bold={painted !== undefined}
+          color={toneColor(tone, painted, THEME_TONES) ?? painted?.text}
+        >
+          {value}
+        </Text>
+      </Text>
+    ))
+
+  const speed = (figure: Figure, painted: Paint | undefined) => {
+    const pad = ' '.repeat(
+      Math.max(0, RATE_COLUMNS - figureValue(figure).length),
+    )
+    // Idle has no unit, and nothing in it stands out.
+    if (!figure.unit) {
+      return <Text dimColor={isPlain}>{pad + figure.value}</Text>
+    }
+
+    return (
+      <Text>
+        <Text bold color={painted?.text ?? ALERT_COLOR}>
+          {pad + figure.value}
+        </Text>
+        <Text dimColor={isPlain}>{figure.unit}</Text>
+      </Text>
+    )
+  }
+  const total = ({ label, mark, value, unit }: Figure) => (
+    <Text>
+      <Text dimColor={isPlain}>{label ? `${label} ` : mark}</Text>
+      <Text bold={!isPlain}>{value}</Text>
+      {unit && <Text dimColor={isPlain}>{unit}</Text>}
+    </Text>
+  )
+
+  const scanner = (
+    <Box flexShrink={0}>
+      <Text>
+        {lamps}
+        {figures.map((figure, i) => {
+          // The figures take their turn as the line below the items.
+          const painted = paint(pair, lines.length, i)
+
+          return frame(
+            painted,
+            i,
+            i === 0 ? speed(figure, painted) : total(figure),
+          )
+        })}
+      </Text>
+    </Box>
+  )
+
+  return isStacked ? (
+    <Box flexDirection="column">
+      {own}
+      {lines.map((line, at) => (
+        <Text wrap="truncate-end">
+          {line.map((parts, i) => {
+            const painted = paint(pair, at, i)
+
+            return frame(painted, i, item(parts, painted))
+          })}
+        </Text>
+      ))}
+      {scanner}
+    </Box>
+  ) : (
+    <Box gap={1}>
+      {scanner}
+      {own}
+    </Box>
+  )
+}
