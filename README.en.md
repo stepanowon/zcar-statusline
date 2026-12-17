@@ -8,6 +8,8 @@ You can also choose to show the model, context, Git, usage limits and more, so y
 
 ![Animation: the red light sweeps from side to side, speeds up as tokens are used, and goes dark when the work ends](images/scanner.gif)
 
+[![David Hasselhoff sitting on the hood of KITT with his thumb up (links to Namuwiki, in Korean)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
+
 - [Install](#install)
 - [Configure](#configure)
 - [Reading the display](#reading-the-display)
@@ -302,7 +304,7 @@ With `--plugin-dir`, `/zcar` settings are stored apart from those of the install
 
 ## License
 
-[MIT](LICENSE)
+[MIT](LICENSE), except `images/knight-rider.png`, which is used with permission and remains the property of its copyright holder.
 
 ---
 

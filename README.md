@@ -8,6 +8,8 @@
 
 ![스캐너의 붉은 불빛이 좌우로 움직이다가 토큰이 늘면 빨라지고, 작업이 끝나면 꺼지는 애니메이션](images/scanner.gif)
 
+[![키트의 보닛에 걸터앉아 엄지를 든 데이빗 핫셀호프 (클릭하면 나무위키로 이동)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
+
 - [설치](#설치)
 - [설정](#설정)
 - [화면 읽는 법](#화면-읽는-법)
@@ -302,7 +304,7 @@ claude plugin validate .    # 매니페스트와 모듈 검증
 
 ## 라이선스
 
-[MIT](LICENSE)
+[MIT](LICENSE) (`images/knight-rider.png` 제외. 이 사진은 허락을 받아 사용했으며 저작권은 원저작권자에게 있습니다.)
 
 ---
 
