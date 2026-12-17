@@ -1,6 +1,6 @@
 # zcar-statusline
 
-[한국어](README.md) | **English** | [日本語](README.ja.md)
+[한국어](README.md) | **English** | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md)
 
 A plugin that puts KITT's red eye from *Knight Rider* in the Claude Code status line.
 The more tokens you use, the faster the light sweeps from side to side, with the session's total tokens and cost beside it.

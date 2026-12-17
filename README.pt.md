@@ -1,0 +1,383 @@
+# zcar-statusline
+
+[한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | **Português**
+
+Um plugin que coloca o olho vermelho do KITT, de *A Super Máquina* (*Knight Rider*), na linha de status do Claude Code.
+Quanto mais tokens você usa, mais rápido a luz se move de um lado para o outro; ao lado dela aparecem o total de tokens e o custo da sessão.
+No lugar do scanner, você pode acender uma [fogueira ou uma vela](#fogueira-e-vela) e vê-la queimar enquanto o Claude trabalha.
+Também dá para mostrar o modelo, o contexto, o Git, os limites de uso e mais, sem precisar de outra ferramenta de linha de status.
+
+![Animação: a luz vermelha se move de um lado para o outro, acelera conforme os tokens são usados e se apaga quando o trabalho termina](images/scanner.gif)
+
+| Fogueira `/zcar fire` | Vela `/zcar candle` |
+| --- | --- |
+| ![Animação: uma fogueira arde sobre a lenha e vira brasa quando o trabalho termina](images/campfire.gif) | ![Animação: uma vela tremula e se apaga quando o trabalho termina, deixando o pavio em brasa](images/candle.gif) |
+
+[![David Hasselhoff sentado no capô do KITT com o polegar para cima (link para a Namuwiki, em coreano)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
+
+- [Instalação](#instalação)
+- [Configuração](#configuração)
+- [Como ler a tela](#como-ler-a-tela)
+- [Uso no Codex CLI (experimental)](#uso-no-codex-cli-experimental)
+- [Desinstalação](#desinstalação)
+- [Bom saber](#bom-saber)
+- [Privacidade](#privacidade)
+- [Desenvolvimento](#desenvolvimento)
+
+## Instalação
+
+### Requisitos
+
+- Recomenda-se o Claude Code 2.1.348 ou posterior (a versão em que o plugin foi desenvolvido e testado)
+- Claude Code em um terminal, ou a aba Code do aplicativo para desktop (sessões locais). A extensão do VS Code também é compatível, mas ainda não foi verificada em uma tela real
+- Recomenda-se um terminal com suporte a true color
+
+### Dentro do Claude Code
+
+```
+/plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
+```
+
+Responda `y` a `Add marketplace?` e escolha um escopo (scope). Escolha user para ter o plugin em todos os projetos.
+
+### Pelo shell
+
+```
+claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
+```
+
+Reinicie as sessões do Claude Code que já estavam abertas.
+
+### Atualizar de uma versão anterior
+
+O que você salvou com `/zcar` é mantido na atualização.
+
+**Dentro do Claude Code**
+
+1. Digite `/plugin`, vá até a aba **Marketplaces** e selecione `zcar-statusline`.
+2. Escolha **Update marketplace**. A lista é renovada e o plugin é atualizado.
+3. Digite `/reload-plugins` para aplicar a uma sessão aberta. Caso contrário, a atualização vale a partir da próxima vez que você iniciar o Claude Code.
+
+Ative a atualização automática (auto-update) no mesmo menu para receber as próximas versões automaticamente.
+
+**Pelo shell**
+
+Execute os dois comandos em ordem e reinicie o Claude Code. O primeiro só renova a lista, então o segundo também é necessário.
+
+```
+claude plugin marketplace update zcar-statusline
+claude plugin update zcar-statusline@zcar-statusline
+```
+
+**Verificar a versão**
+
+Este comando mostra a versão instalada.
+
+```
+claude plugin list
+```
+
+## Configuração
+
+### Escolher itens no painel
+
+Digite `/zcar` no Claude Code para abrir o painel de configuração. As mudanças aparecem na hora na linha de status e são mantidas nas próximas sessões.
+
+| Tecla | Ação |
+| --- | --- |
+| ↑ ↓ ou Tab | Mover entre os itens |
+| Espaço | Alternar o item selecionado: `desligado → linha 1 → linha 2 → linha 3` |
+| Esc | Fechar o painel |
+
+`[1]`, `[2]` e `[3]` antes de um item indicam a linha dele; `[ ]` significa que está desligado. Os botões no topo também são alcançados com as setas e acionados com Espaço. O painel mostra essa ordem no topo e, abaixo dos botões, um link para dar uma estrela ao repositório no GitHub.
+
+| Botão | Ação |
+| --- | --- |
+| `Suggested` | Usar os itens sugeridos |
+| `Clear` | Desligar todos os itens adicionados |
+| `Hide own status line` / `Show own status line` | Ocultar ou mostrar a saída do seu próprio `statusLine` |
+| `Colors: …` | Mudar as duas cores que se alternam nos itens |
+| `Light: …` | Percorrer `scanner → fire → candle` |
+
+### Definir itens com um comando
+
+Os itens aparecem na ordem em que você os digita. Uma `/` começa uma nova linha, até o máximo de três.
+
+```
+/zcar model effort branch diff / context 5h 5h-reset week
+```
+
+| Comando | Ação |
+| --- | --- |
+| `/zcar` | Abrir o painel de configuração |
+| `/zcar <item> … / <item> …` | Mostrar somente estes itens, nesta ordem |
+| `/zcar default` | Usar os itens sugeridos |
+| `/zcar off` | Desligar todos os itens adicionados (o scanner, a fogueira ou a vela continua) |
+| `/zcar fire` / `/zcar candle` / `/zcar scanner` | Mudar para a fogueira / a vela / o scanner |
+| `/zcar color <cor> <cor>` | Definir as duas cores que se alternam nos itens |
+| `/zcar color off` | Desativar as cores dos itens |
+
+Um item ligado no painel vai para o fim da linha, então o comando é mais prático quando a ordem importa.
+
+### Fogueira e vela
+
+`/zcar fire` acende uma fogueira nas quatro linhas da esquerda, no lugar do scanner. Seus itens ficam ao lado, nas linhas 1 a 3, e `tok/s`, o total e o custo, na linha 4. `/zcar candle` acende uma vela, com cerca de metade da largura. `/zcar scanner` volta ao scanner. O botão `Light` do painel também faz a troca.
+
+![Linha de status com a fogueira acesa](images/campfire.gif)
+
+![Linha de status com a vela acesa](images/candle.gif)
+
+- Quanto mais tokens você usa, mais altas e vivas ficam as chamas. Quando o trabalho termina, a fogueira se reduz a lenha e brasas, e a vela, a um pavio em brasa.
+- A saída do seu próprio `statusLine` fica no topo, à direita do fogo, e os itens ocupam as linhas que sobram.
+- Com menos de quatro linhas livres, o fogo é desenhado menor.
+- No Codex CLI, escolha com `light` em `~/.codex/zcar.json`. O Codex mostra no máximo três linhas na linha de status, então lá o fogo tem três linhas de altura.
+
+### Cores dos itens
+
+Escolha duas cores e os itens as alternam como fundo, cada um com uma cor de texto adequada, no lugar dos separadores `|`. Os `tok/s`, o `total` e o custo na última linha também as usam. O padrão é `amber + blue`; configurações sem cores salvas por uma versão anterior continuam com elas desativadas. Cada vez que você aciona o botão `Colors` do painel, ele passa para o próximo par:
+
+`amber + blue → cyan + pink → teal + purple → amber + purple → teal + pink → cyan + purple → off → amber + blue`
+
+O comando aceita quaisquer duas cores. Elas se distinguem melhor quando uma é dos fundos claros com texto escuro (`cyan`, `teal`, `amber`) e a outra dos fundos intensos com texto claro (`blue`, `purple`, `pink`).
+
+```
+/zcar color teal pink
+```
+
+Os avisos de uso (amarelo, vermelho) e o verde e o vermelho de `diff` continuam como cor do texto, em um tom adequado a cada fundo. Terminais com `NO_COLOR` definido não mostram cores nos itens.
+
+### Itens disponíveis
+
+| Nome | Mostra | Exemplo |
+| --- | --- | --- |
+| `model` | Modelo | `Opus 5.5` |
+| `effort` | Esforço de raciocínio (thinking effort) | `effort high` |
+| `context` | Contexto usado, em tokens e porcentagem | `ctx 46.0k/200k 23%` |
+| `branch` | Branch do Git | `git main` |
+| `diff` | Alterações sem commit (arquivos rastreados) | `+81 -45` |
+| `5h` / `5h-reset` | Uso do bloco de 5 horas / tempo até reiniciar | `5h 7%` / `5h reset 1h 28m` |
+| `week` / `week-reset` | Uso semanal / tempo até reiniciar | `week 5%` / `week reset 3d 4h` |
+| `week-opus` / `week-sonnet` / `week-fable` | Uso semanal de um único modelo | `week opus 12%` |
+| `cwd` | Diretório de trabalho | `~/app` |
+| `tokens` | Tokens da sessão: entrada (com gravações em cache) / saída / leituras de cache | `in 5.2k out 613 cached 39.8k` |
+| `cache-hit` | Parte da entrada que foi lida do cache | `cache hit 93%` |
+| `duration` | Tempo desde o início da sessão | `session 1h 5m` |
+| `turns` | Prompts enviados | `prompts 12` |
+| `version` | Versão do Claude Code | `v2.1.348` |
+
+Os itens sugeridos são `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
+
+### Quando um item não aparece
+
+- **O valor ainda não é conhecido.** Um item sem valor fica oculto. `context` aparece após a primeira resposta. `effort` começa com o nível que você configurou ou com o último usado por esse modelo; sem nenhum dos dois, aparece após a primeira solicitação.
+- **Não há espaço.** A linha de status tem cinco linhas ao todo. Se o seu próprio `statusLine` ocupa três, só cabe mais uma além do scanner, e as últimas linhas são as primeiras a serem ocultadas. `Hide own status line` no painel libera espaço.
+- **O modelo não tem um limite próprio.** `week-opus`, `week-sonnet` e `week-fable` só aparecem se a sua conta tiver um limite semanal para esse modelo.
+- **Você não usa uma assinatura.** Os itens `5h` e `week` só aparecem quando você entra com uma assinatura do claude.ai.
+
+O uso fica amarelo em 60% e vermelho em 85%. Os valores são atualizados por volta de cada solicitação e a cada 10 segundos; o uso semanal de cada modelo é consultado no máximo uma vez a cada 5 minutos.
+
+### Mudar a velocidade e as cores
+
+Clone o repositório, edite as constantes abaixo e execute `claude --plugin-dir <pasta>`.
+
+| Constante | Padrão | Significado |
+| --- | --- | --- |
+| `WINDOW_MS` em `shared/rate.ts` | `5000` | Intervalo de uso que define a velocidade, em milissegundos |
+| `TRACK_CELLS` em `shared/scanner.ts` | `24` | Largura do scanner, em células |
+| `MIN_SPEED` / `MAX_SPEED` em `shared/scanner.ts` | `4` / `44` | Velocidade mínima / máxima, em células por segundo |
+| `MAX_RATE` em `shared/scanner.ts` | `5000` | `tok/s` em que o scanner atinge a velocidade máxima |
+| `BASE_HEAT` em `shared/scene.ts` | `0.75` | Intensidade do fogo ao trabalhar sem usar tokens, de 0 a 1 |
+| `MIN_PACE` / `MAX_PACE` em `shared/scene.ts` | `0.8` / `1.7` | Rapidez com que as chamas se movem |
+| `MAX_RATE` em `shared/scene.ts` | `5000` | `tok/s` em que o fogo atinge a altura máxima |
+| `columns` em `shared/campfire.ts` | `13` | Largura da fogueira, em células |
+
+As cores do scanner estão em `LAMP` (as luzes) e `HOUSING` (o brilho atrás delas), em `shared/scanner.ts`, e as das chamas, em `FLAME`, em `shared/scene.ts`.
+
+## Como ler a tela
+
+![Linha de status com o modelo, o esforço, o Git, o contexto, os limites de uso e o detalhamento de tokens em três linhas com cores de fundo, acima do scanner vermelho, dos tokens por segundo, do total de tokens e do custo](images/color-snapshot.png)
+
+| Indicador | Significado |
+| --- | --- |
+| Scanner | Move-se mais rápido quanto mais tokens foram usados nos últimos 5 segundos. Desacelera e se apaga quando o trabalho termina. |
+| Fogueira, vela | Queima mais alta e mais viva quanto mais tokens foram usados nos últimos 5 segundos. Vai se apagando quando o trabalho termina. |
+| `1.2k tok/s` | Média de tokens por segundo nos últimos 5 segundos; `idle` em repouso |
+| `total 2.73M tok` | Todos os tokens usados nesta sessão |
+| `~$3.41` | Custo estimado desta sessão, o mesmo valor de `/cost` |
+
+Em um terminal onde a variável de ambiente `NO_COLOR` desativa as cores, o brilho é desenhado com caracteres sombreados, inclusive na fogueira e na vela.
+
+![O scanner em funcionamento, desenhado com caracteres sombreados e sem cor](images/no-color-snapshot.png)
+
+### Velocidade do scanner e intensidade do fogo
+
+| Média em 5 segundos | Velocidade do scanner | Intensidade da fogueira ou da vela |
+| --- | --- | --- |
+| 0 tok/s (trabalhando, por exemplo executando uma ferramenta) | 4 células por segundo | 75% |
+| 60 tok/s | cerca de 23 células por segundo | cerca de 87% |
+| 700 tok/s | cerca de 35 células por segundo | cerca de 94% |
+| 5.000 tok/s ou mais | 44 células por segundo (velocidade máxima) | 100% |
+
+### O que é contado
+
+| Tokens | `tok/s` | `total` |
+| --- | :---: | :---: |
+| Entrada | ✓ | ✓ |
+| Gravações em cache | ✓ | ✓ |
+| Saída | ✓ | ✓ |
+| Leituras de cache | | ✓ |
+
+- Os tokens usados por subagentes estão incluídos.
+- As leituras de cache ficam fora de `tok/s` porque cada solicitação relê a conversa inteira, o que manteria o scanner sempre na velocidade máxima.
+- A saída que ainda está sendo escrita é estimada pelo tamanho e corrigida com a contagem da API quando a resposta termina.
+
+## Uso no Codex CLI (experimental)
+
+O mesmo repositório também pode ser instalado como plugin do Codex CLI. Linhas de status personalizadas ainda são um recurso experimental do Codex e podem mudar.
+É necessário o Codex CLI 0.173 ou posterior e o Node.js 22.18 ou posterior.
+
+```
+codex features enable tui_extensions_statusline
+codex plugin marketplace add stepanowon/zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+Reinicie o Codex e escolha `/statusline` → **Choose a status line provider** → **zcar statusline**.
+
+Escolha os itens em `~/.codex/zcar.json`. Uma `/` começa uma nova linha, e uma mudança salva aparece em cerca de um segundo.
+
+```json
+{
+  "items": "model effort branch / context 5h week",
+  "colors": "amber blue",
+  "light": "fire"
+}
+```
+
+| Item | Mostra |
+| --- | --- |
+| `model` | Modelo |
+| `effort` | Esforço de raciocínio |
+| `context` | Contexto usado e quanto ele ocupa da janela |
+| `branch` | Branch do Git |
+| `diff` | Linhas adicionadas e removidas desde o último commit |
+| `5h` | Uso do limite de 5 horas |
+| `5h-reset` | Tempo até o limite de 5 horas reiniciar |
+| `week` | Uso do limite semanal |
+| `week-reset` | Tempo até o limite semanal reiniciar |
+| `cwd` | Diretório de trabalho |
+| `tokens` | Tokens de entrada, de saída e em cache |
+| `cache-hit` | Taxa de acerto do cache de prompts |
+| `duration` | Tempo desde a criação da conversa |
+| `version` | Versão do Codex |
+
+- Cores: duas diferentes entre `cyan teal amber blue purple pink`, ou `off`
+- Luz (`light`): `scanner` (padrão), `fire` ou `candle`
+- Se o nome de um item ou de uma cor estiver errado, um aviso como `zcar: Unknown item: …` ocupa o lugar da segunda linha de itens. Se o erro for em um item, os itens sugeridos são mostrados no lugar.
+- Itens para os quais o Codex não envia valor são omitidos.
+
+![Linha de status de três linhas no Codex CLI com a fogueira acesa](images/codex-campfire.png)
+
+![Linha de status de três linhas no Codex CLI com a vela acesa](images/codex-candle.png)
+
+O Codex redesenha a linha de status apenas uma vez por segundo, então a luz do scanner avança aos saltos, em uma única velocidade, enquanto tokens são usados, e a fogueira e a vela mudam de forma uma vez por segundo. Só três linhas são mostradas, por isso os itens da terceira linha vêm depois do custo. Não há painel `/zcar`. Os detalhes e como desinstalar estão em [codex/README.md](codex/README.md) (em coreano).
+
+## Desinstalação
+
+### Desativar temporariamente
+
+Execute isto em um shell e reinicie o Claude Code. Use `enable` no lugar de `disable` para ativá-lo de novo.
+
+```
+claude plugin disable zcar-statusline@zcar-statusline
+```
+
+### Remover por completo
+
+1. Desinstale o plugin. Dentro do Claude Code, `/plugin uninstall zcar-statusline` também funciona.
+
+   ```
+   claude plugin uninstall zcar-statusline@zcar-statusline
+   ```
+
+   Se você o instalou em um escopo diferente de user, acrescente `--scope project` ou `--scope local`.
+
+2. Remova o marketplace que foi adicionado com ele.
+
+   ```
+   claude plugin marketplace remove zcar-statusline
+   ```
+
+3. O que você salvou com `/zcar` permanece após a desinstalação. Se não precisar mais, apague o arquivo cujo nome começa com `zcar-statusline_` em `~/.claude/plugins/store/`. Se o mantiver, suas configurações voltam quando você instalar de novo.
+
+4. Reinicie as sessões do Claude Code que estiverem abertas.
+
+Se você removeu `statusLine` de `settings.json`, a linha de status fica vazia até você colocá-lo de volta.
+
+## Bom saber
+
+- **O custo é uma estimativa, não a sua fatura.** O uso coberto por uma assinatura não é cobrado por esse valor.
+- Os tokens de entrada são contados de uma vez quando uma resposta termina, então a velocidade pode dar um salto nesse momento.
+- As solicitações que o mecanismo faz por conta própria, como compactar a conversa, não entram em `total`.
+- Se a linha de status não tiver nenhuma linha livre, o scanner ou o fogo fica à esquerda da sua própria saída ou não é mostrado.
+
+## Privacidade
+
+- **Rede:** com os itens sugeridos, nenhuma solicitação é enviada. Só quando `week-opus`, `week-sonnet` ou `week-fable` está ligado o plugin consulta o uso da sua conta no servidor da Anthropic (`api.anthropic.com`). O próprio Claude Code adiciona as credenciais; o plugin não consegue vê-las.
+- **Dados salvos:** neste computador são salvos apenas as suas configurações do `/zcar`, o uso consultado de cada modelo e o último nível de esforço usado por cada modelo.
+- **Dados lidos:** para contar os tokens usados antes da instalação ou em execuções anteriores, ele lê as transcrições da sessão atual e dos seus subagentes, e usa somente as contagens de tokens.
+- **Comandos:** ele executa `git` enquanto `branch` ou `diff` está ligado, ou enquanto o painel de configuração está aberto.
+
+## Desenvolvimento
+
+```
+claude --plugin-dir .       # executar a partir desta pasta, sem instalar
+claude plugin test .        # executar os testes
+claude plugin validate .    # verificar o manifesto e os módulos
+node --test codex/tests/check.mjs  # verificar a versão para o Codex
+npx -p typescript@5 tsc -p .  # verificar os tipos, depois que o primeiro comando os tiver gerado
+```
+
+| Arquivo | Função |
+| --- | --- |
+| **`claude/`** | **Para o Claude Code** |
+| `claude/hooks.json` | Indica o módulo que o Claude Code carrega |
+| `claude/register.tsx` | Recebe os eventos, conta os tokens e executa `/zcar` |
+| `claude/statusline.tsx` | Desenha a linha de status no terminal |
+| `claude/band.tsx` | Desenha a linha de status no aplicativo para desktop e no VS Code |
+| `claude/pane.tsx` | O painel de configuração: botões e teclas |
+| `claude/meter.ts` | Mede a velocidade e move a luz |
+| `claude/totals.ts` | Soma os tokens e o custo da sessão |
+| `claude/facts.ts`, `claude/effort.ts` | Reúnem o que os itens mostram |
+| `claude/settings.ts` | Guarda a disposição escolhida |
+| `claude/theme.ts` | As cores de aviso quando não há fundo |
+| `claude/limits.ts` | Consulta e lê o uso semanal de cada modelo |
+| **`codex/`** | **Para o Codex CLI** |
+| `codex/statusline.mjs`, `codex/provider.ts` | O servidor MCP por trás da linha de status e o que ele desenha |
+| `codex/resolve.mjs` | Permite que o Node encontre os módulos compartilhados |
+| `codex/fire.ts` | Desenha a fogueira e a vela no formato que o Codex aceita |
+| `codex/mcp.json` | Como o servidor é iniciado |
+| **`shared/`** | **Código usado pelos dois plugins** |
+| `shared/items.ts` | Os itens disponíveis e como são escritos |
+| `shared/colors.ts` | As cores de fundo e de texto dos itens, e seus pares |
+| `shared/layout.ts` | Distribui os itens nas linhas e lê os argumentos de `/zcar` |
+| `shared/display.ts` | O que as duas versões mostram: linhas, números e cores de aviso |
+| `shared/rate.ts` | Tokens por segundo nos últimos 5 segundos |
+| `shared/git.ts` | Lê o branch e o diff |
+| `shared/scanner.ts` | A velocidade, o rastro e as cores do scanner |
+| `shared/campfire.ts` | Desenha as chamas, a lenha e as faíscas da fogueira |
+| `shared/candle.ts` | Desenha a vela e sua chama |
+| `shared/scene.ts` | Transforma os dois fogos em caracteres e cores, e define a intensidade |
+| `shared/usage.ts` | Soma o uso e formata os números |
+| `*/tests/` | Os testes de cada pasta |
+| `.claude-plugin/`, `.codex-plugin/`, `.agents/` | Os manifestos, mantidos na raiz porque a instalação os procura lá |
+
+Com `--plugin-dir`, as configurações do `/zcar` são salvas separadamente das do plugin instalado.
+
+## Licença
+
+[MIT](LICENSE), exceto `images/knight-rider.png`, que é usada com permissão e continua sendo propriedade do detentor dos direitos autorais.
+
+---
+
+Projeto de fãs não oficial, sem vínculo com os detentores dos direitos de *Knight Rider*, a Anthropic ou a OpenAI.
