@@ -238,6 +238,7 @@ export const register: Register = on => {
 
     return drawBand($.ui.resolve(e), {
       ...scanner,
+      surface: e.surface,
       fire: scene
         ? drawDots(
             scene,

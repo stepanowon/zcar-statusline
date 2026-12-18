@@ -29,7 +29,7 @@ Também dá para mostrar o modelo, o contexto, o Git, os limites de uso e mais, 
 ### Requisitos
 
 - Recomenda-se o Claude Code 2.1.348 ou posterior (a versão em que o plugin foi desenvolvido e testado)
-- Claude Code em um terminal, ou a aba Code do aplicativo para desktop (sessões locais). A extensão do VS Code também é compatível, mas ainda não foi verificada em uma tela real
+- Claude Code em um terminal, a aba Code do aplicativo para desktop (sessões locais) ou a extensão do VS Code
 - Recomenda-se um terminal com suporte a true color
 
 ### Dentro do Claude Code

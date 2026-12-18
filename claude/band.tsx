@@ -7,6 +7,7 @@ import { color, halo } from '../shared/scanner'
 import { THEME_TONES } from './theme'
 
 export type Band = {
+  surface: 'desktop' | 'vscode'
   lit: number[]
   /** The campfire's or candle's dots, two rows to a line, in place of the scanner. */
   fire: (string | undefined)[][] | undefined
@@ -15,27 +16,37 @@ export type Band = {
   figures: Figure[]
 }
 
+/** Wider than any dot in whatever font the surface has; the dot cuts it off. */
+const FILL = ' '.repeat(8)
+
 /**
  * The status line for the desktop app and VS Code, which have no such row of
  * their own. Their font is proportional, so the lamps are boxes, not letters.
  */
 export function drawBand(
   { Box, Text }: Pick<Elements['desktop'], 'Box' | 'Text'>,
-  { lit, fire, colors, lines, figures }: Band,
+  { surface, lit, fire, colors, lines, figures }: Band,
 ) {
+  // VS Code rounds the corners of every Box with a background, which turns a
+  // dot this small into an oval. It leaves a Text's square, so that is painted.
+  const dot = (height: number, back: string | undefined) =>
+    surface === 'vscode' && back !== undefined ? (
+      <Box width={1} height={height} flexShrink={0} overflow="hidden">
+        <Text wrap="clip" backgroundColor={back}>
+          {FILL}
+        </Text>
+      </Box>
+    ) : (
+      <Box width={1} height={height} flexShrink={0} backgroundColor={back} />
+    )
+
   const behind = halo(lit)
   const lamps = (
     <Box flexShrink={0}>
       {lit.map((level, i) => (
-        <Box
-          width={1}
-          height={0.8}
-          flexShrink={0}
-          flexDirection="column"
-          justifyContent="flex-end"
-          backgroundColor={behind[i]}
-        >
-          <Box height={0.4} backgroundColor={color(level)} />
+        <Box flexDirection="column" flexShrink={0}>
+          {dot(0.4, behind[i])}
+          {dot(0.4, color(level))}
         </Box>
       ))}
     </Box>
@@ -93,18 +104,18 @@ export function drawBand(
   )
   if (!fire) return body
 
+  // VS Code wraps a row unless told not to, which put the items below the fire.
+  // The outer Box still wraps: by that it knows to leave room for its close button.
   return (
-    <Box gap={1} alignItems="flex-end">
-      <Box flexDirection="column" flexShrink={0}>
-        {fire.map(row => (
-          <Box>
-            {row.map(dot => (
-              <Box width={1} height={0.5} flexShrink={0} backgroundColor={dot} />
-            ))}
-          </Box>
-        ))}
+    <Box>
+      <Box flexWrap="nowrap" gap={1} alignItems="flex-end">
+        <Box flexDirection="column" flexShrink={0}>
+          {fire.map(row => (
+            <Box>{row.map(back => dot(0.5, back))}</Box>
+          ))}
+        </Box>
+        {body}
       </Box>
-      {body}
     </Box>
   )
 }

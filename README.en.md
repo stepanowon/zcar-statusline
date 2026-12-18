@@ -29,7 +29,7 @@ You can also choose to show the model, context, Git, usage limits and more, so y
 ### Requirements
 
 - Claude Code 2.1.348 or later is recommended (the version it was built and tested on)
-- Claude Code running in a terminal, or the desktop app's Code tab (local sessions). The VS Code extension is supported too, but has not been checked on a real screen yet
+- Claude Code running in a terminal, the desktop app's Code tab (local sessions) or the VS Code extension
 - A terminal with true color is recommended
 
 ### From inside Claude Code

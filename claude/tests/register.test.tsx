@@ -502,6 +502,33 @@ test('the desktop app draws the campfire in boxes', async ($, on) => {
   await ui.unmount()
 })
 
+test('VS Code keeps the dots square and the items beside the fire', async ($, on) => {
+  richSession(on)
+  mock.store(on, { layout: { lines: [['model']] } })
+  emptyBand(on)
+
+  for (const light of ['fire', 'candle', 'scanner']) {
+    await $.command.run(run(light))
+    const ui = await $.ui.mount({ ...BAND, surface: 'vscode', props: BAND_PROPS })
+    // Or the items drop below the fire.
+    const beside = (await ui.findAll({ type: 'Box' })).filter(
+      one => (one.props as { flexWrap?: string }).flexWrap === 'nowrap',
+    )
+    expect(beside.length).toBe(light === 'scanner' ? 0 : 1)
+    const dots = (await ui.findAll({ type: 'Box' }))
+      .map(one => one.props as { height?: number; backgroundColor?: string })
+      .filter(({ height }) => height !== undefined && height < 1)
+    expect(dots.length > 0).toBe(true)
+    expect(dots.some(one => one.backgroundColor !== undefined)).toBe(false)
+
+    const painted = (await ui.findAll({ type: 'Text', text: /^ +$/ })).filter(
+      one => (one.props as { backgroundColor?: string }).backgroundColor,
+    )
+    expect(painted.length > 0).toBe(true)
+    await ui.unmount()
+  }
+})
+
 const BAND = {
   plugin: 'zcar-statusline',
   component: 'AbovePrompt',

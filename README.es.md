@@ -29,7 +29,7 @@ También puedes mostrar el modelo, el contexto, Git, los límites de uso y más,
 ### Requisitos
 
 - Se recomienda Claude Code 2.1.348 o posterior (la versión con la que se desarrolló y probó)
-- Claude Code en una terminal, o la pestaña Code de la aplicación de escritorio (sesiones locales). La extensión de VS Code también es compatible, pero aún no se ha comprobado en una pantalla real
+- Claude Code en una terminal, la pestaña Code de la aplicación de escritorio (sesiones locales) o la extensión de VS Code
 - Se recomienda una terminal con color verdadero (true color)
 
 ### Desde Claude Code
