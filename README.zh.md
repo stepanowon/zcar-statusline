@@ -1,6 +1,6 @@
 # zcar-statusline
 
-[한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | **简体中文** | [Español](README.es.md) | [Português](README.pt.md)
+[한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | **简体中文** | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
 把美剧《霹雳游侠》（*Knight Rider*）中 KITT 的红色“眼睛”放进 Claude Code 状态栏的插件。
 消耗的 token 越多，红光左右扫动得越快，旁边还会显示本次会话的 token 总数和费用。

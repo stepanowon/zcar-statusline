@@ -1,6 +1,6 @@
 # zcar-statusline
 
-[한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | **Español** | [Português](README.pt.md)
+[한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | **Español** | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
 Un plugin que pone el ojo rojo de KITT, de *El coche fantástico* (*Knight Rider*), en la línea de estado de Claude Code.
 Cuantos más tokens usas, más rápido se mueve la luz de un lado a otro; junto a ella aparecen el total de tokens y el coste de la sesión.

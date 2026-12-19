@@ -1,6 +1,6 @@
 # zcar-statusline
 
-[한국어](README.md) | [English](README.en.md) | **日本語** | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md)
+[한국어](README.md) | [English](README.en.md) | **日本語** | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
 ドラマ『ナイトライダー』に登場するキットの赤い目を、Claude Code のステータスラインに表示するプラグインです。
 トークンを多く使うほど光が速く左右に動き、セッションの合計トークン数とコストも一緒に表示します。
