@@ -174,23 +174,6 @@ Los elementos sugeridos son `model effort branch diff cwd / context 5h 5h-reset 
 
 El uso se pone amarillo al 60 % y rojo al 85 %. Los valores se actualizan en torno a cada solicitud y cada 10 segundos; el uso semanal de cada modelo se consulta como máximo una vez cada 5 minutos.
 
-### Cambiar la velocidad y los colores
-
-Clona el repositorio, edita las constantes siguientes y ejecuta `claude --plugin-dir <carpeta>`.
-
-| Constante | Predeterminado | Significado |
-| --- | --- | --- |
-| `WINDOW_MS` en `shared/rate.ts` | `5000` | Intervalo de uso que determina la velocidad, en milisegundos |
-| `TRACK_CELLS` en `shared/scanner.ts` | `24` | Ancho del escáner, en celdas |
-| `MIN_SPEED` / `MAX_SPEED` en `shared/scanner.ts` | `4` / `44` | Velocidad mínima / máxima, en celdas por segundo |
-| `MAX_RATE` en `shared/scanner.ts` | `5000` | `tok/s` con los que el escáner alcanza la velocidad máxima |
-| `BASE_HEAT` en `shared/scene.ts` | `0.75` | Intensidad del fuego al trabajar sin usar tokens, de 0 a 1 |
-| `MIN_PACE` / `MAX_PACE` en `shared/scene.ts` | `0.8` / `1.7` | Rapidez con que se mueven las llamas |
-| `MAX_RATE` en `shared/scene.ts` | `5000` | `tok/s` con los que el fuego alcanza su mayor altura |
-| `columns` en `shared/campfire.ts` | `13` | Ancho de la hoguera, en celdas |
-
-Los colores del escáner están en `LAMP` (las luces) y `HOUSING` (el resplandor de detrás), en `shared/scanner.ts`, y los de las llamas, en `FLAME`, en `shared/scene.ts`.
-
 ## Cómo leer la pantalla
 
 ![Línea de estado con el modelo, el esfuerzo, Git, el contexto, los límites de uso y el desglose de tokens en tres líneas con colores de fondo, encima del escáner rojo, los tokens por segundo, el total de tokens y el coste](images/color-snapshot.png)

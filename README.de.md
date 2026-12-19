@@ -174,23 +174,6 @@ Die vorgeschlagenen Elemente sind `model effort branch diff cwd / context 5h 5h-
 
 Die Nutzung wird ab 60 % gelb und ab 85 % rot. Die Werte werden rund um jede Anfrage und alle 10 Sekunden aktualisiert; die wöchentliche Nutzung einzelner Modelle wird höchstens einmal alle 5 Minuten abgefragt.
 
-### Geschwindigkeit und Farben ändern
-
-Klone das Repository, bearbeite die folgenden Konstanten und führe `claude --plugin-dir <Ordner>` aus.
-
-| Konstante | Standard | Bedeutung |
-| --- | --- | --- |
-| `WINDOW_MS` in `shared/rate.ts` | `5000` | Zeitraum, dessen Nutzung die Geschwindigkeit bestimmt, in Millisekunden |
-| `TRACK_CELLS` in `shared/scanner.ts` | `24` | Breite des Scanners in Zellen |
-| `MIN_SPEED` / `MAX_SPEED` in `shared/scanner.ts` | `4` / `44` | Niedrigste / höchste Geschwindigkeit in Zellen pro Sekunde |
-| `MAX_RATE` in `shared/scanner.ts` | `5000` | `tok/s`, bei denen der Scanner seine Höchstgeschwindigkeit erreicht |
-| `BASE_HEAT` in `shared/scene.ts` | `0.75` | Stärke des Feuers beim Arbeiten ohne Tokens, 0 bis 1 |
-| `MIN_PACE` / `MAX_PACE` in `shared/scene.ts` | `0.8` / `1.7` | Wie schnell sich die Flammen bewegen |
-| `MAX_RATE` in `shared/scene.ts` | `5000` | `tok/s`, bei denen das Feuer am höchsten brennt |
-| `columns` in `shared/campfire.ts` | `13` | Breite des Lagerfeuers in Zellen |
-
-Die Farben des Scanners stehen in `LAMP` (die Lampen) und `HOUSING` (der Schein dahinter) in `shared/scanner.ts`, die der Flammen in `FLAME` in `shared/scene.ts`.
-
 ## Die Anzeige lesen
 
 ![Eine Statuszeile mit Modell, Effort, Git, Kontext, Nutzungslimits und Token-Aufschlüsselung auf drei Zeilen mit farbigem Hintergrund, darunter der rote Scanner, Tokens pro Sekunde, gesamte Tokens und Kosten](images/color-snapshot.png)

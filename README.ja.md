@@ -174,23 +174,6 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 
 使用率は 60% から黄色、85% から赤色になります。値はリクエストの前後と 10 秒ごとに更新され、モデル別の週間使用率の取得は 5 分に 1 回以下です。
 
-### 速度と色を変える
-
-リポジトリをクローンして次の定数を変更し、`claude --plugin-dir <フォルダー>` で起動します。
-
-| 定数 | 既定値 | 意味 |
-| --- | --- | --- |
-| `shared/rate.ts` の `WINDOW_MS` | `5000` | 速度を決める集計時間（ミリ秒） |
-| `shared/scanner.ts` の `TRACK_CELLS` | `24` | スキャナーの幅（マス） |
-| `shared/scanner.ts` の `MIN_SPEED` / `MAX_SPEED` | `4` / `44` | 最低 / 最高速度（毎秒のマス数） |
-| `shared/scanner.ts` の `MAX_RATE` | `5000` | スキャナーが最高速度に達する `tok/s` |
-| `shared/scene.ts` の `BASE_HEAT` | `0.75` | 作業中でトークンがないときの火の強さ（0〜1） |
-| `shared/scene.ts` の `MIN_PACE` / `MAX_PACE` | `0.8` / `1.7` | 炎が動く速さ |
-| `shared/scene.ts` の `MAX_RATE` | `5000` | 火が最も大きくなる `tok/s` |
-| `shared/campfire.ts` の `columns` | `13` | 焚き火の幅（マス） |
-
-スキャナーの色は `shared/scanner.ts` の `LAMP`（ランプ）と `HOUSING`（ランプの後ろに広がる光）、炎の色は `shared/scene.ts` の `FLAME` で変更できます。
-
 ## 表示の見方
 
 ![モデル、effort、Git、コンテキスト、使用量の上限、トークンの内訳が背景色付きの 3 行で表示され、その下に赤いスキャナー、毎秒トークン数、合計トークン数、コストが並ぶステータスライン](images/color-snapshot.png)

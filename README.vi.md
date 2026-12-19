@@ -174,23 +174,6 @@ Các mục gợi ý là `model effort branch diff cwd / context 5h 5h-reset week
 
 Mức sử dụng chuyển sang màu vàng từ 60% và màu đỏ từ 85%. Giá trị được cập nhật trước và sau mỗi yêu cầu cũng như mỗi 10 giây; mức sử dụng hằng tuần của từng mô hình được truy vấn nhiều nhất 5 phút một lần.
 
-### Đổi tốc độ và màu sắc
-
-Clone kho mã, sửa các hằng số dưới đây rồi chạy `claude --plugin-dir <thư mục>`.
-
-| Hằng số | Mặc định | Ý nghĩa |
-| --- | --- | --- |
-| `WINDOW_MS` trong `shared/rate.ts` | `5000` | Khoảng thời gian tính mức sử dụng để quyết định tốc độ, theo mili giây |
-| `TRACK_CELLS` trong `shared/scanner.ts` | `24` | Độ rộng của đèn quét, theo ô |
-| `MIN_SPEED` / `MAX_SPEED` trong `shared/scanner.ts` | `4` / `44` | Tốc độ thấp nhất / cao nhất, theo ô mỗi giây |
-| `MAX_RATE` trong `shared/scanner.ts` | `5000` | Mức `tok/s` mà đèn quét đạt tốc độ tối đa |
-| `BASE_HEAT` trong `shared/scene.ts` | `0.75` | Độ mạnh của lửa khi đang làm việc mà không dùng token, từ 0 đến 1 |
-| `MIN_PACE` / `MAX_PACE` trong `shared/scene.ts` | `0.8` / `1.7` | Ngọn lửa chuyển động nhanh đến mức nào |
-| `MAX_RATE` trong `shared/scene.ts` | `5000` | Mức `tok/s` mà ngọn lửa cao nhất |
-| `columns` trong `shared/campfire.ts` | `13` | Độ rộng của lửa trại, theo ô |
-
-Màu của đèn quét nằm ở `LAMP` (các bóng đèn) và `HOUSING` (quầng sáng phía sau) trong `shared/scanner.ts`, còn màu ngọn lửa nằm ở `FLAME` trong `shared/scene.ts`.
-
 ## Cách đọc màn hình
 
 ![Dòng trạng thái hiện mô hình, effort, Git, ngữ cảnh, giới hạn sử dụng và chi tiết token trên ba dòng có màu nền, bên dưới là đèn quét đỏ, số token mỗi giây, tổng số token và chi phí](images/color-snapshot.png)

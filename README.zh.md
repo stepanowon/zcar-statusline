@@ -174,23 +174,6 @@ claude plugin list
 
 用量达到 60% 时变为黄色，达到 85% 时变为红色。数值会在每次请求前后以及每 10 秒刷新一次；单个模型的每周用量最多每 5 分钟查询一次。
 
-### 更改速度和颜色
-
-克隆仓库，修改下列常量，然后运行 `claude --plugin-dir <文件夹>`。
-
-| 常量 | 默认值 | 含义 |
-| --- | --- | --- |
-| `shared/rate.ts` 的 `WINDOW_MS` | `5000` | 用于计算速度的用量时间段（毫秒） |
-| `shared/scanner.ts` 的 `TRACK_CELLS` | `24` | 扫描灯的宽度（格） |
-| `shared/scanner.ts` 的 `MIN_SPEED` / `MAX_SPEED` | `4` / `44` | 最低 / 最高速度（格/秒） |
-| `shared/scanner.ts` 的 `MAX_RATE` | `5000` | 扫描灯达到最高速度时的 `tok/s` |
-| `shared/scene.ts` 的 `BASE_HEAT` | `0.75` | 工作中但没有消耗 token 时的火势（0 到 1） |
-| `shared/scene.ts` 的 `MIN_PACE` / `MAX_PACE` | `0.8` / `1.7` | 火焰跳动的快慢 |
-| `shared/scene.ts` 的 `MAX_RATE` | `5000` | 火焰达到最高时的 `tok/s` |
-| `shared/campfire.ts` 的 `columns` | `13` | 篝火的宽度（格） |
-
-扫描灯的颜色在 `shared/scanner.ts` 的 `LAMP`（灯）和 `HOUSING`（灯后的光晕）中，火焰的颜色在 `shared/scene.ts` 的 `FLAME` 中。
-
 ## 如何看懂显示内容
 
 ![状态栏：模型、思考强度、Git、上下文、用量限额和 token 明细以带背景色的三行显示，下方是红色扫描灯、每秒 token 数、token 总数和费用](images/color-snapshot.png)

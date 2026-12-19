@@ -174,23 +174,6 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 
 사용률은 60%부터 노란색, 85%부터 빨간색입니다. 값은 요청 전후와 10초마다 갱신되고, 모델별 주간 사용률은 5분에 한 번 이하로 조회합니다.
 
-### 속도와 색 바꾸기
-
-저장소를 내려받아 아래 상수를 바꾸고 `claude --plugin-dir <폴더>`로 실행합니다.
-
-| 상수 | 기본값 | 의미 |
-| --- | --- | --- |
-| `shared/rate.ts`의 `WINDOW_MS` | `5000` | 속도를 정하는 집계 시간 (밀리초) |
-| `shared/scanner.ts`의 `TRACK_CELLS` | `24` | 스캐너 폭 (칸) |
-| `shared/scanner.ts`의 `MIN_SPEED` / `MAX_SPEED` | `4` / `44` | 최저 / 최고 속도 (초당 칸) |
-| `shared/scanner.ts`의 `MAX_RATE` | `5000` | 스캐너가 최고 속도에 도달하는 `tok/s` |
-| `shared/scene.ts`의 `BASE_HEAT` | `0.75` | 작업 중 토큰이 없을 때의 불 세기 (0~1) |
-| `shared/scene.ts`의 `MIN_PACE` / `MAX_PACE` | `0.8` / `1.7` | 불꽃이 움직이는 빠르기 |
-| `shared/scene.ts`의 `MAX_RATE` | `5000` | 불이 가장 커지는 `tok/s` |
-| `shared/campfire.ts`의 `columns` | `13` | 모닥불 폭 (칸) |
-
-스캐너 색은 `shared/scanner.ts`의 `LAMP`(램프)와 `HOUSING`(램프 뒤로 번지는 빛)에서, 불꽃 색은 `shared/scene.ts`의 `FLAME`에서 바꿀 수 있습니다.
-
 ## 화면 읽는 법
 
 ![모델, effort, Git, 컨텍스트, 사용 한도, 토큰 내역이 배경색과 함께 세 줄로 나오고 그 아래에 붉은 스캐너와 초당 토큰 수, 총 토큰, 비용이 표시된 상태 줄](images/color-snapshot.png)

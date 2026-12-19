@@ -174,23 +174,6 @@ The suggested items are `model effort branch diff cwd / context 5h 5h-reset week
 
 Usage turns yellow at 60% and red at 85%. Values are refreshed around each request and every 10 seconds; the weekly usage of single models is requested at most once every 5 minutes.
 
-### Change the speed and colors
-
-Clone the repository, edit the constants below, and run `claude --plugin-dir <folder>`.
-
-| Constant | Default | Meaning |
-| --- | --- | --- |
-| `WINDOW_MS` in `shared/rate.ts` | `5000` | The stretch of usage that sets the speed, in milliseconds |
-| `TRACK_CELLS` in `shared/scanner.ts` | `24` | Width of the scanner, in cells |
-| `MIN_SPEED` / `MAX_SPEED` in `shared/scanner.ts` | `4` / `44` | Lowest / highest speed, in cells per second |
-| `MAX_RATE` in `shared/scanner.ts` | `5000` | The `tok/s` at which the scanner reaches full speed |
-| `BASE_HEAT` in `shared/scene.ts` | `0.75` | Heat of the fire while working without tokens, 0 to 1 |
-| `MIN_PACE` / `MAX_PACE` in `shared/scene.ts` | `0.8` / `1.7` | How fast the flames move |
-| `MAX_RATE` in `shared/scene.ts` | `5000` | The `tok/s` at which the fire is tallest |
-| `columns` in `shared/campfire.ts` | `13` | Width of the campfire, in cells |
-
-The scanner's colors are in `LAMP` (the lamps) and `HOUSING` (the glow behind them) in `shared/scanner.ts`, and the flames' in `FLAME` in `shared/scene.ts`.
-
 ## Reading the display
 
 ![A status line with the model, effort, Git, context, usage limits and token breakdown on three lines with background colors, above the red scanner, tokens per second, total tokens and cost](images/color-snapshot.png)
