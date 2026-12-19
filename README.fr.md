@@ -150,7 +150,7 @@ Les alertes d'utilisation (jaune, rouge) ainsi que le vert et le rouge de `diff`
 | --- | --- | --- |
 | `model` | Modèle | `Opus 5.5` |
 | `effort` | Effort de réflexion (thinking effort) | `effort high` |
-| `context` | Contexte utilisé, en tokens et en pourcentage | `ctx 46.0k/200k 23%` |
+| `context` | Contexte utilisé, en tokens et en pourcentage | `ctx 230.0k/1M 23%` |
 | `branch` | Branche Git | `git main` |
 | `diff` | Modifications non validées (fichiers suivis) | `+81 -45` |
 | `5h` / `5h-reset` | Utilisation du bloc de 5 heures / temps avant sa réinitialisation | `5h 7%` / `5h reset 1h 28m` |

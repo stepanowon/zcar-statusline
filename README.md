@@ -150,7 +150,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | --- | --- | --- |
 | `model` | 모델 | `Opus 5.5` |
 | `effort` | Thinking effort | `effort high` |
-| `context` | 컨텍스트 사용량과 비율 | `ctx 46.0k/200k 23%` |
+| `context` | 컨텍스트 사용량과 비율 | `ctx 230.0k/1M 23%` |
 | `branch` | Git 브랜치 | `git main` |
 | `diff` | 커밋하지 않은 변경 (추적 중인 파일) | `+81 -45` |
 | `5h` / `5h-reset` | 5시간 블록 사용률 / 초기화까지 남은 시간 | `5h 7%` / `5h reset 1h 28m` |

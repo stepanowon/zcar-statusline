@@ -150,7 +150,7 @@ claude plugin list
 | --- | --- | --- |
 | `model` | 模型 | `Opus 5.5` |
 | `effort` | 思考强度（Thinking effort） | `effort high` |
-| `context` | 上下文用量（token 数和百分比） | `ctx 46.0k/200k 23%` |
+| `context` | 上下文用量（token 数和百分比） | `ctx 230.0k/1M 23%` |
 | `branch` | Git 分支 | `git main` |
 | `diff` | 未提交的更改（已跟踪的文件） | `+81 -45` |
 | `5h` / `5h-reset` | 5 小时时段的用量 / 距离重置的时间 | `5h 7%` / `5h reset 1h 28m` |

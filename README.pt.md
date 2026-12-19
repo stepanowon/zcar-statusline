@@ -150,7 +150,7 @@ Os avisos de uso (amarelo, vermelho) e o verde e o vermelho de `diff` continuam 
 | --- | --- | --- |
 | `model` | Modelo | `Opus 5.5` |
 | `effort` | Esforço de raciocínio (thinking effort) | `effort high` |
-| `context` | Contexto usado, em tokens e porcentagem | `ctx 46.0k/200k 23%` |
+| `context` | Contexto usado, em tokens e porcentagem | `ctx 230.0k/1M 23%` |
 | `branch` | Branch do Git | `git main` |
 | `diff` | Alterações sem commit (arquivos rastreados) | `+81 -45` |
 | `5h` / `5h-reset` | Uso do bloco de 5 horas / tempo até reiniciar | `5h 7%` / `5h reset 1h 28m` |

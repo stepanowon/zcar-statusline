@@ -150,7 +150,7 @@ Màu cảnh báo mức sử dụng (vàng, đỏ) và màu xanh lá, đỏ của
 | --- | --- | --- |
 | `model` | Mô hình | `Opus 5.5` |
 | `effort` | Mức độ suy nghĩ (thinking effort) | `effort high` |
-| `context` | Ngữ cảnh đã dùng, theo token và phần trăm | `ctx 46.0k/200k 23%` |
+| `context` | Ngữ cảnh đã dùng, theo token và phần trăm | `ctx 230.0k/1M 23%` |
 | `branch` | Nhánh Git | `git main` |
 | `diff` | Thay đổi chưa commit (các tệp đang được theo dõi) | `+81 -45` |
 | `5h` / `5h-reset` | Mức sử dụng khối 5 giờ / thời gian đến khi đặt lại | `5h 7%` / `5h reset 1h 28m` |

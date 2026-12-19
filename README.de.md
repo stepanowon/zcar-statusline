@@ -150,7 +150,7 @@ Nutzungswarnungen (Gelb, Rot) sowie das Grün und Rot von `diff` bleiben als Tex
 | --- | --- | --- |
 | `model` | Modell | `Opus 5.5` |
 | `effort` | Denkaufwand (Thinking effort) | `effort high` |
-| `context` | Belegter Kontext in Tokens und Prozent | `ctx 46.0k/200k 23%` |
+| `context` | Belegter Kontext in Tokens und Prozent | `ctx 230.0k/1M 23%` |
 | `branch` | Git-Branch | `git main` |
 | `diff` | Nicht committete Änderungen (versionierte Dateien) | `+81 -45` |
 | `5h` / `5h-reset` | Nutzung des 5-Stunden-Blocks / Zeit bis zum Zurücksetzen | `5h 7%` / `5h reset 1h 28m` |

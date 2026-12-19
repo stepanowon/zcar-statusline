@@ -150,7 +150,7 @@ Usage warnings (yellow, red) and the green and red of `diff` stay as the text co
 | --- | --- | --- |
 | `model` | Model | `Opus 5.5` |
 | `effort` | Thinking effort | `effort high` |
-| `context` | Context used, in tokens and percent | `ctx 46.0k/200k 23%` |
+| `context` | Context used, in tokens and percent | `ctx 230.0k/1M 23%` |
 | `branch` | Git branch | `git main` |
 | `diff` | Uncommitted changes (tracked files) | `+81 -45` |
 | `5h` / `5h-reset` | 5-hour block usage / time until it resets | `5h 7%` / `5h reset 1h 28m` |
