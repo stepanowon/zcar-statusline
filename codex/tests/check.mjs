@@ -120,7 +120,7 @@ test('draws the suggested items and measures the rate', async () => {
   for (const part of ['test-model', 'effort high', 'git ', 'ctx 50.0k/200k', '25%', '5h 42%', '5h reset 1h 30m', 'week 90%', '1.0k tok/s', 'total 16.0k tok', '~$1.23']) {
     assert.ok(shown.includes(part), `${part} in\n${shown}`)
   }
-  assert.ok(!shown.includes('week reset'))
+  assert.ok(shown.includes('week reset --'))
 })
 
 test('the light keeps one speed however many tokens are used', () => {
@@ -232,14 +232,13 @@ test('reads settings that open with a byte order mark', async () => {
   assert.doesNotMatch(words(await read(state())), /zcar:/)
 })
 
-test('a limit that leaves figures out does not break the line', async () => {
+test('a limit that leaves figures out keeps its items in place', async () => {
   configure({ items: '5h 5h-reset week' })
   const partial = state()
   partial.account.rate_limits[0].primary_limit = { used_percent: 7, window_minutes: 300 }
   partial.account.rate_limits[0].secondary_limit = { window_minutes: 10080 }
   const shown = words(await read(partial))
-  assert.match(shown, /5h 7%/)
-  assert.doesNotMatch(shown, /5h reset|week/)
+  assert.match(shown, /5h 7%.*5h reset --.*week --/)
 })
 
 test('draws an empty snapshot', async () => {

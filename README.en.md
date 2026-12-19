@@ -165,12 +165,12 @@ Usage warnings (yellow, red) and the green and red of `diff` stay as the text co
 
 The suggested items are `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
-### When an item does not show
+### When an item shows `--` or is missing
 
-- **Its value is not known yet.** An item without a value is hidden. `context` appears after the first response. `effort` starts with the level you have set, or the one this model last ran at; with neither, it appears after the first request.
+- **Its value is not known yet.** The item stands in its place with an initial value: `0` for what is counted, `--` for what cannot be known yet. `context` fills in after the first response. `effort` starts with the level you have set, or the one this model last ran at; with neither, it fills in after the first request.
 - **There is no room.** A status line has five rows in all. If your own `statusLine` takes three, one line fits besides the scanner, and the last lines are hidden first. `Hide own status line` in the pane makes room.
-- **The model has no limit of its own.** `week-opus`, `week-sonnet` and `week-fable` appear only if your account has a weekly limit for that model.
-- **You are not on a subscription.** The `5h` and `week` items appear only when you are signed in with a claude.ai subscription.
+- **The model has no limit of its own.** `week-opus`, `week-sonnet` and `week-fable` stay at `--` if your account has no weekly limit for that model.
+- **You are not on a subscription.** The `5h` and `week` items stay at `--` unless you are signed in with a claude.ai subscription.
 
 Usage turns yellow at 60% and red at 85%. Values are refreshed around each request and every 10 seconds; the weekly usage of single models is requested at most once every 5 minutes.
 
@@ -272,7 +272,7 @@ Choose the items in `~/.codex/zcar.json`. A `/` starts a new line, and a saved c
 - Colors: two different ones of `cyan teal amber blue purple pink`, or `off`
 - Light (`light`): `scanner` (the default), `fire` or `candle`
 - If an item or color name is wrong, a note such as `zcar: Unknown item: …` takes the place of the second line of items. With a wrong item, the suggested items are shown instead.
-- Items Codex sends no value for are left out.
+- Items Codex sends no value for show `0` or `--`.
 
 ![A three-row status line in Codex CLI with the campfire burning](images/codex-campfire.png)
 

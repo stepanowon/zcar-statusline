@@ -165,12 +165,12 @@ Los avisos de uso (amarillo, rojo) y el verde y el rojo de `diff` se mantienen c
 
 Los elementos sugeridos son `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
-### Si un elemento no aparece
+### Si un elemento muestra `--` o no aparece
 
-- **Todavía no se conoce su valor.** Un elemento sin valor se oculta. `context` aparece tras la primera respuesta. `effort` empieza con el nivel que tengas configurado o con el último que usó ese modelo; si no hay ninguno, aparece tras la primera solicitud.
+- **Todavía no se conoce su valor.** El elemento ocupa su lugar con un valor inicial: `0` para lo que se cuenta y `--` para lo que aún no se puede saber. `context` se rellena tras la primera respuesta. `effort` empieza con el nivel que tengas configurado o con el último que usó ese modelo; si no hay ninguno, se rellena tras la primera solicitud.
 - **No hay espacio.** La línea de estado tiene cinco filas en total. Si tu propio `statusLine` ocupa tres, solo cabe una línea además del escáner, y las últimas líneas son las primeras en ocultarse. `Hide own status line` en el panel libera espacio.
-- **El modelo no tiene un límite propio.** `week-opus`, `week-sonnet` y `week-fable` solo aparecen si tu cuenta tiene un límite semanal para ese modelo.
-- **No usas una suscripción.** Los elementos `5h` y `week` solo aparecen si has iniciado sesión con una suscripción de claude.ai.
+- **El modelo no tiene un límite propio.** `week-opus`, `week-sonnet` y `week-fable` se quedan en `--` si tu cuenta no tiene un límite semanal para ese modelo.
+- **No usas una suscripción.** Los elementos `5h` y `week` se quedan en `--` si no has iniciado sesión con una suscripción de claude.ai.
 
 El uso se pone amarillo al 60 % y rojo al 85 %. Los valores se actualizan en torno a cada solicitud y cada 10 segundos; el uso semanal de cada modelo se consulta como máximo una vez cada 5 minutos.
 
@@ -272,7 +272,7 @@ Elige los elementos en `~/.codex/zcar.json`. Una `/` empieza una línea nueva, y
 - Colores: dos distintos de `cyan teal amber blue purple pink`, u `off`
 - Luz (`light`): `scanner` (predeterminado), `fire` o `candle`
 - Si el nombre de un elemento o de un color es incorrecto, un aviso como `zcar: Unknown item: …` ocupa el lugar de la segunda línea de elementos. Si lo incorrecto es un elemento, se muestran los sugeridos en su lugar.
-- Los elementos para los que Codex no envía ningún valor se omiten.
+- Los elementos para los que Codex no envía ningún valor muestran `0` o `--`.
 
 ![Línea de estado de tres filas en Codex CLI con la hoguera encendida](images/codex-campfire.png)
 

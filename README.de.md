@@ -165,12 +165,12 @@ Nutzungswarnungen (Gelb, Rot) sowie das Grün und Rot von `diff` bleiben als Tex
 
 Die vorgeschlagenen Elemente sind `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
-### Wenn ein Element nicht erscheint
+### Wenn ein Element `--` zeigt oder fehlt
 
-- **Sein Wert ist noch nicht bekannt.** Ein Element ohne Wert wird ausgeblendet. `context` erscheint nach der ersten Antwort. `effort` beginnt mit der eingestellten Stufe oder mit der zuletzt bei diesem Modell verwendeten; gibt es keine von beiden, erscheint es nach der ersten Anfrage.
+- **Sein Wert ist noch nicht bekannt.** Das Element steht mit einem Anfangswert an seinem Platz: `0` bei gezählten Werten, `--` bei Werten, die noch nicht bekannt sein können. `context` wird nach der ersten Antwort gefüllt. `effort` beginnt mit der eingestellten Stufe oder mit der zuletzt bei diesem Modell verwendeten; gibt es keine von beiden, wird es nach der ersten Anfrage gefüllt.
 - **Es ist kein Platz.** Eine Statuszeile hat insgesamt fünf Zeilen. Belegt deine eigene `statusLine` drei davon, passt neben dem Scanner nur noch eine Zeile, und die letzten Zeilen werden zuerst ausgeblendet. `Hide own status line` im Fenster schafft Platz.
-- **Das Modell hat kein eigenes Limit.** `week-opus`, `week-sonnet` und `week-fable` erscheinen nur, wenn dein Konto ein wöchentliches Limit für dieses Modell hat.
-- **Du nutzt kein Abo.** Die Elemente `5h` und `week` erscheinen nur, wenn du mit einem claude.ai-Abo angemeldet bist.
+- **Das Modell hat kein eigenes Limit.** `week-opus`, `week-sonnet` und `week-fable` bleiben bei `--`, wenn dein Konto kein wöchentliches Limit für dieses Modell hat.
+- **Du nutzt kein Abo.** Die Elemente `5h` und `week` bleiben bei `--`, wenn du nicht mit einem claude.ai-Abo angemeldet bist.
 
 Die Nutzung wird ab 60 % gelb und ab 85 % rot. Die Werte werden rund um jede Anfrage und alle 10 Sekunden aktualisiert; die wöchentliche Nutzung einzelner Modelle wird höchstens einmal alle 5 Minuten abgefragt.
 
@@ -272,7 +272,7 @@ Die Elemente legst du in `~/.codex/zcar.json` fest. Ein `/` beginnt eine neue Ze
 - Farben: zwei verschiedene aus `cyan teal amber blue purple pink` oder `off`
 - Licht (`light`): `scanner` (Standard), `fire` (Lagerfeuer) oder `candle` (Kerze)
 - Ist der Name eines Elements oder einer Farbe falsch, erscheint anstelle der zweiten Elementzeile ein Hinweis wie `zcar: Unknown item: …`. Bei einem falschen Element werden stattdessen die vorgeschlagenen Elemente angezeigt.
-- Elemente, für die Codex keinen Wert sendet, werden weggelassen.
+- Elemente, für die Codex keinen Wert sendet, zeigen `0` oder `--`.
 
 ![Eine dreizeilige Statuszeile in Codex CLI mit brennendem Lagerfeuer](images/codex-campfire.png)
 

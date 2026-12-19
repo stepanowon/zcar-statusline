@@ -55,7 +55,7 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 - `colors`: 서로 다른 두 색 또는 `off`. `cyan teal amber blue purple pink`
 - `light`: `scanner`(기본값), `fire`(모닥불), `candle`(촛불). 모닥불과 촛불은 왼쪽 세 줄에, 항목은 오른쪽 1~2번째 줄에, 토큰과 비용은 3번째 줄에 나옵니다.
 - 항목이나 색상 이름이 틀리면 상태 줄의 두 번째 항목 줄 자리에 `zcar: Unknown item: …` 같은 안내가 나옵니다. 항목이 틀렸을 때는 추천 구성이 대신 표시됩니다.
-- Codex가 값을 보내지 않은 항목은 자동으로 빠집니다.
+- Codex가 값을 보내지 않은 항목은 `0`이나 `--`로 표시됩니다.
 
 ### 색 없이 쓰기
 

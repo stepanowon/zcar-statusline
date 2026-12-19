@@ -165,12 +165,12 @@ Os avisos de uso (amarelo, vermelho) e o verde e o vermelho de `diff` continuam 
 
 Os itens sugeridos são `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
-### Quando um item não aparece
+### Quando um item mostra `--` ou não aparece
 
-- **O valor ainda não é conhecido.** Um item sem valor fica oculto. `context` aparece após a primeira resposta. `effort` começa com o nível que você configurou ou com o último usado por esse modelo; sem nenhum dos dois, aparece após a primeira solicitação.
+- **O valor ainda não é conhecido.** O item ocupa o seu lugar com um valor inicial: `0` para o que é contado e `--` para o que ainda não dá para saber. `context` é preenchido após a primeira resposta. `effort` começa com o nível que você configurou ou com o último usado por esse modelo; sem nenhum dos dois, é preenchido após a primeira solicitação.
 - **Não há espaço.** A linha de status tem cinco linhas ao todo. Se o seu próprio `statusLine` ocupa três, só cabe mais uma além do scanner, e as últimas linhas são as primeiras a serem ocultadas. `Hide own status line` no painel libera espaço.
-- **O modelo não tem um limite próprio.** `week-opus`, `week-sonnet` e `week-fable` só aparecem se a sua conta tiver um limite semanal para esse modelo.
-- **Você não usa uma assinatura.** Os itens `5h` e `week` só aparecem quando você entra com uma assinatura do claude.ai.
+- **O modelo não tem um limite próprio.** `week-opus`, `week-sonnet` e `week-fable` ficam em `--` se a sua conta não tiver um limite semanal para esse modelo.
+- **Você não usa uma assinatura.** Os itens `5h` e `week` ficam em `--` se você não entrou com uma assinatura do claude.ai.
 
 O uso fica amarelo em 60% e vermelho em 85%. Os valores são atualizados por volta de cada solicitação e a cada 10 segundos; o uso semanal de cada modelo é consultado no máximo uma vez a cada 5 minutos.
 
@@ -272,7 +272,7 @@ Escolha os itens em `~/.codex/zcar.json`. Uma `/` começa uma nova linha, e uma 
 - Cores: duas diferentes entre `cyan teal amber blue purple pink`, ou `off`
 - Luz (`light`): `scanner` (padrão), `fire` ou `candle`
 - Se o nome de um item ou de uma cor estiver errado, um aviso como `zcar: Unknown item: …` ocupa o lugar da segunda linha de itens. Se o erro for em um item, os itens sugeridos são mostrados no lugar.
-- Itens para os quais o Codex não envia valor são omitidos.
+- Itens para os quais o Codex não envia valor mostram `0` ou `--`.
 
 ![Linha de status de três linhas no Codex CLI com a fogueira acesa](images/codex-campfire.png)
 

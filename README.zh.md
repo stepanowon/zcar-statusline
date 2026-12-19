@@ -165,12 +165,12 @@ claude plugin list
 
 推荐配置为 `model effort branch diff cwd / context 5h 5h-reset week week-reset`。
 
-### 项目没有显示时
+### 项目显示 `--` 或没有出现时
 
-- **尚不知道它的值：** 没有值的项目会被隐藏。`context` 在首次响应后出现。`effort` 先显示你设置的级别，或该模型上次使用的级别；两者都没有时，会在首次请求后出现。
+- **尚不知道它的值：** 项目会以初始值显示在原来的位置：计数类的值为 `0`，尚无法得知的值为 `--`。`context` 在首次响应后更新。`effort` 先显示你设置的级别，或该模型上次使用的级别；两者都没有时，会在首次请求后更新。
 - **空间不足：** 状态栏总共有五行。如果你自己的 `statusLine` 占用三行，除扫描灯外只能再放一行，并从最后一行开始隐藏。用面板中的 `Hide own status line` 可以腾出空间。
-- **该模型没有单独的限额：** 只有当你的账户对该模型设有每周限额时，`week-opus`、`week-sonnet` 和 `week-fable` 才会出现。
-- **没有使用订阅：** 只有用 claude.ai 订阅登录时，`5h` 和 `week` 系列项目才会出现。
+- **该模型没有单独的限额：** 如果你的账户没有该模型的每周限额，`week-opus`、`week-sonnet` 和 `week-fable` 会一直显示 `--`。
+- **没有使用订阅：** 如果没有用 claude.ai 订阅登录，`5h` 和 `week` 系列项目会一直显示 `--`。
 
 用量达到 60% 时变为黄色，达到 85% 时变为红色。数值会在每次请求前后以及每 10 秒刷新一次；单个模型的每周用量最多每 5 分钟查询一次。
 
@@ -272,7 +272,7 @@ codex plugin add zcar-statusline@zcar-statusline
 - 颜色：从 `cyan teal amber blue purple pink` 中选两种不同的颜色，或 `off`
 - 灯光（`light`）：`scanner`（默认）、`fire` 或 `candle`
 - 如果项目或颜色名称有误，第二行项目的位置会显示 `zcar: Unknown item: …` 之类的提示。项目名称有误时，会改为显示推荐配置。
-- Codex 没有提供值的项目不会显示。
+- Codex 没有提供值的项目会显示 `0` 或 `--`。
 
 ![Codex CLI 中篝火燃烧的三行状态栏](images/codex-campfire.png)
 

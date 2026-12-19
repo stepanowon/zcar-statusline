@@ -21,9 +21,15 @@ import { EMPTY, cycle, parseLines, readLayout } from '../layout'
 
 const NONE: Facts = { now: 1, limits: [], tokens: {} }
 
-test('a figure not known leaves its item out', () => {
-  const drawn = ITEM_IDS.filter(id => drawItem(id, NONE) !== undefined)
-  expect(drawn.join()).toBe('tokens')
+test('an item keeps its place before its value is known', () => {
+  expect(ITEM_IDS.map(id => plain(drawItem(id, NONE))).join(' | ')).toBe(
+    'model -- | effort -- | ctx 0/-- 0% | git -- | +0 -0 | 5h -- | ' +
+      '5h reset -- | week -- | week reset -- | week opus -- | ' +
+      'week sonnet -- | week fable -- | cwd -- | in 0 out 0 cached 0 | ' +
+      'cache hit 0% | session 0m | prompts 0 | version --',
+  )
+  const fresh = { ...NONE, context: { window: 200_000 } }
+  expect(plain(drawItem('context', fresh))).toBe('ctx 0/200k 0%')
 })
 
 test('context shows tokens and percent, and warns as it fills', () => {
@@ -31,10 +37,10 @@ test('context shows tokens and percent, and warns as it fills', () => {
     drawItem('context', {
       ...NONE,
       context: { tokens: 46_000, window: 200_000, percent },
-    }) ?? []
+    })
   expect(plain(at(23))).toBe('ctx 46.0k/200k 23%')
   const uneven = { tokens: 5000, window: 1_047_576, percent: 1 }
-  expect(plain(drawItem('context', { ...NONE, context: uneven }) ?? [])).toBe(
+  expect(plain(drawItem('context', { ...NONE, context: uneven }))).toBe(
     'ctx 5.0k/1.05M 1%',
   )
   expect([23, 60, 85].map(used => String(at(used)[1]?.tone)).join()).toBe(

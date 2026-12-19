@@ -165,12 +165,12 @@ Les alertes d'utilisation (jaune, rouge) ainsi que le vert et le rouge de `diff`
 
 Les éléments suggérés sont `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
-### Si un élément n'apparaît pas
+### Si un élément affiche `--` ou n'apparaît pas
 
-- **Sa valeur n'est pas encore connue.** Un élément sans valeur est masqué. `context` apparaît après la première réponse. `effort` commence par le niveau que vous avez défini, ou par le dernier utilisé avec ce modèle ; à défaut, il apparaît après la première requête.
+- **Sa valeur n'est pas encore connue.** L'élément occupe sa place avec une valeur initiale : `0` pour ce qui se compte, `--` pour ce qu'on ne peut pas encore savoir. `context` se remplit après la première réponse. `effort` commence par le niveau que vous avez défini, ou par le dernier utilisé avec ce modèle ; à défaut, il se remplit après la première requête.
 - **Il n'y a pas de place.** Une ligne d'état compte cinq rangées en tout. Si votre propre `statusLine` en occupe trois, une seule ligne tient en plus du scanner, et les dernières lignes sont masquées en premier. `Hide own status line` dans le panneau libère de la place.
-- **Le modèle n'a pas de limite propre.** `week-opus`, `week-sonnet` et `week-fable` n'apparaissent que si votre compte a une limite hebdomadaire pour ce modèle.
-- **Vous n'utilisez pas d'abonnement.** Les éléments `5h` et `week` n'apparaissent que si vous êtes connecté avec un abonnement claude.ai.
+- **Le modèle n'a pas de limite propre.** `week-opus`, `week-sonnet` et `week-fable` restent à `--` si votre compte n'a pas de limite hebdomadaire pour ce modèle.
+- **Vous n'utilisez pas d'abonnement.** Les éléments `5h` et `week` restent à `--` si vous n'êtes pas connecté avec un abonnement claude.ai.
 
 L'utilisation passe au jaune à 60 % et au rouge à 85 %. Les valeurs sont actualisées autour de chaque requête et toutes les 10 secondes ; l'utilisation hebdomadaire par modèle est demandée au plus une fois toutes les 5 minutes.
 
@@ -272,7 +272,7 @@ Choisissez les éléments dans `~/.codex/zcar.json`. Un `/` commence une nouvell
 - Couleurs : deux couleurs différentes parmi `cyan teal amber blue purple pink`, ou `off`
 - Lumière (`light`) : `scanner` (par défaut), `fire` (feu de camp) ou `candle` (bougie)
 - Si un nom d'élément ou de couleur est erroné, un message comme `zcar: Unknown item: …` remplace la deuxième ligne d'éléments. Si c'est un élément qui est erroné, les éléments suggérés s'affichent à la place.
-- Les éléments pour lesquels Codex n'envoie pas de valeur sont omis.
+- Les éléments pour lesquels Codex n'envoie pas de valeur affichent `0` ou `--`.
 
 ![Une ligne d'état de trois rangées dans Codex CLI avec le feu de camp allumé](images/codex-campfire.png)
 

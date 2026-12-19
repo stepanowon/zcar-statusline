@@ -165,12 +165,12 @@ Màu cảnh báo mức sử dụng (vàng, đỏ) và màu xanh lá, đỏ của
 
 Các mục gợi ý là `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
-### Khi một mục không hiện
+### Khi một mục hiện `--` hoặc không xuất hiện
 
-- **Chưa biết giá trị.** Mục chưa có giá trị sẽ bị ẩn. `context` xuất hiện sau câu trả lời đầu tiên. `effort` ban đầu hiện mức bạn đã đặt hoặc mức dùng gần nhất với mô hình đó; nếu không có cả hai, mục này xuất hiện sau yêu cầu đầu tiên.
+- **Chưa biết giá trị.** Mục vẫn nằm đúng vị trí với giá trị ban đầu: `0` cho những gì được đếm, `--` cho những gì chưa thể biết. `context` có giá trị sau câu trả lời đầu tiên. `effort` ban đầu hiện mức bạn đã đặt hoặc mức dùng gần nhất với mô hình đó; nếu không có cả hai, mục này có giá trị sau yêu cầu đầu tiên.
 - **Không đủ chỗ.** Dòng trạng thái có tổng cộng năm hàng. Nếu `statusLine` của riêng bạn chiếm ba hàng thì ngoài đèn quét chỉ còn chỗ cho một dòng, và các dòng cuối bị ẩn trước. `Hide own status line` trong bảng cài đặt sẽ giải phóng chỗ.
-- **Mô hình không có giới hạn riêng.** `week-opus`, `week-sonnet` và `week-fable` chỉ hiện khi tài khoản của bạn có giới hạn hằng tuần cho mô hình đó.
-- **Bạn không dùng gói đăng ký.** Các mục `5h` và `week` chỉ hiện khi bạn đăng nhập bằng gói đăng ký claude.ai.
+- **Mô hình không có giới hạn riêng.** `week-opus`, `week-sonnet` và `week-fable` giữ nguyên `--` nếu tài khoản của bạn không có giới hạn hằng tuần cho mô hình đó.
+- **Bạn không dùng gói đăng ký.** Các mục `5h` và `week` giữ nguyên `--` nếu bạn không đăng nhập bằng gói đăng ký claude.ai.
 
 Mức sử dụng chuyển sang màu vàng từ 60% và màu đỏ từ 85%. Giá trị được cập nhật trước và sau mỗi yêu cầu cũng như mỗi 10 giây; mức sử dụng hằng tuần của từng mô hình được truy vấn nhiều nhất 5 phút một lần.
 
@@ -272,7 +272,7 @@ Chọn các mục trong `~/.codex/zcar.json`. Dấu `/` bắt đầu một dòng
 - Màu: hai màu khác nhau trong `cyan teal amber blue purple pink`, hoặc `off`
 - Ánh sáng (`light`): `scanner` (mặc định), `fire` (lửa trại) hoặc `candle` (nến)
 - Nếu tên mục hoặc tên màu bị sai, một thông báo như `zcar: Unknown item: …` sẽ hiện ở vị trí dòng mục thứ hai. Khi sai tên mục, các mục gợi ý được hiện thay thế.
-- Những mục mà Codex không gửi giá trị sẽ được bỏ qua.
+- Những mục mà Codex không gửi giá trị sẽ hiện `0` hoặc `--`.
 
 ![Dòng trạng thái ba hàng trong Codex CLI với lửa trại đang cháy](images/codex-campfire.png)
 

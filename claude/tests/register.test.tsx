@@ -356,7 +356,7 @@ test('the effort is the last one the model ran at, then what is set', async ($, 
 
   await $.command.run({ ...run('auto'), command: 'effort' })
   await $.command.run(run('effort'))
-  expect(await shows(/^effort/)).toBe(false)
+  expect(await shows(/^effort --$/)).toBe(true)
 
   const step = { ...STEP, model: 'claude-opus-5-5', effort: 'low' } as const
   for await (const _ of $.turn.step(step));

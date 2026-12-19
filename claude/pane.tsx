@@ -115,7 +115,6 @@ export function drawPane(
 ) {
   const item = (id: ItemId) => {
     const line = layout.lines.findIndex(one => one.includes(id)) + 1
-    const parts = drawItem(id, facts)
 
     return (
       <Box gap={1}>
@@ -128,7 +127,7 @@ export function drawPane(
           {`[${line || ' '}] ${ITEMS[id].name.padEnd(24)}`}
         </Button>
         <Text dimColor={line === 0} wrap="truncate-end">
-          {parts ? plain(parts) : 'no value yet'}
+          {plain(drawItem(id, facts))}
         </Text>
       </Box>
     )

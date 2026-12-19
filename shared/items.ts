@@ -1,5 +1,11 @@
 import { type Usage, formatTokens } from './usage'
 
+/**
+ * Stands for a value not known yet, so that its item keeps its place. Counts
+ * start at 0 instead; a limit does not, as 0% used would be a claim.
+ */
+const UNKNOWN = '--'
+
 /** What the items are drawn from. A figure not known yet is left out. */
 export type Facts = {
   now: number
@@ -25,7 +31,8 @@ export type Part = {
 
 type Item = {
   name: string
-  draw: (facts: Facts) => Part[] | undefined
+  /** Always something: until its value is known, what stands in for it. */
+  draw: (facts: Facts) => Part[]
   /** Whether Codex has nothing to draw it from. */
   isClaudeOnly?: boolean
   /** Whether its figure is asked of the account, as a request of its own. */
@@ -35,17 +42,17 @@ type Item = {
 const limit = (facts: Facts, kind: string) =>
   facts.limits.find(one => one.kind === kind)
 
-function percent(label: string, used: number | undefined): Part[] | undefined {
-  if (used === undefined) return undefined
+function percent(label: string, used: number | undefined): Part[] {
+  if (used === undefined) return [{ label, value: UNKNOWN }]
   const tone = used >= 85 ? 'error' : used >= 60 ? 'warning' : undefined
 
   return [{ label, value: `${Math.round(used)}%`, tone }]
 }
 
-function reset(label: string, facts: Facts, kind: string): Part[] | undefined {
+function reset(label: string, facts: Facts, kind: string): Part[] {
   const at = Date.parse(limit(facts, kind)?.resetsAt ?? '')
   // A window that has run out has no new reset time until the next response.
-  if (!(at > facts.now)) return undefined
+  if (!(at > facts.now)) return [{ label, value: UNKNOWN }]
 
   return [{ label, value: formatDuration(at - facts.now) }]
 }
@@ -67,38 +74,37 @@ const modelWeek = (model: string): Item => {
 export const ITEMS = {
   model: {
     name: 'Model',
-    draw: ({ model }) => (model ? [{ value: modelName(model) }] : undefined),
+    draw: ({ model }) => [
+      model ? { value: modelName(model) } : { label: 'model', value: UNKNOWN },
+    ],
   },
   effort: {
     name: 'Thinking effort',
-    draw: ({ effort }) =>
-      effort ? [{ label: 'effort', value: effort }] : undefined,
+    draw: ({ effort }) => [{ label: 'effort', value: effort || UNKNOWN }],
   },
   context: {
     name: 'Context usage',
     draw: ({ context }) => {
-      if (context?.tokens === undefined) return undefined
-      const { tokens, window } = context
-      const used = `${formatTokens(tokens)}/${formatWindow(window)}`
+      const { tokens = 0, window } = context ?? {}
+      const size = window ? formatWindow(window) : UNKNOWN
+      const used = `${formatTokens(tokens)}/${size}`
 
       return [
         { label: 'ctx', value: used },
-        ...(percent('', context.percent ?? (tokens / window) * 100) ?? []),
+        ...percent('', context?.percent ?? (window ? (tokens / window) * 100 : 0)),
       ]
     },
   },
   branch: {
     name: 'Git branch',
-    draw: ({ branch }) =>
-      branch ? [{ label: 'git', value: branch }] : undefined,
+    draw: ({ branch }) => [{ label: 'git', value: branch || UNKNOWN }],
   },
   diff: {
     name: 'Git diff',
-    draw: ({ diff }) =>
-      diff && [
-        { value: `+${diff.added}`, tone: 'success' },
-        { value: `-${diff.removed}`, tone: 'error' },
-      ],
+    draw: ({ diff }) => [
+      { value: `+${diff?.added ?? 0}`, tone: 'success' },
+      { value: `-${diff?.removed ?? 0}`, tone: 'error' },
+    ],
   },
   '5h': {
     name: '5h block usage',
@@ -121,7 +127,7 @@ export const ITEMS = {
   'week-fable': modelWeek('Fable'),
   cwd: {
     name: 'Working directory',
-    draw: ({ cwd }) => (cwd ? [{ value: cwd }] : undefined),
+    draw: ({ cwd }) => [cwd ? { value: cwd } : { label: 'cwd', value: UNKNOWN }],
   },
   tokens: {
     name: 'Tokens in / out / cached',
@@ -148,31 +154,30 @@ export const ITEMS = {
         cached +
         (tokens.input_tokens ?? 0) +
         (tokens.cache_creation_input_tokens ?? 0)
-      if (sent === 0) return undefined
+      const hit = sent === 0 ? 0 : Math.round((cached / sent) * 100)
 
-      return [
-        { label: 'cache hit', value: `${Math.round((cached / sent) * 100)}%` },
-      ]
+      return [{ label: 'cache hit', value: `${hit}%` }]
     },
   },
   duration: {
     name: 'Session duration',
-    draw: ({ startedAt, now }) =>
-      startedAt
-        ? [{ label: 'session', value: formatDuration(now - startedAt) }]
-        : undefined,
+    draw: ({ startedAt, now }) => [
+      {
+        label: 'session',
+        value: formatDuration(startedAt ? now - startedAt : 0),
+      },
+    ],
   },
   turns: {
     name: 'Prompts sent',
     isClaudeOnly: true,
-    draw: ({ turns }) =>
-      turns === undefined
-        ? undefined
-        : [{ label: 'prompts', value: String(turns) }],
+    draw: ({ turns }) => [{ label: 'prompts', value: String(turns ?? 0) }],
   },
   version: {
     name: 'Claude Code version',
-    draw: ({ version }) => (version ? [{ value: `v${version}` }] : undefined),
+    draw: ({ version }) => [
+      version ? { value: `v${version}` } : { label: 'version', value: UNKNOWN },
+    ],
   },
 } satisfies Record<string, Item>
 
@@ -185,7 +190,7 @@ const having = (flag: 'isClaudeOnly' | 'isModelLimit') =>
 export const CLAUDE_ONLY_IDS = having('isClaudeOnly')
 export const MODEL_LIMIT_IDS = having('isModelLimit')
 
-export function drawItem(id: ItemId, facts: Facts): Part[] | undefined {
+export function drawItem(id: ItemId, facts: Facts): Part[] {
   return (ITEMS[id] as Item).draw(facts)
 }
 
