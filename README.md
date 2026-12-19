@@ -321,8 +321,4 @@ claude plugin disable zcar-statusline@zcar-statusline
 
 ## 라이선스
 
-[MIT](LICENSE) (`images/knight-rider.png` 제외. 이 사진은 허락을 받아 사용했으며 저작권은 원저작권자에게 있습니다.)
-
----
-
-개인이 만든 비공식 팬 프로젝트이며, *전격 Z작전(Knight Rider)*의 권리자나 Anthropic, OpenAI와 관련이 없습니다.
+[MIT](LICENSE)

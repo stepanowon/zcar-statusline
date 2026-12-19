@@ -321,8 +321,4 @@ Wenn du `statusLine` aus `settings.json` entfernt hast, bleibt die Statuszeile l
 
 ## Lizenz
 
-[MIT](LICENSE), ausgenommen `images/knight-rider.png`; dieses Bild wird mit Genehmigung verwendet und bleibt Eigentum des Rechteinhabers.
-
----
-
-Ein inoffizielles Fanprojekt ohne Verbindung zu den Rechteinhabern von *Knight Rider*, zu Anthropic oder zu OpenAI.
+[MIT](LICENSE)

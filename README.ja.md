@@ -321,8 +321,4 @@ claude plugin disable zcar-statusline@zcar-statusline
 
 ## ライセンス
 
-[MIT](LICENSE)(`images/knight-rider.png` を除く。この写真は許可を得て使用しており、著作権は元の著作権者に帰属します。)
-
----
-
-個人による非公式のファンプロジェクトであり、『ナイトライダー』の権利者や Anthropic、OpenAI とは関係ありません。
+[MIT](LICENSE)

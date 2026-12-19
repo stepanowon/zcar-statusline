@@ -321,8 +321,4 @@ claude plugin disable zcar-statusline@zcar-statusline
 
 ## 许可证
 
-[MIT](LICENSE)，但 `images/knight-rider.png` 除外：该图片经许可使用，版权归其权利人所有。
-
----
-
-这是一个非官方的粉丝项目，与《霹雳游侠》的权利人、Anthropic 或 OpenAI 均无关联。
+[MIT](LICENSE)
