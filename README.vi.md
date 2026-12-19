@@ -21,8 +21,6 @@ Bạn cũng có thể chọn hiển thị mô hình, ngữ cảnh, Git, giới h
 - [Dùng trong Codex CLI (thử nghiệm)](#dùng-trong-codex-cli-thử-nghiệm)
 - [Gỡ cài đặt](#gỡ-cài-đặt)
 - [Điều cần biết](#điều-cần-biết)
-- [Quyền riêng tư](#quyền-riêng-tư)
-- [Phát triển](#phát-triển)
 
 ## Cài đặt
 
@@ -320,59 +318,6 @@ Nếu bạn đã xóa `statusLine` khỏi `settings.json`, dòng trạng thái s
 - Token đầu vào được tính cùng một lúc khi câu trả lời kết thúc, nên tốc độ có thể tăng vọt ở thời điểm đó.
 - Những yêu cầu do chính engine gửi đi, chẳng hạn để nén cuộc trò chuyện, không được tính vào `total`.
 - Nếu dòng trạng thái không còn hàng trống, đèn quét hoặc ngọn lửa sẽ nằm bên trái nội dung riêng của bạn hoặc không hiện.
-
-## Quyền riêng tư
-
-- **Mạng:** Với các mục gợi ý, plugin không gửi yêu cầu nào. Chỉ khi bật `week-opus`, `week-sonnet` hoặc `week-fable`, plugin mới hỏi máy chủ của Anthropic (`api.anthropic.com`) về mức sử dụng của tài khoản bạn. Claude Code tự thêm thông tin đăng nhập; plugin không thể xem được.
-- **Lưu trữ:** Chỉ lưu trên máy tính này các thiết lập `/zcar` của bạn, mức sử dụng của từng mô hình đã truy vấn và mức effort dùng gần nhất với mỗi mô hình.
-- **Đọc:** Để tính cả số token đã dùng trước khi cài đặt hoặc trong những lần chạy trước, plugin đọc bản ghi của phiên hiện tại và các subagent của phiên, và chỉ sử dụng số lượng token trong đó.
-- **Lệnh:** Plugin chạy `git` khi `branch` hoặc `diff` đang bật, hoặc khi bảng cài đặt đang mở.
-
-## Phát triển
-
-```
-claude --plugin-dir .       # chạy từ thư mục này mà không cần cài đặt
-claude plugin test .        # chạy kiểm thử
-claude plugin validate .    # kiểm tra manifest và các module
-node --test codex/tests/check.mjs  # kiểm tra bản dành cho Codex
-npx -p typescript@5 tsc -p .  # kiểm tra kiểu, sau khi lệnh đầu tiên đã tạo các tệp kiểu
-```
-
-| Tệp | Vai trò |
-| --- | --- |
-| **`claude/`** | **Dành cho Claude Code** |
-| `claude/hooks.json` | Chỉ định module mà Claude Code nạp |
-| `claude/register.tsx` | Gắn với các sự kiện, đếm token, chạy `/zcar` |
-| `claude/statusline.tsx` | Vẽ phần hiển thị cho terminal |
-| `claude/band.tsx` | Vẽ phần hiển thị cho ứng dụng máy tính và VS Code |
-| `claude/pane.tsx` | Bảng cài đặt: các nút và phím |
-| `claude/meter.ts` | Đo tốc độ và di chuyển ánh đèn |
-| `claude/totals.ts` | Cộng token và chi phí của phiên |
-| `claude/facts.ts`, `claude/effort.ts` | Thu thập thông tin để các mục hiển thị |
-| `claude/settings.ts` | Lưu bố cục đã chọn |
-| `claude/theme.ts` | Màu cảnh báo khi không tô màu nền |
-| `claude/limits.ts` | Truy vấn và đọc mức sử dụng hằng tuần của từng mô hình |
-| **`codex/`** | **Dành cho Codex CLI** |
-| `codex/statusline.mjs`, `codex/provider.ts` | Máy chủ MCP cung cấp dòng trạng thái và nội dung được vẽ |
-| `codex/resolve.mjs` | Giúp Node tìm thấy các module dùng chung |
-| `codex/fire.ts` | Vẽ lửa trại và nến theo định dạng mà Codex nhận |
-| `codex/mcp.json` | Cách khởi động máy chủ |
-| **`shared/`** | **Mã dùng chung cho cả hai plugin** |
-| `shared/items.ts` | Các mục có thể chọn và cách hiển thị |
-| `shared/colors.ts` | Màu nền, màu chữ của các mục và các cặp màu |
-| `shared/layout.ts` | Xếp các mục vào dòng và đọc tham số của `/zcar` |
-| `shared/display.ts` | Phần chung của hai kiểu hiển thị: các dòng, số liệu và màu cảnh báo |
-| `shared/rate.ts` | Số token mỗi giây trong 5 giây gần nhất |
-| `shared/git.ts` | Đọc nhánh và diff |
-| `shared/scanner.ts` | Tốc độ, vệt sáng và màu của đèn quét |
-| `shared/campfire.ts` | Vẽ ngọn lửa, củi và tàn lửa của lửa trại |
-| `shared/candle.ts` | Vẽ cây nến và ngọn lửa nến |
-| `shared/scene.ts` | Chuyển cả hai loại lửa thành ký tự và màu, đồng thời đặt độ mạnh của lửa |
-| `shared/usage.ts` | Cộng mức sử dụng và định dạng số |
-| `*/tests/` | Kiểm thử của từng thư mục |
-| `.claude-plugin/`, `.codex-plugin/`, `.agents/` | Các manifest, đặt ở thư mục gốc vì quá trình cài đặt tìm chúng ở đó |
-
-Khi dùng `--plugin-dir`, thiết lập `/zcar` được lưu riêng với thiết lập của plugin đã cài.
 
 ## Giấy phép
 

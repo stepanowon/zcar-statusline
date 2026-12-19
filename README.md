@@ -21,8 +21,6 @@
 - [Codex CLI에서 쓰기 (실험)](#codex-cli에서-쓰기-실험)
 - [삭제](#삭제)
 - [알아둘 점](#알아둘-점)
-- [개인정보](#개인정보)
-- [개발](#개발)
 
 ## 설치
 
@@ -320,59 +318,6 @@ claude plugin disable zcar-statusline@zcar-statusline
 - 입력 토큰은 응답이 끝날 때 한꺼번에 집계되므로, 그 순간 속도가 확 올라갈 수 있습니다.
 - 대화 압축처럼 엔진이 따로 보내는 요청은 `total`에 포함되지 않습니다.
 - statusline에 줄을 추가할 공간이 없으면 스캐너나 불이 기존 내용의 왼쪽에 붙거나 표시되지 않습니다.
-
-## 개인정보
-
-- **네트워크:** 기본 구성에서는 요청을 보내지 않습니다. `week-opus`, `week-sonnet`, `week-fable` 중 하나를 켰을 때만 Anthropic 서버(`api.anthropic.com`)에 계정의 사용량을 조회합니다. 로그인 정보는 Claude Code가 직접 붙이며 플러그인은 볼 수 없습니다.
-- **저장:** `/zcar`로 고른 설정, 조회한 모델별 사용률, 모델별로 마지막에 쓴 effort만 이 컴퓨터에 저장합니다.
-- **읽기:** 설치 전이나 이전 실행에서 쓴 토큰을 합산하려고 현재 세션과 서브에이전트의 기록 파일을 읽으며, 그중 토큰 사용량만 사용합니다.
-- **명령 실행:** `branch`나 `diff`가 켜져 있거나 설정 패널이 열려 있으면 `git`을 실행합니다.
-
-## 개발
-
-```
-claude --plugin-dir .       # 설치하지 않고 이 폴더에서 실행
-claude plugin test .        # 테스트
-claude plugin validate .    # 매니페스트와 모듈 검증
-node --test codex/tests/check.mjs  # Codex용 검사
-npx -p typescript@5 tsc -p .  # 타입 검사. 첫 명령을 한 번 실행해야 타입 파일이 생김
-```
-
-| 파일 | 역할 |
-| --- | --- |
-| **`claude/`** | **Claude Code용** |
-| `claude/hooks.json` | Claude Code가 불러올 모듈 지정 |
-| `claude/register.tsx` | 이벤트 연결, 토큰 세기, `/zcar` 실행 |
-| `claude/statusline.tsx` | 터미널용 화면 그리기 |
-| `claude/band.tsx` | 데스크톱 앱과 VS Code용 화면 그리기 |
-| `claude/pane.tsx` | 설정 패널의 버튼과 키 조작 |
-| `claude/meter.ts` | 속도 측정과 불빛 이동 |
-| `claude/totals.ts` | 세션의 토큰과 비용 합산 |
-| `claude/facts.ts`, `claude/effort.ts` | 항목에 표시할 정보 수집 |
-| `claude/settings.ts` | 고른 구성 저장 |
-| `claude/theme.ts` | 배경색이 없을 때의 경고 색 |
-| `claude/limits.ts` | 모델별 주간 사용률 조회와 해석 |
-| **`codex/`** | **Codex CLI용** |
-| `codex/statusline.mjs`, `codex/provider.ts` | 상태 줄을 제공하는 MCP 서버와 화면 구성 |
-| `codex/fire.ts` | 모닥불과 촛불을 Codex 화면 형식으로 옮기기 |
-| `codex/resolve.mjs` | Node가 공용 모듈을 찾게 하는 설정 |
-| `codex/mcp.json` | 서버 실행 설정 |
-| **`shared/`** | **두 플러그인이 함께 쓰는 코드** |
-| `shared/items.ts` | 추가 항목의 목록과 표시 형식 |
-| `shared/colors.ts` | 항목에 칠하는 배경색, 글자색과 두 색 조합 |
-| `shared/layout.ts` | 항목 배치와 `/zcar` 인자 해석 |
-| `shared/display.ts` | 두 화면에 공통인 줄, 수치, 경고 색 |
-| `shared/rate.ts` | 최근 5초의 초당 토큰 계산 |
-| `shared/git.ts` | 브랜치와 변경 줄 수 읽기 |
-| `shared/scanner.ts` | 스캐너의 속도, 잔광, 색 계산 |
-| `shared/campfire.ts` | 모닥불의 불꽃, 장작, 불씨 그리기 |
-| `shared/candle.ts` | 촛불의 불꽃과 초 그리기 |
-| `shared/scene.ts` | 모닥불과 촛불을 문자와 색으로 옮기기, 불의 세기 |
-| `shared/usage.ts` | 사용량 합산과 숫자 표기 |
-| `*/tests/` | 각 폴더의 테스트 |
-| `.claude-plugin/`, `.codex-plugin/`, `.agents/` | 매니페스트. 설치할 때 이 위치를 찾으므로 루트에 둡니다. |
-
-`--plugin-dir`로 실행할 때의 `/zcar` 설정은 설치한 플러그인의 설정과 따로 저장됩니다.
 
 ## 라이선스
 

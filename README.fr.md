@@ -21,8 +21,6 @@ Vous pouvez aussi afficher le modèle, le contexte, Git, les limites d'utilisati
 - [Utilisation dans Codex CLI (expérimental)](#utilisation-dans-codex-cli-expérimental)
 - [Désinstallation](#désinstallation)
 - [Bon à savoir](#bon-à-savoir)
-- [Confidentialité](#confidentialité)
-- [Développement](#développement)
 
 ## Installation
 
@@ -320,59 +318,6 @@ Si vous avez retiré `statusLine` de `settings.json`, la ligne d'état reste vid
 - Les tokens d'entrée sont comptés d'un coup à la fin d'une réponse ; la vitesse peut donc bondir à ce moment-là.
 - Les requêtes que le moteur envoie de lui-même, comme la compression de la conversation, ne sont pas comptées dans `total`.
 - Si la ligne d'état n'a plus de rangée libre, le scanner ou le feu se place à gauche de votre propre sortie ou ne s'affiche pas.
-
-## Confidentialité
-
-- **Réseau :** Avec les éléments suggérés, aucune requête n'est envoyée. Ce n'est que si `week-opus`, `week-sonnet` ou `week-fable` est activé que le plugin demande au serveur d'Anthropic (`api.anthropic.com`) l'utilisation de votre compte. Claude Code ajoute lui-même les identifiants ; le plugin ne peut pas les voir.
-- **Stockage :** Seuls vos réglages `/zcar`, l'utilisation par modèle qui a été demandée et le dernier effort utilisé avec chaque modèle sont enregistrés, sur cet ordinateur.
-- **Lecture :** Pour compter les tokens utilisés avant son installation ou lors d'exécutions précédentes, le plugin lit les transcriptions de la session en cours et de ses sous-agents, et n'en utilise que le nombre de tokens.
-- **Commandes :** Il exécute `git` quand `branch` ou `diff` est activé, ou quand le panneau de configuration est ouvert.
-
-## Développement
-
-```
-claude --plugin-dir .       # exécuter depuis ce dossier sans installer
-claude plugin test .        # lancer les tests
-claude plugin validate .    # vérifier le manifeste et les modules
-node --test codex/tests/check.mjs  # vérifier la version Codex
-npx -p typescript@5 tsc -p .  # vérifier les types, une fois générés par la première commande
-```
-
-| Fichier | Rôle |
-| --- | --- |
-| **`claude/`** | **Pour Claude Code** |
-| `claude/hooks.json` | Indique le module que Claude Code charge |
-| `claude/register.tsx` | Se branche sur les événements, compte les tokens, exécute `/zcar` |
-| `claude/statusline.tsx` | Dessine l'affichage pour le terminal |
-| `claude/band.tsx` | Dessine l'affichage pour l'application de bureau et VS Code |
-| `claude/pane.tsx` | Le panneau de configuration : ses boutons et ses touches |
-| `claude/meter.ts` | Mesure la vitesse et déplace la lumière |
-| `claude/totals.ts` | Additionne les tokens et le coût de la session |
-| `claude/facts.ts`, `claude/effort.ts` | Rassemblent ce que les éléments affichent |
-| `claude/settings.ts` | Conserve la disposition choisie |
-| `claude/theme.ts` | Les couleurs d'alerte en l'absence d'arrière-plan coloré |
-| `claude/limits.ts` | Demande et interprète l'utilisation hebdomadaire par modèle |
-| **`codex/`** | **Pour Codex CLI** |
-| `codex/statusline.mjs`, `codex/provider.ts` | Le serveur MCP qui fournit la ligne d'état, et ce qu'il dessine |
-| `codex/resolve.mjs` | Permet à Node de trouver les modules partagés |
-| `codex/fire.ts` | Dessine le feu de camp et la bougie dans le format attendu par Codex |
-| `codex/mcp.json` | Configuration du lancement du serveur |
-| **`shared/`** | **Code utilisé par les deux plugins** |
-| `shared/items.ts` | Les éléments disponibles et leur format d'affichage |
-| `shared/colors.ts` | Les couleurs d'arrière-plan et de texte des éléments, et leurs paires |
-| `shared/layout.ts` | Place les éléments sur les lignes et lit les arguments de `/zcar` |
-| `shared/display.ts` | Ce que les deux affichages ont en commun : lignes, chiffres et couleurs d'alerte |
-| `shared/rate.ts` | Tokens par seconde sur les 5 dernières secondes |
-| `shared/git.ts` | Lit la branche et le diff |
-| `shared/scanner.ts` | La vitesse, la rémanence et les couleurs du scanner |
-| `shared/campfire.ts` | Dessine les flammes, les bûches et les étincelles du feu de camp |
-| `shared/candle.ts` | Dessine la bougie et sa flamme |
-| `shared/scene.ts` | Convertit les deux feux en caractères et en couleurs, et règle leur intensité |
-| `shared/usage.ts` | Additionne l'utilisation et met en forme les nombres |
-| `*/tests/` | Les tests de chaque dossier |
-| `.claude-plugin/`, `.codex-plugin/`, `.agents/` | Les manifestes, gardés à la racine car l'installation les cherche à cet endroit |
-
-Avec `--plugin-dir`, les réglages `/zcar` sont enregistrés séparément de ceux du plugin installé.
 
 ## Licence
 

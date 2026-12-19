@@ -21,8 +21,6 @@ You can also choose to show the model, context, Git, usage limits and more, so y
 - [Use it in Codex CLI (experimental)](#use-it-in-codex-cli-experimental)
 - [Uninstall](#uninstall)
 - [Good to know](#good-to-know)
-- [Privacy](#privacy)
-- [Development](#development)
 
 ## Install
 
@@ -320,59 +318,6 @@ If you removed `statusLine` from `settings.json`, the status line stays empty un
 - Input tokens are counted all at once when a response ends, so the speed can jump at that moment.
 - Requests the engine makes on its own, such as compacting the conversation, are not in `total`.
 - If the status line has no row to spare, the scanner or fire is placed to the left of your own output or not shown.
-
-## Privacy
-
-- **Network:** With the suggested items, no request is sent. Only when `week-opus`, `week-sonnet` or `week-fable` is on does it ask Anthropic's server (`api.anthropic.com`) for your account's usage. Claude Code adds the credentials itself; the plugin cannot see them.
-- **Stored:** Only your `/zcar` settings, the usage of single models it asked for, and the effort each model last ran at are saved, on this computer.
-- **Read:** To count tokens used before it was installed or in earlier runs, it reads the transcripts of the current session and its subagents, and uses only their token counts.
-- **Commands:** It runs `git` while `branch` or `diff` is on, or while the settings pane is open.
-
-## Development
-
-```
-claude --plugin-dir .       # run from this folder without installing
-claude plugin test .        # run the tests
-claude plugin validate .    # check the manifest and modules
-node --test codex/tests/check.mjs  # check the Codex version
-npx -p typescript@5 tsc -p .  # check the types, once the first command has written them
-```
-
-| File | Role |
-| --- | --- |
-| **`claude/`** | **For Claude Code** |
-| `claude/hooks.json` | Names the module Claude Code loads |
-| `claude/register.tsx` | Hooks events, counts tokens, runs `/zcar` |
-| `claude/statusline.tsx` | Draws the display for the terminal |
-| `claude/band.tsx` | Draws the display for the desktop app and VS Code |
-| `claude/pane.tsx` | The settings pane: its buttons and keys |
-| `claude/meter.ts` | Measures the speed and moves the light |
-| `claude/totals.ts` | Adds up the session's tokens and cost |
-| `claude/facts.ts`, `claude/effort.ts` | Gather what the items show |
-| `claude/settings.ts` | Keeps the chosen layout |
-| `claude/theme.ts` | The warning colors where nothing is painted |
-| `claude/limits.ts` | Asks for and reads the weekly usage of single models |
-| **`codex/`** | **For Codex CLI** |
-| `codex/statusline.mjs`, `codex/provider.ts` | The MCP server behind the status line, and what it draws |
-| `codex/resolve.mjs` | Lets Node find the shared modules |
-| `codex/fire.ts` | Draws the campfire and the candle the way Codex takes them |
-| `codex/mcp.json` | How the server is started |
-| **`shared/`** | **Code both plugins use** |
-| `shared/items.ts` | The available items and how they are written |
-| `shared/colors.ts` | The background and text colors of the items, and their pairs |
-| `shared/layout.ts` | Places items on lines and reads the `/zcar` arguments |
-| `shared/display.ts` | What both displays show: lines, figures and warning colors |
-| `shared/rate.ts` | Tokens a second over the last 5 seconds |
-| `shared/git.ts` | Reads the branch and the diff |
-| `shared/scanner.ts` | The scanner's speed, afterglow and colors |
-| `shared/campfire.ts` | Draws the campfire's flames, logs and sparks |
-| `shared/candle.ts` | Draws the candle and its flame |
-| `shared/scene.ts` | Turns both fires into characters and colors, and sets their heat |
-| `shared/usage.ts` | Adds up usage and formats numbers |
-| `*/tests/` | Each folder's tests |
-| `.claude-plugin/`, `.codex-plugin/`, `.agents/` | The manifests, kept at the root because installing looks for them there |
-
-With `--plugin-dir`, `/zcar` settings are stored apart from those of the installed plugin.
 
 ## License
 

@@ -21,8 +21,6 @@
 - [Codex CLI で使う（実験的）](#codex-cli-で使う実験的)
 - [アンインストール](#アンインストール)
 - [知っておきたいこと](#知っておきたいこと)
-- [プライバシー](#プライバシー)
-- [開発](#開発)
 
 ## インストール
 
@@ -320,59 +318,6 @@ claude plugin disable zcar-statusline@zcar-statusline
 - 入力トークンは応答が終わるときにまとめて集計されるため、その瞬間に速度が大きく上がることがあります。
 - 会話の圧縮など、エンジンが独自に送るリクエストは `total` に含まれません。
 - ステータスラインに行を追加する余裕がない場合、スキャナーや火は既存の内容の左側に並ぶか、表示されません。
-
-## プライバシー
-
-- **ネットワーク:** おすすめの項目だけなら、リクエストは送りません。`week-opus`、`week-sonnet`、`week-fable` のいずれかをオンにしたときだけ、Anthropic のサーバー（`api.anthropic.com`）にアカウントの使用量を問い合わせます。認証情報は Claude Code が直接付与し、プラグインからは見えません。
-- **保存:** `/zcar` で選んだ設定、取得したモデル別の使用率、モデルごとに最後に使われた effort だけを、このコンピューターに保存します。
-- **読み取り:** インストール前や以前の実行で使ったトークンを合算するため、現在のセッションとサブエージェントの記録ファイルを読み取り、トークン使用量だけを利用します。
-- **コマンドの実行:** `branch` か `diff` がオンのとき、または設定パネルが開いているときに `git` を実行します。
-
-## 開発
-
-```
-claude --plugin-dir .       # インストールせずにこのフォルダーから実行
-claude plugin test .        # テスト
-claude plugin validate .    # マニフェストとモジュールの検証
-node --test codex/tests/check.mjs  # Codex 用の検査
-npx -p typescript@5 tsc -p .  # 型検査。最初のコマンドを一度実行すると型ファイルが作られる
-```
-
-| ファイル | 役割 |
-| --- | --- |
-| **`claude/`** | **Claude Code 用** |
-| `claude/hooks.json` | Claude Code が読み込むモジュールの指定 |
-| `claude/register.tsx` | イベントの接続、トークンの計数、`/zcar` の実行 |
-| `claude/statusline.tsx` | ターミナル用の画面の描画 |
-| `claude/band.tsx` | デスクトップアプリと VS Code 用の画面の描画 |
-| `claude/pane.tsx` | 設定パネルのボタンとキー操作 |
-| `claude/meter.ts` | 速度の測定と光の移動 |
-| `claude/totals.ts` | セッションのトークンと費用の合算 |
-| `claude/facts.ts`, `claude/effort.ts` | 項目に表示する情報の収集 |
-| `claude/settings.ts` | 選んだ構成の保存 |
-| `claude/theme.ts` | 背景色がないときの警告色 |
-| `claude/limits.ts` | モデル別の週間使用率の取得と解釈 |
-| **`codex/`** | **Codex CLI 用** |
-| `codex/statusline.mjs`, `codex/provider.ts` | ステータスラインを提供する MCP サーバーと画面の構成 |
-| `codex/resolve.mjs` | Node が共用モジュールを見つけるための設定 |
-| `codex/fire.ts` | 焚き火とろうそくを Codex の表示形式に変換 |
-| `codex/mcp.json` | サーバーの起動設定 |
-| **`shared/`** | **両方のプラグインが使うコード** |
-| `shared/items.ts` | 追加項目の一覧と表示形式 |
-| `shared/colors.ts` | 項目に付ける背景色と文字色、2 色の組み合わせ |
-| `shared/layout.ts` | 項目の配置と `/zcar` の引数の解釈 |
-| `shared/display.ts` | 両方の画面に共通の行、数値、警告色 |
-| `shared/rate.ts` | 直近 5 秒の毎秒トークンの計算 |
-| `shared/git.ts` | ブランチと変更行数の読み取り |
-| `shared/scanner.ts` | スキャナーの速度、残光、色の計算 |
-| `shared/campfire.ts` | 焚き火の炎、薪、火の粉の描画 |
-| `shared/candle.ts` | ろうそくと炎の描画 |
-| `shared/scene.ts` | 焚き火とろうそくを文字と色に変換、火の強さの計算 |
-| `shared/usage.ts` | 使用量の合算と数値の表記 |
-| `*/tests/` | 各フォルダーのテスト |
-| `.claude-plugin/`, `.codex-plugin/`, `.agents/` | マニフェスト。インストール時にこの場所が参照されるため、ルートに置きます。 |
-
-`--plugin-dir` で実行したときの `/zcar` の設定は、インストールしたプラグインの設定とは別に保存されます。
 
 ## ライセンス
 

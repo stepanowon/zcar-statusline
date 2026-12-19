@@ -21,8 +21,6 @@ Também dá para mostrar o modelo, o contexto, o Git, os limites de uso e mais, 
 - [Uso no Codex CLI (experimental)](#uso-no-codex-cli-experimental)
 - [Desinstalação](#desinstalação)
 - [Bom saber](#bom-saber)
-- [Privacidade](#privacidade)
-- [Desenvolvimento](#desenvolvimento)
 
 ## Instalação
 
@@ -320,59 +318,6 @@ Se você removeu `statusLine` de `settings.json`, a linha de status fica vazia a
 - Os tokens de entrada são contados de uma vez quando uma resposta termina, então a velocidade pode dar um salto nesse momento.
 - As solicitações que o mecanismo faz por conta própria, como compactar a conversa, não entram em `total`.
 - Se a linha de status não tiver nenhuma linha livre, o scanner ou o fogo fica à esquerda da sua própria saída ou não é mostrado.
-
-## Privacidade
-
-- **Rede:** com os itens sugeridos, nenhuma solicitação é enviada. Só quando `week-opus`, `week-sonnet` ou `week-fable` está ligado o plugin consulta o uso da sua conta no servidor da Anthropic (`api.anthropic.com`). O próprio Claude Code adiciona as credenciais; o plugin não consegue vê-las.
-- **Dados salvos:** neste computador são salvos apenas as suas configurações do `/zcar`, o uso consultado de cada modelo e o último nível de esforço usado por cada modelo.
-- **Dados lidos:** para contar os tokens usados antes da instalação ou em execuções anteriores, ele lê as transcrições da sessão atual e dos seus subagentes, e usa somente as contagens de tokens.
-- **Comandos:** ele executa `git` enquanto `branch` ou `diff` está ligado, ou enquanto o painel de configuração está aberto.
-
-## Desenvolvimento
-
-```
-claude --plugin-dir .       # executar a partir desta pasta, sem instalar
-claude plugin test .        # executar os testes
-claude plugin validate .    # verificar o manifesto e os módulos
-node --test codex/tests/check.mjs  # verificar a versão para o Codex
-npx -p typescript@5 tsc -p .  # verificar os tipos, depois que o primeiro comando os tiver gerado
-```
-
-| Arquivo | Função |
-| --- | --- |
-| **`claude/`** | **Para o Claude Code** |
-| `claude/hooks.json` | Indica o módulo que o Claude Code carrega |
-| `claude/register.tsx` | Recebe os eventos, conta os tokens e executa `/zcar` |
-| `claude/statusline.tsx` | Desenha a linha de status no terminal |
-| `claude/band.tsx` | Desenha a linha de status no aplicativo para desktop e no VS Code |
-| `claude/pane.tsx` | O painel de configuração: botões e teclas |
-| `claude/meter.ts` | Mede a velocidade e move a luz |
-| `claude/totals.ts` | Soma os tokens e o custo da sessão |
-| `claude/facts.ts`, `claude/effort.ts` | Reúnem o que os itens mostram |
-| `claude/settings.ts` | Guarda a disposição escolhida |
-| `claude/theme.ts` | As cores de aviso quando não há fundo |
-| `claude/limits.ts` | Consulta e lê o uso semanal de cada modelo |
-| **`codex/`** | **Para o Codex CLI** |
-| `codex/statusline.mjs`, `codex/provider.ts` | O servidor MCP por trás da linha de status e o que ele desenha |
-| `codex/resolve.mjs` | Permite que o Node encontre os módulos compartilhados |
-| `codex/fire.ts` | Desenha a fogueira e a vela no formato que o Codex aceita |
-| `codex/mcp.json` | Como o servidor é iniciado |
-| **`shared/`** | **Código usado pelos dois plugins** |
-| `shared/items.ts` | Os itens disponíveis e como são escritos |
-| `shared/colors.ts` | As cores de fundo e de texto dos itens, e seus pares |
-| `shared/layout.ts` | Distribui os itens nas linhas e lê os argumentos de `/zcar` |
-| `shared/display.ts` | O que as duas versões mostram: linhas, números e cores de aviso |
-| `shared/rate.ts` | Tokens por segundo nos últimos 5 segundos |
-| `shared/git.ts` | Lê o branch e o diff |
-| `shared/scanner.ts` | A velocidade, o rastro e as cores do scanner |
-| `shared/campfire.ts` | Desenha as chamas, a lenha e as faíscas da fogueira |
-| `shared/candle.ts` | Desenha a vela e sua chama |
-| `shared/scene.ts` | Transforma os dois fogos em caracteres e cores, e define a intensidade |
-| `shared/usage.ts` | Soma o uso e formata os números |
-| `*/tests/` | Os testes de cada pasta |
-| `.claude-plugin/`, `.codex-plugin/`, `.agents/` | Os manifestos, mantidos na raiz porque a instalação os procura lá |
-
-Com `--plugin-dir`, as configurações do `/zcar` são salvas separadamente das do plugin instalado.
 
 ## Licença
 

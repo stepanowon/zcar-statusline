@@ -21,8 +21,6 @@
 - [在 Codex CLI 中使用（实验性）](#在-codex-cli-中使用实验性)
 - [卸载](#卸载)
 - [注意事项](#注意事项)
-- [隐私](#隐私)
-- [开发](#开发)
 
 ## 安装
 
@@ -320,59 +318,6 @@ claude plugin disable zcar-statusline@zcar-statusline
 - 输入 token 在响应结束时一次性计入，因此速度可能会在那一刻突然上升。
 - 引擎自行发出的请求（例如压缩对话）不计入 `total`。
 - 如果状态栏没有多余的行，扫描灯或火焰会放在你自己的输出左侧，或者不显示。
-
-## 隐私
-
-- **网络：** 使用推荐配置时不会发送任何请求。只有开启 `week-opus`、`week-sonnet` 或 `week-fable` 时，才会向 Anthropic 的服务器（`api.anthropic.com`）查询你账户的用量。凭据由 Claude Code 自行添加，插件无法看到。
-- **保存：** 只在本机保存你的 `/zcar` 设置、查询到的单个模型用量，以及各模型上次使用的思考强度。
-- **读取：** 为了统计安装之前或先前运行中使用的 token，会读取当前会话及其子代理的对话记录，并且只使用其中的 token 数量。
-- **命令：** 在 `branch` 或 `diff` 开启期间，或设置面板打开期间，会运行 `git`。
-
-## 开发
-
-```
-claude --plugin-dir .       # 不安装，直接从此文件夹运行
-claude plugin test .        # 运行测试
-claude plugin validate .    # 检查清单和模块
-node --test codex/tests/check.mjs  # 检查 Codex 版本
-npx -p typescript@5 tsc -p .  # 检查类型（需先由第一条命令生成类型文件）
-```
-
-| 文件 | 作用 |
-| --- | --- |
-| **`claude/`** | **用于 Claude Code** |
-| `claude/hooks.json` | 指定 Claude Code 加载的模块 |
-| `claude/register.tsx` | 接收事件、统计 token、执行 `/zcar` |
-| `claude/statusline.tsx` | 绘制终端中的显示内容 |
-| `claude/band.tsx` | 绘制桌面应用和 VS Code 中的显示内容 |
-| `claude/pane.tsx` | 设置面板的按钮和按键 |
-| `claude/meter.ts` | 测量速度并移动灯光 |
-| `claude/totals.ts` | 汇总会话的 token 和费用 |
-| `claude/facts.ts`, `claude/effort.ts` | 收集各项目要显示的值 |
-| `claude/settings.ts` | 保存所选的布局 |
-| `claude/theme.ts` | 没有背景色时的警告颜色 |
-| `claude/limits.ts` | 查询并读取单个模型的每周用量 |
-| **`codex/`** | **用于 Codex CLI** |
-| `codex/statusline.mjs`, `codex/provider.ts` | 状态栏背后的 MCP 服务器及其绘制的内容 |
-| `codex/resolve.mjs` | 让 Node 能找到共享模块 |
-| `codex/fire.ts` | 按 Codex 接受的格式绘制篝火和蜡烛 |
-| `codex/mcp.json` | 服务器的启动方式 |
-| **`shared/`** | **两个插件共用的代码** |
-| `shared/items.ts` | 可选项目及其书写格式 |
-| `shared/colors.ts` | 项目的背景色、文字颜色及其组合 |
-| `shared/layout.ts` | 把项目排列到各行，并解析 `/zcar` 的参数 |
-| `shared/display.ts` | 两种显示共用的内容：行、数值和警告颜色 |
-| `shared/rate.ts` | 最近 5 秒平均每秒的 token 数 |
-| `shared/git.ts` | 读取分支和 diff |
-| `shared/scanner.ts` | 扫描灯的速度、余辉和颜色 |
-| `shared/campfire.ts` | 绘制篝火的火焰、木柴和火星 |
-| `shared/candle.ts` | 绘制蜡烛及其火焰 |
-| `shared/scene.ts` | 把两种火焰转换为字符和颜色，并决定火势 |
-| `shared/usage.ts` | 汇总用量并格式化数字 |
-| `*/tests/` | 各文件夹的测试 |
-| `.claude-plugin/`, `.codex-plugin/`, `.agents/` | 清单文件。安装时会在根目录查找，因此放在根目录 |
-
-使用 `--plugin-dir` 时，`/zcar` 的设置与已安装插件的设置分开保存。
 
 ## 许可证
 
