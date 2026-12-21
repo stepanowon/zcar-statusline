@@ -58,6 +58,8 @@ Create `~/.codex/zcar.json` (or the same file in your `CODEX_HOME` folder) and i
 - `light`: `scanner` (the default), `fire` (campfire) or `candle`. The campfire and the candle take the left three rows, the items rows 1 and 2 on the right, and the tokens and cost row 3.
 - If an item or color name is wrong, a note such as `zcar: Unknown item: …` takes the place of the second line of items. With a wrong item, the suggested items are shown instead.
 - Items Codex sends no value for show `0` or `--`.
+- `diff` is not shown if Git is older than 2.26: before reading it, zcar reads the Git config, which needs Git 2.26 or later.
+- Git runs nothing a folder sets. `branch` and `diff` run `git` in the working folder every few seconds. A folder that arrives with its own `.git`, such as one unpacked from an archive, can name commands in its config that `git diff` would run: `core.fsmonitor`, or a filter's `clean` or `process`. zcar turns them off. Filters in your own Git config, such as Git LFS's, still run; changes to files under a filter the folder sets are counted without it, and changes inside submodules are not counted. Fixed in 0.2.4; get the new version as shown above if you run an earlier one.
 
 ### Without color
 

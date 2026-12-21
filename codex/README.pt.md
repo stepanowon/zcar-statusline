@@ -58,6 +58,8 @@ Crie `~/.codex/zcar.json` (ou o mesmo arquivo na sua pasta `CODEX_HOME`) e a mud
 - `light`: `scanner` (padrão), `fire` (fogueira) ou `candle` (vela). A fogueira e a vela ocupam as três linhas da esquerda, os itens as linhas 1 e 2 da direita, e os tokens e o custo a linha 3.
 - Se o nome de um item ou de uma cor estiver errado, um aviso como `zcar: Unknown item: …` aparece no lugar da segunda linha de itens. Com um item errado, os itens recomendados são mostrados no lugar.
 - Itens para os quais o Codex não envia valor aparecem como `0` ou `--`.
+- Se o seu Git for anterior ao 2.26, `diff` não aparece: antes de lê-lo, o zcar lê a configuração do Git, o que exige Git 2.26 ou mais recente.
+- O Git não executa nada que uma pasta defina. `branch` e `diff` executam `git` na pasta de trabalho a cada poucos segundos. Uma pasta que chega com seu próprio `.git`, como uma extraída de um arquivo compactado, pode indicar na configuração comandos que o `git diff` executaria: `core.fsmonitor`, ou o `clean` ou `process` de um filtro. O zcar os desativa. Os filtros da sua própria configuração do Git, como os do Git LFS, continuam funcionando; as mudanças em arquivos sob um filtro definido pela pasta são contadas sem ele, e as mudanças dentro de submódulos não são contadas. Corrigido na 0.2.4; se estiver usando uma versão anterior, obtenha a nova como mostrado acima.
 
 ### Sem cor
 

@@ -58,6 +58,8 @@ Lege `~/.codex/zcar.json` an (bzw. dieselbe Datei in deinem `CODEX_HOME`-Ordner)
 - `light`: `scanner` (Standard), `fire` (Lagerfeuer) oder `candle` (Kerze). Lagerfeuer und Kerze belegen links drei Zeilen, die Elemente rechts die Zeilen 1 und 2, Tokens und Kosten die Zeile 3.
 - Ist ein Element- oder Farbname falsch, erscheint an der Stelle der zweiten Elementzeile ein Hinweis wie `zcar: Unknown item: …`. Bei einem falschen Element werden stattdessen die empfohlenen Elemente angezeigt.
 - Elemente, für die Codex keinen Wert liefert, zeigen `0` oder `--`.
+- Ist dein Git älter als 2.26, wird `diff` nicht angezeigt: Bevor zcar den Diff liest, liest es die Git-Konfiguration, und dafür braucht es Git 2.26 oder neuer.
+- Git führt nichts aus, was ein Ordner festlegt. `branch` und `diff` starten alle paar Sekunden `git` im Arbeitsordner. Ein Ordner, der mit seinem eigenen `.git` kommt, etwa aus einem entpackten Archiv, kann in seiner Konfiguration Befehle festlegen, die `git diff` ausführen würde: `core.fsmonitor` oder `clean` bzw. `process` eines Filters. zcar schaltet sie ab. Filter aus deiner eigenen Git-Konfiguration, etwa die von Git LFS, laufen weiter; Änderungen an Dateien unter einem Filter des Ordners werden ohne ihn gezählt, Änderungen in Submodulen gar nicht. Behoben in 0.2.4; hol dir wie oben beschrieben die neue Version, wenn du eine ältere nutzt.
 
 ### Ohne Farbe
 
