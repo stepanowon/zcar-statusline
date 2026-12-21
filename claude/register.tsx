@@ -38,6 +38,7 @@ import { currentLayout, loadLayout, saveLayout } from './settings'
 import { addStar, currentStar, lookUpStar } from './star'
 import { drawStatusLine } from './statusline'
 import { addResponse, countSession, readTotals } from './totals'
+import { currentVersion, lookUpVersion } from './version'
 
 /** How often the items are read again while nothing happens. */
 const POLL_MS = 10_000
@@ -292,6 +293,7 @@ export const register: Register = on => {
       setPreviewing(true)
       void gather($)
       void lookUpStar($).catch(() => undefined)
+      void lookUpVersion($).catch(() => undefined)
 
       return { text: 'Choose the status line items in the pane.' }
     }
@@ -355,6 +357,7 @@ export const register: Register = on => {
       isColorless: await readColorless($),
       hiddenLines,
       star: currentStar(),
+      version: currentVersion(),
       onPress: stop => choose($, stop),
     })
   })

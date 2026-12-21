@@ -128,6 +128,8 @@ export type Pane = {
   /** Lines that found no room when the status line was last drawn. */
   hiddenLines: number
   star: Star
+  /** zcar-statusline's version, once read from its manifest. */
+  version: string | undefined
   onPress: (stop: Stop) => Promise<void>
 }
 
@@ -139,7 +141,7 @@ export function drawPane(
     Link,
     Text,
   }: Pick<Elements['terminal'], 'Box' | 'Button' | 'Link' | 'Text'>,
-  { layout, facts, isColorless, hiddenLines, star, onPress }: Pane,
+  { layout, facts, isColorless, hiddenLines, star, version, onPress }: Pane,
 ) {
   const item = (id: ItemId) => {
     const line = layout.lines.findIndex(one => one.includes(id)) + 1
@@ -177,7 +179,9 @@ export function drawPane(
 
   return (
     <Box flexDirection="column">
-      <Text dimColor>Space: change line · Up/Down: move · Esc: close</Text>
+      <Text dimColor>
+        {`Space: change line · Up/Down: move · Esc: close${version ? ` · zcar-statusline v${version}` : ''}`}
+      </Text>
       <Text dimColor>{ORDER}</Text>
       {/* Above the items: a low pane cuts the list, not the buttons. */}
       {hiddenLines > 0 && (
