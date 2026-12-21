@@ -87,7 +87,7 @@ Gõ `/zcar` trong Claude Code để mở bảng cài đặt. Thay đổi hiện 
 | Phím cách | Chuyển mục đang chọn theo thứ tự `tắt → dòng 1 → dòng 2 → dòng 3` |
 | Esc | Đóng bảng |
 
-`[1]`, `[2]` và `[3]` trước mỗi mục cho biết mục đó nằm ở dòng nào; `[ ]` nghĩa là đang tắt. Các nút ở trên cũng được chọn bằng phím mũi tên và nhấn bằng phím cách. Thứ tự này được ghi ở đầu bảng, còn bên dưới các nút có liên kết để tặng sao cho kho mã trên GitHub.
+`[1]`, `[2]` và `[3]` trước mỗi mục cho biết mục đó nằm ở dòng nào; `[ ]` nghĩa là đang tắt. Các nút ở trên cũng được chọn bằng phím mũi tên và nhấn bằng phím cách. Thứ tự này được ghi ở đầu bảng, còn bên dưới các nút có liên kết để tặng sao cho kho mã trên GitHub. Nếu bạn đã đăng nhập GitHub CLI (`gh`), khi mở bảng, plugin sẽ kiểm tra xem bạn đã tặng sao chưa; nếu chưa, nút `★ Star on GitHub` sẽ hiện thay cho liên kết. Sao chỉ được thêm khi bạn nhấn nút đó.
 
 | Nút | Thao tác |
 | --- | --- |

@@ -87,7 +87,7 @@ Gib in Claude Code `/zcar` ein, um das Einstellungsfenster zu öffnen. Änderung
 | Leertaste | Das gewählte Element weiterschalten: `aus → Zeile 1 → Zeile 2 → Zeile 3` |
 | Esc | Fenster schließen |
 
-`[1]`, `[2]` und `[3]` vor einem Element geben seine Zeile an; `[ ]` bedeutet, dass es ausgeschaltet ist. Auch die Schaltflächen oben erreichst du mit den Pfeiltasten und drückst sie mit der Leertaste. Das Fenster zeigt diese Reihenfolge oben an und unter den Schaltflächen einen Link, über den du dem Repository auf GitHub einen Stern geben kannst.
+`[1]`, `[2]` und `[3]` vor einem Element geben seine Zeile an; `[ ]` bedeutet, dass es ausgeschaltet ist. Auch die Schaltflächen oben erreichst du mit den Pfeiltasten und drückst sie mit der Leertaste. Das Fenster zeigt diese Reihenfolge oben an und unter den Schaltflächen einen Link, über den du dem Repository auf GitHub einen Stern geben kannst. Wenn du in der GitHub CLI (`gh`) angemeldet bist, wird beim Öffnen geprüft, ob du schon einen Stern vergeben hast; falls nicht, erscheint statt des Links die Schaltfläche `★ Star on GitHub`. Ein Stern wird nur vergeben, wenn du sie drückst.
 
 | Schaltfläche | Aktion |
 | --- | --- |

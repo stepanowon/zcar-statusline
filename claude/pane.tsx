@@ -17,15 +17,22 @@ import {
   SUGGESTED,
   cycle,
 } from '../shared/layout'
-
-const REPOSITORY_URL = 'https://github.com/stepanowon/zcar-statusline'
+import { REPOSITORY_URL, type Star } from './star'
 
 /** The pane's buttons from top to bottom, the order the arrows walk. */
-const STOPS = ['suggested', 'clear', 'own', 'colors', 'light', ...ITEM_IDS] as const
+const STOPS = [
+  'suggested',
+  'clear',
+  'own',
+  'colors',
+  'light',
+  'star',
+  ...ITEM_IDS,
+] as const
 export type Stop = (typeof STOPS)[number]
 
-/** The pane's rows: its stops, two of help, the star link and a warning. */
-export const PANE_ROWS = STOPS.length + 5
+/** The pane's rows: its stops, two of help, a warning and one to spare. */
+export const PANE_ROWS = STOPS.length + 4
 
 /** `[ ] off → [1] 1st line → … → off`, the way Space moves an item. */
 const ORDER = [
@@ -38,7 +45,7 @@ const ORDER = [
 ].join(' → ')
 
 /** The layout once one of the pane's buttons is pressed. */
-export function press(layout: Layout, stop: Stop): Layout {
+export function press(layout: Layout, stop: Exclude<Stop, 'star'>): Layout {
   switch (stop) {
     case 'suggested':
       return { ...layout, lines: SUGGESTED }
@@ -74,13 +81,22 @@ export function setFocused(element: string | undefined) {
   focused = element
 }
 
-/** The button a key moves to, or the one it presses, if either. */
-export function takeKey(e: Key): { move: Stop } | { press: Stop } | undefined {
+export const isFocused = (stop: Stop) => focused === stop
+
+/**
+ * The button a key moves to, or the one it presses, if either. The star is
+ * passed over while there is no button for it.
+ */
+export function takeKey(
+  e: Key,
+  star: Star,
+): { move: Stop } | { press: Stop } | undefined {
   const at = STOPS.findIndex(stop => stop === focused)
   const step = stepOf(e)
 
   if (step !== 0) {
-    const to = at < 0 ? 0 : (at + step + STOPS.length) % STOPS.length
+    let to = at < 0 ? 0 : (at + step + STOPS.length) % STOPS.length
+    if (STOPS[to] === 'star' && star !== 'unstarred') to += step
     const move = STOPS[to]!
     // Set at once, so that a quick second key moves on from here.
     focused = move
@@ -100,6 +116,7 @@ export type Pane = {
   isColorless: boolean
   /** Lines that found no room when the status line was last drawn. */
   hiddenLines: number
+  star: Star
   onPress: (stop: Stop) => Promise<void>
 }
 
@@ -111,7 +128,7 @@ export function drawPane(
     Link,
     Text,
   }: Pick<Elements['terminal'], 'Box' | 'Button' | 'Link' | 'Text'>,
-  { layout, facts, isColorless, hiddenLines, onPress }: Pane,
+  { layout, facts, isColorless, hiddenLines, star, onPress }: Pane,
 ) {
   const item = (id: ItemId) => {
     const line = layout.lines.findIndex(one => one.includes(id)) + 1
@@ -173,11 +190,24 @@ export function drawPane(
           {`Light: ${layout.light}`}
         </Button>
       </Box>
-      <Text>
-        <Text color="warning">★ </Text>
-        <Text dimColor>Like it? </Text>
-        <Link href={REPOSITORY_URL}>Star zcar-statusline on GitHub</Link>
-      </Text>
+      {star === 'unstarred' ? (
+        <Box gap={1}>
+          <Text dimColor>Like it?</Text>
+          <Button key="star" onPress={() => onPress('star')}>
+            ★ Star on GitHub
+          </Button>
+        </Box>
+      ) : star === 'starred' ? (
+        <Text color="warning">★ Starred, thank you!</Text>
+      ) : (
+        <Text>
+          <Text color="warning">★ </Text>
+          <Text dimColor>
+            {star === 'failed' ? 'That did not work. ' : 'Like it? '}
+          </Text>
+          <Link href={REPOSITORY_URL}>Star zcar-statusline on GitHub</Link>
+        </Text>
+      )}
       {ITEM_IDS.map(item)}
     </Box>
   )

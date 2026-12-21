@@ -87,7 +87,7 @@ Escribe `/zcar` en Claude Code para abrir el panel de configuración. Los cambio
 | Espacio | Cambiar el elemento seleccionado: `apagado → línea 1 → línea 2 → línea 3` |
 | Esc | Cerrar el panel |
 
-`[1]`, `[2]` y `[3]` delante de un elemento indican su línea; `[ ]` significa que está apagado. A los botones de arriba también se llega con las flechas y se pulsan con Espacio. El panel muestra este orden en la parte superior y, debajo de los botones, un enlace para dar una estrella al repositorio en GitHub.
+`[1]`, `[2]` y `[3]` delante de un elemento indican su línea; `[ ]` significa que está apagado. A los botones de arriba también se llega con las flechas y se pulsan con Espacio. El panel muestra este orden en la parte superior y, debajo de los botones, un enlace para dar una estrella al repositorio en GitHub. Si has iniciado sesión en GitHub CLI (`gh`), al abrir el panel se comprueba si ya le diste una estrella y, si no, aparece el botón `★ Star on GitHub` en lugar del enlace. La estrella solo se añade cuando pulsas ese botón.
 
 | Botón | Acción |
 | --- | --- |

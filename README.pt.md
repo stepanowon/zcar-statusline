@@ -87,7 +87,7 @@ Digite `/zcar` no Claude Code para abrir o painel de configuração. As mudança
 | Espaço | Alternar o item selecionado: `desligado → linha 1 → linha 2 → linha 3` |
 | Esc | Fechar o painel |
 
-`[1]`, `[2]` e `[3]` antes de um item indicam a linha dele; `[ ]` significa que está desligado. Os botões no topo também são alcançados com as setas e acionados com Espaço. O painel mostra essa ordem no topo e, abaixo dos botões, um link para dar uma estrela ao repositório no GitHub.
+`[1]`, `[2]` e `[3]` antes de um item indicam a linha dele; `[ ]` significa que está desligado. Os botões no topo também são alcançados com as setas e acionados com Espaço. O painel mostra essa ordem no topo e, abaixo dos botões, um link para dar uma estrela ao repositório no GitHub. Se você estiver conectado ao GitHub CLI (`gh`), ao abrir o painel é verificado se você já deu uma estrela e, se não, aparece o botão `★ Star on GitHub` no lugar do link. A estrela só é adicionada quando você aciona esse botão.
 
 | Botão | Ação |
 | --- | --- |

@@ -27,11 +27,13 @@ import {
   PANE_ROWS,
   type Stop,
   drawPane,
+  isFocused,
   press,
   setFocused,
   takeKey,
 } from './pane'
 import { currentLayout, loadLayout, saveLayout } from './settings'
+import { addStar, currentStar, lookUpStar } from './star'
 import { drawStatusLine } from './statusline'
 import { addResponse, countSession, readTotals } from './totals'
 
@@ -71,6 +73,16 @@ async function save($: EngineInterface, layout: Layout) {
 
 /** Presses one of the pane's buttons. */
 async function choose($: EngineInterface, stop: Stop) {
+  if (stop === 'star') {
+    await addStar($)
+    // Its button is gone, and the keyboard would go with it.
+    if (isFocused('star')) {
+      setFocused('light')
+      await $.ui.focus({ requestId: PANE, key: 'light' })
+    }
+
+    return
+  }
   await save($, press(await currentLayout($), stop))
 }
 
@@ -280,6 +292,7 @@ export const register: Register = on => {
       })
       setPreviewing(true)
       void gather($)
+      void lookUpStar($).catch(() => undefined)
 
       return { text: 'Choose the status line items in the pane.' }
     }
@@ -324,7 +337,7 @@ export const register: Register = on => {
   on('ui.key', { component: 'Pane', requestId: PANE }, ($, e, next) => {
     if (e.ctrl || e.meta || e.key === 'escape') return next(e)
 
-    const taken = takeKey(e)
+    const taken = takeKey(e, currentStar())
     if (taken && 'move' in taken) {
       void $.ui.focus({ requestId: PANE, key: taken.move })
     } else if (taken) {
@@ -342,6 +355,7 @@ export const register: Register = on => {
       facts: currentFacts(),
       isColorless: await readColorless($),
       hiddenLines,
+      star: currentStar(),
       onPress: stop => choose($, stop),
     })
   })

@@ -87,7 +87,7 @@ Type `/zcar` in Claude Code to open the settings pane. Changes show in the statu
 | Space | Move the selected item on: `off → line 1 → line 2 → line 3` |
 | Esc | Close the pane |
 
-`[1]`, `[2]` and `[3]` before an item give its line; `[ ]` means it is off. The buttons at the top are reached with the arrows and pressed with Space as well. The pane shows this order at the top, and a link to star the repository on GitHub below the buttons.
+`[1]`, `[2]` and `[3]` before an item give its line; `[ ]` means it is off. The buttons at the top are reached with the arrows and pressed with Space as well. The pane shows this order at the top, and a link to star the repository on GitHub below the buttons. If you are logged in to the GitHub CLI (`gh`), opening the pane checks whether you have starred it and, if not, shows a `★ Star on GitHub` button instead of the link. A star is added only when you press that button.
 
 | Button | Action |
 | --- | --- |

@@ -2,6 +2,7 @@ import type { On } from 'claude-code'
 import { expect, test } from 'claude-code/testing'
 
 import type { Layout } from '../../shared/layout'
+import { takeKey, setFocused } from '../pane'
 import { register } from '../register'
 
 type Event = Record<string, unknown>
@@ -110,4 +111,16 @@ test('keys walk the pane, choose with Space and otherwise stay in it', async () 
   await press('up', { meta: true })
   expect(passed.join()).toBe('escape,space,up')
   expect(moved.length).toBe(0)
+})
+
+test('the arrows stop at the star only while it has a button', () => {
+  const from = (stop: string, key: string, star: 'unstarred' | 'starred') => {
+    setFocused(stop)
+
+    return takeKey({ key }, star)
+  }
+  expect(from('light', 'down', 'unstarred')).toEqual({ move: 'star' })
+  expect(from('star', 'space', 'unstarred')).toEqual({ press: 'star' })
+  expect(from('light', 'down', 'starred')).toEqual({ move: 'model' })
+  expect(from('model', 'up', 'starred')).toEqual({ move: 'light' })
 })

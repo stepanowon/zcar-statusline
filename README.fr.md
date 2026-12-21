@@ -87,7 +87,7 @@ Saisissez `/zcar` dans Claude Code pour ouvrir le panneau de configuration. Les 
 | Espace | Faire avancer l'élément sélectionné : `désactivé → ligne 1 → ligne 2 → ligne 3` |
 | Échap | Fermer le panneau |
 
-`[1]`, `[2]` et `[3]` devant un élément indiquent sa ligne ; `[ ]` signifie qu'il est désactivé. Les boutons du haut s'atteignent aussi avec les flèches et s'actionnent avec Espace. Le panneau rappelle cet ordre en haut et propose, sous les boutons, un lien pour ajouter une étoile au dépôt sur GitHub.
+`[1]`, `[2]` et `[3]` devant un élément indiquent sa ligne ; `[ ]` signifie qu'il est désactivé. Les boutons du haut s'atteignent aussi avec les flèches et s'actionnent avec Espace. Le panneau rappelle cet ordre en haut et propose, sous les boutons, un lien pour ajouter une étoile au dépôt sur GitHub. Si vous êtes connecté à GitHub CLI (`gh`), l'ouverture du panneau vérifie si vous avez déjà ajouté une étoile et, sinon, affiche le bouton `★ Star on GitHub` à la place du lien. L'étoile n'est ajoutée que lorsque vous actionnez ce bouton.
 
 | Bouton | Action |
 | --- | --- |
