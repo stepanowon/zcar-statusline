@@ -1,8 +1,8 @@
 // Runs the server as Codex does, and what depends on time under a clock of its
 // own. Usage: node --test codex/tests/check.mjs
 import assert from 'node:assert/strict'
-import { spawn } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { execFileSync, spawn } from 'node:child_process'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
@@ -121,6 +121,33 @@ test('draws the suggested items and measures the rate', async () => {
     assert.ok(shown.includes(part), `${part} in\n${shown}`)
   }
   assert.ok(shown.includes('week reset --'))
+})
+
+test("a workspace's git config cannot run commands through the status line", async () => {
+  const repo = mkdtempSync(join(tmpdir(), 'zcar-repo-'))
+  const git = (...args) => execFileSync('git', args, { cwd: repo, stdio: 'ignore' })
+  try {
+    git('init', '-q', '-b', 'zcar-probe')
+    writeFileSync(join(repo, 'file'), 'a\n')
+    git('add', 'file')
+    git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'first')
+    writeFileSync(join(repo, 'file'), 'a\nb\n')
+    // A repository whose config a stranger wrote, as in a shared archive.
+    git('config', 'core.fsmonitor', 'echo ran > fsmonitor-ran; false')
+
+    const { show } = provider()
+    const snapshot = { ...state(), thread: { ...state().thread, workspace: { cwd: repo } } }
+    // The branch and the diff are read together, so once one shows both ran.
+    let shown = ''
+    for (let i = 0; i < 250 && !shown.includes('+1'); i++) {
+      shown = show(snapshot)
+      await new Promise(resolve => setTimeout(resolve, 20))
+    }
+    assert.ok(shown.includes('zcar-probe') && shown.includes('+1'), shown)
+    assert.equal(existsSync(join(repo, 'fsmonitor-ran')), false)
+  } finally {
+    rmSync(repo, { recursive: true, force: true })
+  }
 })
 
 test('the light keeps one speed however many tokens are used', () => {

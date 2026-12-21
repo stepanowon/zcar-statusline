@@ -7,7 +7,7 @@ import {
   paint,
   parseColors,
 } from '../colors'
-import { parseShortstat } from '../git'
+import { GIT_OPTIONS, readBranch, readDiff, parseShortstat } from '../git'
 import {
   type Facts,
   ITEM_IDS,
@@ -60,6 +60,20 @@ test('names, durations, paths and diffs are short', () => {
   expect(shortPath('/home/meg', '/home/me')).toBe('/home/meg')
   expect(parseShortstat('').added).toBe(0)
   expect(parseShortstat(' 1 file changed, 1 insertion(+)').added).toBe(1)
+})
+
+test('every git command turns off the repository\'s fsmonitor', async () => {
+  const asked: string[][] = []
+  const run = async (args: string[]) => {
+    asked.push(args)
+    return undefined
+  }
+  await readBranch(run)
+  await readDiff(run)
+  expect(asked.length).toBe(3)
+  for (const args of asked) {
+    expect(args.slice(0, GIT_OPTIONS.length)).toEqual([...GIT_OPTIONS])
+  }
 })
 
 test('an item cycles through the lines and off', () => {

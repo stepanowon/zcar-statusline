@@ -6,9 +6,18 @@ export const GIT_MS = 5000
 /** Runs git with these arguments: its trimmed output, or undefined if it fails. */
 export type RunGit = (args: string[]) => Promise<string | undefined>
 
-/** Reading must not take the lock that the person's own git may want. */
-const read = (run: RunGit, ...args: string[]) =>
-  run(['--no-optional-locks', ...args])
+/**
+ * Runs before every command: reading must not take the lock that the person's
+ * own git may want, nor run the command a repository's `core.fsmonitor` names,
+ * which `git diff` would, every few seconds, in any folder opened.
+ */
+export const GIT_OPTIONS = [
+  '-c',
+  'core.fsmonitor=false',
+  '--no-optional-locks',
+] as const
+
+const read = (run: RunGit, ...args: string[]) => run([...GIT_OPTIONS, ...args])
 
 export async function readBranch(run: RunGit): Promise<string | undefined> {
   return (
