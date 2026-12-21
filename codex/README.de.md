@@ -1,0 +1,96 @@
+# zcar-statusline für Codex CLI (experimentell)
+
+[한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | **Deutsch** | [Tiếng Việt](README.vi.md)
+
+Ein MCP-Server, der in der benutzerdefinierten Statuszeile von Codex CLI ein wanderndes Licht, die Token-Geschwindigkeit und Sitzungsinfos anzeigt.
+Statt des Scanners kannst du auch ein Lagerfeuer oder eine Kerze anzünden.
+Benutzerdefinierte Statuszeilen sind in Codex noch experimentell, die Schnittstelle kann sich also ändern.
+
+![Statuszeile in Codex CLI mit brennendem Lagerfeuer](../images/codex-campfire.png)
+
+![Statuszeile in Codex CLI mit brennender Kerze](../images/codex-candle.png)
+
+## Installation
+
+Benötigt werden Codex CLI 0.173 oder neuer und Node.js 22.18 oder neuer.
+
+```
+codex features enable tui_extensions_statusline
+codex plugin marketplace add stepanowon/zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+Starte Codex neu und wähle `/statusline` → **Choose a status line provider** → **zcar statusline**.
+
+Eine neue Version holst du mit `codex plugin marketplace upgrade zcar-statusline` und anschließend erneutem `codex plugin add`.
+
+## Einstellungen
+
+Lege `~/.codex/zcar.json` an (bzw. dieselbe Datei in deinem `CODEX_HOME`-Ordner); Änderungen wirken nach etwa einer Sekunde. Ohne die Datei wird die empfohlene Einstellung verwendet.
+
+```json
+{
+  "items": "model effort branch / context 5h week",
+  "colors": "amber blue",
+  "light": "fire"
+}
+```
+
+| Element | Zeigt |
+| --- | --- |
+| `model` | Modell |
+| `effort` | Denkaufwand |
+| `context` | Genutzter Kontext und sein Anteil am Fenster |
+| `branch` | Git-Branch |
+| `diff` | Hinzugefügte und entfernte Zeilen seit dem letzten Commit |
+| `5h` | Nutzung des 5-Stunden-Limits |
+| `5h-reset` | Zeit bis zum Zurücksetzen des 5-Stunden-Limits |
+| `week` | Nutzung des Wochenlimits |
+| `week-reset` | Zeit bis zum Zurücksetzen des Wochenlimits |
+| `cwd` | Arbeitsordner |
+| `tokens` | Eingabe-, Ausgabe- und Cache-Tokens |
+| `cache-hit` | Cache-Trefferquote |
+| `duration` | Zeit seit dem Anlegen der Unterhaltung |
+| `version` | Codex-Version |
+
+- `items`: Ein `/` beginnt eine neue Zeile, höchstens drei Zeilen. Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher folgen die Elemente der dritten Zeile auf die Kosten. `off` zeigt nur das Licht, die Tokens und die Kosten.
+- `colors`: zwei verschiedene Farben oder `off`. `cyan teal amber blue purple pink`
+- `light`: `scanner` (Standard), `fire` (Lagerfeuer) oder `candle` (Kerze). Lagerfeuer und Kerze belegen links drei Zeilen, die Elemente rechts die Zeilen 1 und 2, Tokens und Kosten die Zeile 3.
+- Ist ein Element- oder Farbname falsch, erscheint an der Stelle der zweiten Elementzeile ein Hinweis wie `zcar: Unknown item: …`. Bei einem falschen Element werden stattdessen die empfohlenen Elemente angezeigt.
+- Elemente, für die Codex keinen Wert liefert, zeigen `0` oder `--`.
+
+### Ohne Farbe
+
+In einem Terminal mit gesetztem `NO_COLOR` werden die Elemente statt durch Hintergrundfarben durch `|` getrennt, und die Helligkeit des Lichts wird mit schattierten Zeichen (`·░▒▓█`) dargestellt. Das gilt auch für Lagerfeuer und Kerze.
+
+## Unterschiede zur Version für Claude Code
+
+- Codex zeichnet die Statuszeile etwa einmal pro Sekunde neu, daher gleitet das Licht nicht, sondern springt vier Felder pro Sekunde weiter. Das Intervall ist von Codex fest vorgegeben, öfter lässt sich nicht zeichnen. Die Geschwindigkeit ist konstant, und das Licht bewegt sich nur, solange Tokens verbraucht werden. Auch Lagerfeuer und Kerze ändern einmal pro Sekunde ihre Form.
+- Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher werden das vierzeilige Lagerfeuer und die Kerze drei Zeilen hoch gezeichnet.
+- Tokens pro Sekunde werden daraus berechnet, wie stark die Gesamtzahl in den letzten fünf Sekunden gestiegen ist. Cache-Lesezugriffe zählen nicht mit.
+- `duration` wird ab dem Anlegen des Threads gemessen, daher zeigt ein fortgesetzter Thread eine lange Zeit.
+- Es gibt kein `turns`, `week-opus`, `week-sonnet` oder `week-fable` und kein Einstellungsfenster.
+- Die Kosten werden nur angezeigt, wenn Codex sie liefert.
+
+## Entwicklung
+
+```
+node --test codex/tests/check.mjs          # Tests
+npm --prefix codex install                 # Typprüfer installieren (einmalig)
+npm --prefix codex run types               # Typprüfung
+codex plugin marketplace add ./            # deinen Klon als Marketplace hinzufügen
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+Bei der Installation werden die Dateien in den Cache von Codex kopiert. Erhöhe nach einer Änderung daher die Version in `.codex-plugin/plugin.json` und installiere neu.
+
+## Deinstallation
+
+Wähle in `/statusline` einen anderen Anbieter und führe dann aus:
+
+```
+codex plugin remove zcar-statusline@zcar-statusline
+codex plugin marketplace remove zcar-statusline
+```
+
+`~/.codex/zcar.json` bleibt erhalten; lösche die Datei, wenn du sie nicht mehr brauchst.

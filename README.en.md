@@ -261,7 +261,7 @@ Choose the items in `~/.codex/zcar.json`. A `/` starts a new line, and a saved c
 
 ![A three-row status line in Codex CLI with the candle burning](images/codex-candle.png)
 
-Codex redraws the status line only once a second, so the scanner's light moves in steps, at one speed, while tokens are used, and the campfire and candle change shape once a second. Only three rows are shown, so items on the third line follow the cost. There is no `/zcar` pane. Details and how to remove it are in [codex/README.md](codex/README.md) (in Korean).
+Codex redraws the status line only once a second, so the scanner's light moves in steps, at one speed, while tokens are used, and the campfire and candle change shape once a second. Only three rows are shown, so items on the third line follow the cost. There is no `/zcar` pane. Details and how to remove it are in [codex/README.en.md](codex/README.en.md).
 
 ## Uninstall
 

@@ -261,7 +261,7 @@ Die Elemente legst du in `~/.codex/zcar.json` fest. Ein `/` beginnt eine neue Ze
 
 ![Eine dreizeilige Statuszeile in Codex CLI mit brennender Kerze](images/codex-candle.png)
 
-Codex zeichnet die Statuszeile nur einmal pro Sekunde neu. Deshalb bewegt sich das Licht des Scanners ruckweise und mit gleichbleibender Geschwindigkeit, solange Tokens verbraucht werden, und Lagerfeuer und Kerze ändern einmal pro Sekunde ihre Form. Es werden nur drei Zeilen angezeigt, daher folgen die Elemente der dritten Zeile auf die Kosten. Ein `/zcar`-Fenster gibt es nicht. Einzelheiten und eine Anleitung zum Entfernen stehen in [codex/README.md](codex/README.md) (auf Koreanisch).
+Codex zeichnet die Statuszeile nur einmal pro Sekunde neu. Deshalb bewegt sich das Licht des Scanners ruckweise und mit gleichbleibender Geschwindigkeit, solange Tokens verbraucht werden, und Lagerfeuer und Kerze ändern einmal pro Sekunde ihre Form. Es werden nur drei Zeilen angezeigt, daher folgen die Elemente der dritten Zeile auf die Kosten. Ein `/zcar`-Fenster gibt es nicht. Einzelheiten und eine Anleitung zum Entfernen stehen in [codex/README.de.md](codex/README.de.md).
 
 ## Deinstallation
 

@@ -1,5 +1,7 @@
 # zcar-statusline: Codex CLI용 (실험)
 
+**한국어** | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
+
 Codex CLI의 사용자 지정 상태 줄에 움직이는 불빛, 토큰 속도와 세션 정보를 표시하는 MCP 서버입니다.
 스캐너 대신 모닥불이나 촛불을 켤 수도 있습니다.
 Codex의 해당 기능이 아직 실험 단계라 규격이 바뀔 수 있습니다.

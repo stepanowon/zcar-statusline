@@ -1,0 +1,96 @@
+# zcar-statusline：Codex CLI 版（实验性）
+
+[한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | **简体中文** | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
+
+一个在 Codex CLI 自定义状态栏中显示移动光点、token 速度和会话信息的 MCP 服务器。
+也可以用篝火或蜡烛代替扫描灯。
+Codex 的这项功能仍处于实验阶段，规格可能会变化。
+
+![Codex CLI 中篝火燃烧的状态栏](../images/codex-campfire.png)
+
+![Codex CLI 中蜡烛燃烧的状态栏](../images/codex-candle.png)
+
+## 安装
+
+需要 Codex CLI 0.173 及以上版本和 Node.js 22.18 及以上版本。
+
+```
+codex features enable tui_extensions_statusline
+codex plugin marketplace add stepanowon/zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+重启 Codex，然后选择 `/statusline` → **Choose a status line provider** → **zcar statusline**。
+
+获取新版本时，先运行 `codex plugin marketplace upgrade zcar-statusline`，再重新运行 `codex plugin add`。
+
+## 设置
+
+创建 `~/.codex/zcar.json`（若设置了 `CODEX_HOME`，则放在该文件夹中），约 1 秒后生效。没有该文件时使用推荐配置。
+
+```json
+{
+  "items": "model effort branch / context 5h week",
+  "colors": "amber blue",
+  "light": "fire"
+}
+```
+
+| 项目 | 显示内容 |
+| --- | --- |
+| `model` | 模型 |
+| `effort` | 推理强度 |
+| `context` | 上下文用量及占比 |
+| `branch` | Git 分支 |
+| `diff` | 未提交更改的新增、删除行数 |
+| `5h` | 5 小时限额使用率 |
+| `5h-reset` | 距 5 小时限额重置的剩余时间 |
+| `week` | 每周限额使用率 |
+| `week-reset` | 距每周限额重置的剩余时间 |
+| `cwd` | 工作目录 |
+| `tokens` | 输入、输出、缓存 token |
+| `cache-hit` | 缓存命中率 |
+| `duration` | 对话创建以来经过的时间 |
+| `version` | Codex 版本 |
+
+- `items`：用 `/` 换行，最多三行。Codex 的状态栏最多显示三行，因此第三行的项目会接在费用之后。设为 `off` 时只显示光点、token 和费用。
+- `colors`：两种不同的颜色，或 `off`。`cyan teal amber blue purple pink`
+- `light`：`scanner`（默认）、`fire`（篝火）、`candle`（蜡烛）。篝火和蜡烛占据左侧三行，项目显示在右侧第 1～2 行，token 和费用显示在第 3 行。
+- 项目或颜色名称有误时，状态栏第二行项目的位置会显示 `zcar: Unknown item: …` 之类的提示。项目有误时会改为显示推荐配置。
+- Codex 未提供值的项目显示为 `0` 或 `--`。
+
+### 无颜色模式
+
+在设置了 `NO_COLOR` 的终端中，项目之间用 `|` 分隔而不使用背景色，光点亮度用字符形状（`·░▒▓█`）表示。篝火和蜡烛也一样。
+
+## 与 Claude Code 版的区别
+
+- Codex 约每秒刷新一次状态栏，因此光点不会平滑流动，而是每秒移动 4 格。这是 Codex 固定的间隔，无法更频繁地绘制。速度恒定，只在消耗 token 时移动。篝火和蜡烛也每秒变化一次形状。
+- Codex 的状态栏最多显示三行，因此四行高的篝火和蜡烛会以三行的大小显示。
+- 每秒 token 数根据累计 token 在最近 5 秒内的增量计算，不含缓存读取。
+- `duration` 从线程创建时开始计算，因此恢复的线程会显示较长的时间。
+- 没有 `turns`、`week-opus`、`week-sonnet`、`week-fable` 和设置面板。
+- 只有当 Codex 提供费用时才会显示。
+
+## 开发
+
+```
+node --test codex/tests/check.mjs          # 测试
+npm --prefix codex install                 # 安装类型检查工具（仅一次）
+npm --prefix codex run types               # 类型检查
+codex plugin marketplace add ./            # 将克隆的仓库添加为市场
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+安装时文件会被复制到 Codex 的缓存中，因此修改后需提高 `.codex-plugin/plugin.json` 中的版本号并重新安装。
+
+## 卸载
+
+先在 `/statusline` 中选择其他项，然后运行：
+
+```
+codex plugin remove zcar-statusline@zcar-statusline
+codex plugin marketplace remove zcar-statusline
+```
+
+`~/.codex/zcar.json` 会保留下来，如不需要请手动删除。

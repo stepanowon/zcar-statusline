@@ -1,0 +1,96 @@
+# zcar-statusline cho Codex CLI (thử nghiệm)
+
+[한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | **Tiếng Việt**
+
+Một máy chủ MCP hiển thị ánh đèn chuyển động, tốc độ token và thông tin phiên trong dòng trạng thái tùy chỉnh của Codex CLI.
+Thay cho đèn quét, bạn cũng có thể đốt lửa trại hoặc thắp nến.
+Dòng trạng thái tùy chỉnh vẫn là tính năng thử nghiệm của Codex nên giao diện có thể thay đổi.
+
+![Dòng trạng thái của Codex CLI với lửa trại đang cháy](../images/codex-campfire.png)
+
+![Dòng trạng thái của Codex CLI với ngọn nến đang cháy](../images/codex-candle.png)
+
+## Cài đặt
+
+Cần Codex CLI 0.173 trở lên và Node.js 22.18 trở lên.
+
+```
+codex features enable tui_extensions_statusline
+codex plugin marketplace add stepanowon/zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+Khởi động lại Codex, rồi chọn `/statusline` → **Choose a status line provider** → **zcar statusline**.
+
+Để lấy phiên bản mới, chạy `codex plugin marketplace upgrade zcar-statusline`, rồi chạy lại `codex plugin add`.
+
+## Cấu hình
+
+Tạo `~/.codex/zcar.json` (hoặc cùng tệp đó trong thư mục `CODEX_HOME` của bạn), thay đổi sẽ có hiệu lực sau khoảng một giây. Nếu không có tệp, cấu hình đề xuất sẽ được dùng.
+
+```json
+{
+  "items": "model effort branch / context 5h week",
+  "colors": "amber blue",
+  "light": "fire"
+}
+```
+
+| Mục | Hiển thị |
+| --- | --- |
+| `model` | Mô hình |
+| `effort` | Mức suy luận |
+| `context` | Lượng ngữ cảnh đã dùng và tỷ lệ của nó |
+| `branch` | Nhánh Git |
+| `diff` | Số dòng thêm và xóa chưa commit |
+| `5h` | Mức dùng hạn mức 5 giờ |
+| `5h-reset` | Thời gian còn lại đến khi hạn mức 5 giờ được đặt lại |
+| `week` | Mức dùng hạn mức tuần |
+| `week-reset` | Thời gian còn lại đến khi hạn mức tuần được đặt lại |
+| `cwd` | Thư mục làm việc |
+| `tokens` | Token đầu vào, đầu ra và bộ nhớ đệm |
+| `cache-hit` | Tỷ lệ trúng bộ nhớ đệm |
+| `duration` | Thời gian kể từ khi tạo cuộc trò chuyện |
+| `version` | Phiên bản Codex |
+
+- `items`: dấu `/` bắt đầu một dòng mới, tối đa ba dòng. Codex chỉ hiện tối đa ba hàng của dòng trạng thái, vì vậy các mục ở dòng thứ ba nằm tiếp sau chi phí. `off` chỉ hiện ánh đèn, token và chi phí.
+- `colors`: hai màu khác nhau, hoặc `off`. `cyan teal amber blue purple pink`
+- `light`: `scanner` (mặc định), `fire` (lửa trại) hoặc `candle` (nến). Lửa trại và nến chiếm ba hàng bên trái, các mục ở hàng 1–2 bên phải, còn token và chi phí ở hàng 3.
+- Nếu tên mục hoặc tên màu sai, một thông báo như `zcar: Unknown item: …` sẽ hiện ở vị trí dòng mục thứ hai. Khi tên mục sai, các mục đề xuất sẽ được hiện thay thế.
+- Các mục mà Codex không gửi giá trị sẽ hiện `0` hoặc `--`.
+
+### Không dùng màu
+
+Trong terminal có đặt `NO_COLOR`, các mục được ngăn cách bằng `|` thay cho màu nền, và độ sáng của ánh đèn được vẽ bằng ký tự tô bóng (`·░▒▓█`). Lửa trại và nến cũng vậy.
+
+## Khác biệt so với bản cho Claude Code
+
+- Codex vẽ lại dòng trạng thái khoảng mỗi giây một lần, nên ánh đèn không trôi mượt mà nhảy bốn ô mỗi giây. Khoảng thời gian này do Codex cố định nên không thể vẽ thường xuyên hơn. Tốc độ không đổi, và ánh đèn chỉ di chuyển khi đang dùng token. Lửa trại và nến cũng đổi hình mỗi giây một lần.
+- Codex chỉ hiện tối đa ba hàng của dòng trạng thái, nên lửa trại và nến vốn cao bốn hàng sẽ được vẽ cao ba hàng.
+- Token mỗi giây được tính từ lượng tổng token tăng thêm trong năm giây gần nhất. Lượt đọc bộ nhớ đệm không được tính.
+- `duration` được đo từ lúc tạo luồng, nên một luồng được mở lại sẽ hiện thời gian dài.
+- Không có `turns`, `week-opus`, `week-sonnet`, `week-fable` và bảng cài đặt.
+- Chi phí chỉ hiện khi Codex cung cấp giá trị.
+
+## Phát triển
+
+```
+node --test codex/tests/check.mjs          # kiểm thử
+npm --prefix codex install                 # cài công cụ kiểm tra kiểu (một lần)
+npm --prefix codex run types               # kiểm tra kiểu
+codex plugin marketplace add ./            # thêm bản clone làm marketplace
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+Khi cài đặt, các tệp được sao chép vào bộ nhớ đệm của Codex, nên sau khi sửa hãy tăng phiên bản trong `.codex-plugin/plugin.json` rồi cài lại.
+
+## Gỡ cài đặt
+
+Chọn một nhà cung cấp khác trong `/statusline`, rồi chạy:
+
+```
+codex plugin remove zcar-statusline@zcar-statusline
+codex plugin marketplace remove zcar-statusline
+```
+
+`~/.codex/zcar.json` vẫn được giữ lại; hãy xóa nếu không cần nữa.

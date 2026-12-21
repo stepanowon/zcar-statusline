@@ -1,0 +1,96 @@
+# zcar-statusline for Codex CLI (experimental)
+
+[한국어](README.md) | **English** | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
+
+An MCP server that shows a moving light, token speed and session details in Codex CLI's custom status line.
+You can light a campfire or a candle in place of the scanner.
+Custom status lines are still an experimental Codex feature, so the interface may change.
+
+![A Codex CLI status line with a campfire burning](../images/codex-campfire.png)
+
+![A Codex CLI status line with a candle burning](../images/codex-candle.png)
+
+## Install
+
+It needs Codex CLI 0.173 or later and Node.js 22.18 or later.
+
+```
+codex features enable tui_extensions_statusline
+codex plugin marketplace add stepanowon/zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+Restart Codex, then choose `/statusline` → **Choose a status line provider** → **zcar statusline**.
+
+To get a new version, run `codex plugin marketplace upgrade zcar-statusline`, then run `codex plugin add` again.
+
+## Configure
+
+Create `~/.codex/zcar.json` (or the same file in your `CODEX_HOME` folder) and it takes effect in about a second. Without the file, the suggested setup is used.
+
+```json
+{
+  "items": "model effort branch / context 5h week",
+  "colors": "amber blue",
+  "light": "fire"
+}
+```
+
+| Item | Shows |
+| --- | --- |
+| `model` | Model |
+| `effort` | Reasoning effort |
+| `context` | Context used, and its share of the window |
+| `branch` | Git branch |
+| `diff` | Lines added and removed since the last commit |
+| `5h` | Usage of the 5-hour limit |
+| `5h-reset` | Time until the 5-hour limit resets |
+| `week` | Usage of the weekly limit |
+| `week-reset` | Time until the weekly limit resets |
+| `cwd` | Working directory |
+| `tokens` | Input, output and cached tokens |
+| `cache-hit` | Cache hit rate |
+| `duration` | Time since the conversation was created |
+| `version` | Codex version |
+
+- `items`: a `/` starts a new line, up to three lines. Codex shows three rows of a status line at most, so items on the third line follow the cost. `off` shows only the light, the tokens and the cost.
+- `colors`: two different colors, or `off`. `cyan teal amber blue purple pink`
+- `light`: `scanner` (the default), `fire` (campfire) or `candle`. The campfire and the candle take the left three rows, the items rows 1 and 2 on the right, and the tokens and cost row 3.
+- If an item or color name is wrong, a note such as `zcar: Unknown item: …` takes the place of the second line of items. With a wrong item, the suggested items are shown instead.
+- Items Codex sends no value for show `0` or `--`.
+
+### Without color
+
+In a terminal with `NO_COLOR` set, items are separated by `|` in place of background colors, and the light's brightness is drawn with shaded characters (`·░▒▓█`). The same goes for the campfire and the candle.
+
+## How it differs from the Claude Code version
+
+- Codex redraws the status line about once a second, so the light does not glide but moves four cells a second. The interval is fixed by Codex and cannot be made shorter. The speed is constant, and the light moves only while tokens are used. The campfire and the candle also change shape once a second.
+- Codex shows three rows of a status line at most, so the four-row campfire and candle are drawn three rows tall.
+- Tokens per second are worked out from how much the total grew over the last five seconds. Cache reads are left out.
+- `duration` is measured from when the thread was created, so a resumed thread shows a long time.
+- There is no `turns`, `week-opus`, `week-sonnet` or `week-fable`, and no settings pane.
+- The cost is shown only when Codex provides it.
+
+## Development
+
+```
+node --test codex/tests/check.mjs          # tests
+npm --prefix codex install                 # install the type checker (once)
+npm --prefix codex run types               # type check
+codex plugin marketplace add ./            # add your clone as a marketplace
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+Installing copies the files into Codex's cache, so after a change, bump the version in `.codex-plugin/plugin.json` and install again.
+
+## Uninstall
+
+Choose another provider in `/statusline`, then run:
+
+```
+codex plugin remove zcar-statusline@zcar-statusline
+codex plugin marketplace remove zcar-statusline
+```
+
+`~/.codex/zcar.json` is left behind; delete it if you no longer need it.

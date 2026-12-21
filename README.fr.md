@@ -261,7 +261,7 @@ Choisissez les éléments dans `~/.codex/zcar.json`. Un `/` commence une nouvell
 
 ![Une ligne d'état de trois rangées dans Codex CLI avec la bougie allumée](images/codex-candle.png)
 
-Codex ne redessine la ligne d'état qu'une fois par seconde : la lumière du scanner avance donc par à-coups, à une seule vitesse, tant que des tokens sont utilisés, et le feu de camp et la bougie changent de forme une fois par seconde. Seules trois rangées sont affichées ; les éléments de la troisième ligne suivent donc le coût. Il n'y a pas de panneau `/zcar`. Les détails et la marche à suivre pour le supprimer se trouvent dans [codex/README.md](codex/README.md) (en coréen).
+Codex ne redessine la ligne d'état qu'une fois par seconde : la lumière du scanner avance donc par à-coups, à une seule vitesse, tant que des tokens sont utilisés, et le feu de camp et la bougie changent de forme une fois par seconde. Seules trois rangées sont affichées ; les éléments de la troisième ligne suivent donc le coût. Il n'y a pas de panneau `/zcar`. Les détails et la marche à suivre pour le supprimer se trouvent dans [codex/README.fr.md](codex/README.fr.md).
 
 ## Désinstallation
 

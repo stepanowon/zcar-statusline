@@ -1,0 +1,96 @@
+# zcar-statusline: Codex CLI 版（実験的）
+
+[한국어](README.md) | [English](README.en.md) | **日本語** | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
+
+Codex CLI のカスタムステータスラインに、動く光、トークン速度、セッション情報を表示する MCP サーバーです。
+スキャナーの代わりに焚き火やろうそくを灯すこともできます。
+Codex のこの機能はまだ実験段階のため、仕様が変わる可能性があります。
+
+![Codex CLI で焚き火が燃えているステータスライン](../images/codex-campfire.png)
+
+![Codex CLI でろうそくが燃えているステータスライン](../images/codex-candle.png)
+
+## インストール
+
+Codex CLI 0.173 以上と Node.js 22.18 以上が必要です。
+
+```
+codex features enable tui_extensions_statusline
+codex plugin marketplace add stepanowon/zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+Codex を再起動し、`/statusline` → **Choose a status line provider** → **zcar statusline** を選びます。
+
+新しいバージョンは `codex plugin marketplace upgrade zcar-statusline` の後に `codex plugin add` をもう一度実行して入手します。
+
+## 設定
+
+`~/.codex/zcar.json`（`CODEX_HOME` を使っている場合はそのフォルダー）を作ると約 1 秒後に反映されます。ファイルがなければおすすめの構成を使います。
+
+```json
+{
+  "items": "model effort branch / context 5h week",
+  "colors": "amber blue",
+  "light": "fire"
+}
+```
+
+| 項目 | 表示内容 |
+| --- | --- |
+| `model` | モデル |
+| `effort` | 推論の強さ |
+| `context` | コンテキストの使用量と割合 |
+| `branch` | Git ブランチ |
+| `diff` | コミットしていない変更の追加・削除行数 |
+| `5h` | 5 時間制限の使用率 |
+| `5h-reset` | 5 時間制限のリセットまでの残り時間 |
+| `week` | 週間制限の使用率 |
+| `week-reset` | 週間制限のリセットまでの残り時間 |
+| `cwd` | 作業フォルダー |
+| `tokens` | 入力・出力・キャッシュのトークン |
+| `cache-hit` | キャッシュヒット率 |
+| `duration` | 会話を作成してからの経過時間 |
+| `version` | Codex のバージョン |
+
+- `items`: `/` で行を分け、最大 3 行です。Codex はステータスラインを 3 行までしか表示しないため、3 行目の項目はコストの後ろに続きます。`off` にすると光とトークン、コストだけを表示します。
+- `colors`: 異なる 2 色または `off`。`cyan teal amber blue purple pink`
+- `light`: `scanner`（既定）、`fire`（焚き火）、`candle`（ろうそく）。焚き火とろうそくは左の 3 行に、項目は右の 1〜2 行目に、トークンとコストは 3 行目に表示されます。
+- 項目名や色名が間違っていると、ステータスラインの 2 行目の項目の位置に `zcar: Unknown item: …` のような案内が表示されます。項目が間違っているときは、代わりにおすすめの構成が表示されます。
+- Codex が値を送らない項目は `0` または `--` と表示されます。
+
+### 色なしで使う
+
+`NO_COLOR` を設定したターミナルでは、背景色の代わりに `|` で項目を区切り、光の明るさは文字の形（`·░▒▓█`）で表します。焚き火とろうそくも同様です。
+
+## Claude Code 版との違い
+
+- Codex はステータスラインを約 1 秒ごとに更新するため、光はなめらかに流れず 1 秒に 4 マスずつ動きます。Codex で固定された間隔なので、これ以上頻繁には描けません。速度は一定で、トークンを使っている間だけ動きます。焚き火とろうそくも 1 秒に 1 回形が変わります。
+- Codex はステータスラインを 3 行までしか表示しないため、4 行の焚き火とろうそくは 3 行の大きさで表示されます。
+- 1 秒あたりのトークンは、累計トークンが直近 5 秒間に増えた量から計算します。キャッシュ読み取りは除きます。
+- `duration` はスレッドを作成したときからの時間なので、再開したスレッドでは長く表示されます。
+- `turns`、`week-opus`、`week-sonnet`、`week-fable` と設定パネルはありません。
+- コストは Codex が値を渡したときだけ表示されます。
+
+## 開発
+
+```
+node --test codex/tests/check.mjs          # テスト
+npm --prefix codex install                 # 型チェックツールのインストール（初回のみ）
+npm --prefix codex run types               # 型チェック
+codex plugin marketplace add ./            # クローンしたリポジトリをマーケットプレイスとして追加
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+インストールするとファイルが Codex のキャッシュにコピーされるため、変更後は `.codex-plugin/plugin.json` のバージョンを上げて再インストールします。
+
+## 削除
+
+`/statusline` で別の項目を選んでから実行します。
+
+```
+codex plugin remove zcar-statusline@zcar-statusline
+codex plugin marketplace remove zcar-statusline
+```
+
+`~/.codex/zcar.json` は残るので、不要なら削除してください。

@@ -261,7 +261,7 @@ Elige los elementos en `~/.codex/zcar.json`. Una `/` empieza una línea nueva, y
 
 ![Línea de estado de tres filas en Codex CLI con la vela encendida](images/codex-candle.png)
 
-Codex redibuja la línea de estado solo una vez por segundo, así que la luz del escáner avanza a saltos y a una única velocidad mientras se usan tokens, y la hoguera y la vela cambian de forma una vez por segundo. Solo se muestran tres filas, por lo que los elementos de la tercera línea van después del coste. No hay panel `/zcar`. Los detalles y la forma de desinstalarlo están en [codex/README.md](codex/README.md) (en coreano).
+Codex redibuja la línea de estado solo una vez por segundo, así que la luz del escáner avanza a saltos y a una única velocidad mientras se usan tokens, y la hoguera y la vela cambian de forma una vez por segundo. Solo se muestran tres filas, por lo que los elementos de la tercera línea van después del coste. No hay panel `/zcar`. Los detalles y la forma de desinstalarlo están en [codex/README.es.md](codex/README.es.md).
 
 ## Desinstalación
 

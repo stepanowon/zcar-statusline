@@ -1,0 +1,96 @@
+# zcar-statusline para Codex CLI (experimental)
+
+[한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | **Português** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
+
+Um servidor MCP que mostra uma luz em movimento, a velocidade de tokens e os dados da sessão na linha de status personalizada do Codex CLI.
+No lugar do scanner, você também pode acender uma fogueira ou uma vela.
+Linhas de status personalizadas ainda são um recurso experimental do Codex, então a interface pode mudar.
+
+![Linha de status do Codex CLI com uma fogueira acesa](../images/codex-campfire.png)
+
+![Linha de status do Codex CLI com uma vela acesa](../images/codex-candle.png)
+
+## Instalação
+
+É preciso ter o Codex CLI 0.173 ou mais recente e o Node.js 22.18 ou mais recente.
+
+```
+codex features enable tui_extensions_statusline
+codex plugin marketplace add stepanowon/zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+Reinicie o Codex e escolha `/statusline` → **Choose a status line provider** → **zcar statusline**.
+
+Para obter uma nova versão, execute `codex plugin marketplace upgrade zcar-statusline` e depois execute `codex plugin add` de novo.
+
+## Configuração
+
+Crie `~/.codex/zcar.json` (ou o mesmo arquivo na sua pasta `CODEX_HOME`) e a mudança vale em cerca de um segundo. Sem o arquivo, a configuração recomendada é usada.
+
+```json
+{
+  "items": "model effort branch / context 5h week",
+  "colors": "amber blue",
+  "light": "fire"
+}
+```
+
+| Item | Mostra |
+| --- | --- |
+| `model` | Modelo |
+| `effort` | Nível de raciocínio |
+| `context` | Contexto usado e sua parcela da janela |
+| `branch` | Branch do Git |
+| `diff` | Linhas adicionadas e removidas desde o último commit |
+| `5h` | Uso do limite de 5 horas |
+| `5h-reset` | Tempo até o limite de 5 horas ser redefinido |
+| `week` | Uso do limite semanal |
+| `week-reset` | Tempo até o limite semanal ser redefinido |
+| `cwd` | Pasta de trabalho |
+| `tokens` | Tokens de entrada, saída e cache |
+| `cache-hit` | Taxa de acerto do cache |
+| `duration` | Tempo desde que a conversa foi criada |
+| `version` | Versão do Codex |
+
+- `items`: uma `/` começa uma nova linha, até três linhas. O Codex mostra no máximo três linhas na linha de status, por isso os itens da terceira linha vêm depois do custo. `off` mostra apenas a luz, os tokens e o custo.
+- `colors`: duas cores diferentes, ou `off`. `cyan teal amber blue purple pink`
+- `light`: `scanner` (padrão), `fire` (fogueira) ou `candle` (vela). A fogueira e a vela ocupam as três linhas da esquerda, os itens as linhas 1 e 2 da direita, e os tokens e o custo a linha 3.
+- Se o nome de um item ou de uma cor estiver errado, um aviso como `zcar: Unknown item: …` aparece no lugar da segunda linha de itens. Com um item errado, os itens recomendados são mostrados no lugar.
+- Itens para os quais o Codex não envia valor aparecem como `0` ou `--`.
+
+### Sem cor
+
+Em um terminal com `NO_COLOR` definido, os itens são separados por `|` em vez de cores de fundo, e o brilho da luz é desenhado com caracteres sombreados (`·░▒▓█`). O mesmo vale para a fogueira e a vela.
+
+## Diferenças em relação à versão para Claude Code
+
+- O Codex redesenha a linha de status cerca de uma vez por segundo, então a luz não desliza, e sim avança quatro células por segundo. O intervalo é fixado pelo Codex e não dá para desenhar com mais frequência. A velocidade é constante, e a luz só se move enquanto tokens são usados. A fogueira e a vela também mudam de forma uma vez por segundo.
+- O Codex mostra no máximo três linhas na linha de status, então a fogueira e a vela, de quatro linhas, aparecem com três linhas de altura.
+- Os tokens por segundo são calculados pelo quanto o total cresceu nos últimos cinco segundos. Leituras de cache ficam de fora.
+- `duration` é medido desde a criação da thread, então uma thread retomada mostra um tempo longo.
+- Não há `turns`, `week-opus`, `week-sonnet` nem `week-fable`, nem painel de configurações.
+- O custo só aparece quando o Codex o fornece.
+
+## Desenvolvimento
+
+```
+node --test codex/tests/check.mjs          # testes
+npm --prefix codex install                 # instala o verificador de tipos (uma vez)
+npm --prefix codex run types               # verificação de tipos
+codex plugin marketplace add ./            # adiciona seu clone como marketplace
+codex plugin add zcar-statusline@zcar-statusline
+```
+
+A instalação copia os arquivos para o cache do Codex, então depois de uma mudança aumente a versão em `.codex-plugin/plugin.json` e instale de novo.
+
+## Desinstalação
+
+Escolha outro provedor em `/statusline` e depois execute:
+
+```
+codex plugin remove zcar-statusline@zcar-statusline
+codex plugin marketplace remove zcar-statusline
+```
+
+`~/.codex/zcar.json` continua lá; apague-o se não precisar mais.

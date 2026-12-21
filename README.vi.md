@@ -261,7 +261,7 @@ Chọn các mục trong `~/.codex/zcar.json`. Dấu `/` bắt đầu một dòng
 
 ![Dòng trạng thái ba hàng trong Codex CLI với ngọn nến đang cháy](images/codex-candle.png)
 
-Codex chỉ vẽ lại dòng trạng thái mỗi giây một lần, nên trong lúc dùng token, ánh đèn quét di chuyển theo từng nấc với một tốc độ duy nhất, còn lửa trại và nến đổi hình mỗi giây một lần. Chỉ có ba hàng được hiện, vì vậy các mục ở dòng thứ ba nằm tiếp sau chi phí. Không có bảng cài đặt `/zcar`. Chi tiết và cách gỡ bỏ có trong [codex/README.md](codex/README.md) (tiếng Hàn).
+Codex chỉ vẽ lại dòng trạng thái mỗi giây một lần, nên trong lúc dùng token, ánh đèn quét di chuyển theo từng nấc với một tốc độ duy nhất, còn lửa trại và nến đổi hình mỗi giây một lần. Chỉ có ba hàng được hiện, vì vậy các mục ở dòng thứ ba nằm tiếp sau chi phí. Không có bảng cài đặt `/zcar`. Chi tiết và cách gỡ bỏ có trong [codex/README.vi.md](codex/README.vi.md).
 
 ## Gỡ cài đặt
 

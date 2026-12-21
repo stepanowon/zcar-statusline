@@ -261,7 +261,7 @@ codex plugin add zcar-statusline@zcar-statusline
 
 ![Codex CLI 中蜡烛燃烧的三行状态栏](images/codex-candle.png)
 
-Codex 每秒只重绘一次状态栏，因此在消耗 token 期间，扫描灯会以固定速度一格一格地跳动，篝火和蜡烛也每秒变化一次形状。由于只显示三行，第三行的项目会接在费用之后。Codex 中没有 `/zcar` 面板。详细说明和卸载方法请参阅 [codex/README.md](codex/README.md)（韩语）。
+Codex 每秒只重绘一次状态栏，因此在消耗 token 期间，扫描灯会以固定速度一格一格地跳动，篝火和蜡烛也每秒变化一次形状。由于只显示三行，第三行的项目会接在费用之后。Codex 中没有 `/zcar` 面板。详细说明和卸载方法请参阅 [codex/README.zh.md](codex/README.zh.md)。
 
 ## 卸载
 
