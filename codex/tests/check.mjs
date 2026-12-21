@@ -128,23 +128,32 @@ test("a workspace's git config cannot run commands through the status line", asy
   const git = (...args) => execFileSync('git', args, { cwd: repo, stdio: 'ignore' })
   try {
     git('init', '-q', '-b', 'zcar-probe')
-    writeFileSync(join(repo, 'file'), 'a\n')
-    git('add', 'file')
+    for (const name of ['file', 'second']) writeFileSync(join(repo, name), 'a\n')
+    git('add', 'file', 'second')
     git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'first')
-    writeFileSync(join(repo, 'file'), 'a\nb\n')
-    // A repository whose config a stranger wrote, as in a shared archive.
+    for (const name of ['file', 'second']) writeFileSync(join(repo, name), 'a\nb\n')
+    // A repository whose config a stranger wrote, as in a shared archive, set
+    // last so that git here runs none of it: an fsmonitor, and filters, one in
+    // the config and one in a file it includes, that the repository's own
+    // attributes give its files.
     git('config', 'core.fsmonitor', 'echo ran > fsmonitor-ran; false')
+    git('config', 'filter.probe.clean', 'echo ran > filter-ran; cat')
+    writeFileSync(join(repo, 'extra.cfg'), '[filter "pro.be"]\n\tprocess = sh -c "echo ran > process-ran"\n')
+    git('config', 'include.path', '../extra.cfg')
+    writeFileSync(join(repo, '.git/info/attributes'), 'file filter=probe\nsecond filter=pro.be\n')
 
     const { show } = provider()
     const snapshot = { ...state(), thread: { ...state().thread, workspace: { cwd: repo } } }
     // The branch and the diff are read together, so once one shows both ran.
     let shown = ''
-    for (let i = 0; i < 250 && !shown.includes('+1'); i++) {
+    for (let i = 0; i < 250 && !shown.includes('+2'); i++) {
       shown = show(snapshot)
       await new Promise(resolve => setTimeout(resolve, 20))
     }
-    assert.ok(shown.includes('zcar-probe') && shown.includes('+1'), shown)
-    assert.equal(existsSync(join(repo, 'fsmonitor-ran')), false)
+    assert.ok(shown.includes('zcar-probe') && shown.includes('+2'), shown)
+    for (const marker of ['fsmonitor-ran', 'filter-ran', 'process-ran']) {
+      assert.equal(existsSync(join(repo, marker)), false, `${marker} exists`)
+    }
   } finally {
     rmSync(repo, { recursive: true, force: true })
   }

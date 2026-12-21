@@ -7,7 +7,13 @@ import {
   paint,
   parseColors,
 } from '../colors'
-import { GIT_OPTIONS, readBranch, readDiff, parseShortstat } from '../git'
+import {
+  GIT_OPTIONS,
+  blankFilters,
+  parseShortstat,
+  readBranch,
+  readDiff,
+} from '../git'
 import {
   type Facts,
   ITEM_IDS,
@@ -66,14 +72,52 @@ test('every git command turns off the repository\'s fsmonitor', async () => {
   const asked: string[][] = []
   const run = async (args: string[]) => {
     asked.push(args)
-    return undefined
+    return args.includes('config') ? '' : undefined
   }
   await readBranch(run)
   await readDiff(run)
-  expect(asked.length).toBe(3)
+  // The branch, the detached head, the config and the diff.
+  expect(asked.length).toBe(4)
   for (const args of asked) {
     expect(args.slice(0, GIT_OPTIONS.length)).toEqual([...GIT_OPTIONS])
   }
+})
+
+test("the diff blanks the repository's filters, not the person's own", async () => {
+  const listed = [
+    'system\tfilter.lfs.clean',
+    'global\tfilter.mine.process',
+    'local\tfilter.probe.clean',
+    'local\tfilter.pro.be.process',
+    'worktree\tfilter.Odd.CLEAN',
+    'local\tfilter.probe.smudge',
+    'local\tcore.fsmonitor',
+  ].join('\n')
+  expect(blankFilters(listed)).toEqual([
+    '-c',
+    'filter.probe.clean=',
+    '-c',
+    'filter.pro.be.process=',
+    '-c',
+    'filter.Odd.CLEAN=',
+  ])
+  expect(blankFilters('')).toEqual([])
+  // Such a key would be read as another setting, so nothing is run.
+  expect(blankFilters('local\tfilter.a=b.clean')).toBe(undefined)
+
+  const asked: string[][] = []
+  const diff = await readDiff(async args => {
+    asked.push(args)
+    return args.includes('config') ? listed : ' 1 file changed, 2 insertions(+)'
+  })
+  expect(diff).toEqual({ added: 2, removed: 0 })
+  expect(asked[1]).toContain('filter.probe.clean=')
+  expect(asked[1]!.indexOf('filter.probe.clean=')).toBeLessThan(asked[1]!.indexOf('diff'))
+
+  // Without the config read, the diff is not asked for at all.
+  const unread: string[][] = []
+  expect(await readDiff(async args => (unread.push(args), undefined))).toBe(undefined)
+  expect(unread.length).toBe(1)
 })
 
 test('an item cycles through the lines and off', () => {

@@ -186,7 +186,9 @@ const richSession = (
     ran.push(e.argv.join(' '))
     const stdout = e.argv.includes('diff')
       ? ' 2 files changed, 81 insertions(+), 45 deletions(-)\n'
-      : 'main\n'
+      : e.argv.includes('config')
+        ? 'system\tfilter.lfs.clean\nlocal\tfilter.probe.clean\n'
+        : 'main\n'
 
     return { value: { exitCode: 0, stdout, stderr: '' } } as never
   })
@@ -243,10 +245,14 @@ test('chosen items are drawn on their lines', async ($, on) => {
   ).toBe(true)
   expect(await has(/^5h 90% \| 5h reset 1h 28m \| week opus 12%$/)).toBe(true)
   expect(await has(/my own status/)).toBe(true)
-  // Two git commands and one request, whose answer is kept.
-  expect(ran.length).toBe(3)
+  // Three git commands and one request, whose answer is kept.
+  expect(ran.length).toBe(4)
+  // The diff blanks the repository's filter, and leaves the person's own.
+  const diff = ran.find(argv => argv.includes(' diff '))
+  expect(diff).toContain('-c filter.probe.clean= ')
+  expect(diff).not.toContain('filter.lfs')
   await $.command.run(run('week-opus / model'))
-  expect(ran.length).toBe(3)
+  expect(ran.length).toBe(4)
   await $.command.run(run('model / week-opus'))
   await ui.unmount()
 
