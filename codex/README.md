@@ -45,8 +45,10 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 | `diff` | 커밋하지 않은 변경의 추가·삭제 줄 수 |
 | `5h` | 5시간 한도 사용률 |
 | `5h-reset` | 5시간 한도 초기화까지 남은 시간 |
+| `5h-pace` | 5시간 사용률의 예측: 초기화 전에 바닥나면 바닥날 때까지 남은 시간, 아니면 초기화 시점의 사용률 |
 | `week` | 주간 한도 사용률 |
 | `week-reset` | 주간 한도 초기화까지 남은 시간 |
+| `week-pace` | 주간 사용률의 예측 (같은 방식) |
 | `cwd` | 작업 폴더 |
 | `tokens` | 입력·출력·캐시 토큰 |
 | `cache-hit` | 캐시 적중률 |
@@ -73,6 +75,7 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 - `duration`은 스레드를 만든 때부터 잰 시간이라, 이어서 연 스레드는 길게 나옵니다.
 - `turns`, `week-opus`, `week-sonnet`, `week-fable`과 설정 창은 없습니다.
 - 비용은 Codex가 값을 줄 때만 표시합니다.
+- 컨텍스트가 창의 85%에 도달하면 불빛이 보라색으로 바뀝니다. Codex는 자동 압축 지점을 알려 주지 않기 때문입니다. 응답 대기, 도구 실행, 턴 종료 색은 Claude Code용에만 있습니다.
 
 ## 개발
 

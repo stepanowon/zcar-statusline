@@ -155,6 +155,7 @@ Les alertes d'utilisation (jaune, rouge) ainsi que le vert et le rouge de `diff`
 | `diff` | Modifications non validées (fichiers suivis) | `+81 -45` |
 | `5h` / `5h-reset` | Utilisation du bloc de 5 heures / temps avant sa réinitialisation | `5h 7%` / `5h reset 1h 28m` |
 | `week` / `week-reset` | Utilisation hebdomadaire / temps avant sa réinitialisation | `week 5%` / `week reset 3d 4h` |
+| `5h-pace` / `week-pace` | Où va l'utilisation au rythme tenu depuis le début de la période : le temps avant épuisement, si cela arrive avant la réinitialisation, sinon l'utilisation à la réinitialisation (`--` pendant les premiers 5 % de la période) | `5h pace ~64%` / `5h pace out in 1h 20m` |
 | `week-opus` / `week-sonnet` / `week-fable` | Utilisation hebdomadaire d'un seul modèle | `week opus 12%` |
 | `cwd` | Répertoire de travail | `~/app` |
 | `tokens` | Tokens de la session : entrée (écritures en cache comprises) / sortie / lectures du cache | `in 5.2k out 613 cached 39.8k` |
@@ -199,6 +200,20 @@ Dans un terminal où la variable d'environnement `NO_COLOR` désactive la couleu
 | 60 tok/s | environ 23 cellules par seconde | environ 87 % |
 | 700 tok/s | environ 35 cellules par seconde | environ 94 % |
 | 5 000 tok/s ou plus | 44 cellules par seconde (vitesse maximale) | 100 % |
+
+### Couleurs de la lumière
+
+Le scanner, le feu de camp et la bougie changent de couleur pour indiquer ce que fait Claude. Si plusieurs cas s'appliquent, celui placé le plus haut dans le tableau l'emporte.
+
+| Couleur | Quand |
+| --- | --- |
+| Ambre, clignotant | Une invite attend votre réponse : une demande d'autorisation, une question ou une boîte de dialogue. Elle clignote pendant une minute, puis reste allumée. |
+| Violet | Le contexte a atteint le point où la compaction automatique (auto-compact) se déclenche, ou 85 % de la fenêtre si elle est désactivée. |
+| Cyan | Un outil est en cours d'exécution. |
+| Vert | Un tour vient de se terminer (pendant 2,5 secondes). |
+| Les couleurs propres de la lumière | Tous les autres cas. |
+
+Même quand rien ne tourne, le scanner reste allumé pour montrer la couleur, et les braises du feu de camp ou la mèche de la bougie la prennent. Avec `NO_COLOR` défini, le scanner l'indique en restant immobile, sans la couleur.
 
 ### Ce qui est compté
 

@@ -45,8 +45,10 @@ Crea `~/.codex/zcar.json` (o el mismo archivo en tu carpeta `CODEX_HOME`) y el c
 | `diff` | Líneas añadidas y eliminadas desde el último commit |
 | `5h` | Uso del límite de 5 horas |
 | `5h-reset` | Tiempo hasta que se reinicie el límite de 5 horas |
+| `5h-pace` | Adónde va el uso de 5 horas: el tiempo hasta que se agote, si es antes del reinicio, o si no el uso en el reinicio |
 | `week` | Uso del límite semanal |
 | `week-reset` | Tiempo hasta que se reinicie el límite semanal |
+| `week-pace` | Adónde va el uso semanal, de la misma forma |
 | `cwd` | Carpeta de trabajo |
 | `tokens` | Tokens de entrada, salida y caché |
 | `cache-hit` | Tasa de aciertos de caché |
@@ -73,6 +75,7 @@ En un terminal con `NO_COLOR` definido, los elementos se separan con `|` en luga
 - `duration` se mide desde que se creó el hilo, así que un hilo reanudado muestra un tiempo largo.
 - No hay `turns`, `week-opus`, `week-sonnet` ni `week-fable`, ni panel de ajustes.
 - El coste solo se muestra cuando Codex lo proporciona.
+- La luz se vuelve violeta cuando el contexto llega al 85% de la ventana, porque Codex no indica cuándo compacta. Los colores de una respuesta pendiente, una herramienta en ejecución y un turno terminado solo están en la versión de Claude Code.
 
 ## Desarrollo
 

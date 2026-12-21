@@ -155,6 +155,7 @@ Usage warnings (yellow, red) and the green and red of `diff` stay as the text co
 | `diff` | Uncommitted changes (tracked files) | `+81 -45` |
 | `5h` / `5h-reset` | 5-hour block usage / time until it resets | `5h 7%` / `5h reset 1h 28m` |
 | `week` / `week-reset` | Weekly usage / time until it resets | `week 5%` / `week reset 3d 4h` |
+| `5h-pace` / `week-pace` | Where usage is headed at the pace kept since the window began: the time until it runs out, if that comes before the reset, else the usage at the reset (`--` in the first 5% of the window) | `5h pace ~64%` / `5h pace out in 1h 20m` |
 | `week-opus` / `week-sonnet` / `week-fable` | Weekly usage of a single model | `week opus 12%` |
 | `cwd` | Working directory | `~/app` |
 | `tokens` | Session tokens: input (with cache writes) / output / cache reads | `in 5.2k out 613 cached 39.8k` |
@@ -199,6 +200,20 @@ In a terminal where the `NO_COLOR` environment variable turns color off, brightn
 | 60 tok/s | about 23 cells per second | about 87% |
 | 700 tok/s | about 35 cells per second | about 94% |
 | 5,000 tok/s or more | 44 cells per second (full speed) | 100% |
+
+### Light colors
+
+The scanner, the campfire and the candle change color to tell what Claude is doing. When several apply, the one higher in the table wins.
+
+| Color | When |
+| --- | --- |
+| Amber, pulsing | A prompt waits on you: a permission prompt, a question or a dialog. It pulses for a minute, then stays lit. |
+| Violet | The context has reached the point where auto-compaction runs, or 85% of the window if auto-compaction is off. |
+| Cyan | A tool is running. |
+| Green | A turn has just ended (for 2.5 seconds). |
+| The light's own colors | Anything else. |
+
+While nothing runs, the scanner stays lit to show the color, and a campfire's embers or a candle's wick take it. With `NO_COLOR` set, the scanner shows these by holding still, without the color.
 
 ### What is counted
 

@@ -45,8 +45,10 @@ Créez `~/.codex/zcar.json` (ou le même fichier dans votre dossier `CODEX_HOME`
 | `diff` | Lignes ajoutées et supprimées depuis le dernier commit |
 | `5h` | Utilisation de la limite de 5 heures |
 | `5h-reset` | Temps restant avant la réinitialisation de la limite de 5 heures |
+| `5h-pace` | Où va l'utilisation sur 5 heures : le temps avant épuisement, si c'est avant la réinitialisation, sinon l'utilisation à la réinitialisation |
 | `week` | Utilisation de la limite hebdomadaire |
 | `week-reset` | Temps restant avant la réinitialisation de la limite hebdomadaire |
+| `week-pace` | Où va l'utilisation hebdomadaire, de la même façon |
 | `cwd` | Dossier de travail |
 | `tokens` | Tokens d'entrée, de sortie et de cache |
 | `cache-hit` | Taux de succès du cache |
@@ -73,6 +75,7 @@ Dans un terminal où `NO_COLOR` est défini, les éléments sont séparés par `
 - `duration` est mesuré depuis la création du fil : un fil repris affiche donc une durée longue.
 - Il n'y a ni `turns`, ni `week-opus`, `week-sonnet`, `week-fable`, ni panneau de réglages.
 - Le coût n'est affiché que lorsque Codex le fournit.
+- La lumière devient violette quand le contexte atteint 85 % de la fenêtre, car Codex n'indique pas quand il compacte. Les couleurs pour une invite en attente, un outil en cours et un tour terminé n'existent que dans la version pour Claude Code.
 
 ## Développement
 

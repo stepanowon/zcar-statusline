@@ -155,6 +155,7 @@ Os avisos de uso (amarelo, vermelho) e o verde e o vermelho de `diff` continuam 
 | `diff` | Alterações sem commit (arquivos rastreados) | `+81 -45` |
 | `5h` / `5h-reset` | Uso do bloco de 5 horas / tempo até reiniciar | `5h 7%` / `5h reset 1h 28m` |
 | `week` / `week-reset` | Uso semanal / tempo até reiniciar | `week 5%` / `week reset 3d 4h` |
+| `5h-pace` / `week-pace` | Para onde o uso caminha no ritmo mantido desde o início do período: o tempo até acabar, se isso acontecer antes de reiniciar, senão o uso no momento de reiniciar (`--` nos primeiros 5% do período) | `5h pace ~64%` / `5h pace out in 1h 20m` |
 | `week-opus` / `week-sonnet` / `week-fable` | Uso semanal de um único modelo | `week opus 12%` |
 | `cwd` | Diretório de trabalho | `~/app` |
 | `tokens` | Tokens da sessão: entrada (com gravações em cache) / saída / leituras de cache | `in 5.2k out 613 cached 39.8k` |
@@ -199,6 +200,20 @@ Em um terminal onde a variável de ambiente `NO_COLOR` desativa as cores, o bril
 | 60 tok/s | cerca de 23 células por segundo | cerca de 87% |
 | 700 tok/s | cerca de 35 células por segundo | cerca de 94% |
 | 5.000 tok/s ou mais | 44 células por segundo (velocidade máxima) | 100% |
+
+### Cores da luz
+
+O scanner, a fogueira e a vela mudam de cor para mostrar o que o Claude está fazendo. Quando vários casos valem ao mesmo tempo, vence o que está mais acima na tabela.
+
+| Cor | Quando |
+| --- | --- |
+| Âmbar, piscando | Algo espera sua resposta: um pedido de permissão, uma pergunta ou uma caixa de diálogo. Pisca por um minuto e depois fica acesa. |
+| Violeta | O contexto chegou ao ponto em que a compactação automática (auto-compact) roda, ou a 85% da janela se ela estiver desligada. |
+| Ciano | Uma ferramenta está rodando. |
+| Verde | Um turno acabou de terminar (por 2,5 segundos). |
+| As cores próprias da luz | Qualquer outro caso. |
+
+Mesmo quando nada está rodando, o scanner fica aceso para mostrar a cor, e as brasas da fogueira ou o pavio da vela assumem essa cor. Com `NO_COLOR` definido, o scanner mostra isso ficando parado, sem a cor.
 
 ### O que é contado
 

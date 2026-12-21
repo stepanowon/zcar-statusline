@@ -45,8 +45,10 @@ Lege `~/.codex/zcar.json` an (bzw. dieselbe Datei in deinem `CODEX_HOME`-Ordner)
 | `diff` | Hinzugefügte und entfernte Zeilen seit dem letzten Commit |
 | `5h` | Nutzung des 5-Stunden-Limits |
 | `5h-reset` | Zeit bis zum Zurücksetzen des 5-Stunden-Limits |
+| `5h-pace` | Wohin die 5-Stunden-Nutzung führt: die Zeit, bis sie aufgebraucht ist, wenn vor dem Zurücksetzen, sonst die Nutzung beim Zurücksetzen |
 | `week` | Nutzung des Wochenlimits |
 | `week-reset` | Zeit bis zum Zurücksetzen des Wochenlimits |
+| `week-pace` | Wohin die Wochennutzung führt, auf dieselbe Weise |
 | `cwd` | Arbeitsordner |
 | `tokens` | Eingabe-, Ausgabe- und Cache-Tokens |
 | `cache-hit` | Cache-Trefferquote |
@@ -73,6 +75,7 @@ In einem Terminal mit gesetztem `NO_COLOR` werden die Elemente statt durch Hinte
 - `duration` wird ab dem Anlegen des Threads gemessen, daher zeigt ein fortgesetzter Thread eine lange Zeit.
 - Es gibt kein `turns`, `week-opus`, `week-sonnet` oder `week-fable` und kein Einstellungsfenster.
 - Die Kosten werden nur angezeigt, wenn Codex sie liefert.
+- Das Licht wird violett, wenn der Kontext 85% des Fensters erreicht, da Codex nicht mitteilt, wann es komprimiert. Die Farben für eine wartende Eingabe, ein laufendes Werkzeug und einen beendeten Durchgang gibt es nur in der Version für Claude Code.
 
 ## Entwicklung
 

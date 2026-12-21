@@ -155,6 +155,7 @@ Nutzungswarnungen (Gelb, Rot) sowie das Grün und Rot von `diff` bleiben als Tex
 | `diff` | Nicht committete Änderungen (versionierte Dateien) | `+81 -45` |
 | `5h` / `5h-reset` | Nutzung des 5-Stunden-Blocks / Zeit bis zum Zurücksetzen | `5h 7%` / `5h reset 1h 28m` |
 | `week` / `week-reset` | Wöchentliche Nutzung / Zeit bis zum Zurücksetzen | `week 5%` / `week reset 3d 4h` |
+| `5h-pace` / `week-pace` | Wohin die Nutzung beim bisherigen Tempo seit Beginn des Zeitraums führt: die Zeit, bis sie aufgebraucht ist, wenn das vor dem Zurücksetzen geschieht, sonst die Nutzung beim Zurücksetzen (`--` in den ersten 5% des Zeitraums) | `5h pace ~64%` / `5h pace out in 1h 20m` |
 | `week-opus` / `week-sonnet` / `week-fable` | Wöchentliche Nutzung eines einzelnen Modells | `week opus 12%` |
 | `cwd` | Arbeitsverzeichnis | `~/app` |
 | `tokens` | Tokens der Sitzung: Eingabe (mit Cache-Schreibvorgängen) / Ausgabe / Cache-Lesevorgänge | `in 5.2k out 613 cached 39.8k` |
@@ -199,6 +200,20 @@ In einem Terminal, in dem die Umgebungsvariable `NO_COLOR` die Farben abschaltet
 | 60 tok/s | etwa 23 Zellen pro Sekunde | etwa 87 % |
 | 700 tok/s | etwa 35 Zellen pro Sekunde | etwa 94 % |
 | 5.000 tok/s oder mehr | 44 Zellen pro Sekunde (Höchstgeschwindigkeit) | 100 % |
+
+### Farben des Lichts
+
+Scanner, Lagerfeuer und Kerze wechseln die Farbe, um zu zeigen, was Claude gerade tut. Treffen mehrere zu, gewinnt die weiter oben in der Tabelle.
+
+| Farbe | Wann |
+| --- | --- |
+| Bernstein, pulsierend | Eine Eingabe wartet auf dich: eine Berechtigungsabfrage, eine Frage oder ein Dialog. Es pulsiert eine Minute lang und leuchtet dann weiter. |
+| Violett | Der Kontext hat den Punkt erreicht, an dem die automatische Komprimierung (auto-compact) läuft, oder 85% des Fensters, wenn sie aus ist. |
+| Cyan | Ein Werkzeug läuft. |
+| Grün | Ein Durchgang ist gerade zu Ende (für 2,5 Sekunden). |
+| Die eigenen Farben des Lichts | Alles andere. |
+
+Auch wenn nichts läuft, bleibt der Scanner an, um die Farbe zu zeigen, und die Glut des Lagerfeuers oder der Docht der Kerze nehmen sie an. Mit gesetztem `NO_COLOR` zeigt der Scanner das, indem er stillsteht, ohne die Farbe.
 
 ### Was gezählt wird
 

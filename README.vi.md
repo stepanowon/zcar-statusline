@@ -155,6 +155,7 @@ Màu cảnh báo mức sử dụng (vàng, đỏ) và màu xanh lá, đỏ của
 | `diff` | Thay đổi chưa commit (các tệp đang được theo dõi) | `+81 -45` |
 | `5h` / `5h-reset` | Mức sử dụng khối 5 giờ / thời gian đến khi đặt lại | `5h 7%` / `5h reset 1h 28m` |
 | `week` / `week-reset` | Mức sử dụng hằng tuần / thời gian đến khi đặt lại | `week 5%` / `week reset 3d 4h` |
+| `5h-pace` / `week-pace` | Mức sử dụng sẽ đi đến đâu nếu giữ nhịp độ trung bình từ đầu khoảng thời gian: thời gian đến khi dùng hết nếu điều đó xảy ra trước lúc đặt lại, nếu không thì mức sử dụng lúc đặt lại (`--` trong 5% đầu của khoảng thời gian) | `5h pace ~64%` / `5h pace out in 1h 20m` |
 | `week-opus` / `week-sonnet` / `week-fable` | Mức sử dụng hằng tuần của riêng một mô hình | `week opus 12%` |
 | `cwd` | Thư mục làm việc | `~/app` |
 | `tokens` | Token của phiên: đầu vào (gồm cả ghi cache) / đầu ra / đọc cache | `in 5.2k out 613 cached 39.8k` |
@@ -199,6 +200,20 @@ Trong terminal bị tắt màu bằng biến môi trường `NO_COLOR`, độ s�
 | 60 tok/s | khoảng 23 ô mỗi giây | khoảng 87% |
 | 700 tok/s | khoảng 35 ô mỗi giây | khoảng 94% |
 | 5.000 tok/s trở lên | 44 ô mỗi giây (tốc độ tối đa) | 100% |
+
+### Màu của đèn
+
+Đèn quét, lửa trại và nến đổi màu để cho biết Claude đang làm gì. Khi nhiều trường hợp cùng xảy ra, màu ở dòng cao hơn trong bảng được ưu tiên.
+
+| Màu | Khi nào |
+| --- | --- |
+| Hổ phách, nhấp nháy | Có lời nhắc đang chờ bạn trả lời: xin quyền, câu hỏi hoặc hộp thoại. Nhấp nháy trong một phút rồi sáng liên tục. |
+| Tím | Ngữ cảnh đã đến điểm mà tự động nén (auto-compact) chạy, hoặc 85% cửa sổ nếu tự động nén đang tắt. |
+| Xanh lơ | Một công cụ đang chạy. |
+| Xanh lá | Một lượt vừa kết thúc (trong 2,5 giây). |
+| Màu vốn có của đèn | Các trường hợp khác. |
+
+Ngay cả khi không có gì đang chạy, đèn quét vẫn sáng để hiện màu, và than hồng của lửa trại hay bấc nến cũng mang màu đó. Khi đặt `NO_COLOR`, đèn quét báo hiệu bằng cách đứng yên và sáng, không có màu.
 
 ### Những gì được tính
 

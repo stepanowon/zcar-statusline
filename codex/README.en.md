@@ -45,8 +45,10 @@ Create `~/.codex/zcar.json` (or the same file in your `CODEX_HOME` folder) and i
 | `diff` | Lines added and removed since the last commit |
 | `5h` | Usage of the 5-hour limit |
 | `5h-reset` | Time until the 5-hour limit resets |
+| `5h-pace` | Where the 5-hour usage is headed: the time until it runs out, if before the reset, else the usage at the reset |
 | `week` | Usage of the weekly limit |
 | `week-reset` | Time until the weekly limit resets |
+| `week-pace` | Where the weekly usage is headed, the same way |
 | `cwd` | Working directory |
 | `tokens` | Input, output and cached tokens |
 | `cache-hit` | Cache hit rate |
@@ -73,6 +75,7 @@ In a terminal with `NO_COLOR` set, items are separated by `|` in place of backgr
 - `duration` is measured from when the thread was created, so a resumed thread shows a long time.
 - There is no `turns`, `week-opus`, `week-sonnet` or `week-fable`, and no settings pane.
 - The cost is shown only when Codex provides it.
+- The light turns violet when the context reaches 85% of the window, as Codex does not tell where it compacts. The colors for a waiting prompt, a running tool and a finished turn are in the Claude Code version only.
 
 ## Development
 

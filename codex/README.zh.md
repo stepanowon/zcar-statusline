@@ -45,8 +45,10 @@ codex plugin add zcar-statusline@zcar-statusline
 | `diff` | 未提交更改的新增、删除行数 |
 | `5h` | 5 小时限额使用率 |
 | `5h-reset` | 距 5 小时限额重置的剩余时间 |
+| `5h-pace` | 5 小时用量的预测：若在重置前用完，显示距用完的时间，否则显示重置时的用量 |
 | `week` | 每周限额使用率 |
 | `week-reset` | 距每周限额重置的剩余时间 |
+| `week-pace` | 每周用量的预测（方式相同） |
 | `cwd` | 工作目录 |
 | `tokens` | 输入、输出、缓存 token |
 | `cache-hit` | 缓存命中率 |
@@ -73,6 +75,7 @@ codex plugin add zcar-statusline@zcar-statusline
 - `duration` 从线程创建时开始计算，因此恢复的线程会显示较长的时间。
 - 没有 `turns`、`week-opus`、`week-sonnet`、`week-fable` 和设置面板。
 - 只有当 Codex 提供费用时才会显示。
+- 上下文达到窗口的 85% 时灯光变为紫色，因为 Codex 不会告知何时压缩。等待回应、工具运行和一轮结束的颜色只在 Claude Code 版中提供。
 
 ## 开发
 

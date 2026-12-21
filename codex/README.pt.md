@@ -45,8 +45,10 @@ Crie `~/.codex/zcar.json` (ou o mesmo arquivo na sua pasta `CODEX_HOME`) e a mud
 | `diff` | Linhas adicionadas e removidas desde o último commit |
 | `5h` | Uso do limite de 5 horas |
 | `5h-reset` | Tempo até o limite de 5 horas ser redefinido |
+| `5h-pace` | Para onde o uso de 5 horas caminha: o tempo até acabar, se for antes de reiniciar, senão o uso no momento de reiniciar |
 | `week` | Uso do limite semanal |
 | `week-reset` | Tempo até o limite semanal ser redefinido |
+| `week-pace` | Para onde o uso semanal caminha, da mesma forma |
 | `cwd` | Pasta de trabalho |
 | `tokens` | Tokens de entrada, saída e cache |
 | `cache-hit` | Taxa de acerto do cache |
@@ -73,6 +75,7 @@ Em um terminal com `NO_COLOR` definido, os itens são separados por `|` em vez d
 - `duration` é medido desde a criação da thread, então uma thread retomada mostra um tempo longo.
 - Não há `turns`, `week-opus`, `week-sonnet` nem `week-fable`, nem painel de configurações.
 - O custo só aparece quando o Codex o fornece.
+- A luz fica violeta quando o contexto chega a 85% da janela, pois o Codex não informa quando compacta. As cores de resposta pendente, ferramenta em execução e turno concluído existem só na versão para Claude Code.
 
 ## Desenvolvimento
 

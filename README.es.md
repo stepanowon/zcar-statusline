@@ -155,6 +155,7 @@ Los avisos de uso (amarillo, rojo) y el verde y el rojo de `diff` se mantienen c
 | `diff` | Cambios sin confirmar (archivos con seguimiento) | `+81 -45` |
 | `5h` / `5h-reset` | Uso del bloque de 5 horas / tiempo hasta que se reinicia | `5h 7%` / `5h reset 1h 28m` |
 | `week` / `week-reset` | Uso semanal / tiempo hasta que se reinicia | `week 5%` / `week reset 3d 4h` |
+| `5h-pace` / `week-pace` | Adónde va el uso al ritmo mantenido desde que empezó el periodo: el tiempo hasta que se agote, si eso ocurre antes del reinicio, o si no el uso en el reinicio (`--` en el primer 5% del periodo) | `5h pace ~64%` / `5h pace out in 1h 20m` |
 | `week-opus` / `week-sonnet` / `week-fable` | Uso semanal de un solo modelo | `week opus 12%` |
 | `cwd` | Directorio de trabajo | `~/app` |
 | `tokens` | Tokens de la sesión: entrada (con escrituras en caché) / salida / lecturas de caché | `in 5.2k out 613 cached 39.8k` |
@@ -199,6 +200,20 @@ En una terminal donde la variable de entorno `NO_COLOR` desactiva el color, el b
 | 60 tok/s | unas 23 celdas por segundo | alrededor del 87 % |
 | 700 tok/s | unas 35 celdas por segundo | alrededor del 94 % |
 | 5000 tok/s o más | 44 celdas por segundo (velocidad máxima) | 100 % |
+
+### Colores de la luz
+
+El escáner, la hoguera y la vela cambian de color para indicar qué está haciendo Claude. Si se cumplen varios casos, gana el que está más arriba en la tabla.
+
+| Color | Cuándo |
+| --- | --- |
+| Ámbar, parpadeando | Algo espera tu respuesta: una solicitud de permiso, una pregunta o un diálogo. Parpadea durante un minuto y luego se queda encendido. |
+| Violeta | El contexto ha llegado al punto en que se ejecuta la compactación automática (auto-compact), o al 85% de la ventana si está desactivada. |
+| Cian | Se está ejecutando una herramienta. |
+| Verde | Acaba de terminar un turno (durante 2,5 segundos). |
+| Los colores propios de la luz | En cualquier otro caso. |
+
+Aunque no se esté ejecutando nada, el escáner se queda encendido para mostrar el color, y las brasas de la hoguera o la mecha de la vela lo toman. Con `NO_COLOR` definido, el escáner lo indica quedándose quieto, sin el color.
 
 ### Qué se cuenta
 

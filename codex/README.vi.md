@@ -45,8 +45,10 @@ Tạo `~/.codex/zcar.json` (hoặc cùng tệp đó trong thư mục `CODEX_HOME
 | `diff` | Số dòng thêm và xóa chưa commit |
 | `5h` | Mức dùng hạn mức 5 giờ |
 | `5h-reset` | Thời gian còn lại đến khi hạn mức 5 giờ được đặt lại |
+| `5h-pace` | Mức sử dụng 5 giờ sẽ đi đến đâu: thời gian đến khi dùng hết nếu trước lúc đặt lại, nếu không thì mức sử dụng lúc đặt lại |
 | `week` | Mức dùng hạn mức tuần |
 | `week-reset` | Thời gian còn lại đến khi hạn mức tuần được đặt lại |
+| `week-pace` | Mức sử dụng tuần sẽ đi đến đâu, theo cùng cách |
 | `cwd` | Thư mục làm việc |
 | `tokens` | Token đầu vào, đầu ra và bộ nhớ đệm |
 | `cache-hit` | Tỷ lệ trúng bộ nhớ đệm |
@@ -73,6 +75,7 @@ Trong terminal có đặt `NO_COLOR`, các mục được ngăn cách bằng `|`
 - `duration` được đo từ lúc tạo luồng, nên một luồng được mở lại sẽ hiện thời gian dài.
 - Không có `turns`, `week-opus`, `week-sonnet`, `week-fable` và bảng cài đặt.
 - Chi phí chỉ hiện khi Codex cung cấp giá trị.
+- Đèn chuyển sang màu tím khi ngữ cảnh đạt 85% cửa sổ, vì Codex không cho biết khi nào nó nén. Màu cho lời nhắc đang chờ, công cụ đang chạy và lượt đã kết thúc chỉ có ở bản cho Claude Code.
 
 ## Phát triển
 
