@@ -28,6 +28,7 @@ import {
   type Facts,
   type ItemId,
   type Part,
+  isContextFull,
   shortPath,
 } from '../shared/items'
 import {
@@ -42,6 +43,7 @@ import {
 import { createRate } from '../shared/rate'
 import { TRACK_CELLS, color, glow, shade } from '../shared/scanner'
 import { type Burning, burn } from '../shared/scene'
+import { type Tint, tintFor } from '../shared/tint'
 import { type Usage, freshTokens, totalTokens } from '../shared/usage'
 import { countNodes, drawFire } from './fire'
 
@@ -280,12 +282,15 @@ export function render(
     fire,
     isColorless,
     costUsd,
+    tint,
   }: {
     rate?: number
     lit: number[]
     fire: Burning
     isColorless: boolean
     costUsd?: number
+    /** The light's colors, while the context is full. */
+    tint?: Tint
   },
   { lines, colors, light, error }: Config,
 ): Node {
@@ -306,7 +311,7 @@ export function render(
     '[',
     // Told apart by shape too, for a terminal without color. Unlit lamps are
     // raised to a red that can be seen on black.
-    ...lit.map(level => text({ color: color(Math.max(0.3, level)) }, shade(level))),
+    ...lit.map(level => text({ color: color(Math.max(0.3, level), tint) }, shade(level))),
     ']',
   )
 
@@ -341,7 +346,7 @@ export function render(
   return {
     type: 'row',
     props: { gap: 1 },
-    children: [drawFire(scene, fire, MAX_ROWS, room, isColorless), body],
+    children: [drawFire(scene, fire, MAX_ROWS, room, isColorless, tint), body],
   }
 }
 
@@ -441,27 +446,31 @@ export function createProvider(clock: () => number = Date.now) {
     const { context_window_size: window, used_tokens, used_percentage } =
       usage?.context ?? {}
 
+    const facts: Facts = {
+      now,
+      model: model?.display_name,
+      effort: model?.reasoning_level,
+      context: window
+        ? { tokens: used_tokens, window, percent: used_percentage }
+        : undefined,
+      limits: readLimits(state),
+      ...(cwd && wantsGit ? git(cwd, now) : {}),
+      cwd: cwd && shortPath(cwd, homedir()),
+      tokens: tokens ?? {},
+      startedAt: createdAt(id),
+      version: state.app?.cli_version,
+    }
+
     return render(
-      {
-        now,
-        model: model?.display_name,
-        effort: model?.reasoning_level,
-        context: window
-          ? { tokens: used_tokens, window, percent: used_percentage }
-          : undefined,
-        limits: readLimits(state),
-        ...(cwd && wantsGit ? git(cwd, now) : {}),
-        cwd: cwd && shortPath(cwd, homedir()),
-        tokens: tokens ?? {},
-        startedAt: createdAt(id),
-        version: state.app?.cli_version,
-      },
+      facts,
       {
         rate: isActive ? rate : undefined,
         lit: light(isActive, now),
         fire: fire(isActive, rate, now),
         isColorless,
         costUsd: usage?.cost?.total_cost_usd,
+        // Codex tells no point where it compacts, so a full context is 85%.
+        tint: isContextFull(facts) ? tintFor('context', now) : undefined,
       },
       config,
     )

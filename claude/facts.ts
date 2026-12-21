@@ -18,6 +18,11 @@ let facts: Facts = { now: 0, limits: [], tokens: {} }
 let modelLimits: Facts['limits'] = []
 /** The main conversation's effort: its last request's, or a later `/effort`. */
 let effort: string | undefined
+/** Where auto-compaction runs, in context tokens; undefined while it is off. */
+let compactAt: number | undefined
+/** When that was last read: it changes only with the model or the settings. */
+let compactReadAt = -Infinity
+const COMPACT_EVERY_MS = 60_000
 let isGitRunning = false
 /** What was asked of git last and has not been read yet. */
 let gitDue: ReadonlySet<ItemId> | undefined
@@ -47,13 +52,28 @@ function gitOf($: EngineInterface): RunGit {
   }
 }
 
+/**
+ * Where auto-compaction runs, read once a minute: the breakdown it comes with
+ * is estimated locally, without a request, but is more than a glance.
+ */
+async function readCompactAt($: EngineInterface, now: number) {
+  if (now - compactReadAt < COMPACT_EVERY_MS) return compactAt
+  compactReadAt = now
+  const { breakdown } = (await $.session.usage({ breakdown: 'summary' })).context
+  compactAt = breakdown?.isAutoCompactEnabled
+    ? breakdown.autoCompactThreshold
+    : undefined
+
+  return compactAt
+}
+
 /** What the engine answers at once. */
 async function readSession($: EngineInterface, wanted: ReadonlySet<ItemId>) {
   const now = await $.clock.now()
   const home =
     (await $.env.get('HOME').catch(() => undefined)) ||
     (await $.env.get('USERPROFILE').catch(() => undefined))
-  const [usage, model, level, cwd, turns, version] = await Promise.all([
+  const [usage, model, level, cwd, turns, version, compact] = await Promise.all([
     // Read for the cost as well, which is shown whatever the items are.
     $.session.usage().catch(() => undefined),
     readIfWanted(wanted, 'model', () => $.session.model()),
@@ -61,6 +81,8 @@ async function readSession($: EngineInterface, wanted: ReadonlySet<ItemId>) {
     readIfWanted(wanted, 'cwd', () => $.session.cwd()),
     readIfWanted(wanted, 'turns', () => $.session.turns()),
     readIfWanted(wanted, 'version', async () => (await $.session.version()).version),
+    // The light warns of a full context whatever the items are.
+    readCompactAt($, now).catch(() => compactAt),
   ])
 
   if (usage) setCost(usage.cost?.usd)
@@ -69,6 +91,7 @@ async function readSession($: EngineInterface, wanted: ReadonlySet<ItemId>) {
     model,
     effort: level,
     context: usage?.context,
+    compactAt: compact,
     limits: usage?.rateLimits ?? [],
     cwd: cwd && shortPath(cwd, home),
     startedAt: usage?.startedAt,

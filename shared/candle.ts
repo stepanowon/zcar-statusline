@@ -1,5 +1,6 @@
 import { type Rgb, mix } from './rgb'
 import { type Scene, clamp, flameColor, noise } from './scene'
+import { type Tint, tintRgb } from './tint'
 
 const WAX: Rgb = [0xd8, 0xc8, 0xa8]
 const SHADED_WAX: Rgb = [0x9a, 0x86, 0x68]
@@ -24,6 +25,7 @@ function look(
   top: number,
   height: number,
   sway: number,
+  tint: Tint,
 ): Rgb | undefined {
   const t = (y - top - FLAME.foot) / Math.max(0.01, height)
   if (t > 0 && t < 1) {
@@ -32,12 +34,12 @@ function look(
       FLAME.half * (0.6 + 0.4 * heat) * Math.min(1, (t / 0.28) ** 0.5) *
       (t < 0.28 ? 1 : (1 - (t - 0.28) / 0.72) ** 0.8)
     const inside = 1 - Math.abs(x - sway * t * t) / half
-    if (inside > 0) return flameColor(clamp(0.3 + 1.1 * inside - 0.4 * t))
+    if (inside > 0) return flameColor(clamp(0.3 + 1.1 * inside - 0.4 * t), tint)
   }
   // The wick glows on when the flame has gone out.
   // It is as wide and tall as a square dot, or its color would blur.
   if (heat < LOW_HEAT && y >= top && y < top + 1 && Math.abs(x) < 0.5) {
-    return EMBER
+    return tintRgb(EMBER, tint)
   }
   if (y < DISH.height && Math.abs(x) < DISH.radius) return BRASS
   if (y < top && Math.abs(x) < RADIUS) {
@@ -57,14 +59,14 @@ const candle = (rows: number, top: number, reach: number): Scene => ({
   rows,
   columns: 7,
   width: 7,
-  at: (time, heat) => {
+  at: (time, heat, tint) => {
     const flicker = 0.05 + 0.12 * heat ** 4
     const height =
       reach * heat * (1 - flicker + flicker * noise(time * 3.2, 3))
     const sway =
       (0.5 + 0.6 * heat ** 4) * noise(time * 1.3, 9) + 0.25 * noise(time * 4, 5)
 
-    return (x, y) => look(x, y, heat, top, height, sway)
+    return (x, y) => look(x, y, heat, top, height, sway, tint)
   },
 })
 

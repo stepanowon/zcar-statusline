@@ -1,5 +1,6 @@
 import { rateLevel } from './rate'
 import { type Ramp, type Rgb, hex, ramp } from './rgb'
+import { type Tint, tintRamp } from './tint'
 
 /** The rows a whole fire takes; with fewer to spare it is drawn smaller. */
 export const FIRE_ROWS = 4
@@ -49,9 +50,14 @@ export type Scene = {
   width: number
   /**
    * What is seen at a moment: a color, or undefined where the night shows. Of
-   * y, which goes up from the ground, a row holds two.
+   * y, which goes up from the ground, a row holds two. The flames take the
+   * tint, if there is one.
    */
-  at: (time: number, heat: number) => (x: number, y: number) => Rgb | undefined
+  at: (
+    time: number,
+    heat: number,
+    tint?: Tint,
+  ) => (x: number, y: number) => Rgb | undefined
   /** The sparks in the air, where they are and how bright from 0 to 1. */
   sparks?: (time: number, heat: number) => { x: number; y: number; light: number }[]
   /** Drawn instead where its rows are enough, rather than shrinking this. */
@@ -79,8 +85,8 @@ const FLAME: Ramp = [
 ]
 export const clamp = (value: number) => Math.min(1, Math.max(0, value))
 
-export function flameColor(level: number): Rgb {
-  return ramp(FLAME, level)
+export function flameColor(level: number, tint?: Tint): Rgb {
+  return ramp(tintRamp(FLAME, tint), level)
 }
 
 /** A fixed random number from 0 to 1 for each pair of whole numbers. */
@@ -197,8 +203,9 @@ function survey(
   heat: number,
   across: number,
   down: number,
+  tint?: Tint,
 ): (Rgb | undefined)[][] {
-  const look = scene.at(time, heat)
+  const look = scene.at(time, heat, tint)
 
   return Array.from({ length: down }, (_, row) =>
     Array.from({ length: across }, (_, column) =>
@@ -230,8 +237,9 @@ export function drawDots(
   time: number,
   heat: number,
   rows: number,
+  tint?: Tint,
 ) {
-  return survey(fitting(scene, rows), time, heat, sceneColumns(scene, rows), rows * 2).map(line =>
+  return survey(fitting(scene, rows), time, heat, sceneColumns(scene, rows), rows * 2, tint).map(line =>
     line.map(rgb => rgb && hex(rgb)),
   )
 }
@@ -271,10 +279,11 @@ export function drawCells(
   time: number,
   heat: number,
   rows: number,
+  tint?: Tint,
 ): Cell[][] {
   const whole = fitting(scene, rows)
   const columns = sceneColumns(scene, rows)
-  const seen = survey(whole, time, heat, columns * ACROSS, rows * DOWN)
+  const seen = survey(whole, time, heat, columns * ACROSS, rows * DOWN, tint)
   const sparks = sparkCells(whole, time, heat, rows)
 
   return Array.from({ length: rows }, (_, row) =>
@@ -291,7 +300,7 @@ export function drawCells(
       const spark = sparks.get(`${row},${column}`)
 
       return cell.glyph === ' ' && spark !== undefined
-        ? { glyph: '·', color: hex(flameColor(0.25 + 0.6 * spark)) }
+        ? { glyph: '·', color: hex(flameColor(0.25 + 0.6 * spark, tint)) }
         : cell
     }),
   )

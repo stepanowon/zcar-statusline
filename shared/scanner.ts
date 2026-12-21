@@ -1,5 +1,6 @@
 import { rateLevel } from './rate'
 import { type Ramp, hex, ramp } from './rgb'
+import { type Tint, tintRamp } from './tint'
 
 export const TRACK_CELLS = 24
 
@@ -57,21 +58,27 @@ const HOUSING: Ramp = [
   [1, [0x6e, 0x10, 0x10]],
 ]
 
-const blend = (stops: Ramp, level: number) => hex(ramp(stops, level))
+const blend = (stops: Ramp, level: number, tint: Tint) =>
+  hex(ramp(tintRamp(stops, tint), level))
 
-export function color(level: number): string {
-  return blend(LAMP, level)
+export function color(level: number, tint?: Tint): string {
+  return blend(LAMP, level, tint)
 }
 
 /** The housing behind each lamp, lit by that lamp and its neighbours. */
-export function halo(lit: number[]): string[] {
+export function halo(lit: number[], tint?: Tint): string[] {
   return lit.map((level, i) =>
     blend(
       HOUSING,
       level * 0.5 + ((lit[i - 1] ?? 0) + (lit[i + 1] ?? 0)) * 0.25,
+      tint,
     ),
   )
 }
+
+/** Every lamp at one brightness: the scanner holding still to tell something. */
+export const steady = (level: number, cells = TRACK_CELLS) =>
+  Array<number>(cells).fill(level)
 
 /** A lamp drawn by density alone, for terminals that show no color. */
 export function shade(level: number): string {

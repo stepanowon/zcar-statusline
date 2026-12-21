@@ -12,6 +12,8 @@ export type Facts = {
   model?: string
   effort?: string
   context?: { tokens?: number; window: number; percent?: number }
+  /** The context tokens at which auto-compaction runs; absent when it is off. */
+  compactAt?: number
   limits: { kind: string; percentUsed: number; resetsAt?: string }[]
   branch?: string
   diff?: { added: number; removed: number }
@@ -55,6 +57,60 @@ function reset(label: string, facts: Facts, kind: string): Part[] {
   if (!(at > facts.now)) return [{ label, value: UNKNOWN }]
 
   return [{ label, value: formatDuration(at - facts.now) }]
+}
+
+/** How long each limit's window is. */
+const WINDOW_MS: Record<string, number> = {
+  five_hour: 5 * 3_600_000,
+  seven_day: 7 * 24 * 3_600_000,
+}
+/** The share of a window that must have passed for its pace to say much. */
+const PACE_AFTER = 0.05
+
+/**
+ * Where the usage is headed at the pace kept since the window began: the
+ * time until it runs out, if that comes before the reset, else the share it
+ * will have reached by then.
+ */
+export function pace(label: string, facts: Facts, kind: string): Part[] {
+  const one = limit(facts, kind)
+  const resetsAt = Date.parse(one?.resetsAt ?? '')
+  const length = WINDOW_MS[kind]
+  if (!one || !length || !(resetsAt > facts.now)) return [{ label, value: UNKNOWN }]
+  if (one.percentUsed >= 100) return [{ label, value: 'out', tone: 'error' }]
+
+  const elapsed = Math.min(length, facts.now - (resetsAt - length))
+  if (elapsed < length * PACE_AFTER) return [{ label, value: UNKNOWN }]
+  const perMs = one.percentUsed / elapsed
+  const left = resetsAt - facts.now
+  const outIn = perMs > 0 ? (100 - one.percentUsed) / perMs : Infinity
+  if (outIn < left) {
+    return [{ label, value: `out in ${formatDuration(outIn)}`, tone: 'error' }]
+  }
+  const atReset = Math.round(one.percentUsed + perMs * left)
+
+  return [
+    { label, value: `~${atReset}%`, tone: atReset >= 85 ? 'warning' : 'success' },
+  ]
+}
+
+/** The share of the window that counts as full when nothing compacts it. */
+export const CONTEXT_FULL_PERCENT = 85
+
+/**
+ * Whether the context has reached the point where auto-compaction runs, or,
+ * with that off, 85% of the window.
+ */
+export function isContextFull({ context, compactAt }: Facts): boolean {
+  const tokens = context?.tokens
+  if (compactAt !== undefined) return tokens !== undefined && tokens >= compactAt
+  const percent =
+    context?.percent ??
+    (context?.window && tokens !== undefined
+      ? (tokens / context.window) * 100
+      : undefined)
+
+  return percent !== undefined && percent >= CONTEXT_FULL_PERCENT
 }
 
 /** The weekly limit of a single model, which the engine does not report. */
@@ -114,6 +170,10 @@ export const ITEMS = {
     name: '5h block reset timer',
     draw: facts => reset('5h reset', facts, 'five_hour'),
   },
+  '5h-pace': {
+    name: '5h block pace',
+    draw: facts => pace('5h pace', facts, 'five_hour'),
+  },
   week: {
     name: 'Weekly usage',
     draw: facts => percent('week', limit(facts, 'seven_day')?.percentUsed),
@@ -121,6 +181,10 @@ export const ITEMS = {
   'week-reset': {
     name: 'Weekly reset timer',
     draw: facts => reset('week reset', facts, 'seven_day'),
+  },
+  'week-pace': {
+    name: 'Weekly pace',
+    draw: facts => pace('week pace', facts, 'seven_day'),
   },
   'week-opus': modelWeek('Opus'),
   'week-sonnet': modelWeek('Sonnet'),

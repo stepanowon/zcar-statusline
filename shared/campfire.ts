@@ -1,5 +1,6 @@
 import { type Rgb, mix } from './rgb'
 import { type Scene, clamp, flameColor, hash, noise } from './scene'
+import { type Tint, tintRgb } from './tint'
 
 const BARK: Rgb = [0x5a, 0x32, 0x1c]
 const LIT_BARK: Rgb = [0xb0, 0x5c, 0x26]
@@ -93,21 +94,23 @@ function look(
   time: number,
   heat: number,
   tongues: Tongue[],
+  tint: Tint,
 ): Rgb | undefined {
   const inside = depth(x, y, time, tongues)
   // The fire burns where the logs cross, and their ends stand clear of it.
-  if (inside > 0.04 && (y > 1.6 || Math.abs(x) < 3.2)) return flameColor(inside)
+  if (inside > 0.04 && (y > 1.6 || Math.abs(x) < 3.2)) return flameColor(inside, tint)
 
   // Embers at the crossing, all that is left of a fire gone down.
   const bed = 1.5 * (1 - (x / 3.6) ** 2)
   if (y < bed) {
     const glow = 0.5 + 0.5 * noise(x * 1.3 + 7, y * 1.6 + time * 0.7)
 
-    return mix(ASH, EMBER, glow)
+    // They take the tint as well, so that a fire gone down still tells it.
+    return tintRgb(mix(ASH, EMBER, glow), tint)
   }
   const log = wood(x, y, heat)
   if (log) return log
-  if (inside > 0.04) return flameColor(inside)
+  if (inside > 0.04) return flameColor(inside, tint)
 
   return undefined
 }
@@ -136,10 +139,10 @@ export const CAMPFIRE: Scene = {
   rows: 4,
   columns: 13,
   width: 16,
-  at: (time, heat) => {
+  at: (time, heat, tint) => {
     const tongues = tonguesAt(time, heat)
 
-    return (x, y) => look(x, y, time, heat, tongues)
+    return (x, y) => look(x, y, time, heat, tongues, tint)
   },
   sparks: sparksAt,
 }

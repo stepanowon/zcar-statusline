@@ -159,6 +159,41 @@ test("a workspace's git config cannot run commands through the status line", asy
   }
 })
 
+test('a full context turns the lamps violet, and the pace shows', () => {
+  configure({ items: '5h-pace week-pace', colors: 'off' })
+  try {
+    const draw = createProvider(() => Date.now())
+    /** The color of each lamp, the text nodes holding one shade glyph. */
+    const lamps = node =>
+      typeof node === 'string'
+        ? []
+        : node.type === 'text' && node.children.length === 1 && /^[·░▒▓█]$/.test(node.children[0])
+          ? [node.props.color]
+          : node.children.flatMap(lamps)
+    const at = percent => {
+      const snapshot = state()
+      snapshot.thread.usage.context = { context_window_size: 200000, used_tokens: percent * 2000, used_percentage: percent }
+      return draw(snapshot)
+    }
+    const blueOf = hex => parseInt(hex.slice(5, 7), 16)
+    const redOf = hex => parseInt(hex.slice(1, 3), 16)
+
+    const calm = lamps(at(50))
+    assert.equal(calm.length, 24)
+    assert.ok(calm.every(hex => redOf(hex) > blueOf(hex)), calm.join())
+    const full = lamps(at(85))
+    assert.ok(full.every(hex => blueOf(hex) > redOf(hex) * 0.5 && hex !== calm[0]), full.join())
+
+    // 42% of the five hours, reset in 1h 30m: 3h 30m gone, 60% by the reset.
+    const shown = words(at(50))
+    assert.ok(shown.includes('5h pace ~60%'), shown)
+    // The week's reset time is not known.
+    assert.ok(shown.includes('week pace --'), shown)
+  } finally {
+    rmSync(join(home, 'zcar.json'), { force: true })
+  }
+})
+
 test('the light keeps one speed however many tokens are used', () => {
   const { show, wait } = provider()
   const head = output => {

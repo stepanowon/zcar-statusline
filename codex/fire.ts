@@ -1,4 +1,5 @@
 import { type Burning, type Cell, type Scene, drawCells, drawShades } from '../shared/scene'
+import type { Tint } from '../shared/tint'
 import type { Node } from './provider'
 
 export const countNodes = (node: Node): number =>
@@ -53,8 +54,9 @@ export function drawFire(
   rows: number,
   room: number,
   isColorless: boolean,
+  tint?: Tint,
 ): Node {
-  const drawn = column(drawCells(scene, burnt, heat, rows).map(drawRow))
+  const drawn = column(drawCells(scene, burnt, heat, rows, tint).map(drawRow))
   if (!isColorless && countNodes(drawn) <= room) return drawn
 
   // Shades have no color, so each row is one run of text.

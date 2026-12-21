@@ -1,7 +1,15 @@
 import type { On } from 'claude-code'
-import { expect, mock, test } from 'claude-code/testing'
+import { type Engine, expect, mock, test } from 'claude-code/testing'
 
 import { COLORS } from '../../shared/colors'
+import { color } from '../../shared/scanner'
+
+/** Which of red, green and blue is strongest in a `#rrggbb` color. */
+function strongest(hex: string | undefined) {
+  const [r, g, b] = [1, 3, 5].map(at => parseInt(hex!.slice(at, at + 2), 16))
+
+  return r! > g! && r! > b! ? 'red' : g! > b! ? 'green' : 'blue'
+}
 
 const SITE = {
   plugin: 'zcar-statusline',
@@ -827,4 +835,111 @@ test('a file that cannot be read loses only its own tokens', async ($, on) => {
   broken = /agent-1/
   await start()
   expect(await shows(/ total 4\.0k tok /)).toBe(true)
+})
+
+/** The color of the first lamp, as the status line draws it now. */
+const firstLamp = async ($: Engine) => {
+  const ui = await $.ui.mount({ ...SITE, props: PROPS })
+  const lamp = (await ui.findAll({ type: 'Text', text: /^▄$/ }))[0]
+  await ui.unmount()
+
+  return (lamp?.props as { color?: string } | undefined)?.color
+}
+
+test('a waiting prompt pulses the lamps amber, a turn that ends flashes them green', async ($, on) => {
+  const clock = mock.clock(on, { now: 1_000_000 })
+  mock.env(on, {})
+  mock.store(on)
+  drawOwn(on)
+  on('session.state', (_, e) => ({ status: e.status }))
+
+  expect(await firstLamp($)).toBe(color(0))
+
+  await $.session.state({ status: 'waiting', waitingFor: 'permission prompt' })
+  await clock.advance(1000)
+  expect(await firstLamp($)).toBe(color(0.85, { hue: 40, gain: 1 }))
+  // Half a second on, the pulse is at its dimmest.
+  await clock.advance(500)
+  expect(await firstLamp($)).toBe(color(0.85, { hue: 40, gain: 0.1 }))
+  // After a minute it holds still, lit.
+  await clock.advance(60_000)
+  expect(await firstLamp($)).toBe(color(0.85, { hue: 40, gain: 1 }))
+
+  await $.session.state({ status: 'busy' })
+  await clock.advance(100)
+  await $.session.state({ status: 'idle' })
+  await clock.advance(100)
+  expect(strongest(await firstLamp($))).toBe('green')
+  // It fades, and the lamps go back to their own red.
+  await clock.advance(3000)
+  expect(await firstLamp($)).toBe(color(0))
+})
+
+test('a full context turns the lamps violet: where auto-compaction runs, else at 85%', async ($, on) => {
+  const clock = mock.clock(on, { now: 1_000_000 })
+  mock.env(on, {})
+  mock.store(on)
+  drawOwn(on)
+  let context = { tokens: 120_000, window: 200_000, percent: 60 }
+  let compact: { isAutoCompactEnabled: boolean; autoCompactThreshold?: number } = {
+    isAutoCompactEnabled: true,
+    autoCompactThreshold: 150_000,
+  }
+  on('command.register', () => ({ value: { command: 'zcar' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('session.info', () => ({ value: { transcriptPath: '' } }) as never)
+  on('session.usage', (_, e) => ({
+    value: {
+      startedAt: 0,
+      context: { ...context, ...(e.breakdown && { breakdown: compact }) },
+      rateLimits: [],
+      cost: { usd: 0 },
+    },
+  }) as never)
+  const read = async () => {
+    await clock.advance(60_000)
+    await clock.settle()
+  }
+  const violet = color(0.3, { hue: 285, gain: 1 })
+
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  await clock.settle()
+  expect(await firstLamp($)).toBe(color(0))
+
+  context = { tokens: 150_000, window: 200_000, percent: 75 }
+  await read()
+  expect(await firstLamp($)).toBe(violet)
+
+  // With auto-compaction off, 75% is not full, and 85% is.
+  compact = { isAutoCompactEnabled: false }
+  await read()
+  expect(await firstLamp($)).toBe(color(0))
+  context = { tokens: 170_000, window: 200_000, percent: 85 }
+  await read()
+  expect(await firstLamp($)).toBe(violet)
+})
+
+test('the lamps are blue while a tool runs', async ($, on) => {
+  const clock = mock.clock(on, { now: 1_000_000 })
+  mock.env(on, {})
+  mock.store(on)
+  drawOwn(on)
+  let finish = () => {}
+  const finished = new Promise<void>(resolve => {
+    finish = resolve
+  })
+  on('tool.call', { tool: 'Bash' }, async () => {
+    await finished
+
+    return { result: 'done' } as never
+  })
+
+  const call = $.tool.call({ tool: 'Bash', command: 'ls' })
+  await clock.advance(100)
+  expect(strongest(await firstLamp($))).toBe('blue')
+
+  finish()
+  await call
+  await clock.advance(100)
+  expect(strongest(await firstLamp($))).toBe('red')
 })

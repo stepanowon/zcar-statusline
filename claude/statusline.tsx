@@ -12,10 +12,13 @@ import {
 } from '../shared/display'
 import type { Part } from '../shared/items'
 import { color, halo, shade } from '../shared/scanner'
+import type { Tint } from '../shared/tint'
 import { THEME_TONES } from './theme'
 
 export type StatusLine = {
   lit: number[]
+  /** The lamps' colors, if a signal gives them its own. */
+  tint: Tint
   /** The campfire's or candle's rows, drawn in place of the scanner; shades if colorless. */
   fire: Cell[][] | undefined
   /** NO_COLOR: the lamps are told apart by shape alone. */
@@ -32,11 +35,11 @@ export type StatusLine = {
 /** The status line for the terminal. */
 export function drawStatusLine(
   { Box, Text }: Pick<Elements['terminal'], 'Box' | 'Text'>,
-  { lit, fire, isColorless, colors, lines, figures, own, isStacked }: StatusLine,
+  { lit, tint, fire, isColorless, colors, lines, figures, own, isStacked }: StatusLine,
 ) {
   const pair = isColorless ? undefined : colors
   const isPlain = pair === undefined
-  const behind = halo(lit)
+  const behind = halo(lit, tint)
   const lamps = isColorless ? (
     <Text>[{lit.map(shade).join('')}]</Text>
   ) : (
@@ -44,7 +47,7 @@ export function drawStatusLine(
     <Text>
       <Text dimColor>[</Text>
       {lit.map((level, i) => (
-        <Text color={color(level)} backgroundColor={behind[i]}>
+        <Text color={color(level, tint)} backgroundColor={behind[i]}>
           ▄
         </Text>
       ))}

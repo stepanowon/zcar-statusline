@@ -1,0 +1,119 @@
+import { expect, test } from 'claude-code/testing'
+
+import { CAMPFIRE } from '../campfire'
+import { type Facts, drawItem, isContextFull, plain } from '../items'
+import { hex } from '../rgb'
+import { color, halo } from '../scanner'
+import { FIRE_ROWS, drawCells } from '../scene'
+import { tintFor, tintRgb, topSignal } from '../tint'
+
+/** Which of red, green and blue is strongest in a `#rrggbb` color. */
+function strongest(color: string | undefined) {
+  const [r, g, b] = [1, 3, 5].map(at => parseInt(color!.slice(at, at + 2), 16))
+
+  return r! > g! && r! > b! ? 'red' : g! > b! ? 'green' : 'blue'
+}
+
+test('a tint takes the hue and keeps the lightness', () => {
+  expect(hex(tintRgb([255, 0, 0], { hue: 120, gain: 1 }))).toBe('#00ff00')
+  expect(hex(tintRgb([255, 0, 0], { hue: 240, gain: 0.5 }))).toBe('#000080')
+  // White and grey have no hue to change.
+  expect(hex(tintRgb([255, 255, 255], { hue: 120, gain: 1 }))).toBe('#ffffff')
+  expect(hex(tintRgb([10, 20, 30], undefined))).toBe('#0a141e')
+})
+
+test('the most urgent signal wins', () => {
+  expect(topSignal({})).toBe(undefined)
+  expect(topSignal({ done: true, tool: true })).toBe('tool')
+  expect(topSignal({ tool: true, context: true })).toBe('context')
+  expect(topSignal({ context: true, waiting: true })).toBe('waiting')
+})
+
+test('a waiting prompt pulses while it is told to, other signals hold', () => {
+  expect(tintFor(undefined, 0)).toBe(undefined)
+  expect(tintFor('waiting', 0)).toEqual({ hue: 40, gain: 1 })
+  expect(Math.abs(tintFor('waiting', 500)!.gain - 0.1)).toBeLessThan(1e-9)
+  expect(tintFor('waiting', 500, false)!.gain).toBe(1)
+  expect(tintFor('tool', 500)).toEqual({ hue: 195, gain: 1 })
+})
+
+test('the lamps and their housing take the tint', () => {
+  // Without one they keep their red.
+  expect(color(0.78)).toBe('#ff2418')
+  expect(strongest(color(0.78, tintFor('tool', 0)))).toBe('blue')
+  expect(strongest(color(0.78, tintFor('done', 0)))).toBe('green')
+  expect(halo([1, 1, 1], tintFor('tool', 0))[1]).not.toBe(halo([1, 1, 1])[1])
+})
+
+test('a tinted fire keeps its shape and its wood', () => {
+  const plain = drawCells(CAMPFIRE, 1, 1, FIRE_ROWS)
+  const violet = drawCells(CAMPFIRE, 1, 1, FIRE_ROWS, tintFor('context', 0))
+  const colors = (cells: typeof plain) =>
+    cells.flat().flatMap(({ color }) => (color ? [color] : []))
+
+  expect(colors(violet)).not.toEqual(colors(plain))
+  // The flames go blue-violet; the logs beside them stay brown, red the most.
+  expect(colors(violet).filter(one => strongest(one) === 'blue').length).toBeGreaterThan(5)
+  expect(colors(violet).some(one => strongest(one) === 'red')).toBe(true)
+  // Embers left by a cold fire take the tint as well.
+  const blue = (cells: typeof plain) =>
+    colors(cells).some(one => strongest(one) === 'blue')
+  expect(blue(drawCells(CAMPFIRE, 1, 0, FIRE_ROWS))).toBe(false)
+  expect(blue(drawCells(CAMPFIRE, 1, 0, FIRE_ROWS, tintFor('context', 0)))).toBe(true)
+})
+
+const NOW = 1_800_000_000_000
+const HOUR = 3_600_000
+const limitsAt = (kind: string, percentUsed: number, resetsIn: number): Facts => ({
+  now: NOW,
+  tokens: {},
+  limits: [{ kind, percentUsed, resetsAt: new Date(NOW + resetsIn).toISOString() }],
+})
+
+test('the pace tells where usage is headed by the reset', () => {
+  const at = (kind: string, used: number, resetsIn: number) => {
+    const id = kind === 'five_hour' ? '5h-pace' : 'week-pace'
+    const [part] = drawItem(id, limitsAt(kind, used, resetsIn))
+
+    return `${plain([part!])} ${part!.tone ?? ''}`.trim()
+  }
+
+  // 10% in two hours, three to go: 25% by the reset.
+  expect(at('five_hour', 10, 3 * HOUR)).toBe('5h pace ~25% success')
+  // 60% in two hours runs out in another 1h 20m, before the reset.
+  expect(at('five_hour', 60, 3 * HOUR)).toBe('5h pace out in 1h 20m error')
+  // 50% in 2h 45m, 2h 15m to go: 91% by the reset, close to the limit.
+  expect(at('five_hour', 50, 2.25 * HOUR)).toBe('5h pace ~91% warning')
+  expect(at('five_hour', 100, HOUR)).toBe('5h pace out error')
+  // Five minutes into a window say too little.
+  expect(at('five_hour', 3, 5 * HOUR - 5 * 60_000)).toBe('5h pace --')
+  // 70% in six days, one to go.
+  expect(at('seven_day', 70, 24 * HOUR)).toBe('week pace ~82% success')
+  // Nothing known, or a window that has run out.
+  expect(plain(drawItem('week-pace', { now: NOW, tokens: {}, limits: [] }))).toBe(
+    'week pace --',
+  )
+  expect(at('five_hour', 30, -HOUR)).toBe('5h pace --')
+})
+
+test('the context is full where auto-compaction runs, else at 85%', () => {
+  const facts = (context: Facts['context'], compactAt?: number): Facts => ({
+    now: NOW,
+    tokens: {},
+    limits: [],
+    context,
+    compactAt,
+  })
+  const window = 200_000
+
+  // Auto-compaction at 150k tokens.
+  expect(isContextFull(facts({ tokens: 149_999, window, percent: 75 }, 150_000))).toBe(false)
+  expect(isContextFull(facts({ tokens: 150_000, window, percent: 75 }, 150_000))).toBe(true)
+  // Before the first response nothing is full.
+  expect(isContextFull(facts({ window }, 150_000))).toBe(false)
+  expect(isContextFull(facts(undefined))).toBe(false)
+  // Without it, 85% of the window.
+  expect(isContextFull(facts({ tokens: 168_000, window, percent: 84 }))).toBe(false)
+  expect(isContextFull(facts({ tokens: 170_000, window, percent: 85 }))).toBe(true)
+  expect(isContextFull(facts({ tokens: 170_000, window }))).toBe(true)
+})

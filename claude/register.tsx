@@ -2,7 +2,7 @@ import type { EngineInterface, Register, Timer } from 'claude-code'
 
 import { parseColors } from '../shared/colors'
 import { drawFigures, drawLines, placeLines } from '../shared/display'
-import type { Facts, ItemId } from '../shared/items'
+import { type Facts, type ItemId, isContextFull } from '../shared/items'
 import {
   EMPTY,
   type Layout,
@@ -19,11 +19,19 @@ import {
   drawDots,
   drawShades,
 } from '../shared/scene'
+import type { Tint } from '../shared/tint'
 import { estimateTokens, inputTokens, totalTokens } from '../shared/usage'
 import { drawBand } from './band'
 import { forgetEffort, namedEffort, rememberEffort } from './effort'
 import { currentFacts, gatherFacts, setEffort, setPreviewing } from './facts'
-import { addTokens, beginStep, endStep, readMeter, setWorking } from './meter'
+import {
+  addTokens,
+  beginStep,
+  endStep,
+  readMeter,
+  setWorking,
+  wake,
+} from './meter'
 import {
   BEFORE_STAR,
   PANE_ROWS,
@@ -35,6 +43,7 @@ import {
   takeKey,
 } from './pane'
 import { currentLayout, loadLayout, saveLayout } from './settings'
+import { beginTool, endTool, setStatus } from './signal'
 import { addStar, currentStar, lookUpStar } from './star'
 import { drawStatusLine } from './statusline'
 import { addResponse, countSession, readTotals } from './totals'
@@ -130,12 +139,12 @@ function drawLight<T>(
   lines: ItemId[][],
   rows: number,
   taken: number,
-  draw: (scene: Scene, time: number, heat: number, rows: number) => T,
+  draw: (scene: Scene, time: number, heat: number, rows: number, tint: Tint) => T,
 ) {
   const scene = SCENES[light]
-  const { lit, fire, rate } = readMeter()
-  const { usage, costUsd } = readTotals()
   const facts = currentFacts()
+  const { lit, fire, rate, tint } = readMeter(isContextFull(facts))
+  const { usage, costUsd } = readTotals()
   const fitted = scene
     ? fitBeside(lines, facts, rows, taken)
     : fitLines(lines, facts, rows - taken - 1)
@@ -143,9 +152,10 @@ function drawLight<T>(
 
   return {
     lit,
+    tint,
     figures: drawFigures(rate, totalTokens(usage), costUsd),
     fire: scene
-      ? draw(scene, fire.burnt, fire.heat, Math.min(FIRE_ROWS, rows))
+      ? draw(scene, fire.burnt, fire.heat, Math.min(FIRE_ROWS, rows), tint)
       : undefined,
     lines: fitted.shown,
   }
@@ -168,6 +178,25 @@ export const register: Register = on => {
     })
 
     return result
+  })
+
+  // A prompt that waits on the person, a turn that ends: the light shows them.
+  on('session.state', async ($, e, next) => {
+    setStatus(e.status, await $.clock.now())
+    wake($)
+
+    return next(e)
+  })
+
+  // Every tool call, the subagents' too, colors the light while it runs.
+  on('tool.call', async ($, e, next) => {
+    beginTool()
+    wake($)
+    try {
+      return await next(e)
+    } finally {
+      endTool()
+    }
   })
 
   // After each turn, once its cost is settled.

@@ -4,11 +4,14 @@ import { type ColorPair, type Paint, paint } from '../shared/colors'
 import { type Figure, figureValue, toneColor } from '../shared/display'
 import type { Part } from '../shared/items'
 import { color, halo } from '../shared/scanner'
+import type { Tint } from '../shared/tint'
 import { THEME_TONES } from './theme'
 
 export type Band = {
   surface: 'desktop' | 'vscode'
   lit: number[]
+  /** The lamps' colors, if a signal gives them its own. */
+  tint: Tint
   /** The campfire's or candle's dots, two rows to a line, in place of the scanner. */
   fire: (string | undefined)[][] | undefined
   colors: ColorPair | undefined
@@ -25,7 +28,7 @@ const FILL = ' '.repeat(8)
  */
 export function drawBand(
   { Box, Text }: Pick<Elements['desktop'], 'Box' | 'Text'>,
-  { surface, lit, fire, colors, lines, figures }: Band,
+  { surface, lit, tint, fire, colors, lines, figures }: Band,
 ) {
   // VS Code rounds the corners of every Box with a background, which turns a
   // dot this small into an oval. It leaves a Text's square, so that is painted.
@@ -40,13 +43,13 @@ export function drawBand(
       <Box width={1} height={height} flexShrink={0} backgroundColor={back} />
     )
 
-  const behind = halo(lit)
+  const behind = halo(lit, tint)
   const lamps = (
     <Box flexShrink={0}>
       {lit.map((level, i) => (
         <Box flexDirection="column" flexShrink={0}>
           {dot(0.4, behind[i])}
-          {dot(0.4, color(level))}
+          {dot(0.4, color(level, tint))}
         </Box>
       ))}
     </Box>
