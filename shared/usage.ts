@@ -5,14 +5,22 @@ export type Usage = {
   output_tokens?: number
 }
 
+/** The input a request sent that was not read from the cache. */
+export function inputTokens(usage: Usage): number {
+  return (usage.input_tokens ?? 0) + (usage.cache_creation_input_tokens ?? 0)
+}
+
+/**
+ * Every token but cache reads, which are left out of the speed: each request
+ * reads the whole conversation again, which would hold it at full speed.
+ */
+export function freshTokens(usage: Usage): number {
+  return inputTokens(usage) + (usage.output_tokens ?? 0)
+}
+
 /** Every token a request was charged for, cache reads included. */
 export function totalTokens(usage: Usage): number {
-  return (
-    (usage.input_tokens ?? 0) +
-    (usage.cache_creation_input_tokens ?? 0) +
-    (usage.cache_read_input_tokens ?? 0) +
-    (usage.output_tokens ?? 0)
-  )
+  return freshTokens(usage) + (usage.cache_read_input_tokens ?? 0)
 }
 
 export function addUsage(a: Usage, b: Usage): Usage {
@@ -47,6 +55,19 @@ export function noteUsage(
   } catch {
     // A line still being written: its response is counted as it streams.
   }
+}
+
+/** A rough count for text still streaming; the API's own count corrects it. */
+export function estimateTokens(text: string): number {
+  let ascii = 0
+  let other = 0
+
+  for (const char of text) {
+    if (char.charCodeAt(0) < 128) ascii++
+    else other++
+  }
+
+  return ascii / 4 + other * 0.8
 }
 
 export function formatTokens(tokens: number): string {

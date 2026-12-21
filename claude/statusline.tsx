@@ -17,7 +17,7 @@ import { THEME_TONES } from './theme'
 export type StatusLine = {
   lit: number[]
   /** The campfire's or candle's rows, drawn in place of the scanner; shades if colorless. */
-  fire: Cell[][] | string[] | undefined
+  fire: Cell[][] | undefined
   /** NO_COLOR: the lamps are told apart by shape alone. */
   isColorless: boolean
   colors: ColorPair | undefined
@@ -163,13 +163,11 @@ export function drawStatusLine(
       <Box flexDirection="column" flexShrink={0}>
         {fire.map(row => (
           <Text>
-            {typeof row === 'string'
-              ? row
-              : row.map(({ glyph, color, back }) => (
-                  <Text color={color} backgroundColor={back}>
-                    {glyph}
-                  </Text>
-                ))}
+            {row.map(({ glyph, color, back }) => (
+              <Text color={color} backgroundColor={back}>
+                {glyph}
+              </Text>
+            ))}
           </Text>
         ))}
       </Box>

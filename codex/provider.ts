@@ -31,6 +31,7 @@ import {
   shortPath,
 } from '../shared/items'
 import {
+  DEFAULT_LIGHT,
   LIGHTS,
   type Light,
   SCENES,
@@ -41,7 +42,7 @@ import {
 import { createRate } from '../shared/rate'
 import { TRACK_CELLS, color, glow, shade } from '../shared/scanner'
 import { type Burning, burn } from '../shared/scene'
-import { type Usage, totalTokens } from '../shared/usage'
+import { type Usage, freshTokens, totalTokens } from '../shared/usage'
 import { countNodes, drawFire } from './fire'
 
 /** The parts read here of the snapshot Codex sends; any may be absent. */
@@ -97,6 +98,8 @@ const GLOW = 20
 const MAX_ROWS = 3
 /** Codex refuses a larger tree. */
 const MAX_NODES = 256
+/** The longest step between two reads: one after a pause moves on no further. */
+const MAX_STEP_MS = 2000
 /** Limits are told apart by their length, in minutes. */
 const KINDS: Record<number, string> = { 300: 'five_hour', 10080: 'seven_day' }
 const TONES: Tones = { success: 'green', warning: 'yellow', error: 'red' }
@@ -107,45 +110,54 @@ const text = (props: Props, ...children: Node[]): Node => ({
   children,
 })
 
-/** Reads the settings file's `items`, `colors` and `light`, as `/zcar` takes them. */
-export function readConfig(json: string | undefined): {
+export type Config = {
   lines: ItemId[][]
   colors: ColorPair | undefined
   light: Light
+  /** What could not be used, in place of which the suggested is. */
   error?: string
-} {
-  const fallback = {
-    lines: SUGGESTED,
-    colors: DEFAULT_COLORS,
-    light: 'scanner' as Light,
-  }
-  if (json === undefined) return fallback
+}
+
+/** What is drawn without a settings file, or in place of a setting it cannot use. */
+const SUGGESTED_CONFIG: Config = {
+  lines: SUGGESTED,
+  colors: DEFAULT_COLORS,
+  light: DEFAULT_LIGHT,
+}
+
+/** An error's first line: the status line has room for no more. */
+const firstLine = (error: string) => error.split('\n')[0]!
+
+/** Reads the settings file's `items`, `colors` and `light`, as `/zcar` takes them. */
+export function readConfig(json: string | undefined): Config {
+  if (json === undefined) return SUGGESTED_CONFIG
 
   let saved: { items?: unknown; colors?: unknown; light?: unknown } | null
   try {
     // Some Windows editors open a file with a byte order mark.
     saved = JSON.parse(json.replace(/^\uFEFF/, ''))
   } catch {
-    return { ...fallback, error: 'zcar.json is not valid JSON' }
+    return { ...SUGGESTED_CONFIG, error: 'zcar.json is not valid JSON' }
   }
-  const { items, colors, light = 'scanner' } = saved ?? {}
+  const { items, colors, light = DEFAULT_LIGHT } = saved ?? {}
   if (!isLight(light)) {
     return {
-      ...fallback,
+      ...SUGGESTED_CONFIG,
       error: `Unknown light: ${String(light)} (${LIGHTS.join(', ')})`,
     }
   }
-  fallback.light = light
+  // From here on the light is kept, whatever else cannot be used.
+  const fallback: Config = { ...SUGGESTED_CONFIG, light }
   const lines =
     items === undefined ? SUGGESTED : items === 'off' ? [] : parseLines(String(items))
-  if ('error' in lines) return { ...fallback, error: lines.error.split('\n')[0]! }
+  if ('error' in lines) return { ...fallback, error: firstLine(lines.error) }
   const missing = lines.flat().filter(id => CLAUDE_ONLY_IDS.includes(id))
   if (missing.length > 0) {
     return { ...fallback, error: `Not available in Codex: ${missing.join(', ')}` }
   }
   const pair =
     colors === undefined ? { colors: DEFAULT_COLORS } : parseColors(String(colors))
-  if ('error' in pair) return { ...fallback, lines, error: pair.error.split('\n')[0]! }
+  if ('error' in pair) return { ...fallback, lines, error: firstLine(pair.error) }
 
   return { lines, colors: pair.colors, light }
 }
@@ -161,7 +173,7 @@ export function createLight() {
       return Array<number>(TRACK_CELLS).fill(0)
     }
     if (last !== undefined) {
-      distance += (CELLS_PER_SECOND * Math.min(2000, now - last)) / 1000
+      distance += (CELLS_PER_SECOND * Math.min(MAX_STEP_MS, now - last)) / 1000
     }
     last = now
 
@@ -175,7 +187,7 @@ export function createFire() {
   let fire: Burning = { heat: 0, burnt: 0 }
 
   return (isActive: boolean, rate: number, now: number): Burning => {
-    fire = burn(fire, isActive, rate, Math.min(2000, now - (last ?? now)))
+    fire = burn(fire, isActive, rate, Math.min(MAX_STEP_MS, now - (last ?? now)))
     last = now
 
     return fire
@@ -275,7 +287,7 @@ export function render(
     isColorless: boolean
     costUsd?: number
   },
-  { lines, colors, light, error }: ReturnType<typeof readConfig>,
+  { lines, colors, light, error }: Config,
 ): Node {
   const scene = SCENES[light]
   // Beside a fire each line stands in its own row, and the figures in the last.
@@ -346,8 +358,7 @@ export function createMeter() {
     now: number,
     isBusy: boolean,
   ): number => {
-    // Cache reads are left out: each request reads the whole conversation again.
-    const seen = usage && totalTokens({ ...usage, cache_read_input_tokens: 0 })
+    const seen = usage && freshTokens(usage)
     const before = threads.get(id)
     if (seen === undefined) {
       // A new thread has no totals until its first response, which counts whole.
@@ -418,8 +429,8 @@ export function createProvider(clock: () => number = Date.now) {
   return (state: State): Node => {
     const now = clock()
     // Read every time, so that a change shows within a second.
-    const config = readConfig(readConfigFile())
-    if (isColorless) config.colors = undefined
+    const read = readConfig(readConfigFile())
+    const config = isColorless ? { ...read, colors: undefined } : read
     const { id = '', agent, model, workspace, usage } = state.thread ?? {}
     const cwd = workspace?.cwd
     const tokens = readUsage(state)

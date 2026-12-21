@@ -1,19 +1,18 @@
+import { rateLevel } from './rate'
+import { type Ramp, type Rgb, hex, ramp } from './rgb'
+
 /** The rows a whole fire takes; with fewer to spare it is drawn smaller. */
 export const FIRE_ROWS = 4
 
 /** How much of the fire's size comes with working alone, before any token. */
 const BASE_HEAT = 0.75
-/** Tokens per second that make the fire its tallest. */
-const MAX_RATE = 5000
 /** Seconds of burning per second, at the base heat and at the full one. */
 const MIN_PACE = 0.8
 const MAX_PACE = 1.7
 
 /** How high the fire burns, 0 to 1. On a log scale, as the scanner's speed. */
 export function heatFor(tokensPerSecond: number): number {
-  const level = Math.log1p(Math.max(0, tokensPerSecond)) / Math.log1p(MAX_RATE)
-
-  return BASE_HEAT + (1 - BASE_HEAT) * Math.min(1, level)
+  return BASE_HEAT + (1 - BASE_HEAT) * rateLevel(tokensPerSecond)
 }
 
 /** How fast the flames move: a tall fire is a lively one. */
@@ -21,7 +20,6 @@ function paceFor(heat: number): number {
   return MIN_PACE + (MAX_PACE - MIN_PACE) * heat
 }
 
-export type Rgb = readonly [number, number, number]
 /** How high a fire burns, 0 to 1, and the seconds it has burnt. */
 export type Burning = { heat: number; burnt: number }
 
@@ -71,7 +69,7 @@ export function sceneColumns(scene: Scene, rows: number): number {
 }
 
 /** A flame's colors, from its edge to its heart. */
-const FLAME: readonly (readonly [number, Rgb])[] = [
+const FLAME: Ramp = [
   [0, [0xb0, 0x1c, 0x08]],
   [0.2, [0xe8, 0x3c, 0x0a]],
   [0.42, [0xff, 0x78, 0x10]],
@@ -81,20 +79,8 @@ const FLAME: readonly (readonly [number, Rgb])[] = [
 ]
 export const clamp = (value: number) => Math.min(1, Math.max(0, value))
 
-export const mix = (from: Rgb, to: Rgb, share: number): Rgb => [
-  from[0] + (to[0] - from[0]) * share,
-  from[1] + (to[1] - from[1]) * share,
-  from[2] + (to[2] - from[2]) * share,
-]
-
 export function flameColor(level: number): Rgb {
-  const upper = FLAME.findIndex(stop => stop[0] >= level)
-  const to = FLAME[upper] ?? FLAME[FLAME.length - 1]!
-  const from = FLAME[upper - 1] ?? to
-
-  return to === from
-    ? to[1]
-    : mix(from[1], to[1], (level - from[0]) / (to[0] - from[0]))
+  return ramp(FLAME, level)
 }
 
 /** A fixed random number from 0 to 1 for each pair of whole numbers. */
@@ -146,9 +132,6 @@ const GLYPHS: { glyph: string; covers: boolean[] }[] = (() => {
     ),
   ]
 })()
-
-const hex = (rgb: Rgb) =>
-  `#${rgb.map(part => Math.round(part).toString(16).padStart(2, '0')).join('')}`
 
 /** What the night counts as against a flame, per point. */
 const EDGE = 60_000
@@ -259,10 +242,11 @@ export function drawShades(
   time: number,
   heat: number,
   rows: number,
-): string[] {
+): Cell[][] {
+  const whole = fitting(scene, rows)
   const columns = sceneColumns(scene, rows)
-  const seen = survey(fitting(scene, rows), time, heat, columns * 2, rows * 4)
-  const sparks = sparkCells(fitting(scene, rows), time, heat, rows)
+  const seen = survey(whole, time, heat, columns * 2, rows * 4)
+  const sparks = sparkCells(whole, time, heat, rows)
 
   return Array.from({ length: rows }, (_, row) =>
     Array.from({ length: columns }, (_, column) => {
@@ -272,10 +256,12 @@ export function drawShades(
           .slice(row * 4, row * 4 + 4)
           .flatMap(line => line.slice(column * 2, column * 2 + 2))
           .reduce((sum, rgb) => sum + (rgb ? 0.25 + rgb[1] / 340 : 0), 0) / 8
-      if (light < 0.06) return sparks.has(`${row},${column}`) ? '·' : ' '
+      if (light < 0.06) return { glyph: sparks.has(`${row},${column}`) ? '·' : ' ' }
 
-      return light < 0.35 ? '░' : light < 0.6 ? '▒' : light < 0.8 ? '▓' : '█'
-    }).join(''),
+      return {
+        glyph: light < 0.35 ? '░' : light < 0.6 ? '▒' : light < 0.8 ? '▓' : '█',
+      }
+    }),
   )
 }
 
@@ -286,9 +272,10 @@ export function drawCells(
   heat: number,
   rows: number,
 ): Cell[][] {
+  const whole = fitting(scene, rows)
   const columns = sceneColumns(scene, rows)
-  const seen = survey(fitting(scene, rows), time, heat, columns * ACROSS, rows * DOWN)
-  const sparks = sparkCells(fitting(scene, rows), time, heat, rows)
+  const seen = survey(whole, time, heat, columns * ACROSS, rows * DOWN)
+  const sparks = sparkCells(whole, time, heat, rows)
 
   return Array.from({ length: rows }, (_, row) =>
     Array.from({ length: columns }, (_, column) => {

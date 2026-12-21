@@ -1,4 +1,4 @@
-import { type Facts, parseShortstat } from './items'
+import type { Facts } from './items'
 
 /** How long one git command may take. */
 export const GIT_MS = 5000
@@ -16,6 +16,14 @@ export async function readBranch(run: RunGit): Promise<string | undefined> {
     // A detached head has no branch.
     (await read(run, 'rev-parse', '--short', 'HEAD'))
   )
+}
+
+/** Reads `git diff --shortstat`; no output means nothing changed. */
+export function parseShortstat(text: string): { added: number; removed: number } {
+  return {
+    added: Number(/(\d+) insertion/.exec(text)?.[1] ?? 0),
+    removed: Number(/(\d+) deletion/.exec(text)?.[1] ?? 0),
+  }
 }
 
 export async function readDiff(run: RunGit): Promise<Facts['diff']> {

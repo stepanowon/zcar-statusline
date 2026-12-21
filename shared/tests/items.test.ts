@@ -7,13 +7,13 @@ import {
   paint,
   parseColors,
 } from '../colors'
+import { parseShortstat } from '../git'
 import {
   type Facts,
   ITEM_IDS,
   drawItem,
   formatDuration,
   modelName,
-  parseShortstat,
   plain,
   shortPath,
 } from '../items'

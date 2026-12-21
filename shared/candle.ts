@@ -1,4 +1,5 @@
-import { type Rgb, type Scene, clamp, flameColor, mix, noise } from './scene'
+import { type Rgb, mix } from './rgb'
+import { type Scene, clamp, flameColor, noise } from './scene'
 
 const WAX: Rgb = [0xd8, 0xc8, 0xa8]
 const SHADED_WAX: Rgb = [0x9a, 0x86, 0x68]

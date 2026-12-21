@@ -1,4 +1,4 @@
-import { type Usage, formatTokens } from './usage'
+import { type Usage, formatTokens, inputTokens } from './usage'
 
 /**
  * Stands for a value not known yet, so that its item keeps its place. Counts
@@ -132,13 +132,7 @@ export const ITEMS = {
   tokens: {
     name: 'Tokens in / out / cached',
     draw: ({ tokens }) => [
-      {
-        label: 'in',
-        value: formatTokens(
-          (tokens.input_tokens ?? 0) +
-            (tokens.cache_creation_input_tokens ?? 0),
-        ),
-      },
+      { label: 'in', value: formatTokens(inputTokens(tokens)) },
       { label: 'out', value: formatTokens(tokens.output_tokens ?? 0) },
       {
         label: 'cached',
@@ -150,10 +144,7 @@ export const ITEMS = {
     name: 'Prompt cache hit rate',
     draw: ({ tokens }) => {
       const cached = tokens.cache_read_input_tokens ?? 0
-      const sent =
-        cached +
-        (tokens.input_tokens ?? 0) +
-        (tokens.cache_creation_input_tokens ?? 0)
+      const sent = cached + inputTokens(tokens)
       const hit = sent === 0 ? 0 : Math.round((cached / sent) * 100)
 
       return [{ label: 'cache hit', value: `${hit}%` }]
@@ -227,14 +218,6 @@ export function formatDuration(ms: number): string {
   if (hours > 0) return `${hours}h ${minutes % 60}m`
 
   return `${minutes}m`
-}
-
-/** Reads `git diff --shortstat`; no output means nothing changed. */
-export function parseShortstat(text: string): { added: number; removed: number } {
-  return {
-    added: Number(/(\d+) insertion/.exec(text)?.[1] ?? 0),
-    removed: Number(/(\d+) deletion/.exec(text)?.[1] ?? 0),
-  }
 }
 
 /** The home folder as `~`, and only the last folders of a long path. */

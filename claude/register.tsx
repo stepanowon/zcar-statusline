@@ -2,28 +2,30 @@ import type { EngineInterface, Register, Timer } from 'claude-code'
 
 import { parseColors } from '../shared/colors'
 import { drawFigures, drawLines, placeLines } from '../shared/display'
-import type { ItemId } from '../shared/items'
+import type { Facts, ItemId } from '../shared/items'
 import {
   EMPTY,
   type Layout,
+  type Light,
   SCENES,
   SUGGESTED,
   isLight,
   parseLines,
 } from '../shared/layout'
-import { estimateTokens } from '../shared/scanner'
 import {
   FIRE_ROWS,
+  type Scene,
   drawCells,
   drawDots,
   drawShades,
 } from '../shared/scene'
-import { totalTokens } from '../shared/usage'
+import { estimateTokens, inputTokens, totalTokens } from '../shared/usage'
 import { drawBand } from './band'
 import { forgetEffort, namedEffort, rememberEffort } from './effort'
 import { currentFacts, gatherFacts, setEffort, setPreviewing } from './facts'
 import { addTokens, beginStep, endStep, readMeter, setWorking } from './meter'
 import {
+  BEFORE_STAR,
   PANE_ROWS,
   type Stop,
   drawPane,
@@ -77,8 +79,8 @@ async function choose($: EngineInterface, stop: Stop) {
     await addStar($)
     // Its button is gone, and the keyboard would go with it.
     if (isFocused('star')) {
-      setFocused('light')
-      await $.ui.focus({ requestId: PANE, key: 'light' })
+      setFocused(BEFORE_STAR)
+      await $.ui.focus({ requestId: PANE, key: BEFORE_STAR })
     }
 
     return
@@ -91,38 +93,61 @@ async function readColorless($: EngineInterface) {
   return (isColorless ??= Boolean(await $.env.get('NO_COLOR')))
 }
 
-/** The chosen lines that fit into `rows`, noting how many do not. */
-function fitLines(lines: ItemId[][], rows: number) {
-  const drawn = drawLines(lines, currentFacts())
+/** The chosen lines that fit into `rows`, and how many do not. */
+function fitLines(lines: ItemId[][], facts: Facts, rows: number) {
+  const drawn = drawLines(lines, facts)
   const shown = drawn.slice(0, Math.max(0, rows))
-  hiddenLines = drawn.length - shown.length
 
-  return shown
+  return { shown, hidden: drawn.length - shown.length }
 }
 
 /**
  * The chosen lines beside a fire, whose last row is the figures'. Each line
  * stands in the row it was chosen for, unless `taken` rows leave too few.
  */
-function fitBeside(lines: ItemId[][], rows: number, taken: number) {
+function fitBeside(lines: ItemId[][], facts: Facts, rows: number, taken: number) {
   const room = rows - taken - 1
   if (taken === 0 && room >= lines.length) {
-    hiddenLines = 0
-
-    return placeLines(lines, currentFacts())
+    return { shown: placeLines(lines, facts), hidden: 0 }
   }
-  const shown = fitLines(lines, room)
+  const { shown, hidden } = fitLines(lines, facts, room)
   const spare = Math.min(FIRE_ROWS, rows) - 1 - taken - shown.length
 
-  return [...shown, ...Array.from({ length: Math.max(0, spare) }, () => [])]
+  return {
+    shown: [...shown, ...Array.from({ length: Math.max(0, spare) }, () => [])],
+    hidden,
+  }
 }
 
-/** The light and the figures beside it, as they stand now. */
-function readScanner() {
+/**
+ * The light, the figures and the chosen lines as they stand now, in `rows`
+ * of which `taken` hold the person's own status line. A scene is drawn by
+ * `draw` in place of the scanner, the lines beside it.
+ */
+function drawLight<T>(
+  light: Light,
+  lines: ItemId[][],
+  rows: number,
+  taken: number,
+  draw: (scene: Scene, time: number, heat: number, rows: number) => T,
+) {
+  const scene = SCENES[light]
   const { lit, fire, rate } = readMeter()
   const { usage, costUsd } = readTotals()
+  const facts = currentFacts()
+  const fitted = scene
+    ? fitBeside(lines, facts, rows, taken)
+    : fitLines(lines, facts, rows - taken - 1)
+  hiddenLines = fitted.hidden
 
-  return { lit, burning: fire, figures: drawFigures(rate, totalTokens(usage), costUsd) }
+  return {
+    lit,
+    figures: drawFigures(rate, totalTokens(usage), costUsd),
+    fire: scene
+      ? draw(scene, fire.burnt, fire.heat, Math.min(FIRE_ROWS, rows))
+      : undefined,
+    lines: fitted.shown,
+  }
 }
 
 export const register: Register = on => {
@@ -177,13 +202,8 @@ export const register: Register = on => {
         } else if (chunk.kind === 'stop' && chunk.usage) {
           // Cache reads are left out: the whole conversation is read again on
           // each request, which would hold the scanner at full speed.
-          const { input_tokens, cache_creation_input_tokens, output_tokens } =
-            chunk.usage
-          addTokens(
-            input_tokens +
-              cache_creation_input_tokens +
-              (output_tokens - estimated),
-          )
+          const { output_tokens } = chunk.usage
+          addTokens(inputTokens(chunk.usage) + (output_tokens - estimated))
           estimated = output_tokens
           addResponse(chunk.usage)
         }
@@ -212,25 +232,18 @@ export const register: Register = on => {
     // No room without cutting the person's own status line.
     if (maxRows < 1 || rows > maxRows) return beneath
 
-    const { burning, ...scanner } = readScanner()
     const isColorless = await readColorless($)
-    const scene = SCENES[light]
 
     return drawStatusLine($.ui.resolve(e), {
-      ...scanner,
-      fire: scene
-        ? (isColorless ? drawShades : drawCells)(
-            scene,
-            burning.burnt,
-            burning.heat,
-            Math.min(FIRE_ROWS, maxRows),
-          )
-        : undefined,
+      ...drawLight(
+        light,
+        lines,
+        maxRows,
+        rows,
+        isColorless ? drawShades : drawCells,
+      ),
       isColorless,
       colors,
-      lines: scene
-        ? fitBeside(lines, maxRows, rows)
-        : fitLines(lines, maxRows - rows - 1),
       own: beneath,
       isStacked: rows < maxRows,
     })
@@ -244,25 +257,11 @@ export const register: Register = on => {
     if (e.props.hasSurvey || e.props.maxRows < 1) return next(e)
 
     const { lines, light, colors } = await currentLayout($)
-    const { burning, ...scanner } = readScanner()
-    const { maxRows } = e.props
-    const scene = SCENES[light]
 
     return drawBand($.ui.resolve(e), {
-      ...scanner,
+      ...drawLight(light, lines, e.props.maxRows, 0, drawDots),
       surface: e.surface,
-      fire: scene
-        ? drawDots(
-            scene,
-            burning.burnt,
-            burning.heat,
-            Math.min(FIRE_ROWS, maxRows),
-          )
-        : undefined,
       colors,
-      lines: scene
-        ? fitBeside(lines, maxRows, 0)
-        : fitLines(lines, maxRows - 1),
     })
   })
 

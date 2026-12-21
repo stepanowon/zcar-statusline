@@ -1,12 +1,5 @@
-import {
-  type Rgb,
-  type Scene,
-  clamp,
-  flameColor,
-  hash,
-  mix,
-  noise,
-} from './scene'
+import { type Rgb, mix } from './rgb'
+import { type Scene, clamp, flameColor, hash, noise } from './scene'
 
 const BARK: Rgb = [0x5a, 0x32, 0x1c]
 const LIT_BARK: Rgb = [0xb0, 0x5c, 0x26]

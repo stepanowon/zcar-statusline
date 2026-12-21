@@ -16,6 +16,9 @@ export type Light = (typeof LIGHTS)[number]
 export const isLight = (value: unknown): value is Light =>
   (LIGHTS as readonly unknown[]).includes(value)
 
+/** What burns until the person chooses. */
+export const DEFAULT_LIGHT: Light = 'scanner'
+
 export type Layout = {
   /** Always `MAX_LINES` long; an empty line is not drawn. */
   lines: ItemId[][]
@@ -30,7 +33,7 @@ export type Layout = {
 export const EMPTY: Layout = {
   lines: fill(() => []),
   isOwnHidden: false,
-  light: 'scanner',
+  light: DEFAULT_LIGHT,
 }
 
 /** What each light draws beside the lines; the scanner has a row instead. */
@@ -56,7 +59,7 @@ export function readLayout(stored: unknown): Layout {
       return Array.isArray(line) ? line.filter(isItem) : undefined
     }),
     isOwnHidden: isOwnHidden === true,
-    light: isLight(light) ? light : 'scanner',
+    light: isLight(light) ? light : DEFAULT_LIGHT,
     colors: isPair(colors) ? colors : undefined,
   }
 }

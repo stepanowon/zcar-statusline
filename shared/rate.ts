@@ -1,6 +1,21 @@
 /** The stretch of recent usage that sets the speed. */
 export const WINDOW_MS = 5000
 
+/** Tokens per second that reach the top of the scale. */
+const MAX_RATE = 5000
+
+/**
+ * How busy the tokens are, 0 to 1. A log scale: streamed output runs at tens
+ * of tokens a second while a large prompt lands thousands at once, and both
+ * should be visible as a change.
+ */
+export function rateLevel(tokensPerSecond: number): number {
+  return Math.min(
+    1,
+    Math.log1p(Math.max(0, tokensPerSecond)) / Math.log1p(MAX_RATE),
+  )
+}
+
 /** Keeps the last few seconds' tokens and tells how many came a second. */
 export function createRate() {
   let samples: { at: number; tokens: number }[] = []

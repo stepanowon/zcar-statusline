@@ -19,17 +19,28 @@ import {
 } from '../shared/layout'
 import { REPOSITORY_URL, type Star } from './star'
 
+/** The buttons above the items, in order, each with what it reads. */
+const BUTTONS = [
+  { id: 'suggested', label: () => 'Suggested' },
+  { id: 'clear', label: () => 'Clear' },
+  {
+    id: 'own',
+    label: layout =>
+      layout.isOwnHidden ? 'Show own status line' : 'Hide own status line',
+  },
+  {
+    id: 'colors',
+    label: layout => `Colors: ${layout.colors?.join(' + ') ?? 'off'}`,
+  },
+  { id: 'light', label: layout => `Light: ${layout.light}` },
+] as const satisfies readonly { id: string; label: (layout: Layout) => string }[]
+
 /** The pane's buttons from top to bottom, the order the arrows walk. */
-const STOPS = [
-  'suggested',
-  'clear',
-  'own',
-  'colors',
-  'light',
-  'star',
-  ...ITEM_IDS,
-] as const
+const STOPS = [...BUTTONS.map(({ id }) => id), 'star', ...ITEM_IDS] as const
 export type Stop = (typeof STOPS)[number]
+
+/** Where the keyboard goes when the star's button is gone. */
+export const BEFORE_STAR = BUTTONS[BUTTONS.length - 1]!.id
 
 /** The pane's rows: its stops, two of help, a warning and one to spare. */
 export const PANE_ROWS = STOPS.length + 4
@@ -150,6 +161,20 @@ export function drawPane(
     )
   }
 
+  const samples = layout.colors && !isColorless && (
+    <Text>
+      {[0, 1].map(i => {
+        const sample = paint(layout.colors, 0, i)
+
+        return (
+          <Text bold color={sample?.text} backgroundColor={sample?.back}>
+            {' Aa '}
+          </Text>
+        )
+      })}
+    </Text>
+  )
+
   return (
     <Box flexDirection="column">
       <Text dimColor>Space: change line · Up/Down: move · Esc: close</Text>
@@ -161,34 +186,13 @@ export function drawPane(
         </Text>
       )}
       <Box gap={1} flexWrap="wrap">
-        <Button key="suggested" onPress={() => onPress('suggested')}>
-          Suggested
-        </Button>
-        <Button key="clear" onPress={() => onPress('clear')}>
-          Clear
-        </Button>
-        <Button key="own" onPress={() => onPress('own')}>
-          {layout.isOwnHidden ? 'Show own status line' : 'Hide own status line'}
-        </Button>
-        <Button key="colors" onPress={() => onPress('colors')}>
-          {`Colors: ${layout.colors?.join(' + ') ?? 'off'}`}
-        </Button>
-        {layout.colors && !isColorless && (
-          <Text>
-            {[0, 1].map(i => {
-              const sample = paint(layout.colors, 0, i)
-
-              return (
-                <Text bold color={sample?.text} backgroundColor={sample?.back}>
-                  {' Aa '}
-                </Text>
-              )
-            })}
-          </Text>
-        )}
-        <Button key="light" onPress={() => onPress('light')}>
-          {`Light: ${layout.light}`}
-        </Button>
+        {BUTTONS.flatMap(({ id, label }) => [
+          <Button key={id} onPress={() => onPress(id)}>
+            {label(layout)}
+          </Button>,
+          // The chosen colors, shown beside their button.
+          ...(id === 'colors' ? [samples] : []),
+        ])}
       </Box>
       {star === 'unstarred' ? (
         <Box gap={1}>

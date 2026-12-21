@@ -57,5 +57,10 @@ export function drawFire(
   const drawn = column(drawCells(scene, burnt, heat, rows).map(drawRow))
   if (!isColorless && countNodes(drawn) <= room) return drawn
 
-  return column(drawShades(scene, burnt, heat, rows).map(row => words(row)))
+  // Shades have no color, so each row is one run of text.
+  return column(
+    drawShades(scene, burnt, heat, rows).map(row =>
+      words(row.map(({ glyph }) => glyph).join('')),
+    ),
+  )
 }

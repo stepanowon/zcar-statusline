@@ -24,6 +24,15 @@ let gitDue: ReadonlySet<ItemId> | undefined
 /** The settings pane previews every item, so all are read while it shows. */
 let isPreviewing = false
 
+/** Reads an item only if it is wanted; one whose reading fails is left out alone. */
+async function readIfWanted<T>(
+  wanted: ReadonlySet<ItemId>,
+  id: ItemId,
+  readIt: () => Promise<T>,
+): Promise<T | undefined> {
+  return wanted.has(id) ? readIt().catch(() => undefined) : undefined
+}
+
 /** Shows what was just read, without waiting for what is still being read. */
 function put($: EngineInterface, read: Partial<Facts>) {
   facts = { ...facts, ...read }
@@ -40,10 +49,6 @@ function gitOf($: EngineInterface): RunGit {
 
 /** What the engine answers at once. */
 async function readSession($: EngineInterface, wanted: ReadonlySet<ItemId>) {
-  /** Each item is left out alone when reading it fails. */
-  const when = async <T,>(id: ItemId, readIt: () => Promise<T>) =>
-    wanted.has(id) ? readIt().catch(() => undefined) : undefined
-
   const now = await $.clock.now()
   const home =
     (await $.env.get('HOME').catch(() => undefined)) ||
@@ -51,11 +56,11 @@ async function readSession($: EngineInterface, wanted: ReadonlySet<ItemId>) {
   const [usage, model, level, cwd, turns, version] = await Promise.all([
     // Read for the cost as well, which is shown whatever the items are.
     $.session.usage().catch(() => undefined),
-    when('model', () => $.session.model()),
-    when('effort', async () => effort ?? (await configuredEffort($))),
-    when('cwd', () => $.session.cwd()),
-    when('turns', () => $.session.turns()),
-    when('version', async () => (await $.session.version()).version),
+    readIfWanted(wanted, 'model', () => $.session.model()),
+    readIfWanted(wanted, 'effort', async () => effort ?? (await configuredEffort($))),
+    readIfWanted(wanted, 'cwd', () => $.session.cwd()),
+    readIfWanted(wanted, 'turns', () => $.session.turns()),
+    readIfWanted(wanted, 'version', async () => (await $.session.version()).version),
   ])
 
   if (usage) setCost(usage.cost?.usd)
@@ -83,14 +88,14 @@ async function readGit($: EngineInterface, wanted: ReadonlySet<ItemId>) {
     while (gitDue) {
       const due: ReadonlySet<ItemId> = gitDue
       gitDue = undefined
-      const readIf = async <T,>(id: ItemId, readIt: () => Promise<T>) =>
-        due.has(id) ? readIt().catch(() => undefined) : undefined
 
       await Promise.all([
-        readIf('branch', () => readBranch(git)).then(branch =>
+        readIfWanted(due, 'branch', () => readBranch(git)).then(branch =>
           put($, { branch }),
         ),
-        readIf('diff', () => readDiff(git)).then(diff => put($, { diff })),
+        readIfWanted(due, 'diff', () => readDiff(git)).then(diff =>
+          put($, { diff }),
+        ),
       ])
     }
   } finally {

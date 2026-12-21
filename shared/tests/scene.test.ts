@@ -46,7 +46,8 @@ test('the flames move, and only logs and embers are left without heat', () => {
 test('without color the fire is drawn in shades', () => {
   const rows = drawShades(CAMPFIRE, 1, 1, FIRE_ROWS)
   expect(rows.length).toBe(FIRE_ROWS)
-  expect(rows.every(row => /^[ ·░▒▓█]{13}$/.test(row))).toBe(true)
+  const glyphs = rows.map(row => row.map(({ glyph }) => glyph).join(''))
+  expect(glyphs.every(row => /^[ ·░▒▓█]{13}$/.test(row))).toBe(true)
 })
 
 test('a candle without heat keeps its wax and a glowing wick', () => {
