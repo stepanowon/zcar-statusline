@@ -58,6 +58,8 @@ claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 
 같은 메뉴에서 자동 업데이트(auto-update)를 켜 두면 다음부터는 새 버전을 알아서 받습니다.
 
+새 버전이 나오면 zcar가 알려 줍니다. 버전마다 한 번 토스트를 띄우고, 업데이트하기 전까지 `/zcar` 패널 위쪽에 업데이트 방법을 보여 줍니다. 버전은 GitHub에 있는 `plugin.json`에서 하루에 한 번만 확인하며, `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC`를 설정하면 확인하지 않습니다.
+
 **셸에서**
 
 아래 두 명령을 순서대로 실행한 뒤 Claude Code를 다시 시작합니다. 첫 명령은 목록만 새로 받으므로 두 번째 명령까지 실행해야 합니다.

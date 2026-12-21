@@ -58,6 +58,8 @@ Lo que guardaste con `/zcar` se conserva al actualizar.
 
 Activa la actualización automática (auto-update) en el mismo menú para recibir las próximas versiones sin hacer nada.
 
+zcar te avisa cuando sale una versión nueva: un aviso emergente (toast), una vez por versión, y una línea en la parte superior del panel `/zcar` que explica cómo actualizar, hasta que lo hagas. Lee la versión del `plugin.json` de GitHub como máximo una vez al día, y nunca mientras `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` esté definida.
+
 **Desde una shell**
 
 Ejecuta los dos comandos en orden y reinicia Claude Code. El primero solo renueva la lista, así que el segundo también es necesario.

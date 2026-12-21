@@ -58,6 +58,8 @@ Những thiết lập đã lưu bằng `/zcar` vẫn được giữ nguyên khi 
 
 Bật tự động cập nhật (auto-update) trong cùng menu đó để tự động nhận các phiên bản sau.
 
+Khi có phiên bản mới, zcar sẽ báo cho bạn: một thông báo (toast), mỗi phiên bản một lần, và một dòng ở đầu bảng `/zcar` hướng dẫn cách cập nhật cho đến khi bạn cập nhật. zcar đọc phiên bản từ `plugin.json` trên GitHub tối đa một lần mỗi ngày, và không kiểm tra khi `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` được đặt.
+
 **Từ shell**
 
 Chạy lần lượt hai lệnh sau rồi khởi động lại Claude Code. Lệnh đầu chỉ làm mới danh sách nên cần chạy cả lệnh thứ hai.

@@ -47,7 +47,7 @@ import { beginTool, endTool, setStatus } from './signal'
 import { addStar, currentStar, lookUpStar } from './star'
 import { drawStatusLine } from './statusline'
 import { addResponse, countSession, readTotals } from './totals'
-import { currentVersion, lookUpVersion } from './version'
+import { currentVersion, lookUpLatest, newerVersion } from './version'
 
 /** How often the items are read again while nothing happens. */
 const POLL_MS = 10_000
@@ -165,6 +165,7 @@ export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const result = await next(e)
     void refresh($)
+    void lookUpLatest($).catch(() => undefined)
     // Resets count down and files change while no turn runs.
     poll ??= $.clock.every(POLL_MS, () => {
       void gather($)
@@ -322,7 +323,7 @@ export const register: Register = on => {
       setPreviewing(true)
       void gather($)
       void lookUpStar($).catch(() => undefined)
-      void lookUpVersion($).catch(() => undefined)
+      void lookUpLatest($).catch(() => undefined)
 
       return { text: 'Choose the status line items in the pane.' }
     }
@@ -387,6 +388,7 @@ export const register: Register = on => {
       hiddenLines,
       star: currentStar(),
       version: currentVersion(),
+      newer: newerVersion(),
       onPress: stop => choose($, stop),
     })
   })

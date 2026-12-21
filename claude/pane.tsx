@@ -42,8 +42,8 @@ export type Stop = (typeof STOPS)[number]
 /** Where the keyboard goes when the star's button is gone. */
 export const BEFORE_STAR = BUTTONS[BUTTONS.length - 1]!.id
 
-/** The pane's rows: its stops, two of help, a warning and one to spare. */
-export const PANE_ROWS = STOPS.length + 4
+/** The pane's rows: its stops, two of help, two of warnings and one to spare. */
+export const PANE_ROWS = STOPS.length + 5
 
 /** `[ ] off → [1] 1st line → … → off`, the way Space moves an item. */
 const ORDER = [
@@ -130,6 +130,8 @@ export type Pane = {
   star: Star
   /** zcar-statusline's version, once read from its manifest. */
   version: string | undefined
+  /** A released version newer than this one, if GitHub told of one. */
+  newer: string | undefined
   onPress: (stop: Stop) => Promise<void>
 }
 
@@ -141,7 +143,7 @@ export function drawPane(
     Link,
     Text,
   }: Pick<Elements['terminal'], 'Box' | 'Button' | 'Link' | 'Text'>,
-  { layout, facts, isColorless, hiddenLines, star, version, onPress }: Pane,
+  { layout, facts, isColorless, hiddenLines, star, version, newer, onPress }: Pane,
 ) {
   const item = (id: ItemId) => {
     const line = layout.lines.findIndex(one => one.includes(id)) + 1
@@ -183,6 +185,11 @@ export function drawPane(
         {`Space: change line · Up/Down: move · Esc: close${version ? ` · zcar-statusline v${version}` : ''}`}
       </Text>
       <Text dimColor>{ORDER}</Text>
+      {newer && (
+        <Text color="warning" wrap="truncate-end">
+          {`v${newer} is out: /plugin → Marketplaces → zcar-statusline → Update marketplace, then /reload-plugins`}
+        </Text>
+      )}
       {/* Above the items: a low pane cuts the list, not the buttons. */}
       {hiddenLines > 0 && (
         <Text color="warning">
