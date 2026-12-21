@@ -171,6 +171,7 @@ Die vorgeschlagenen Elemente sind `model effort branch diff cwd / context 5h 5h-
 - **Es ist kein Platz.** Eine Statuszeile hat insgesamt fünf Zeilen. Belegt deine eigene `statusLine` drei davon, passt neben dem Scanner nur noch eine Zeile, und die letzten Zeilen werden zuerst ausgeblendet. `Hide own status line` im Fenster schafft Platz.
 - **Das Modell hat kein eigenes Limit.** `week-opus`, `week-sonnet` und `week-fable` bleiben bei `--`, wenn dein Konto kein wöchentliches Limit für dieses Modell hat.
 - **Du nutzt kein Abo.** Die Elemente `5h` und `week` bleiben bei `--`, wenn du nicht mit einem claude.ai-Abo angemeldet bist.
+- **Dein Git ist älter als 2.26.** `diff` wird nicht angezeigt: Bevor zcar den Diff liest, liest es die Git-Konfiguration, und dafür braucht es Git 2.26 oder neuer.
 
 Die Nutzung wird ab 60 % gelb und ab 85 % rot. Die Werte werden rund um jede Anfrage und alle 10 Sekunden aktualisiert; die wöchentliche Nutzung einzelner Modelle wird höchstens einmal alle 5 Minuten abgefragt.
 
@@ -301,6 +302,7 @@ Wenn du `statusLine` aus `settings.json` entfernt hast, bleibt die Statuszeile l
 - Eingabe-Tokens werden am Ende einer Antwort auf einmal gezählt, daher kann die Geschwindigkeit in diesem Moment sprunghaft steigen.
 - Anfragen, die die Engine von sich aus stellt, etwa zum Komprimieren der Unterhaltung, sind nicht in `total` enthalten.
 - Hat die Statuszeile keine Zeile mehr frei, steht der Scanner oder das Feuer links neben deiner eigenen Ausgabe oder wird nicht angezeigt.
+- **Git führt nichts aus, was ein Ordner festlegt.** `branch` und `diff` starten alle paar Sekunden `git` im Arbeitsordner. Ein Ordner, der mit seinem eigenen `.git` kommt, etwa aus einem entpackten Archiv, kann in seiner Konfiguration Befehle festlegen, die `git diff` ausführen würde: `core.fsmonitor` oder `clean` bzw. `process` eines Filters. zcar schaltet sie ab. Filter aus deiner eigenen Git-Konfiguration, etwa die von Git LFS, laufen weiter; Änderungen an Dateien unter einem Filter des Ordners werden ohne ihn gezählt, Änderungen in Submodulen gar nicht. Behoben in 0.8.4 (0.2.4 für Codex); aktualisiere, wenn du eine ältere Version nutzt.
 
 ## Lizenz
 

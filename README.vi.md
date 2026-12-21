@@ -171,6 +171,7 @@ Các mục gợi ý là `model effort branch diff cwd / context 5h 5h-reset week
 - **Không đủ chỗ.** Dòng trạng thái có tổng cộng năm hàng. Nếu `statusLine` của riêng bạn chiếm ba hàng thì ngoài đèn quét chỉ còn chỗ cho một dòng, và các dòng cuối bị ẩn trước. `Hide own status line` trong bảng cài đặt sẽ giải phóng chỗ.
 - **Mô hình không có giới hạn riêng.** `week-opus`, `week-sonnet` và `week-fable` giữ nguyên `--` nếu tài khoản của bạn không có giới hạn hằng tuần cho mô hình đó.
 - **Bạn không dùng gói đăng ký.** Các mục `5h` và `week` giữ nguyên `--` nếu bạn không đăng nhập bằng gói đăng ký claude.ai.
+- **Git cũ hơn 2.26.** `diff` không hiển thị: trước khi đọc diff, zcar đọc cấu hình Git, việc này cần Git 2.26 trở lên.
 
 Mức sử dụng chuyển sang màu vàng từ 60% và màu đỏ từ 85%. Giá trị được cập nhật trước và sau mỗi yêu cầu cũng như mỗi 10 giây; mức sử dụng hằng tuần của từng mô hình được truy vấn nhiều nhất 5 phút một lần.
 
@@ -301,6 +302,7 @@ Nếu bạn đã xóa `statusLine` khỏi `settings.json`, dòng trạng thái s
 - Token đầu vào được tính cùng một lúc khi câu trả lời kết thúc, nên tốc độ có thể tăng vọt ở thời điểm đó.
 - Những yêu cầu do chính engine gửi đi, chẳng hạn để nén cuộc trò chuyện, không được tính vào `total`.
 - Nếu dòng trạng thái không còn hàng trống, đèn quét hoặc ngọn lửa sẽ nằm bên trái nội dung riêng của bạn hoặc không hiện.
+- **Git không chạy lệnh nào do thư mục đặt ra.** `branch` và `diff` chạy `git` trong thư mục làm việc vài giây một lần. Một thư mục đi kèm `.git` riêng, chẳng hạn được giải nén từ tệp nén, có thể ghi trong cấu hình những lệnh mà `git diff` sẽ chạy: `core.fsmonitor`, hoặc `clean` hay `process` của một bộ lọc. zcar tắt chúng đi. Các bộ lọc trong cấu hình Git của chính bạn, như của Git LFS, vẫn hoạt động; thay đổi ở các tệp chịu bộ lọc do thư mục đặt ra được đếm khi không qua bộ lọc, và thay đổi bên trong submodule không được đếm. Đã sửa ở 0.8.4 (0.2.4 cho Codex); hãy cập nhật nếu bạn đang dùng phiên bản cũ hơn.
 
 ## Giấy phép
 

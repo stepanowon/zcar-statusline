@@ -171,6 +171,7 @@ The suggested items are `model effort branch diff cwd / context 5h 5h-reset week
 - **There is no room.** A status line has five rows in all. If your own `statusLine` takes three, one line fits besides the scanner, and the last lines are hidden first. `Hide own status line` in the pane makes room.
 - **The model has no limit of its own.** `week-opus`, `week-sonnet` and `week-fable` stay at `--` if your account has no weekly limit for that model.
 - **You are not on a subscription.** The `5h` and `week` items stay at `--` unless you are signed in with a claude.ai subscription.
+- **Git is older than 2.26.** `diff` is not shown: before reading it, zcar reads the Git config, which needs Git 2.26 or later.
 
 Usage turns yellow at 60% and red at 85%. Values are refreshed around each request and every 10 seconds; the weekly usage of single models is requested at most once every 5 minutes.
 
@@ -301,6 +302,7 @@ If you removed `statusLine` from `settings.json`, the status line stays empty un
 - Input tokens are counted all at once when a response ends, so the speed can jump at that moment.
 - Requests the engine makes on its own, such as compacting the conversation, are not in `total`.
 - If the status line has no row to spare, the scanner or fire is placed to the left of your own output or not shown.
+- **Git runs nothing a folder sets.** `branch` and `diff` run `git` in the working folder every few seconds. A folder that arrives with its own `.git`, such as one unpacked from an archive, can name commands in its config that `git diff` would run: `core.fsmonitor`, or a filter's `clean` or `process`. zcar turns them off. Filters in your own Git config, such as Git LFS's, still run; changes to files under a filter the folder sets are counted without it, and changes inside submodules are not counted. Fixed in 0.8.4 (0.2.4 for Codex); update if you run an earlier version.
 
 ## License
 

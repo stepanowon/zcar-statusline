@@ -171,6 +171,7 @@ Les éléments suggérés sont `model effort branch diff cwd / context 5h 5h-res
 - **Il n'y a pas de place.** Une ligne d'état compte cinq rangées en tout. Si votre propre `statusLine` en occupe trois, une seule ligne tient en plus du scanner, et les dernières lignes sont masquées en premier. `Hide own status line` dans le panneau libère de la place.
 - **Le modèle n'a pas de limite propre.** `week-opus`, `week-sonnet` et `week-fable` restent à `--` si votre compte n'a pas de limite hebdomadaire pour ce modèle.
 - **Vous n'utilisez pas d'abonnement.** Les éléments `5h` et `week` restent à `--` si vous n'êtes pas connecté avec un abonnement claude.ai.
+- **Votre Git est antérieur à 2.26.** `diff` n'est pas affiché : avant de le lire, zcar lit la configuration de Git, ce qui demande Git 2.26 ou plus récent.
 
 L'utilisation passe au jaune à 60 % et au rouge à 85 %. Les valeurs sont actualisées autour de chaque requête et toutes les 10 secondes ; l'utilisation hebdomadaire par modèle est demandée au plus une fois toutes les 5 minutes.
 
@@ -301,6 +302,7 @@ Si vous avez retiré `statusLine` de `settings.json`, la ligne d'état reste vid
 - Les tokens d'entrée sont comptés d'un coup à la fin d'une réponse ; la vitesse peut donc bondir à ce moment-là.
 - Les requêtes que le moteur envoie de lui-même, comme la compression de la conversation, ne sont pas comptées dans `total`.
 - Si la ligne d'état n'a plus de rangée libre, le scanner ou le feu se place à gauche de votre propre sortie ou ne s'affiche pas.
+- **Git n'exécute rien de ce qu'un dossier définit.** `branch` et `diff` lancent `git` dans le dossier de travail toutes les quelques secondes. Un dossier livré avec son propre `.git`, par exemple extrait d'une archive, peut indiquer dans sa configuration des commandes que `git diff` exécuterait : `core.fsmonitor`, ou le `clean` ou `process` d'un filtre. zcar les désactive. Les filtres de votre propre configuration Git, comme ceux de Git LFS, fonctionnent toujours ; les modifications des fichiers soumis à un filtre défini par le dossier sont comptées sans lui, et celles des sous-modules ne sont pas comptées. Corrigé dans la 0.8.4 (0.2.4 pour Codex) ; mettez à jour si vous utilisez une version antérieure.
 
 ## Licence
 

@@ -171,6 +171,7 @@ Os itens sugeridos são `model effort branch diff cwd / context 5h 5h-reset week
 - **Não há espaço.** A linha de status tem cinco linhas ao todo. Se o seu próprio `statusLine` ocupa três, só cabe mais uma além do scanner, e as últimas linhas são as primeiras a serem ocultadas. `Hide own status line` no painel libera espaço.
 - **O modelo não tem um limite próprio.** `week-opus`, `week-sonnet` e `week-fable` ficam em `--` se a sua conta não tiver um limite semanal para esse modelo.
 - **Você não usa uma assinatura.** Os itens `5h` e `week` ficam em `--` se você não entrou com uma assinatura do claude.ai.
+- **Seu Git é anterior ao 2.26.** `diff` não aparece: antes de lê-lo, o zcar lê a configuração do Git, o que exige Git 2.26 ou mais recente.
 
 O uso fica amarelo em 60% e vermelho em 85%. Os valores são atualizados por volta de cada solicitação e a cada 10 segundos; o uso semanal de cada modelo é consultado no máximo uma vez a cada 5 minutos.
 
@@ -301,6 +302,7 @@ Se você removeu `statusLine` de `settings.json`, a linha de status fica vazia a
 - Os tokens de entrada são contados de uma vez quando uma resposta termina, então a velocidade pode dar um salto nesse momento.
 - As solicitações que o mecanismo faz por conta própria, como compactar a conversa, não entram em `total`.
 - Se a linha de status não tiver nenhuma linha livre, o scanner ou o fogo fica à esquerda da sua própria saída ou não é mostrado.
+- **O Git não executa nada que uma pasta defina.** `branch` e `diff` executam `git` na pasta de trabalho a cada poucos segundos. Uma pasta que chega com seu próprio `.git`, como uma extraída de um arquivo compactado, pode indicar na configuração comandos que o `git diff` executaria: `core.fsmonitor`, ou o `clean` ou `process` de um filtro. O zcar os desativa. Os filtros da sua própria configuração do Git, como os do Git LFS, continuam funcionando; as mudanças em arquivos sob um filtro definido pela pasta são contadas sem ele, e as mudanças dentro de submódulos não são contadas. Corrigido na 0.8.4 (0.2.4 para o Codex); atualize se estiver usando uma versão anterior.
 
 ## Licença
 

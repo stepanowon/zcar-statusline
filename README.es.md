@@ -171,6 +171,7 @@ Los elementos sugeridos son `model effort branch diff cwd / context 5h 5h-reset 
 - **No hay espacio.** La línea de estado tiene cinco filas en total. Si tu propio `statusLine` ocupa tres, solo cabe una línea además del escáner, y las últimas líneas son las primeras en ocultarse. `Hide own status line` en el panel libera espacio.
 - **El modelo no tiene un límite propio.** `week-opus`, `week-sonnet` y `week-fable` se quedan en `--` si tu cuenta no tiene un límite semanal para ese modelo.
 - **No usas una suscripción.** Los elementos `5h` y `week` se quedan en `--` si no has iniciado sesión con una suscripción de claude.ai.
+- **Tu Git es anterior a 2.26.** `diff` no se muestra: antes de leerlo, zcar lee la configuración de Git, y eso requiere Git 2.26 o posterior.
 
 El uso se pone amarillo al 60 % y rojo al 85 %. Los valores se actualizan en torno a cada solicitud y cada 10 segundos; el uso semanal de cada modelo se consulta como máximo una vez cada 5 minutos.
 
@@ -301,6 +302,7 @@ Si quitaste `statusLine` de `settings.json`, la línea de estado quedará vacía
 - Los tokens de entrada se cuentan de golpe cuando termina una respuesta, así que la velocidad puede dar un salto en ese momento.
 - Las solicitudes que el motor hace por su cuenta, como compactar la conversación, no están en `total`.
 - Si la línea de estado no tiene ninguna fila libre, el escáner o el fuego se coloca a la izquierda de tu propia salida o no se muestra.
+- **Git no ejecuta nada que fije una carpeta.** `branch` y `diff` ejecutan `git` en la carpeta de trabajo cada pocos segundos. Una carpeta que llega con su propio `.git`, como una extraída de un archivo comprimido, puede indicar en su configuración comandos que `git diff` ejecutaría: `core.fsmonitor`, o el `clean` o `process` de un filtro. zcar los desactiva. Los filtros de tu propia configuración de Git, como los de Git LFS, siguen funcionando; los cambios en archivos bajo un filtro que fija la carpeta se cuentan sin él, y los cambios dentro de submódulos no se cuentan. Corregido en 0.8.4 (0.2.4 para Codex); actualiza si usas una versión anterior.
 
 ## Licencia
 
