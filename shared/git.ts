@@ -3,7 +3,10 @@ import type { Facts } from './items'
 /** How long one git command may take. */
 export const GIT_MS = 5000
 
-/** Runs git with these arguments: its trimmed output, or undefined if it fails. */
+/**
+ * Runs git with these arguments, under `GIT_ENV`: its trimmed output, or
+ * undefined if it fails.
+ */
 export type RunGit = (args: string[]) => Promise<string | undefined>
 
 /**
@@ -16,6 +19,17 @@ export const GIT_OPTIONS = [
   'core.fsmonitor=false',
   '--no-optional-locks',
 ] as const
+
+/**
+ * Set for every command: a repository may name a remote that it gets missing
+ * objects from, and `git diff` would then run what its config gives for that,
+ * such as `core.sshCommand`. The first variable turns such fetches off; the
+ * second refuses every transport, for a git too old to know the first.
+ */
+export const GIT_ENV = {
+  GIT_NO_LAZY_FETCH: '1',
+  GIT_ALLOW_PROTOCOL: 'none',
+} as const
 
 const read = (run: RunGit, ...args: string[]) => run([...GIT_OPTIONS, ...args])
 

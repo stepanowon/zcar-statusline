@@ -22,7 +22,7 @@ import {
   placeLines,
   toneColor,
 } from '../shared/display'
-import { GIT_MS, type RunGit, readBranch, readDiff } from '../shared/git'
+import { GIT_ENV, GIT_MS, type RunGit, readBranch, readDiff } from '../shared/git'
 import {
   CLAUDE_ONLY_IDS,
   type Facts,
@@ -382,6 +382,13 @@ export function createMeter() {
   }
 }
 
+/**
+ * Windows looks for a program in the folder it is to run in before the PATH,
+ * so a workspace's own `git.exe` would run in git's place. This turns that off
+ * for this process, and for git and what it runs. Other systems ignore it.
+ */
+process.env.NoDefaultCurrentDirectoryInExePath = '1'
+
 /** Git runs behind the reads, which show what it last said. */
 function createGit() {
   const known = new Map<string, Pick<Facts, 'branch' | 'diff'> & { at: number }>()
@@ -392,7 +399,12 @@ function createGit() {
         execFile(
           'git',
           args,
-          { cwd, timeout: GIT_MS, windowsHide: true },
+          {
+            cwd,
+            env: { ...process.env, ...GIT_ENV },
+            timeout: GIT_MS,
+            windowsHide: true,
+          },
           (error, stdout) => resolve(error ? undefined : stdout.trim()),
         )
       })

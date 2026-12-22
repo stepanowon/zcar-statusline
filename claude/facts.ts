@@ -1,6 +1,6 @@
 import type { EngineInterface } from 'claude-code'
 
-import { GIT_MS, type RunGit, readBranch, readDiff } from '../shared/git'
+import { GIT_ENV, GIT_MS, type RunGit, readBranch, readDiff } from '../shared/git'
 import {
   type Facts,
   ITEM_IDS,
@@ -46,7 +46,10 @@ function put($: EngineInterface, read: Partial<Facts>) {
 
 function gitOf($: EngineInterface): RunGit {
   return async args => {
-    const ran = await $.process.run(['git', ...args], { timeoutMs: GIT_MS })
+    const ran = await $.process.run(['git', ...args], {
+      env: GIT_ENV,
+      timeoutMs: GIT_MS,
+    })
 
     return ran.exitCode === 0 ? ran.stdout.trim() : undefined
   }

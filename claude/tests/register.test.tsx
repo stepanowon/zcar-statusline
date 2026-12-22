@@ -2,6 +2,7 @@ import type { On } from 'claude-code'
 import { type Engine, expect, mock, test } from 'claude-code/testing'
 
 import { COLORS } from '../../shared/colors'
+import { GIT_ENV } from '../../shared/git'
 import { color } from '../../shared/scanner'
 
 /** Which of red, green and blue is strongest in a `#rrggbb` color. */
@@ -174,6 +175,8 @@ const richSession = (
   const NOW = 1_800_000_000_000
   const iso = (ms: number) => new Date(NOW + ms).toISOString()
   const ran: string[] = []
+  /** What each command was run under. */
+  const envs: unknown[] = []
 
   const clock = mock.clock(on, { now: NOW })
   mock.env(on, { ...ENGLISH, HOME: '/home/me', ...env })
@@ -194,6 +197,7 @@ const richSession = (
   }) as never)
   on('process.run', (_, e) => {
     ran.push(e.argv.join(' '))
+    envs.push(e.init?.env)
     const stdout = e.argv.includes('diff')
       ? ' 2 files changed, 81 insertions(+), 45 deletions(-)\n'
       : e.argv.includes('config')
@@ -214,7 +218,7 @@ const richSession = (
   })
   on('ui.open', () => ({ value: { isPlaced: true } }) as never)
 
-  return { ran, clock }
+  return { ran, envs, clock }
 }
 
 const run = (args: string) => ({
@@ -271,6 +275,17 @@ test('chosen items are drawn on their lines', async ($, on) => {
   expect(await tight.find({ type: 'Text', text: /Opus/ })).toBeDefined()
   expect(await tight.find({ type: 'Text', text: /week opus/ })).toBeUndefined()
   await tight.unmount()
+})
+
+test('git may fetch nothing for the items', async ($, on) => {
+  const { envs } = richSession(on)
+  mock.store(on)
+  drawOwn(on)
+
+  await $.command.run(run('branch diff'))
+  // The branch, the config and the diff.
+  expect(envs.length).toBe(3)
+  for (const env of envs) expect(env).toMatchObject(GIT_ENV)
 })
 
 test('an unknown item is refused and changes nothing', async ($, on) => {
