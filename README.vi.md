@@ -4,10 +4,10 @@
 
 Plugin đưa con mắt đỏ của KITT trong phim *Knight Rider* lên dòng trạng thái của Claude Code.
 Bạn dùng càng nhiều token, ánh đèn quét qua lại càng nhanh; bên cạnh là tổng số token và chi phí của phiên.
-Thay cho đèn quét, bạn có thể [chọn](#chọn-ánh-sáng) lửa trại, nến, chú mèo gõ bàn phím, chim cánh cụt lạch bạch, sóng biển, tên lửa hoặc bảng chữ với dòng chữ của riêng bạn.
+Ban đầu là chiếc ô tô gắn đèn quét ở mũi xe. Thay cho nó, bạn có thể [chọn](#chọn-ánh-sáng) riêng đèn quét, lửa trại, nến, chú mèo gõ bàn phím, chim cánh cụt lạch bạch, sóng biển, tên lửa hoặc bảng chữ với dòng chữ của riêng bạn.
 Bạn cũng có thể chọn hiển thị mô hình, ngữ cảnh, Git, giới hạn sử dụng và nhiều mục khác, nên không cần thêm công cụ dòng trạng thái nào nữa.
 
-![Ảnh động: ánh đèn đỏ quét qua lại, nhanh dần khi dùng nhiều token và tắt khi công việc kết thúc](images/scanner.gif)
+![Ảnh động: ánh đèn ở mũi xe chạy qua lại rồi tắt khi công việc kết thúc](images/kitt.gif)
 
 | Lửa trại `/zcar fire` | Nến `/zcar candle` |
 | :---: | :---: |
@@ -16,8 +16,8 @@ Bạn cũng có thể chọn hiển thị mô hình, ngữ cảnh, Git, giới h
 | ![Ảnh động: chú mèo đang ngủ thức dậy gõ bàn phím rồi ngủ lại khi công việc kết thúc](images/cat.gif) | ![Ảnh động: chim cánh cụt lạch bạch trên băng rồi đứng lại ở giữa khi công việc kết thúc](images/penguin.gif) |
 | **Sóng biển `/zcar wave`** | **Tên lửa `/zcar rocket`** |
 | ![Ảnh động: mặt biển lặng nổi sóng rồi êm lại khi công việc kết thúc](images/wave.gif) | ![Ảnh động: tên lửa rời bệ phóng trên ngọn lửa rồi đáp xuống khi công việc kết thúc](images/rocket.gif) |
-| **Bảng chữ `/zcar sign`** | **Ô tô `/zcar scanner2`** |
-| ![Ảnh động: hai dòng chữ của riêng bạn chạy trên bảng chữ xuống, lên, sang trái và sang phải](images/sign.gif) | ![Ảnh động: ánh đèn ở mũi xe chạy qua lại rồi tắt khi công việc kết thúc](images/scanner2.gif) |
+| **Bảng chữ `/zcar sign`** | **Đèn quét `/zcar scanner`** |
+| ![Ảnh động: hai dòng chữ của riêng bạn chạy trên bảng chữ xuống, lên, sang trái và sang phải](images/sign.gif) | ![Ảnh động: ánh đèn đỏ quét qua lại, nhanh dần khi dùng nhiều token và tắt khi công việc kết thúc](images/scanner.gif) |
 
 [![David Hasselhoff ngồi trên nắp ca-pô của KITT và giơ ngón tay cái (liên kết đến Namuwiki, tiếng Hàn)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -104,7 +104,7 @@ Gõ `/zcar` trong Claude Code để mở bảng cài đặt. Thay đổi hiện 
 | `Tắt các mục đã thêm` | Tắt tất cả các mục đã thêm (`statusLine` của riêng bạn vẫn còn) |
 | `Ẩn dòng trạng thái của bạn` / `Hiện dòng trạng thái của bạn` | Ẩn hoặc hiện nội dung từ thiết lập `statusLine` của riêng bạn |
 | `Màu: …` | Đổi cặp màu tô xen kẽ cho các mục |
-| `Ánh sáng: …` | Chuyển lần lượt `scanner → scanner2 → fire → candle → wave → rocket → penguin → cat → sign` |
+| `Ánh sáng: …` | Chuyển lần lượt `kitt → fire → candle → wave → rocket → penguin → cat → sign → scanner` |
 | `Ngôn ngữ: …` | Chuyển lần lượt giữa `auto` (ngôn ngữ hệ thống) và chín ngôn ngữ |
 
 ### Đặt mục bằng lệnh
@@ -121,8 +121,8 @@ Các mục hiện theo đúng thứ tự bạn gõ. Dấu `/` bắt đầu một
 | `/zcar <mục> … / <mục> …` | Chỉ hiện những mục này, theo thứ tự này |
 | `/zcar default` | Dùng các mục gợi ý |
 | `/zcar off` | Tắt tất cả các mục đã thêm (đèn quét, lửa trại hoặc nến vẫn còn) |
+| `/zcar kitt` / `/zcar car` | Chuyển sang ô tô gắn đèn quét ở mũi xe |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Chuyển sang lửa trại / nến / đèn quét |
-| `/zcar scanner2` | Chuyển sang ô tô gắn đèn quét ở mũi xe |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Chuyển sang sóng biển / tên lửa / chim cánh cụt |
 | `/zcar cat` | Chuyển sang mèo |
 | `/zcar sign một / hai` | Hiện dòng chữ của riêng bạn trên bảng chữ |
@@ -139,11 +139,11 @@ Bảng cài đặt, phần mô tả và câu trả lời của `/zcar` cùng th�
 
 ### Chọn ánh sáng
 
-`/zcar fire` đốt lửa trại ở bốn hàng bên trái thay cho đèn quét. Các mục của bạn nằm bên cạnh ở hàng 1 đến 3, còn trạng thái phiên, `tok/s`, tổng số token và chi phí nằm ở hàng 4, tiếp theo là các mục của dòng 4. `/zcar candle` thì thắp một ngọn nến, rộng chừng một nửa. `/zcar scanner` chuyển về đèn quét. Nút `Ánh sáng` trong bảng cài đặt cũng đổi được.
+Khi mới cài đặt, chiếc ô tô hiện ở bốn hàng bên trái. `/zcar fire` đốt lửa trại ở bốn hàng bên trái thay cho ô tô. Các mục của bạn nằm bên cạnh ở hàng 1 đến 3, còn trạng thái phiên, `tok/s`, tổng số token và chi phí nằm ở hàng 4, tiếp theo là các mục của dòng 4. `/zcar candle` thì thắp một ngọn nến, rộng chừng một nửa. `/zcar scanner` chỉ hiện đèn quét ở hàng cuối, còn `/zcar kitt` chuyển về ô tô. Nút `Ánh sáng` trong bảng cài đặt cũng đổi được.
 
 | Ánh sáng | Khi nghỉ | Khi làm việc | Khi dùng nhiều token |
 | --- | --- | --- | --- |
-| Ô tô `/zcar scanner2` | Đứng yên, đèn tắt | Ánh đèn ở mũi xe chạy qua lại | Ánh đèn chạy nhanh hơn |
+| Ô tô `/zcar kitt` | Đứng yên, đèn tắt | Ánh đèn ở mũi xe chạy qua lại | Ánh đèn chạy nhanh hơn |
 | Lửa trại `/zcar fire` | Chỉ còn củi và than hồng | Bùng cháy | Ngọn lửa cao và nhanh hơn |
 | Nến `/zcar candle` | Chỉ còn tim nến đỏ | Lung linh | Ngọn lửa cao và nhanh hơn |
 | Sóng biển `/zcar wave` | Mặt biển lặng | Gợn sóng | Sóng cao, nhanh và tung bọt hơn |
@@ -307,7 +307,7 @@ Chọn các mục trong `~/.codex/zcar.json`. Dấu `/` bắt đầu một dòng
 | `version` | Phiên bản Codex |
 
 - Màu: hai màu khác nhau trong `cyan teal amber blue purple pink`, hoặc `off`
-- Ánh sáng (`light`): `scanner` (mặc định), `scanner2` (ô tô), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo) hoặc `sign` (bảng chữ)
+- Ánh sáng (`light`): `scanner` (mặc định), `kitt` / `car` (ô tô), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo) hoặc `sign` (bảng chữ)
 - `sign`: chữ trên bảng, một hoặc hai dòng như `"sign": ["dòng một", "dòng hai"]`, mỗi dòng tối đa 30 cột. Chữ hiện khi `light` là `sign`.
 - Nếu tên mục hoặc tên màu bị sai, một thông báo như `zcar: Unknown item: …` sẽ hiện ở vị trí dòng mục thứ hai. Khi sai tên mục, các mục gợi ý được hiện thay thế.
 - Những mục mà Codex không gửi giá trị sẽ hiện `0` hoặc `--`.

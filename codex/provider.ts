@@ -39,8 +39,8 @@ import {
   SCENES,
   OWN_LINES,
   SUGGESTED,
-  isLight,
   parseLines,
+  readLight,
 } from '../shared/layout'
 import { createRate } from '../shared/rate'
 import { TRACK_CELLS, color, glow, shade } from '../shared/scanner'
@@ -149,11 +149,12 @@ export function readConfig(json: string | undefined): Config {
   } catch {
     return { ...SUGGESTED_CONFIG, error: 'zcar.json is not valid JSON' }
   }
-  const { items, colors, light = DEFAULT_LIGHT, sign: written } = saved ?? {}
-  if (!isLight(light)) {
+  const { items, colors, light: named = DEFAULT_LIGHT, sign: written } = saved ?? {}
+  const light = readLight(named)
+  if (!light) {
     return {
       ...SUGGESTED_CONFIG,
-      error: `Unknown light: ${String(light)} (${LIGHTS.join(', ')})`,
+      error: `Unknown light: ${String(named)} (${LIGHTS.join(', ')})`,
     }
   }
   // From here on the light is kept, whatever else cannot be used.

@@ -4,10 +4,10 @@
 
 Un plugin que pone el ojo rojo de KITT, de *El coche fantástico* (*Knight Rider*), en la línea de estado de Claude Code.
 Cuantos más tokens usas, más rápido se mueve la luz de un lado a otro; junto a ella aparecen el total de tokens y el coste de la sesión.
-En lugar del escáner puedes [elegir](#elegir-la-luz) una hoguera, una vela, un gato que teclea, un pingüino que se balancea, olas, un cohete o un letrero con tu propio texto.
+Al principio aparece un coche con el escáner en el morro. En su lugar puedes [elegir](#elegir-la-luz) el escáner solo, una hoguera, una vela, un gato que teclea, un pingüino que se balancea, olas, un cohete o un letrero con tu propio texto.
 También puedes mostrar el modelo, el contexto, Git, los límites de uso y más, así que no necesitas otra herramienta para la línea de estado.
 
-![Animación: la luz roja se mueve de un lado a otro, se acelera al usar más tokens y se apaga cuando termina el trabajo](images/scanner.gif)
+![Animación: la luz del morro de un coche va de un lado a otro y se apaga cuando termina el trabajo](images/kitt.gif)
 
 | Hoguera `/zcar fire` | Vela `/zcar candle` |
 | :---: | :---: |
@@ -16,8 +16,8 @@ También puedes mostrar el modelo, el contexto, Git, los límites de uso y más,
 | ![Animación: un gato dormido se despierta para teclear y vuelve a dormirse cuando termina el trabajo](images/cat.gif) | ![Animación: un pingüino camina balanceándose sobre el hielo y se queda en el centro cuando termina el trabajo](images/penguin.gif) |
 | **Olas `/zcar wave`** | **Cohete `/zcar rocket`** |
 | ![Animación: en un mar en calma se levantan olas que se apaciguan cuando termina el trabajo](images/wave.gif) | ![Animación: un cohete despega de su plataforma con una llama y aterriza cuando termina el trabajo](images/rocket.gif) |
-| **Letrero `/zcar sign`** | **Coche `/zcar scanner2`** |
-| ![Animación: dos líneas de tu propio texto pasan por un letrero hacia abajo, arriba, la izquierda y la derecha](images/sign.gif) | ![Animación: la luz del morro de un coche va de un lado a otro y se apaga cuando termina el trabajo](images/scanner2.gif) |
+| **Letrero `/zcar sign`** | **Escáner `/zcar scanner`** |
+| ![Animación: dos líneas de tu propio texto pasan por un letrero hacia abajo, arriba, la izquierda y la derecha](images/sign.gif) | ![Animación: la luz roja se mueve de un lado a otro, se acelera al usar más tokens y se apaga cuando termina el trabajo](images/scanner.gif) |
 
 [![David Hasselhoff sentado en el capó de KITT con el pulgar en alto (enlaza a Namuwiki, en coreano)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -104,7 +104,7 @@ Escribe `/zcar` en Claude Code para abrir el panel de configuración. Los cambio
 | `Apagar los añadidos` | Apagar todos los elementos añadidos (tu propio `statusLine` se mantiene) |
 | `Ocultar tu línea de estado` / `Mostrar tu línea de estado` | Ocultar o mostrar la salida de tu propio `statusLine` |
 | `Colores: …` | Cambiar los dos colores que se alternan en los elementos |
-| `Luz: …` | Recorrer `scanner → scanner2 → fire → candle → wave → rocket → penguin → cat → sign` |
+| `Luz: …` | Recorrer `kitt → fire → candle → wave → rocket → penguin → cat → sign → scanner` |
 | `Idioma: …` | Recorrer `auto` (el idioma del sistema) y los nueve idiomas |
 
 ### Definir elementos con un comando
@@ -121,8 +121,8 @@ Los elementos se muestran en el orden en que los escribes. Una `/` empieza una l
 | `/zcar <elemento> … / <elemento> …` | Mostrar solo estos elementos, en este orden |
 | `/zcar default` | Usar los elementos sugeridos |
 | `/zcar off` | Apagar todos los elementos añadidos (el escáner, la hoguera o la vela se mantienen) |
+| `/zcar kitt` / `/zcar car` | Cambiar al coche con el escáner en el morro |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Cambiar a la hoguera / la vela / el escáner |
-| `/zcar scanner2` | Cambiar al coche con el escáner en el morro |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Cambiar a las olas / el cohete / el pingüino |
 | `/zcar cat` | Cambiar al gato |
 | `/zcar sign uno / dos` | Mostrar tu propio texto en un letrero |
@@ -139,11 +139,11 @@ El panel de configuración, la descripción y las respuestas de `/zcar` y el avi
 
 ### Elegir la luz
 
-`/zcar fire` enciende una hoguera en las cuatro filas de la izquierda, en lugar del escáner. Tus elementos van a su lado, en las filas 1 a 3, y el estado de la sesión, `tok/s`, el total y el coste, en la fila 4, seguidos de los elementos de la línea 4. `/zcar candle` enciende una vela, de más o menos la mitad de ancho. `/zcar scanner` vuelve al escáner. El botón `Luz` del panel también lo cambia.
+Recién instalado aparece el coche, en las cuatro filas de la izquierda. `/zcar fire` enciende una hoguera en las cuatro filas de la izquierda, en lugar del coche. Tus elementos van a su lado, en las filas 1 a 3, y el estado de la sesión, `tok/s`, el total y el coste, en la fila 4, seguidos de los elementos de la línea 4. `/zcar candle` enciende una vela, de más o menos la mitad de ancho. `/zcar scanner` muestra solo el escáner en la última fila, y `/zcar kitt` vuelve al coche. El botón `Luz` del panel también lo cambia.
 
 | Luz | En reposo | Al trabajar | Con muchos tokens |
 | --- | --- | --- | --- |
-| Coche `/zcar scanner2` | Parado, con la luz apagada | La luz del morro va de un lado a otro | Una luz más rápida |
+| Coche `/zcar kitt` | Parado, con la luz apagada | La luz del morro va de un lado a otro | Una luz más rápida |
 | Hoguera `/zcar fire` | Troncos y brasas | Arde | Llamas más altas y vivas |
 | Vela `/zcar candle` | Una mecha al rojo | Titila | Una llama más alta y viva |
 | Olas `/zcar wave` | Mar en calma | Hay oleaje | Olas más altas, rápidas y espumosas |
@@ -307,7 +307,7 @@ Elige los elementos en `~/.codex/zcar.json`. Una `/` empieza una línea nueva, y
 | `version` | Versión de Codex |
 
 - Colores: dos distintos de `cyan teal amber blue purple pink`, u `off`
-- Luz (`light`): `scanner` (predeterminado), `scanner2` (coche), `fire`, `candle`, `wave` (olas), `rocket` (cohete), `penguin` (pingüino), `cat` (gato) o `sign` (letrero)
+- Luz (`light`): `scanner` (predeterminado), `kitt` / `car` (coche), `fire`, `candle`, `wave` (olas), `rocket` (cohete), `penguin` (pingüino), `cat` (gato) o `sign` (letrero)
 - `sign`: el texto del letrero, una o dos líneas como `"sign": ["línea uno", "línea dos"]`, de hasta 30 columnas cada una. Se muestra cuando `light` es `sign`.
 - Si el nombre de un elemento o de un color es incorrecto, un aviso como `zcar: Unknown item: …` ocupa el lugar de la segunda línea de elementos. Si lo incorrecto es un elemento, se muestran los sugeridos en su lugar.
 - Los elementos para los que Codex no envía ningún valor muestran `0` o `--`.

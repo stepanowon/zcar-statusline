@@ -74,4 +74,4 @@ const scene = (picture: string[]): Scene => ({
 })
 
 /** A black car seen from the front, the scanner's light running in its nose. */
-export const SCANNER2: Scene = { ...scene(WHOLE), short: scene(LOW) }
+export const KITT: Scene = { ...scene(WHOLE), short: scene(LOW) }

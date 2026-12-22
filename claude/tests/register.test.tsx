@@ -1,8 +1,9 @@
 import type { On } from 'claude-code'
 import { type Engine, expect, mock, test } from 'claude-code/testing'
 
-import { COLORS } from '../../shared/colors'
+import { COLORS, DEFAULT_COLORS } from '../../shared/colors'
 import { GIT_ENV } from '../../shared/git'
+import { SUGGESTED } from '../../shared/layout'
 import { hex } from '../../shared/rgb'
 import { color } from '../../shared/scanner'
 import { tintRgb } from '../../shared/tint'
@@ -38,6 +39,11 @@ const USAGE = {
   output_tokens: 500,
 }
 
+/** The store of one who chose the plain scanner, and nothing else. */
+const SCANNER = {
+  layout: { lines: SUGGESTED, light: 'scanner', colors: DEFAULT_COLORS },
+}
+
 /** Stands for the engine drawing the person's own status line. */
 const drawOwn = (on: On) =>
   on('ui.render', { component: 'StatusLine' }, ($, e) => {
@@ -64,7 +70,7 @@ const earlierSession = (
   files = FILES,
   isLocked: (path: string) => boolean = () => false,
 ) => {
-  mock.store(on)
+  mock.store(on, SCANNER)
   on('command.register', () => ({ value: { command: 'zcar' } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
   on('session.info', () => ({ value: { transcriptPath: '/p/s.jsonl' } }) as never)
@@ -157,9 +163,42 @@ test('with no row to spare the own status line stays', async ($, on) => {
   await none.unmount()
 })
 
+test('a new installation starts with the car, saved settings keep their light', async ($, on) => {
+  mock.env(on, ENGLISH)
+  mock.store(on)
+  drawOwn(on)
+  const shows = async (text: RegExp) => {
+    const ui = await $.ui.mount({ ...SITE, props: { ...PROPS, text: null } })
+    const found = await ui.find({ type: 'Text', text })
+    await ui.unmount()
+
+    return found !== undefined
+  }
+  // The car's rows are 19 columns wide, the scanner's lamps stand in brackets.
+  expect(await shows(/^[ ▀-▟]{19}$/)).toBe(true)
+  expect(await shows(/^\[▄{24}\]$/)).toBe(false)
+
+  for (const name of ['kitt', 'car', 'scanner2']) {
+    await $.command.run(run('scanner'))
+    expect(await shows(/^[ ▀-▟]{19}$/)).toBe(false)
+    expect(await shows(/^\[▄{24}\]$/)).toBe(true)
+    await $.command.run(run(name))
+    expect(await shows(/^[ ▀-▟]{19}$/)).toBe(true)
+  }
+})
+
+test('settings from before there was a light keep the scanner', async ($, on) => {
+  mock.env(on, ENGLISH)
+  mock.store(on, { layout: { lines: [['model']], isOwnHidden: false } })
+  drawOwn(on)
+  const ui = await $.ui.mount({ ...SITE, props: PROPS })
+  expect(await ui.find({ type: 'Text', text: /\[▄{24}\]/ })).toBeDefined()
+  await ui.unmount()
+})
+
 test('NO_COLOR draws the lamps as shades', async ($, on) => {
   mock.env(on, { ...ENGLISH, NO_COLOR: '1' })
-  mock.store(on)
+  mock.store(on, SCANNER)
   drawOwn(on)
   const ui = await $.ui.mount({ ...SITE, props: PROPS })
   expect(await ui.find({ type: 'Text', text: /\[·{24}\]/ })).toBeDefined()
@@ -560,7 +599,7 @@ test('the effort is the last one the model ran at, then what is set', async ($, 
 
 test('items take the two chosen colors in turn, warnings aside', async ($, on) => {
   richSession(on)
-  mock.store(on)
+  mock.store(on, SCANNER)
   drawOwn(on)
   await $.command.run(run('model cwd version diff'))
   const colorOf = async (text: RegExp) => {
@@ -787,7 +826,7 @@ test('VS Code keeps the dots square and the items beside the fire', async ($, on
   mock.store(on, { layout: { lines: [['model']] } })
   emptyBand(on)
 
-  for (const light of ['scanner2', 'fire', 'candle', 'wave', 'rocket', 'penguin', 'cat', 'scanner']) {
+  for (const light of ['kitt', 'fire', 'candle', 'wave', 'rocket', 'penguin', 'cat', 'scanner']) {
     await $.command.run(run(light))
     const ui = await $.ui.mount({ ...BAND, surface: 'vscode', props: BAND_PROPS })
     // Or the items drop below the fire.
@@ -1049,7 +1088,7 @@ const firstLamp = async ($: Engine) => {
 test('a waiting prompt pulses the lamps amber, a turn that ends flashes them green', async ($, on) => {
   const clock = mock.clock(on, { now: 1_000_000 })
   mock.env(on, ENGLISH)
-  mock.store(on)
+  mock.store(on, SCANNER)
   drawOwn(on)
   on('session.state', (_, e) => ({ status: e.status }))
 
@@ -1078,7 +1117,7 @@ test('a waiting prompt pulses the lamps amber, a turn that ends flashes them gre
 test('a full context turns the lamps violet: where auto-compaction runs, else at 85%', async ($, on) => {
   const clock = mock.clock(on, { now: 1_000_000 })
   mock.env(on, ENGLISH)
-  mock.store(on)
+  mock.store(on, SCANNER)
   drawOwn(on)
   let context = { tokens: 120_000, window: 200_000, percent: 60 }
   let compact: { isAutoCompactEnabled: boolean; autoCompactThreshold?: number } = {
@@ -1122,7 +1161,7 @@ test('a full context turns the lamps violet: where auto-compaction runs, else at
 test('another model has its own point of auto-compaction at once', async ($, on) => {
   const clock = mock.clock(on, { now: 1_000_000 })
   mock.env(on, ENGLISH)
-  mock.store(on)
+  mock.store(on, SCANNER)
   drawOwn(on)
   let model = 'claude-opus-5-5[1m]'
   on('session.model', () => ({ value: model }) as never)
@@ -1167,7 +1206,7 @@ test('another model has its own point of auto-compaction at once', async ($, on)
 test('the lamps are blue while a tool runs', async ($, on) => {
   const clock = mock.clock(on, { now: 1_000_000 })
   mock.env(on, ENGLISH)
-  mock.store(on)
+  mock.store(on, SCANNER)
   drawOwn(on)
   let finish = () => {}
   const finished = new Promise<void>(resolve => {

@@ -6,7 +6,7 @@ import { CAT } from '../cat'
 import { SCENES } from '../layout'
 import { PENGUIN } from '../penguin'
 import { ROCKET } from '../rocket'
-import { SCANNER2 } from '../scanner2'
+import { KITT } from '../kitt'
 import {
   FIRE_ROWS,
   type Scene,
@@ -78,7 +78,7 @@ const glyphs = (scene: Scene, time: number, heat: number) =>
     .join('\n')
 
 test('every scene moves at work and shows a signal, at rest as well', () => {
-  for (const scene of [WAVE, ROCKET, PENGUIN, SCANNER2]) {
+  for (const scene of [WAVE, ROCKET, PENGUIN, KITT]) {
     const frames = TIMES.map(time => JSON.stringify(drawCells(scene, time, 0.8, FIRE_ROWS)))
     expect(new Set(frames).size).toBeGreaterThan(5)
     for (const heat of [0, 1]) {
@@ -189,7 +189,7 @@ test('the cat types with one paw after the other at work and sleeps at rest', ()
 })
 
 test('the light runs to and fro in the nose of the car, which stands still', () => {
-  for (const car of [SCANNER2, SCANNER2.short!]) {
+  for (const car of [KITT, KITT.short!]) {
     const dots = (time: number, heat: number) => {
       const at = car.at(time, heat)
 
@@ -211,7 +211,7 @@ test('the light runs to and fro in the nose of the car, which stands still', () 
     expect(new Set(dots(3, 0)[lampRow!]!.slice(4, 15).map(String)).size).toBe(1)
   }
   // Without color the light still shows.
-  const shades = (time: number) => JSON.stringify(drawShades(SCANNER2, time, 1, FIRE_ROWS))
+  const shades = (time: number) => JSON.stringify(drawShades(KITT, time, 1, FIRE_ROWS))
   expect(shades(0)).not.toBe(shades(5))
 })
 
@@ -219,7 +219,7 @@ test('the light in the car runs faster with more tokens, and does not jump', () 
   const sweep = (rate: number, from = { heat: 0.75, burnt: 0, swept: 100 }) => {
     const next = burn(from, true, rate, 100)
 
-    return timeOf(SCANNER2, next) - timeOf(SCANNER2, from)
+    return timeOf(KITT, next) - timeOf(KITT, from)
   }
   expect(sweep(0) > 0).toBe(true)
   expect(sweep(5000) > sweep(0)).toBe(true)

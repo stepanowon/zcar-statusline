@@ -9,8 +9,8 @@ import {
   OWN_LINES,
   SCENES,
   SUGGESTED,
-  isLight,
   parseLines,
+  readLight,
   reorder,
 } from '../shared/layout'
 import {
@@ -131,7 +131,7 @@ async function registerCommand($: EngineInterface) {
   await $.command.register({
     name: 'zcar',
     description: (await currentMessages($)).description,
-    argumentHint: '[model effort / context 5h | default | off | scanner | scanner2 | fire | candle | wave | rocket | penguin | cat | sign one / two | color amber blue | lang en]',
+    argumentHint: '[model effort / context 5h | default | off | scanner | kitt (car) | fire | candle | wave | rocket | penguin | cat | sign one / two | color amber blue | lang en]',
   })
 }
 
@@ -445,8 +445,9 @@ export const register: Register = on => {
       return changeByCommand($, { light: 'sign', sign }, say.lit.sign)
     }
 
-    if (isLight(args)) {
-      return changeByCommand($, { light: args }, say.lit[args])
+    const light = readLight(args)
+    if (light) {
+      return changeByCommand($, { light }, say.lit[light])
     }
 
     const lines =

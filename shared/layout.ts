@@ -3,10 +3,10 @@ import { CANDLE } from './candle'
 import { CAT } from './cat'
 import { type ColorPair, isPair } from './colors'
 import { ITEM_IDS, type ItemId } from './items'
+import { KITT } from './kitt'
 import { ENGLISH, type Messages } from './messages'
 import { PENGUIN } from './penguin'
 import { ROCKET } from './rocket'
-import { SCANNER2 } from './scanner2'
 import { type Sign, readSign } from './sign'
 import { WAVE } from './wave'
 
@@ -21,7 +21,7 @@ const fill = (line: (at: number) => ItemId[] | undefined): ItemId[][] =>
 
 export const LIGHTS = [
   'scanner',
-  'scanner2',
+  'kitt',
   'fire',
   'candle',
   'wave',
@@ -32,11 +32,21 @@ export const LIGHTS = [
 ] as const
 export type Light = (typeof LIGHTS)[number]
 
-export const isLight = (value: unknown): value is Light =>
-  (LIGHTS as readonly unknown[]).includes(value)
+/** The car's other names: a plain one, and the one it had at first, which is still saved. */
+const KITT_ALIASES = ['car', 'scanner2']
 
-/** What burns until the person chooses. */
+/** The light of this name, in small letters or capitals; undefined if there is none. */
+export function readLight(value: unknown): Light | undefined {
+  if (typeof value !== 'string') return undefined
+  const name = value.toLowerCase()
+
+  return KITT_ALIASES.includes(name) ? 'kitt' : LIGHTS.find(light => light === name)
+}
+
+/** What burns where settings name no light, as those of older versions. */
 export const DEFAULT_LIGHT: Light = 'scanner'
+/** What a new installation of the Claude Code plugin starts with. */
+export const FIRST_LIGHT: Light = 'kitt'
 
 export type Layout = {
   /** Always `MAX_LINES` long; an empty line is not drawn. The last one follows the figures. */
@@ -63,7 +73,7 @@ export const EMPTY: Layout = {
  */
 export const SCENES = {
   scanner: undefined,
-  scanner2: SCANNER2,
+  kitt: KITT,
   fire: CAMPFIRE,
   candle: CANDLE,
   wave: WAVE,
@@ -93,7 +103,7 @@ export function readLayout(stored: unknown): Layout {
       return Array.isArray(line) ? line.filter(isItem) : undefined
     }),
     isOwnHidden: isOwnHidden === true,
-    light: isLight(light) ? light : DEFAULT_LIGHT,
+    light: readLight(light) ?? DEFAULT_LIGHT,
     sign: readSign(sign),
     colors: isPair(colors) ? colors : undefined,
   }

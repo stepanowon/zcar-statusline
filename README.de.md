@@ -4,10 +4,10 @@
 
 Ein Plugin, das K.I.T.T.s rotes Auge aus *Knight Rider* in die Statuszeile von Claude Code bringt.
 Je mehr Tokens du verbrauchst, desto schneller wandert das Licht hin und her; daneben stehen die gesamten Tokens und die Kosten der Sitzung.
-Statt des Scanners kannst du auch ein Lagerfeuer, eine Kerze, eine tippende Katze, einen watschelnden Pinguin, Wellen, eine Rakete oder eine Anzeigetafel mit deinem eigenen Text [wählen](#licht-wählen).
+Zu Beginn erscheint ein Auto mit dem Scanner in der Front. Stattdessen kannst du auch den Scanner allein, ein Lagerfeuer, eine Kerze, eine tippende Katze, einen watschelnden Pinguin, Wellen, eine Rakete oder eine Anzeigetafel mit deinem eigenen Text [wählen](#licht-wählen).
 Auf Wunsch zeigt es auch Modell, Kontext, Git, Nutzungslimits und mehr an, sodass du kein weiteres Werkzeug für die Statuszeile brauchst.
 
-![Animation: Das rote Licht wandert hin und her, wird bei steigendem Tokenverbrauch schneller und erlischt, wenn die Arbeit endet](images/scanner.gif)
+![Animation: Das Licht in der Front eines Autos wandert hin und her und erlischt, wenn die Arbeit endet](images/kitt.gif)
 
 | Lagerfeuer `/zcar fire` | Kerze `/zcar candle` |
 | :---: | :---: |
@@ -16,8 +16,8 @@ Auf Wunsch zeigt es auch Modell, Kontext, Git, Nutzungslimits und mehr an, sodas
 | ![Animation: Eine schlafende Katze wacht auf, tippt auf der Tastatur und schläft wieder ein, wenn die Arbeit endet](images/cat.gif) | ![Animation: Ein Pinguin watschelt über das Eis und bleibt in der Mitte stehen, wenn die Arbeit endet](images/penguin.gif) |
 | **Wellen `/zcar wave`** | **Rakete `/zcar rocket`** |
 | ![Animation: Auf stiller See türmen sich Wellen auf und legen sich, wenn die Arbeit endet](images/wave.gif) | ![Animation: Eine Rakete hebt auf einer Flamme von der Rampe ab und landet, wenn die Arbeit endet](images/rocket.gif) |
-| **Anzeigetafel `/zcar sign`** | **Auto `/zcar scanner2`** |
-| ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) | ![Animation: Das Licht in der Front eines Autos wandert hin und her und erlischt, wenn die Arbeit endet](images/scanner2.gif) |
+| **Anzeigetafel `/zcar sign`** | **Scanner `/zcar scanner`** |
+| ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) | ![Animation: Das rote Licht wandert hin und her, wird bei steigendem Tokenverbrauch schneller und erlischt, wenn die Arbeit endet](images/scanner.gif) |
 
 [![David Hasselhoff sitzt mit erhobenem Daumen auf der Motorhaube von K.I.T.T. (Link zu Namuwiki, auf Koreanisch)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -104,7 +104,7 @@ Gib in Claude Code `/zcar` ein, um das Einstellungsfenster zu öffnen. Änderung
 | `Hinzugefügte aus` | Alle hinzugefügten Elemente ausschalten (deine eigene `statusLine` bleibt) |
 | `Eigene Statuszeile ausblenden` / `Eigene Statuszeile einblenden` | Die Ausgabe deiner eigenen `statusLine`-Einstellung aus- oder einblenden |
 | `Farben: …` | Die beiden Farben ändern, die sich bei den Elementen abwechseln |
-| `Licht: …` | Der Reihe nach umschalten: `scanner → scanner2 → fire → candle → wave → rocket → penguin → cat → sign` |
+| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → sign → scanner` |
 | `Sprache: …` | Der Reihe nach umschalten: `auto` (die Systemsprache) und die neun Sprachen |
 
 ### Elemente per Befehl festlegen
@@ -121,8 +121,8 @@ Die Elemente erscheinen in der Reihenfolge, in der du sie eingibst. Ein `/` begi
 | `/zcar <Element> … / <Element> …` | Genau diese Elemente in dieser Reihenfolge anzeigen |
 | `/zcar default` | Die vorgeschlagenen Elemente verwenden |
 | `/zcar off` | Alle hinzugefügten Elemente ausschalten (Scanner, Lagerfeuer oder Kerze bleiben) |
+| `/zcar kitt` / `/zcar car` | Zum Auto mit dem Scanner in der Front wechseln |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Zum Lagerfeuer / zur Kerze / zum Scanner wechseln |
-| `/zcar scanner2` | Zum Auto mit dem Scanner in der Front wechseln |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Zu den Wellen / zur Rakete / zum Pinguin wechseln |
 | `/zcar cat` | Zur Katze wechseln |
 | `/zcar sign eins / zwei` | Eigenen Text auf einer Anzeigetafel zeigen |
@@ -139,11 +139,11 @@ Das Einstellungsfenster, die Beschreibung und die Antworten von `/zcar` und der 
 
 ### Licht wählen
 
-`/zcar fire` entzündet links über vier Zeilen ein Lagerfeuer anstelle des Scanners. Deine Elemente stehen daneben in den Zeilen 1 bis 3, der Sitzungsstatus, `tok/s`, die Gesamtzahl und die Kosten in Zeile 4, gefolgt von den Elementen der Zeile 4. `/zcar candle` zündet stattdessen eine Kerze an, die etwa halb so breit ist. `/zcar scanner` wechselt zurück. Auch mit der Schaltfläche `Licht` im Fenster lässt sich das umstellen.
+Nach der Installation erscheint zunächst das Auto links über vier Zeilen. `/zcar fire` entzündet links über vier Zeilen ein Lagerfeuer anstelle des Autos. Deine Elemente stehen daneben in den Zeilen 1 bis 3, der Sitzungsstatus, `tok/s`, die Gesamtzahl und die Kosten in Zeile 4, gefolgt von den Elementen der Zeile 4. `/zcar candle` zündet stattdessen eine Kerze an, die etwa halb so breit ist. `/zcar scanner` zeigt nur den Scanner in der letzten Zeile, `/zcar kitt` wechselt zurück zum Auto. Auch mit der Schaltfläche `Licht` im Fenster lässt sich das umstellen.
 
 | Licht | In Ruhe | Bei der Arbeit | Bei vielen Tokens |
 | --- | --- | --- | --- |
-| Auto `/zcar scanner2` | Steht mit erloschenem Licht | Das Licht in der Front wandert hin und her | Ein schnelleres Licht |
+| Auto `/zcar kitt` | Steht mit erloschenem Licht | Das Licht in der Front wandert hin und her | Ein schnelleres Licht |
 | Lagerfeuer `/zcar fire` | Holzscheite und Glut | Lodert | Höhere, lebhaftere Flammen |
 | Kerze `/zcar candle` | Ein rot glühender Docht | Flackert | Eine höhere, lebhaftere Flamme |
 | Wellen `/zcar wave` | Stille See | Wogt | Höhere, schnellere, schaumigere Wellen |
@@ -307,7 +307,7 @@ Die Elemente legst du in `~/.codex/zcar.json` fest. Ein `/` beginnt eine neue Ze
 | `version` | Version von Codex |
 
 - Farben: zwei verschiedene aus `cyan teal amber blue purple pink` oder `off`
-- Licht (`light`): `scanner` (Standard), `scanner2` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze) oder `sign` (Anzeigetafel)
+- Licht (`light`): `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze) oder `sign` (Anzeigetafel)
 - `sign`: der Text der Anzeigetafel, eine oder zwei Zeilen wie `"sign": ["Zeile eins", "Zeile zwei"]` mit je höchstens 30 Spalten. Er erscheint, wenn `light` auf `sign` steht.
 - Ist der Name eines Elements oder einer Farbe falsch, erscheint anstelle der zweiten Elementzeile ein Hinweis wie `zcar: Unknown item: …`. Bei einem falschen Element werden stattdessen die vorgeschlagenen Elemente angezeigt.
 - Elemente, für die Codex keinen Wert sendet, zeigen `0` oder `--`.

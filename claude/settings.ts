@@ -1,7 +1,7 @@
 import type { EngineInterface } from 'claude-code'
 
 import { DEFAULT_COLORS } from '../shared/colors'
-import { type Layout, SUGGESTED, readLayout } from '../shared/layout'
+import { FIRST_LIGHT, type Layout, SUGGESTED, readLayout } from '../shared/layout'
 
 /**
  * The layout to draw: the store's, with the changes still being saved already
@@ -30,7 +30,11 @@ async function layoutOf($: EngineInterface, saved: unknown): Promise<Layout> {
 
   return readLayout(
     // A saved layout without colors had them off, and keeps them off.
-    saved ?? { lines: own ? undefined : SUGGESTED, colors: DEFAULT_COLORS },
+    saved ?? {
+      lines: own ? undefined : SUGGESTED,
+      light: FIRST_LIGHT,
+      colors: DEFAULT_COLORS,
+    },
   )
 }
 

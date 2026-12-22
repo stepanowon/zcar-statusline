@@ -57,7 +57,7 @@ Lege `~/.codex/zcar.json` an (bzw. dieselbe Datei in deinem `CODEX_HOME`-Ordner)
 
 - `items`: Ein `/` beginnt eine neue Zeile, höchstens vier Zeilen. Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher folgen die Elemente der dritten und vierten Zeile auf die Kosten. `off` zeigt nur das Licht, die Tokens und die Kosten.
 - `colors`: zwei verschiedene Farben oder `off`. `cyan teal amber blue purple pink`
-- `light`: `scanner` (Standard), `fire` (Lagerfeuer) oder `candle` (Kerze). Lagerfeuer und Kerze belegen links drei Zeilen, die Elemente rechts die Zeilen 1 und 2, Tokens und Kosten die Zeile 3. `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze): auch sie belegen links drei Zeilen. `scanner2` (ein Auto mit dem Scanner in der Front) belegt ebenfalls links drei Zeilen.
+- `light`: `scanner` (Standard), `fire` (Lagerfeuer) oder `candle` (Kerze). Lagerfeuer und Kerze belegen links drei Zeilen, die Elemente rechts die Zeilen 1 und 2, Tokens und Kosten die Zeile 3. `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze): auch sie belegen links drei Zeilen. `kitt` / `car` (ein Auto mit dem Scanner in der Front) belegt ebenfalls links drei Zeilen.
 - `sign`: der Text der Anzeigetafel, eine oder zwei Zeilen wie `"sign": ["Zeile eins", "Zeile zwei"]` mit je höchstens 30 Spalten. Er erscheint, wenn `light` auf `sign` steht.
 - Ist ein Element- oder Farbname falsch, erscheint an der Stelle der zweiten Elementzeile ein Hinweis wie `zcar: Unknown item: …`. Bei einem falschen Element werden stattdessen die empfohlenen Elemente angezeigt.
 - Elemente, für die Codex keinen Wert liefert, zeigen `0` oder `--`.

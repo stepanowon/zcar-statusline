@@ -24,7 +24,7 @@ import {
   plain,
   shortPath,
 } from '../items'
-import { EMPTY, cycle, parseLines, readLayout, reorder } from '../layout'
+import { EMPTY, cycle, parseLines, readLayout, readLight, reorder } from '../layout'
 
 const NONE: Facts = { now: 1, limits: [], tokens: {} }
 
@@ -225,4 +225,14 @@ test('the backgrounds of every offered pair stand apart', () => {
     const [one, other] = pair
     expect(contrast(COLORS[one].back, COLORS[other].back) >= 4.5).toBe(true)
   }
+})
+
+test('the car answers to its other names, and names to capitals', () => {
+  expect(readLight('kitt')).toBe('kitt')
+  expect(readLight('KITT')).toBe('kitt')
+  expect(readLight('car')).toBe('kitt')
+  expect(readLight('scanner2')).toBe('kitt')
+  expect(readLayout({ light: 'scanner2' }).light).toBe('kitt')
+  expect(readLayout({}).light).toBe('scanner')
+  for (const none of ['', 'gone', undefined, 3]) expect(readLight(none)).toBeUndefined()
 })
