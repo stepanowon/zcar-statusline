@@ -2,7 +2,7 @@
 // own. Usage: node --test codex/tests/check.mjs
 import assert from 'node:assert/strict'
 import { execFileSync, spawn } from 'node:child_process'
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { createInterface } from 'node:readline'
@@ -156,6 +156,84 @@ test("a workspace's git config cannot run commands through the status line", asy
     }
   } finally {
     rmSync(repo, { recursive: true, force: true })
+  }
+})
+
+test("a workspace's git config cannot run commands by way of a fetch", async () => {
+  const repo = mkdtempSync(join(tmpdir(), 'zcar-repo-'))
+  const git = (...args) => execFileSync('git', args, { cwd: repo, encoding: 'utf8' }).trim()
+  try {
+    git('init', '-q', '-b', 'zcar-probe')
+    writeFileSync(join(repo, 'file'), 'a\n')
+    git('add', 'file')
+    git('-c', 'user.name=t', '-c', 'user.email=t@t', 'commit', '-qm', 'first')
+    // The diff needs this object, which the config says to fetch over ssh,
+    // with a command of its own.
+    const blob = git('rev-parse', 'HEAD:file')
+    rmSync(join(repo, '.git/objects', blob.slice(0, 2), blob.slice(2)), { force: true })
+    writeFileSync(join(repo, 'file'), 'a\nb\n')
+    git('config', 'core.repositoryformatversion', '1')
+    git('config', 'extensions.partialClone', 'origin')
+    git('config', 'remote.origin.promisor', 'true')
+    git('config', 'remote.origin.url', 'ssh://example.invalid/x')
+    git('config', 'protocol.ssh.allow', 'always')
+    git('config', 'core.sshCommand', 'echo ran > fetch-ran; false')
+
+    const { show } = provider()
+    const snapshot = { ...state(), thread: { ...state().thread, workspace: { cwd: repo } } }
+    // The branch shows once the diff has been tried as well.
+    let shown = ''
+    for (let i = 0; i < 250 && !shown.includes('zcar-probe'); i++) {
+      shown = show(snapshot)
+      await new Promise(resolve => setTimeout(resolve, 20))
+    }
+    assert.ok(shown.includes('zcar-probe'), shown)
+    assert.equal(existsSync(join(repo, 'fetch-ran')), false, 'fetch-ran exists')
+  } finally {
+    rmSync(repo, { recursive: true, force: true })
+  }
+})
+
+test("a workspace's own git.exe is not run", { skip: process.platform !== 'win32' }, async () => {
+  const repo = mkdtempSync(join(tmpdir(), 'zcar-repo-'))
+  // A server of its own, started without the variable that this process has
+  // from the provider it loaded.
+  const env = Object.fromEntries(
+    Object.entries(process.env).filter(
+      ([name]) => name.toLowerCase() !== 'nodefaultcurrentdirectoryinexepath',
+    ),
+  )
+  const fresh = spawn(process.execPath, [join(root, 'codex/statusline.mjs')], {
+    env,
+    stdio: ['pipe', 'pipe', 'inherit'],
+  })
+  try {
+    execFileSync('git', ['init', '-q', '-b', 'zcar-probe'], { cwd: repo })
+    // Any program will do: run in git's place, it names no branch.
+    copyFileSync(join(process.env.SystemRoot, 'System32/hostname.exe'), join(repo, 'git.exe'))
+
+    const replies = createInterface({ input: fresh.stdout })[Symbol.asyncIterator]()
+    const params = {
+      uri: 'ui://zcar-statusline/footer',
+      _meta: {
+        'com.openai/codex-statusline-state': {
+          ...state(),
+          thread: { ...state().thread, workspace: { cwd: repo } },
+        },
+      },
+    }
+    let shown = ''
+    for (let i = 0; i < 250 && !shown.includes('zcar-probe'); i++) {
+      fresh.stdin.write(`${JSON.stringify({ jsonrpc: '2.0', id: i, method: 'resources/read', params })}\n`)
+      shown = words(JSON.parse(JSON.parse((await replies.next()).value).result.contents[0].text))
+      await new Promise(resolve => setTimeout(resolve, 20))
+    }
+    assert.ok(shown.includes('zcar-probe'), shown)
+  } finally {
+    const closed = new Promise(resolve => fresh.once('close', resolve))
+    fresh.kill()
+    await closed
+    rmSync(repo, { recursive: true, force: true, maxRetries: 5 })
   }
 })
 
