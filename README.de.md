@@ -10,7 +10,7 @@ Auf Wunsch zeigt es auch Modell, Kontext, Git, Nutzungslimits und mehr an, sodas
 ![Animation: Das rote Licht wandert hin und her, wird bei steigendem Tokenverbrauch schneller und erlischt, wenn die Arbeit endet](images/scanner.gif)
 
 | Lagerfeuer `/zcar fire` | Kerze `/zcar candle` |
-| --- | --- |
+| :---: | :---: |
 | ![Animation: Ein Lagerfeuer lodert über den Holzscheiten und brennt zu Glut herunter, wenn die Arbeit endet](images/campfire.gif) | ![Animation: Eine Kerze flackert und erlischt, wenn die Arbeit endet; nur der Docht glüht rot nach](images/candle.gif) |
 | **Katze `/zcar cat`** | **Pinguin `/zcar penguin`** |
 | ![Animation: Eine schlafende Katze wacht auf, tippt auf der Tastatur und schläft wieder ein, wenn die Arbeit endet](images/cat.gif) | ![Animation: Ein Pinguin watschelt über das Eis und bleibt in der Mitte stehen, wenn die Arbeit endet](images/penguin.gif) |

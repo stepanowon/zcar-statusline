@@ -10,7 +10,7 @@ Vous pouvez aussi afficher le modèle, le contexte, Git, les limites d'utilisati
 ![Animation : la lumière rouge balaie de gauche à droite, accélère quand des tokens sont utilisés et s'éteint à la fin du travail](images/scanner.gif)
 
 | Feu de camp `/zcar fire` | Bougie `/zcar candle` |
-| --- | --- |
+| :---: | :---: |
 | ![Animation : un feu de camp flambe sur ses bûches et se réduit à des braises à la fin du travail](images/campfire.gif) | ![Animation : une bougie vacille puis s'éteint à la fin du travail, ne laissant qu'une mèche rougeoyante](images/candle.gif) |
 | **Chat `/zcar cat`** | **Manchot `/zcar penguin`** |
 | ![Animation : un chat endormi se réveille pour taper au clavier et se rendort à la fin du travail](images/cat.gif) | ![Animation : un manchot se dandine sur la glace et s'arrête au centre à la fin du travail](images/penguin.gif) |

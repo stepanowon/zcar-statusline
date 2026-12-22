@@ -10,7 +10,7 @@ You can also choose to show the model, context, Git, usage limits and more, so y
 ![Animation: the red light sweeps from side to side, speeds up as tokens are used, and goes dark when the work ends](images/scanner.gif)
 
 | Campfire `/zcar fire` | Candle `/zcar candle` |
-| --- | --- |
+| :---: | :---: |
 | ![Animation: a campfire blazes over its logs and dies down to embers when the work ends](images/campfire.gif) | ![Animation: a candle flickers and goes out when the work ends, leaving a red wick](images/candle.gif) |
 | **Cat `/zcar cat`** | **Penguin `/zcar penguin`** |
 | ![Animation: a sleeping cat wakes to type on a keyboard and falls asleep again when the work ends](images/cat.gif) | ![Animation: a penguin waddles over the ice and stands in the middle when the work ends](images/penguin.gif) |

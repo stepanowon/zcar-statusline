@@ -10,7 +10,7 @@ Bạn cũng có thể chọn hiển thị mô hình, ngữ cảnh, Git, giới h
 ![Ảnh động: ánh đèn đỏ quét qua lại, nhanh dần khi dùng nhiều token và tắt khi công việc kết thúc](images/scanner.gif)
 
 | Lửa trại `/zcar fire` | Nến `/zcar candle` |
-| --- | --- |
+| :---: | :---: |
 | ![Ảnh động: lửa trại bùng cháy trên những khúc củi rồi lụi dần thành than hồng khi công việc kết thúc](images/campfire.gif) | ![Ảnh động: ngọn nến lung linh rồi tắt khi công việc kết thúc, chỉ còn lại tim nến đỏ](images/candle.gif) |
 | **Mèo `/zcar cat`** | **Chim cánh cụt `/zcar penguin`** |
 | ![Ảnh động: chú mèo đang ngủ thức dậy gõ bàn phím rồi ngủ lại khi công việc kết thúc](images/cat.gif) | ![Ảnh động: chim cánh cụt lạch bạch trên băng rồi đứng lại ở giữa khi công việc kết thúc](images/penguin.gif) |

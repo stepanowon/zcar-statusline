@@ -10,7 +10,7 @@ Também dá para mostrar o modelo, o contexto, o Git, os limites de uso e mais, 
 ![Animação: a luz vermelha se move de um lado para o outro, acelera conforme os tokens são usados e se apaga quando o trabalho termina](images/scanner.gif)
 
 | Fogueira `/zcar fire` | Vela `/zcar candle` |
-| --- | --- |
+| :---: | :---: |
 | ![Animação: uma fogueira arde sobre a lenha e vira brasa quando o trabalho termina](images/campfire.gif) | ![Animação: uma vela tremula e se apaga quando o trabalho termina, deixando o pavio em brasa](images/candle.gif) |
 | **Gato `/zcar cat`** | **Pinguim `/zcar penguin`** |
 | ![Animação: um gato adormecido acorda para digitar e volta a dormir quando o trabalho termina](images/cat.gif) | ![Animação: um pinguim anda gingando no gelo e para no centro quando o trabalho termina](images/penguin.gif) |

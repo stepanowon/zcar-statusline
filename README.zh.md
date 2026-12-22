@@ -10,7 +10,7 @@
 ![动画：红光左右扫动，token 用量增加时加快，工作结束后熄灭](images/scanner.gif)
 
 | 篝火 `/zcar fire` | 蜡烛 `/zcar candle` |
-| --- | --- |
+| :---: | :---: |
 | ![动画：篝火在木柴上燃烧，工作结束后渐渐变成余烬](images/campfire.gif) | ![动画：烛火摇曳，工作结束后熄灭，只留下发红的烛芯](images/candle.gif) |
 | **猫 `/zcar cat`** | **企鹅 `/zcar penguin`** |
 | ![动画：睡着的猫醒来敲键盘，工作结束后又睡着](images/cat.gif) | ![动画：企鹅在冰面上摇摇摆摆地走，工作结束后站在中间](images/penguin.gif) |
