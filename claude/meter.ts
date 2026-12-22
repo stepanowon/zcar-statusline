@@ -21,7 +21,7 @@ let isWorking = false
 let rate = 0
 let speed = 0
 let distance = 0
-let fire: Burning = { heat: 0, burnt: 0 }
+let fire: Burning = { heat: 0, burnt: 0, swept: 0 }
 
 async function tick($: EngineInterface) {
   const now = await $.clock.now()

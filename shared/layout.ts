@@ -6,6 +6,7 @@ import { ITEM_IDS, type ItemId } from './items'
 import { ENGLISH, type Messages } from './messages'
 import { PENGUIN } from './penguin'
 import { ROCKET } from './rocket'
+import { SCANNER2 } from './scanner2'
 import { type Sign, readSign } from './sign'
 import { WAVE } from './wave'
 
@@ -20,6 +21,7 @@ const fill = (line: (at: number) => ItemId[] | undefined): ItemId[][] =>
 
 export const LIGHTS = [
   'scanner',
+  'scanner2',
   'fire',
   'candle',
   'wave',
@@ -61,6 +63,7 @@ export const EMPTY: Layout = {
  */
 export const SCENES = {
   scanner: undefined,
+  scanner2: SCANNER2,
   fire: CAMPFIRE,
   candle: CANDLE,
   wave: WAVE,

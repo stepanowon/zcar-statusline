@@ -203,10 +203,15 @@ export function createLight() {
 /** Keeps the fire burning from one read to the next. */
 export function createFire() {
   let last: number | undefined
-  let fire: Burning = { heat: 0, burnt: 0 }
+  let fire: Burning = { heat: 0, burnt: 0, swept: 0 }
 
   return (isActive: boolean, rate: number, now: number): Burning => {
-    fire = burn(fire, isActive, rate, Math.min(MAX_STEP_MS, now - (last ?? now)))
+    const step = Math.min(MAX_STEP_MS, now - (last ?? now))
+    fire = {
+      ...burn(fire, isActive, rate, step),
+      // At one speed, as the scanner: a faster light would seem to hop about.
+      swept: fire.swept + (CELLS_PER_SECOND * step) / 1000,
+    }
     last = now
 
     return fire

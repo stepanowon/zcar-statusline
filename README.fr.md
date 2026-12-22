@@ -16,8 +16,8 @@ Vous pouvez aussi afficher le modèle, le contexte, Git, les limites d'utilisati
 | ![Animation : un chat endormi se réveille pour taper au clavier et se rendort à la fin du travail](images/cat.gif) | ![Animation : un manchot se dandine sur la glace et s'arrête au centre à la fin du travail](images/penguin.gif) |
 | **Vagues `/zcar wave`** | **Fusée `/zcar rocket`** |
 | ![Animation : une mer calme se soulève en vagues et s'apaise à la fin du travail](images/wave.gif) | ![Animation : une fusée quitte son pas de tir sur une flamme et se pose à la fin du travail](images/rocket.gif) |
-| **Panneau `/zcar sign`** |  |
-| ![Animation : deux lignes de votre propre texte défilent sur un panneau vers le bas, le haut, la gauche et la droite](images/sign.gif) |  |
+| **Panneau `/zcar sign`** | **Voiture `/zcar scanner2`** |
+| ![Animation : deux lignes de votre propre texte défilent sur un panneau vers le bas, le haut, la gauche et la droite](images/sign.gif) | ![Animation : la lumière à l'avant d'une voiture va et vient, puis s'éteint à la fin du travail](images/scanner2.gif) |
 
 [![David Hasselhoff assis sur le capot de KITT, le pouce levé (lien vers Namuwiki, en coréen)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -104,7 +104,7 @@ Saisissez `/zcar` dans Claude Code pour ouvrir le panneau de configuration. Les 
 | `Désactiver les ajouts` | Désactiver tous les éléments ajoutés (votre propre `statusLine` reste affiché) |
 | `Masquer votre ligne d'état` / `Afficher votre ligne d'état` | Masquer ou afficher la sortie de votre propre `statusLine` |
 | `Couleurs: …` | Changer les deux couleurs qui alternent sur les éléments |
-| `Lumière: …` | Parcourir `scanner → fire → candle → wave → rocket → penguin → cat → sign` |
+| `Lumière: …` | Parcourir `scanner → scanner2 → fire → candle → wave → rocket → penguin → cat → sign` |
 | `Langue : …` | Parcourir `auto` (la langue du système) et les neuf langues |
 
 ### Définir les éléments avec une commande
@@ -122,6 +122,7 @@ Les éléments s'affichent dans l'ordre où vous les saisissez. Un `/` commence 
 | `/zcar default` | Utiliser les éléments suggérés |
 | `/zcar off` | Désactiver tous les éléments ajoutés (le scanner, le feu de camp ou la bougie reste) |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Passer au feu de camp / à la bougie / au scanner |
+| `/zcar scanner2` | Passer à la voiture au scanner |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Passer aux vagues / à la fusée / au manchot |
 | `/zcar cat` | Passer au chat |
 | `/zcar sign un / deux` | Afficher votre propre texte sur un panneau |
@@ -142,6 +143,7 @@ Le panneau de configuration, la description et les réponses de `/zcar` et l'ann
 
 | Lumière | Au repos | Pendant le travail | Avec beaucoup de tokens |
 | --- | --- | --- | --- |
+| Voiture `/zcar scanner2` | À l'arrêt, lumière éteinte | La lumière à l'avant va et vient | Une lumière plus rapide |
 | Feu de camp `/zcar fire` | Des bûches et des braises | Flambe | Des flammes plus hautes et plus vives |
 | Bougie `/zcar candle` | Une mèche rougeoyante | Vacille | Une flamme plus haute et plus vive |
 | Vagues `/zcar wave` | Mer calme | Ondule | Des vagues plus hautes, plus rapides et plus écumeuses |
@@ -305,7 +307,7 @@ Choisissez les éléments dans `~/.codex/zcar.json`. Un `/` commence une nouvell
 | `version` | Version de Codex |
 
 - Couleurs : deux couleurs différentes parmi `cyan teal amber blue purple pink`, ou `off`
-- Lumière (`light`) : `scanner` (par défaut), `fire` (feu de camp), `candle` (bougie), `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat) ou `sign` (panneau)
+- Lumière (`light`) : `scanner` (par défaut), `scanner2` (voiture), `fire` (feu de camp), `candle` (bougie), `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat) ou `sign` (panneau)
 - `sign`: le texte du panneau, une ou deux lignes comme `"sign": ["ligne un", "ligne deux"]`, de 30 colonnes au plus chacune. Il s'affiche quand `light` vaut `sign`.
 - Si un nom d'élément ou de couleur est erroné, un message comme `zcar: Unknown item: …` remplace la deuxième ligne d'éléments. Si c'est un élément qui est erroné, les éléments suggérés s'affichent à la place.
 - Les éléments pour lesquels Codex n'envoie pas de valeur affichent `0` ou `--`.

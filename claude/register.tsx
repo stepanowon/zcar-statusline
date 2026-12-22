@@ -19,6 +19,7 @@ import {
   drawCells,
   drawDots,
   drawShades,
+  timeOf,
 } from '../shared/scene'
 import { SIGN_COLUMNS, drawSign, readSign } from '../shared/sign'
 import type { Tint } from '../shared/tint'
@@ -130,7 +131,7 @@ async function registerCommand($: EngineInterface) {
   await $.command.register({
     name: 'zcar',
     description: (await currentMessages($)).description,
-    argumentHint: '[model effort / context 5h | default | off | scanner | fire | candle | wave | rocket | penguin | cat | sign one / two | color amber blue | lang en]',
+    argumentHint: '[model effort / context 5h | default | off | scanner | scanner2 | fire | candle | wave | rocket | penguin | cat | sign one / two | color amber blue | lang en]',
   })
 }
 
@@ -241,7 +242,7 @@ function drawLight<T>(
     figures: drawFigures(rate, totalTokens(usage), costUsd),
     after: hasRow ? after : [],
     fire: scene
-      ? draw(scene, fire.burnt, fire.heat, height, tint)
+      ? draw(scene, timeOf(scene, fire), fire.heat, height, tint)
       : undefined,
     sign:
       light === 'sign'

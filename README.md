@@ -16,8 +16,8 @@
 | ![자던 고양이가 키보드를 두드리다가 작업이 끝나자 다시 잠드는 애니메이션](images/cat.gif) | ![펭귄이 빙판 위를 뒤뚱뒤뚱 걷다가 작업이 끝나자 가운데에 서는 애니메이션](images/penguin.gif) |
 | **파도 `/zcar wave`** | **로켓 `/zcar rocket`** |
 | ![잔잔하던 바다에 파도가 높아졌다가 작업이 끝나자 가라앉는 애니메이션](images/wave.gif) | ![발사대의 로켓이 불꽃을 뿜으며 날다가 작업이 끝나자 내려앉는 애니메이션](images/rocket.gif) |
-| **전광판 `/zcar sign`** |  |
-| ![직접 쓴 두 줄 문구가 아래, 위, 왼쪽, 오른쪽으로 지나가는 전광판 애니메이션](images/sign-ko.gif) |  |
+| **전광판 `/zcar sign`** | **자동차 `/zcar scanner2`** |
+| ![직접 쓴 두 줄 문구가 아래, 위, 왼쪽, 오른쪽으로 지나가는 전광판 애니메이션](images/sign-ko.gif) | ![자동차 앞부분의 불빛이 좌우로 움직이다가 작업이 끝나자 꺼지는 애니메이션](images/scanner2.gif) |
 
 [![키트의 보닛에 걸터앉아 엄지를 든 데이빗 핫셀호프 (클릭하면 나무위키로 이동)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -104,7 +104,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | `추가 항목 모두 끄기` | 추가한 항목 모두 끄기 (기존 `statusLine` 출력은 남습니다) |
 | `기존 상태 줄 숨기기` / `기존 상태 줄 보이기` | 기존 `statusLine` 출력 숨기기 / 다시 보이기 |
 | `색: …` | 항목에 번갈아 칠할 두 색 조합 바꾸기 |
-| `불빛: …` | `scanner → fire → candle → wave → rocket → penguin → cat → sign` 순서로 바꾸기 |
+| `불빛: …` | `scanner → scanner2 → fire → candle → wave → rocket → penguin → cat → sign` 순서로 바꾸기 |
 | `언어: …` | `auto`(시스템 언어)와 9개 언어를 차례로 바꾸기 |
 
 ### 명령으로 정하기
@@ -122,6 +122,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | `/zcar default` | 추천 구성으로 바꾸기 |
 | `/zcar off` | 추가한 항목 모두 끄기 (스캐너, 모닥불, 촛불은 남습니다) |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | 모닥불 / 촛불 / 스캐너로 바꾸기 |
+| `/zcar scanner2` | 스캐너를 단 자동차로 바꾸기 |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | 파도 / 로켓 / 펭귄으로 바꾸기 |
 | `/zcar cat` | 고양이로 바꾸기 |
 | `/zcar sign 첫 줄 / 둘째 줄` | 직접 쓴 문구를 전광판으로 띄우기 |
@@ -142,6 +143,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 
 | 불빛 | 쉴 때 | 작업 중 | 토큰을 많이 쓸 때 |
 | --- | --- | --- | --- |
+| 자동차 `/zcar scanner2` | 불빛이 꺼진 채 서 있음 | 앞부분의 불빛이 좌우로 움직임 | 불빛이 빨라짐 |
 | 모닥불 `/zcar fire` | 장작과 잔불만 남음 | 타오름 | 불길이 높고 빨라짐 |
 | 촛불 `/zcar candle` | 붉은 심지만 남음 | 흔들리며 타오름 | 불꽃이 높고 빨라짐 |
 | 파도 `/zcar wave` | 잔잔함 | 물결침 | 높고 빠르게 물보라를 일으킴 |
@@ -305,7 +307,7 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 | `version` | Codex 버전 |
 
 - 색상: `cyan teal amber blue purple pink` 중 서로 다른 두 가지 또는 `off`
-- 불빛(`light`): `scanner`(기본값), `fire`(모닥불), `candle`(촛불), `wave`(파도), `rocket`(로켓), `penguin`(펭귄), `cat`(고양이), `sign`(전광판)
+- 불빛(`light`): `scanner`(기본값), `scanner2`(자동차), `fire`(모닥불), `candle`(촛불), `wave`(파도), `rocket`(로켓), `penguin`(펭귄), `cat`(고양이), `sign`(전광판)
 - `sign`: 전광판의 문구입니다. `"sign": ["첫 줄", "둘째 줄"]`처럼 한두 줄을 적으며, 한 줄은 최대 30칸(한글은 15자)입니다. `light`를 `sign`으로 해야 나옵니다.
 - 항목이나 색상 이름이 틀리면 두 번째 항목 줄 자리에 `zcar: Unknown item: …` 같은 안내가 나옵니다. 항목이 틀렸을 때는 추천 구성이 대신 표시됩니다.
 - Codex가 값을 보내지 않은 항목은 `0`이나 `--`로 표시됩니다.

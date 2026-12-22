@@ -353,6 +353,7 @@ test('stays within the node limit with every item', async () => {
 
 // The last of each: whether its top row is empty at rest.
 for (const [light, columns, isLow] of [
+  ['scanner2', 19, false],
   ['fire', 10, true],
   ['candle', 7, true],
   ['wave', 11, true],

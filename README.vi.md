@@ -16,8 +16,8 @@ Bạn cũng có thể chọn hiển thị mô hình, ngữ cảnh, Git, giới h
 | ![Ảnh động: chú mèo đang ngủ thức dậy gõ bàn phím rồi ngủ lại khi công việc kết thúc](images/cat.gif) | ![Ảnh động: chim cánh cụt lạch bạch trên băng rồi đứng lại ở giữa khi công việc kết thúc](images/penguin.gif) |
 | **Sóng biển `/zcar wave`** | **Tên lửa `/zcar rocket`** |
 | ![Ảnh động: mặt biển lặng nổi sóng rồi êm lại khi công việc kết thúc](images/wave.gif) | ![Ảnh động: tên lửa rời bệ phóng trên ngọn lửa rồi đáp xuống khi công việc kết thúc](images/rocket.gif) |
-| **Bảng chữ `/zcar sign`** |  |
-| ![Ảnh động: hai dòng chữ của riêng bạn chạy trên bảng chữ xuống, lên, sang trái và sang phải](images/sign.gif) |  |
+| **Bảng chữ `/zcar sign`** | **Ô tô `/zcar scanner2`** |
+| ![Ảnh động: hai dòng chữ của riêng bạn chạy trên bảng chữ xuống, lên, sang trái và sang phải](images/sign.gif) | ![Ảnh động: ánh đèn ở mũi xe chạy qua lại rồi tắt khi công việc kết thúc](images/scanner2.gif) |
 
 [![David Hasselhoff ngồi trên nắp ca-pô của KITT và giơ ngón tay cái (liên kết đến Namuwiki, tiếng Hàn)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -104,7 +104,7 @@ Gõ `/zcar` trong Claude Code để mở bảng cài đặt. Thay đổi hiện 
 | `Tắt các mục đã thêm` | Tắt tất cả các mục đã thêm (`statusLine` của riêng bạn vẫn còn) |
 | `Ẩn dòng trạng thái của bạn` / `Hiện dòng trạng thái của bạn` | Ẩn hoặc hiện nội dung từ thiết lập `statusLine` của riêng bạn |
 | `Màu: …` | Đổi cặp màu tô xen kẽ cho các mục |
-| `Ánh sáng: …` | Chuyển lần lượt `scanner → fire → candle → wave → rocket → penguin → cat → sign` |
+| `Ánh sáng: …` | Chuyển lần lượt `scanner → scanner2 → fire → candle → wave → rocket → penguin → cat → sign` |
 | `Ngôn ngữ: …` | Chuyển lần lượt giữa `auto` (ngôn ngữ hệ thống) và chín ngôn ngữ |
 
 ### Đặt mục bằng lệnh
@@ -122,6 +122,7 @@ Các mục hiện theo đúng thứ tự bạn gõ. Dấu `/` bắt đầu một
 | `/zcar default` | Dùng các mục gợi ý |
 | `/zcar off` | Tắt tất cả các mục đã thêm (đèn quét, lửa trại hoặc nến vẫn còn) |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Chuyển sang lửa trại / nến / đèn quét |
+| `/zcar scanner2` | Chuyển sang ô tô gắn đèn quét ở mũi xe |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Chuyển sang sóng biển / tên lửa / chim cánh cụt |
 | `/zcar cat` | Chuyển sang mèo |
 | `/zcar sign một / hai` | Hiện dòng chữ của riêng bạn trên bảng chữ |
@@ -142,6 +143,7 @@ Bảng cài đặt, phần mô tả và câu trả lời của `/zcar` cùng th�
 
 | Ánh sáng | Khi nghỉ | Khi làm việc | Khi dùng nhiều token |
 | --- | --- | --- | --- |
+| Ô tô `/zcar scanner2` | Đứng yên, đèn tắt | Ánh đèn ở mũi xe chạy qua lại | Ánh đèn chạy nhanh hơn |
 | Lửa trại `/zcar fire` | Chỉ còn củi và than hồng | Bùng cháy | Ngọn lửa cao và nhanh hơn |
 | Nến `/zcar candle` | Chỉ còn tim nến đỏ | Lung linh | Ngọn lửa cao và nhanh hơn |
 | Sóng biển `/zcar wave` | Mặt biển lặng | Gợn sóng | Sóng cao, nhanh và tung bọt hơn |
@@ -305,7 +307,7 @@ Chọn các mục trong `~/.codex/zcar.json`. Dấu `/` bắt đầu một dòng
 | `version` | Phiên bản Codex |
 
 - Màu: hai màu khác nhau trong `cyan teal amber blue purple pink`, hoặc `off`
-- Ánh sáng (`light`): `scanner` (mặc định), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo) hoặc `sign` (bảng chữ)
+- Ánh sáng (`light`): `scanner` (mặc định), `scanner2` (ô tô), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo) hoặc `sign` (bảng chữ)
 - `sign`: chữ trên bảng, một hoặc hai dòng như `"sign": ["dòng một", "dòng hai"]`, mỗi dòng tối đa 30 cột. Chữ hiện khi `light` là `sign`.
 - Nếu tên mục hoặc tên màu bị sai, một thông báo như `zcar: Unknown item: …` sẽ hiện ở vị trí dòng mục thứ hai. Khi sai tên mục, các mục gợi ý được hiện thay thế.
 - Những mục mà Codex không gửi giá trị sẽ hiện `0` hoặc `--`.

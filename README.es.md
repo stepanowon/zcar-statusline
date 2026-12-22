@@ -16,8 +16,8 @@ También puedes mostrar el modelo, el contexto, Git, los límites de uso y más,
 | ![Animación: un gato dormido se despierta para teclear y vuelve a dormirse cuando termina el trabajo](images/cat.gif) | ![Animación: un pingüino camina balanceándose sobre el hielo y se queda en el centro cuando termina el trabajo](images/penguin.gif) |
 | **Olas `/zcar wave`** | **Cohete `/zcar rocket`** |
 | ![Animación: en un mar en calma se levantan olas que se apaciguan cuando termina el trabajo](images/wave.gif) | ![Animación: un cohete despega de su plataforma con una llama y aterriza cuando termina el trabajo](images/rocket.gif) |
-| **Letrero `/zcar sign`** |  |
-| ![Animación: dos líneas de tu propio texto pasan por un letrero hacia abajo, arriba, la izquierda y la derecha](images/sign.gif) |  |
+| **Letrero `/zcar sign`** | **Coche `/zcar scanner2`** |
+| ![Animación: dos líneas de tu propio texto pasan por un letrero hacia abajo, arriba, la izquierda y la derecha](images/sign.gif) | ![Animación: la luz del morro de un coche va de un lado a otro y se apaga cuando termina el trabajo](images/scanner2.gif) |
 
 [![David Hasselhoff sentado en el capó de KITT con el pulgar en alto (enlaza a Namuwiki, en coreano)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -104,7 +104,7 @@ Escribe `/zcar` en Claude Code para abrir el panel de configuración. Los cambio
 | `Apagar los añadidos` | Apagar todos los elementos añadidos (tu propio `statusLine` se mantiene) |
 | `Ocultar tu línea de estado` / `Mostrar tu línea de estado` | Ocultar o mostrar la salida de tu propio `statusLine` |
 | `Colores: …` | Cambiar los dos colores que se alternan en los elementos |
-| `Luz: …` | Recorrer `scanner → fire → candle → wave → rocket → penguin → cat → sign` |
+| `Luz: …` | Recorrer `scanner → scanner2 → fire → candle → wave → rocket → penguin → cat → sign` |
 | `Idioma: …` | Recorrer `auto` (el idioma del sistema) y los nueve idiomas |
 
 ### Definir elementos con un comando
@@ -122,6 +122,7 @@ Los elementos se muestran en el orden en que los escribes. Una `/` empieza una l
 | `/zcar default` | Usar los elementos sugeridos |
 | `/zcar off` | Apagar todos los elementos añadidos (el escáner, la hoguera o la vela se mantienen) |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Cambiar a la hoguera / la vela / el escáner |
+| `/zcar scanner2` | Cambiar al coche con el escáner en el morro |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Cambiar a las olas / el cohete / el pingüino |
 | `/zcar cat` | Cambiar al gato |
 | `/zcar sign uno / dos` | Mostrar tu propio texto en un letrero |
@@ -142,6 +143,7 @@ El panel de configuración, la descripción y las respuestas de `/zcar` y el avi
 
 | Luz | En reposo | Al trabajar | Con muchos tokens |
 | --- | --- | --- | --- |
+| Coche `/zcar scanner2` | Parado, con la luz apagada | La luz del morro va de un lado a otro | Una luz más rápida |
 | Hoguera `/zcar fire` | Troncos y brasas | Arde | Llamas más altas y vivas |
 | Vela `/zcar candle` | Una mecha al rojo | Titila | Una llama más alta y viva |
 | Olas `/zcar wave` | Mar en calma | Hay oleaje | Olas más altas, rápidas y espumosas |
@@ -305,7 +307,7 @@ Elige los elementos en `~/.codex/zcar.json`. Una `/` empieza una línea nueva, y
 | `version` | Versión de Codex |
 
 - Colores: dos distintos de `cyan teal amber blue purple pink`, u `off`
-- Luz (`light`): `scanner` (predeterminado), `fire`, `candle`, `wave` (olas), `rocket` (cohete), `penguin` (pingüino), `cat` (gato) o `sign` (letrero)
+- Luz (`light`): `scanner` (predeterminado), `scanner2` (coche), `fire`, `candle`, `wave` (olas), `rocket` (cohete), `penguin` (pingüino), `cat` (gato) o `sign` (letrero)
 - `sign`: el texto del letrero, una o dos líneas como `"sign": ["línea uno", "línea dos"]`, de hasta 30 columnas cada una. Se muestra cuando `light` es `sign`.
 - Si el nombre de un elemento o de un color es incorrecto, un aviso como `zcar: Unknown item: …` ocupa el lugar de la segunda línea de elementos. Si lo incorrecto es un elemento, se muestran los sugeridos en su lugar.
 - Los elementos para los que Codex no envía ningún valor muestran `0` o `--`.

@@ -1,4 +1,4 @@
-import { type Burning, type Cell, type Scene, drawCells, drawShades } from '../shared/scene'
+import { type Burning, type Cell, type Scene, drawCells, drawShades, timeOf } from '../shared/scene'
 import type { Tint } from '../shared/tint'
 import type { Node } from './provider'
 
@@ -53,18 +53,19 @@ export const drawRows = (rows: Cell[][]): Node => column(rows.map(drawRow))
 /** The fire, in shades alone if its colors would take more than `room` nodes. */
 export function drawFire(
   scene: Scene,
-  { heat, burnt }: Burning,
+  fire: Burning,
   rows: number,
   room: number,
   isColorless: boolean,
   tint?: Tint,
 ): Node {
-  const drawn = drawRows(drawCells(scene, burnt, heat, rows, tint))
+  const time = timeOf(scene, fire)
+  const drawn = drawRows(drawCells(scene, time, fire.heat, rows, tint))
   if (!isColorless && countNodes(drawn) <= room) return drawn
 
   // Shades have no color, so each row is one run of text.
   return column(
-    drawShades(scene, burnt, heat, rows).map(row =>
+    drawShades(scene, time, fire.heat, rows).map(row =>
       words(row.map(({ glyph }) => glyph).join('')),
     ),
   )

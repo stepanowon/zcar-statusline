@@ -42,7 +42,7 @@ export function glow(
 }
 
 /** An unlit lamp, its embers, deep red, full red, and the white-hot core. */
-const LAMP: Ramp = [
+export const LAMP: Ramp = [
   [0, [0x2a, 0x06, 0x09]],
   [0.2, [0x5c, 0x06, 0x0c]],
   [0.5, [0xc4, 0x0c, 0x12]],

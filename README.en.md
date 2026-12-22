@@ -16,8 +16,8 @@ You can also choose to show the model, context, Git, usage limits and more, so y
 | ![Animation: a sleeping cat wakes to type on a keyboard and falls asleep again when the work ends](images/cat.gif) | ![Animation: a penguin waddles over the ice and stands in the middle when the work ends](images/penguin.gif) |
 | **Waves `/zcar wave`** | **Rocket `/zcar rocket`** |
 | ![Animation: a calm sea rises into waves and settles when the work ends](images/wave.gif) | ![Animation: a rocket leaves its pad on a flame and lands when the work ends](images/rocket.gif) |
-| **Sign `/zcar sign`** |  |
-| ![Animation: two lines of your own words pass over a sign, down, up, left and right](images/sign.gif) |  |
+| **Sign `/zcar sign`** | **Car `/zcar scanner2`** |
+| ![Animation: two lines of your own words pass over a sign, down, up, left and right](images/sign.gif) | ![Animation: the light in the nose of a car runs to and fro and goes out when the work ends](images/scanner2.gif) |
 
 [![David Hasselhoff sitting on the hood of KITT with his thumb up (links to Namuwiki, in Korean)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -104,7 +104,7 @@ Type `/zcar` in Claude Code to open the settings pane. Changes show in the statu
 | `Clear added items` | Turn all added items off; your own `statusLine` stays |
 | `Hide own status line` / `Show own status line` | Hide or show the output of your own `statusLine` setting |
 | `Colors: …` | Change the two colors the items take in turn |
-| `Light: …` | Step through `scanner → fire → candle → wave → rocket → penguin → cat → sign` |
+| `Light: …` | Step through `scanner → scanner2 → fire → candle → wave → rocket → penguin → cat → sign` |
 | `Language: …` | Step through `auto` (the system language) and the nine languages |
 
 ### Set items with a command
@@ -122,6 +122,7 @@ Items are shown in the order you type them. A `/` starts a new line, up to four 
 | `/zcar default` | Use the suggested items |
 | `/zcar off` | Turn all added items off (the scanner, campfire or candle stays) |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Switch to the campfire / the candle / the scanner |
+| `/zcar scanner2` | Switch to the car with the scanner in its nose |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Switch to the waves / the rocket / the penguin |
 | `/zcar cat` | Switch to the cat |
 | `/zcar sign one / two` | Show your own words on a sign |
@@ -142,6 +143,7 @@ The settings pane, the description and answers of `/zcar`, and the new-version n
 
 | Light | At rest | At work | With many tokens |
 | --- | --- | --- | --- |
+| Car `/zcar scanner2` | Stands with its light out | The light in its nose runs to and fro | A faster light |
 | Campfire `/zcar fire` | Logs and embers | Burns | Taller, livelier flames |
 | Candle `/zcar candle` | A red wick | Flickers | A taller, livelier flame |
 | Waves `/zcar wave` | A calm sea | Rolls | Higher, faster, foaming waves |
@@ -305,7 +307,7 @@ Choose the items in `~/.codex/zcar.json`. A `/` starts a new line, and a saved c
 | `version` | Codex version |
 
 - Colors: two different ones of `cyan teal amber blue purple pink`, or `off`
-- Light (`light`): `scanner` (the default), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat) or `sign`
+- Light (`light`): `scanner` (the default), `scanner2` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat) or `sign`
 - `sign`: the words on the sign, one or two lines such as `"sign": ["line one", "line two"]`, each up to 30 columns (East Asian letters take two). They show when `light` is `sign`.
 - If an item or color name is wrong, a note such as `zcar: Unknown item: …` takes the place of the second line of items. With a wrong item, the suggested items are shown instead.
 - Items Codex sends no value for show `0` or `--`.

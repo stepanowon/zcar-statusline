@@ -10,6 +10,9 @@ const BASE_HEAT = 0.75
 /** Seconds of burning per second, at the base heat and at the full one. */
 const MIN_PACE = 0.8
 const MAX_PACE = 1.7
+/** Lamps per second a sweeping light passes, at the base heat and at the full one. */
+const MIN_SWEEP = 3
+const MAX_SWEEP = 22
 
 /** How high the fire burns, 0 to 1. On a log scale, as the scanner's speed. */
 export function heatFor(tokensPerSecond: number): number {
@@ -21,12 +24,23 @@ function paceFor(heat: number): number {
   return MIN_PACE + (MAX_PACE - MIN_PACE) * heat
 }
 
-/** How high a fire burns, 0 to 1, and the seconds it has burnt. */
-export type Burning = { heat: number; burnt: number }
+/** How far a light sweeps in a second: the more tokens, the farther. */
+function sweepFor(heat: number): number {
+  const level = clamp((heat - BASE_HEAT) / (1 - BASE_HEAT))
+
+  return MIN_SWEEP + (MAX_SWEEP - MIN_SWEEP) * level
+}
+
+/**
+ * How high a fire burns, 0 to 1, the seconds it has burnt, and the lamps a
+ * sweeping light has passed. That is summed up here, as a light placed by the
+ * time and its speed would jump whenever the speed changes.
+ */
+export type Burning = { heat: number; burnt: number; swept: number }
 
 /** The fire `elapsed` milliseconds on; it catches faster than it dies down. */
 export function burn(
-  { heat, burnt }: Burning,
+  { heat, burnt, swept }: Burning,
   isBusy: boolean,
   rate: number,
   elapsed: number,
@@ -38,6 +52,7 @@ export function burn(
   return {
     heat: isBusy || eased >= 0.04 ? eased : 0,
     burnt: burnt + (paceFor(eased) * elapsed) / 1000,
+    swept: swept + (sweepFor(eased) * elapsed) / 1000,
   }
 }
 
@@ -67,9 +82,15 @@ export type Scene = {
   sparks?: (time: number, heat: number) => Spark[]
   /** The sparks' color at their brightest; without one, the flames'. */
   sparkColor?: Rgb
+  /** Whether its time is the lamps passed, not the seconds burnt. */
+  isSweeping?: boolean
   /** Drawn instead where its rows are enough, rather than shrinking this. */
   short?: Scene
 }
+
+/** The time a scene is drawn at. */
+export const timeOf = (scene: Scene, { burnt, swept }: Burning) =>
+  scene.isSweeping ? swept : burnt
 
 const fitting = (scene: Scene, rows: number) =>
   scene.short && rows <= scene.short.rows ? scene.short : scene

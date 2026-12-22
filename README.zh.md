@@ -16,8 +16,8 @@
 | ![动画：睡着的猫醒来敲键盘，工作结束后又睡着](images/cat.gif) | ![动画：企鹅在冰面上摇摇摆摆地走，工作结束后站在中间](images/penguin.gif) |
 | **海浪 `/zcar wave`** | **火箭 `/zcar rocket`** |
 | ![动画：平静的海面涌起波浪，工作结束后恢复平静](images/wave.gif) | ![动画：火箭喷着火焰离开发射台，工作结束后落回](images/rocket.gif) |
-| **电子屏 `/zcar sign`** |  |
-| ![动画：电子屏上你自己写的两行文字依次向下、上、左、右移动](images/sign.gif) |  |
+| **电子屏 `/zcar sign`** | **汽车 `/zcar scanner2`** |
+| ![动画：电子屏上你自己写的两行文字依次向下、上、左、右移动](images/sign.gif) | ![动画：车头的灯光左右移动，工作结束后熄灭](images/scanner2.gif) |
 
 [![大卫·哈塞尔霍夫坐在 KITT 的引擎盖上竖起大拇指（点击前往韩语的 Namuwiki）](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -104,7 +104,7 @@ claude plugin list
 | `关闭所有添加项` | 关闭所有已添加的项目（你自己的 `statusLine` 输出会保留） |
 | `隐藏原有状态栏` / `显示原有状态栏` | 隐藏 / 重新显示你自己的 `statusLine` 输出 |
 | `颜色: …` | 更换项目交替使用的两种颜色 |
-| `灯光: …` | 按 `scanner → fire → candle → wave → rocket → penguin → cat → sign` 的顺序切换 |
+| `灯光: …` | 按 `scanner → scanner2 → fire → candle → wave → rocket → penguin → cat → sign` 的顺序切换 |
 | `语言: …` | 在 `auto`（系统语言）和九种语言之间依次切换 |
 
 ### 用命令设置
@@ -122,6 +122,7 @@ claude plugin list
 | `/zcar default` | 使用推荐配置 |
 | `/zcar off` | 关闭所有已添加的项目（扫描灯、篝火或蜡烛会保留） |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | 切换为篝火 / 蜡烛 / 扫描灯 |
+| `/zcar scanner2` | 切换为带扫描灯的汽车 |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | 切换为海浪 / 火箭 / 企鹅 |
 | `/zcar cat` | 切换为猫 |
 | `/zcar sign 第一行 / 第二行` | 在电子屏上显示自己的文字 |
@@ -142,6 +143,7 @@ claude plugin list
 
 | 灯光 | 空闲时 | 工作时 | 使用大量 token 时 |
 | --- | --- | --- | --- |
+| 汽车 `/zcar scanner2` | 灯光熄灭，停着 | 车头的灯光左右移动 | 灯光更快 |
 | 篝火 `/zcar fire` | 只剩木柴和余烬 | 燃烧 | 火焰更高、更活跃 |
 | 蜡烛 `/zcar candle` | 只剩发红的烛芯 | 摇曳燃烧 | 火焰更高、更活跃 |
 | 海浪 `/zcar wave` | 平静 | 起伏 | 更高、更快并泛起浪花 |
@@ -305,7 +307,7 @@ codex plugin add zcar-statusline@zcar-statusline
 | `version` | Codex 版本 |
 
 - 颜色：从 `cyan teal amber blue purple pink` 中选两种不同的颜色，或 `off`
-- 灯光（`light`）：`scanner`（默认）、`fire`、`candle`、`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）或 `sign`（电子屏）
+- 灯光（`light`）：`scanner`（默认）、`scanner2`（汽车）、`fire`、`candle`、`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）或 `sign`（电子屏）
 - `sign`: 电子屏上的文字，一行或两行，如 `"sign": ["第一行", "第二行"]`，每行最多 30 列（15 个汉字）。`light` 为 `sign` 时显示。
 - 如果项目或颜色名称有误，第二行项目的位置会显示 `zcar: Unknown item: …` 之类的提示。项目名称有误时，会改为显示推荐配置。
 - Codex 没有提供值的项目会显示 `0` 或 `--`。

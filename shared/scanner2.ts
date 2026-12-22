@@ -1,0 +1,77 @@
+import { type Rgb, ramp } from './rgb'
+import { LAMP, glow } from './scanner'
+import { type Scene, clamp } from './scene'
+import { tintRamp } from './tint'
+
+/** What each letter of the pictures below is painted in. */
+const PAINTS: Record<string, Rgb> = {
+  // A black car, but light enough to be seen on a black terminal.
+  H: [0x6a, 0x76, 0x8c],
+  B: [0x3c, 0x44, 0x54],
+  D: [0x2a, 0x30, 0x3c],
+  // The windshield.
+  G: [0x7c, 0xa4, 0xc4],
+  // The fog lamps.
+  F: [0xe8, 0xb4, 0x58],
+  T: [0x50, 0x50, 0x56],
+}
+/** A lamp of the scanner, in the car's nose. */
+const LAMP_LETTER = '='
+
+/** The front of the car in dots: two, one above the other, a character. */
+const WHOLE = [
+  '   HHHHHHHHHHHHH   ',
+  '  HGGGGGGGGGGGGGH  ',
+  '  HGGGGGGGGGGGGGH  ',
+  ' HHHHHHHHHHHHHHHHH ',
+  'BBBBBBBBBBBBBBBBBBB',
+  'BBBB===========BBBB',
+  'BFFDDDDDDDDDDDDDFFB',
+  ' TTT           TTT ',
+]
+const LOW = [
+  '   HHHHHHHHHHHHH   ',
+  '  HGGGGGGGGGGGGGH  ',
+  ' HHHHHHHHHHHHHHHHH ',
+  'BBBB===========BBBB',
+  'BFFDDDDDDDDDDDDDFFB',
+  ' TTT           TTT ',
+]
+const COLUMNS = 19
+const FIRST_LAMP = 4
+const LAMPS = 11
+
+/** The speed whose afterglow the light has: a third of the lamps. */
+const GLOW = 14
+/** How bright the lamps are held at rest to show a signal. */
+const HOLD = 0.7
+
+const scene = (picture: string[]): Scene => ({
+  rows: picture.length / 2,
+  columns: COLUMNS,
+  width: COLUMNS,
+  isSweeping: true,
+  at: (swept, heat, tint) => {
+    // The lamps go dark as the work ends, unless there is a signal to show.
+    const power = clamp(heat / 0.6)
+    const hold = tint ? HOLD * (1 - power) : 0
+    const colors = tintRamp(LAMP, tint)
+    const lamps = glow(swept, GLOW, LAMPS).map(level =>
+      ramp(colors, Math.max(level * power, hold)),
+    )
+
+    return (x, y) => {
+      const column = Math.floor(x + COLUMNS / 2)
+      const letter = picture[picture.length - 1 - Math.floor(y)]?.[column]
+
+      return letter === LAMP_LETTER
+        ? lamps[column - FIRST_LAMP]
+        : letter && PAINTS[letter]
+          ? PAINTS[letter]
+          : undefined
+    }
+  },
+})
+
+/** A black car seen from the front, the scanner's light running in its nose. */
+export const SCANNER2: Scene = { ...scene(WHOLE), short: scene(LOW) }

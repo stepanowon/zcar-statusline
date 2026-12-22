@@ -16,8 +16,8 @@
 | ![眠っていた猫がキーボードを打ち、作業が終わるとまた眠るアニメーション](images/cat.gif) | ![ペンギンが氷の上をよちよち歩き、作業が終わると真ん中に立つアニメーション](images/penguin.gif) |
 | **波 `/zcar wave`** | **ロケット `/zcar rocket`** |
 | ![穏やかな海に波が立ち、作業が終わると静まるアニメーション](images/wave.gif) | ![発射台のロケットが炎を噴いて飛び、作業が終わると降りるアニメーション](images/rocket.gif) |
-| **電光掲示板 `/zcar sign`** |  |
-| ![自分で書いた 2 行の言葉が下、上、左、右へ流れる電光掲示板のアニメーション](images/sign.gif) |  |
+| **電光掲示板 `/zcar sign`** | **車 `/zcar scanner2`** |
+| ![自分で書いた 2 行の言葉が下、上、左、右へ流れる電光掲示板のアニメーション](images/sign.gif) | ![車の前面の光が左右に動き、作業が終わると消えるアニメーション](images/scanner2.gif) |
 
 [![キットのボンネットに腰かけて親指を立てるデビッド・ハッセルホフ (クリックすると韓国語のナムウィキへ移動)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -104,7 +104,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | `追加項目をすべてオフ` | 追加した項目をすべてオフにする（既存の `statusLine` の出力は残ります） |
 | `既存のステータスラインを隠す` / `既存のステータスラインを表示` | 既存の `statusLine` の出力を隠す / 再び表示する |
 | `色: …` | 項目に交互に付ける 2 色の組み合わせを変える |
-| `光: …` | `scanner → fire → candle → wave → rocket → penguin → cat → sign` の順に切り替える |
+| `光: …` | `scanner → scanner2 → fire → candle → wave → rocket → penguin → cat → sign` の順に切り替える |
 | `言語: …` | `auto`（システムの言語）と 9 つの言語を順に切り替える |
 
 ### コマンドで指定する
@@ -122,6 +122,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | `/zcar default` | おすすめの項目にする |
 | `/zcar off` | 追加した項目をすべてオフにする（スキャナー、焚き火、ろうそくは残ります） |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | 焚き火 / ろうそく / スキャナーに切り替える |
+| `/zcar scanner2` | スキャナー付きの車に切り替える |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | 波 / ロケット / ペンギン に切り替える |
 | `/zcar cat` | 猫に切り替える |
 | `/zcar sign 1行目 / 2行目` | 自分の言葉を電光掲示板に表示する |
@@ -142,6 +143,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 
 | 光 | 休んでいる間 | 作業中 | トークンを多く使うとき |
 | --- | --- | --- | --- |
+| 車 `/zcar scanner2` | 光を消して止まっている | 前面の光が左右に動く | 光が速くなる |
 | 焚き火 `/zcar fire` | 薪と残り火だけになる | 燃える | 炎が高く、速くなる |
 | ろうそく `/zcar candle` | 赤い芯だけになる | 揺れながら燃える | 炎が高く、速くなる |
 | 波 `/zcar wave` | 穏やか | 波打つ | 高く速く泡立つ |
@@ -305,7 +307,7 @@ Codex を再起動し、`/statusline` → **Choose a status line provider** → 
 | `version` | Codex のバージョン |
 
 - 色: `cyan teal amber blue purple pink` のうち異なる 2 色、または `off`
-- 明かり（`light`）: `scanner`（既定）、`fire`（焚き火）、`candle`（ろうそく）、`wave`（波）、`rocket`（ロケット）、`penguin`（ペンギン）、`cat`（猫）、`sign`（電光掲示板）
+- 明かり（`light`）: `scanner`（既定）、`scanner2`（車）、`fire`（焚き火）、`candle`（ろうそく）、`wave`（波）、`rocket`（ロケット）、`penguin`（ペンギン）、`cat`（猫）、`sign`（電光掲示板）
 - `sign`: 電光掲示板の言葉です。`"sign": ["1行目", "2行目"]` のように 1〜2 行を書きます。1 行は最大 30 桁（全角 15 文字）で、`light` が `sign` のときに表示されます。
 - 項目名や色名が間違っていると、2 行目の項目の位置に `zcar: Unknown item: …` のような案内が出ます。項目名が間違っている場合は、おすすめの項目が代わりに表示されます。
 - Codex が値を送らない項目は `0` または `--` と表示されます。

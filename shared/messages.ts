@@ -86,6 +86,7 @@ export const ENGLISH: Messages = {
   unsaved: 'Your change could not be saved. Try again.',
   lit: {
     scanner: 'The scanner is back.',
+    scanner2: 'The car is here, its scanner on. /zcar scanner brings the plain scanner back.',
     fire: 'The campfire is lit. /zcar scanner brings the scanner back.',
     candle: 'The candle is lit. /zcar scanner brings the scanner back.',
     wave: 'The sea is rolling. /zcar scanner brings the scanner back.',
@@ -140,6 +141,7 @@ export const MESSAGES: Record<Language, Messages> = {
     unsaved: '변경한 내용을 저장하지 못했습니다. 다시 시도해 주세요.',
     lit: {
       scanner: '스캐너로 돌아왔습니다.',
+      scanner2: '스캐너를 단 자동차가 나왔습니다. /zcar scanner를 입력하면 기본 스캐너로 돌아갑니다.',
       fire: '모닥불을 피웠습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
       candle: '촛불을 켰습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
       wave: '파도를 띄웠습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
@@ -210,6 +212,7 @@ export const MESSAGES: Record<Language, Messages> = {
     unsaved: '変更を保存できませんでした。もう一度お試しください。',
     lit: {
       scanner: 'スキャナーに戻しました。',
+      scanner2: 'スキャナー付きの車を出しました。/zcar scanner で元のスキャナーに戻ります。',
       fire: '焚き火をつけました。/zcar scanner でスキャナーに戻ります。',
       candle: 'ろうそくをつけました。/zcar scanner でスキャナーに戻ります。',
       wave: '波を立てました。/zcar scanner でスキャナーに戻ります。',
@@ -280,6 +283,7 @@ export const MESSAGES: Record<Language, Messages> = {
     unsaved: '无法保存更改。请重试。',
     lit: {
       scanner: '已恢复扫描灯。',
+      scanner2: '带扫描灯的汽车已就位。输入 /zcar scanner 可恢复普通扫描灯。',
       fire: '篝火已点燃。输入 /zcar scanner 可恢复扫描灯。',
       candle: '蜡烛已点燃。输入 /zcar scanner 可恢复扫描灯。',
       wave: '海浪已涌起。输入 /zcar scanner 可恢复扫描灯。',
@@ -350,6 +354,7 @@ export const MESSAGES: Record<Language, Messages> = {
     unsaved: 'No se pudo guardar el cambio. Inténtalo de nuevo.',
     lit: {
       scanner: 'El escáner ha vuelto.',
+      scanner2: 'El coche con escáner está aquí. /zcar scanner recupera el escáner normal.',
       fire: 'La hoguera está encendida. /zcar scanner recupera el escáner.',
       candle: 'La vela está encendida. /zcar scanner recupera el escáner.',
       wave: 'El mar está en marcha. /zcar scanner recupera el escáner.',
@@ -421,6 +426,7 @@ export const MESSAGES: Record<Language, Messages> = {
     unsaved: 'Não foi possível salvar a alteração. Tente de novo.',
     lit: {
       scanner: 'O scanner voltou.',
+      scanner2: 'O carro com scanner chegou. /zcar scanner traz o scanner normal de volta.',
       fire: 'A fogueira está acesa. /zcar scanner traz o scanner de volta.',
       candle: 'A vela está acesa. /zcar scanner traz o scanner de volta.',
       wave: 'O mar está em movimento. /zcar scanner traz o scanner de volta.',
@@ -492,6 +498,7 @@ export const MESSAGES: Record<Language, Messages> = {
     unsaved: "La modification n'a pas pu être enregistrée. Réessayez.",
     lit: {
       scanner: 'Le scanner est de retour.',
+      scanner2: 'La voiture au scanner est là. /zcar scanner rétablit le scanner simple.',
       fire: 'Le feu de camp est allumé. /zcar scanner rétablit le scanner.',
       candle: 'La bougie est allumée. /zcar scanner rétablit le scanner.',
       wave: 'La mer est levée. /zcar scanner rétablit le scanner.',
@@ -564,6 +571,7 @@ export const MESSAGES: Record<Language, Messages> = {
       'Die Änderung konnte nicht gespeichert werden. Versuche es noch einmal.',
     lit: {
       scanner: 'Der Scanner ist zurück.',
+      scanner2: 'Das Auto mit Scanner ist da. /zcar scanner holt den einfachen Scanner zurück.',
       fire: 'Das Lagerfeuer brennt. /zcar scanner holt den Scanner zurück.',
       candle: 'Die Kerze brennt. /zcar scanner holt den Scanner zurück.',
       wave: 'Das Meer wogt. /zcar scanner holt den Scanner zurück.',
@@ -634,6 +642,7 @@ export const MESSAGES: Record<Language, Messages> = {
     unsaved: 'Không lưu được thay đổi. Hãy thử lại.',
     lit: {
       scanner: 'Đèn quét đã trở lại.',
+      scanner2: 'Chiếc xe gắn đèn quét đã đến. Gõ /zcar scanner để quay lại đèn quét thường.',
       fire: 'Lửa trại đã cháy. Gõ /zcar scanner để quay lại đèn quét.',
       candle: 'Nến đã được thắp. Gõ /zcar scanner để quay lại đèn quét.',
       wave: 'Sóng đã nổi lên. Gõ /zcar scanner để quay lại đèn quét.',
