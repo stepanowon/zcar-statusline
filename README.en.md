@@ -4,7 +4,7 @@
 
 A plugin that puts KITT's red eye from *Knight Rider* in the Claude Code status line.
 The more tokens you use, the faster the light sweeps from side to side, with the session's total tokens and cost beside it.
-Instead of the scanner you can light a [campfire or a candle](#campfire-and-candle) and watch it burn while Claude works.
+Instead of the scanner you can [choose](#choosing-the-light) a campfire, a candle, a cat at its keyboard, a waddling penguin, waves, a rocket, or a sign with your own words.
 You can also choose to show the model, context, Git, usage limits and more, so you need no separate status line tool.
 
 ![Animation: the red light sweeps from side to side, speeds up as tokens are used, and goes dark when the work ends](images/scanner.gif)
@@ -12,6 +12,12 @@ You can also choose to show the model, context, Git, usage limits and more, so y
 | Campfire `/zcar fire` | Candle `/zcar candle` |
 | --- | --- |
 | ![Animation: a campfire blazes over its logs and dies down to embers when the work ends](images/campfire.gif) | ![Animation: a candle flickers and goes out when the work ends, leaving a red wick](images/candle.gif) |
+| **Cat `/zcar cat`** | **Penguin `/zcar penguin`** |
+| ![Animation: a sleeping cat wakes to type on a keyboard and falls asleep again when the work ends](images/cat.gif) | ![Animation: a penguin waddles over the ice and stands in the middle when the work ends](images/penguin.gif) |
+| **Waves `/zcar wave`** | **Rocket `/zcar rocket`** |
+| ![Animation: a calm sea rises into waves and settles when the work ends](images/wave.gif) | ![Animation: a rocket leaves its pad on a flame and lands when the work ends](images/rocket.gif) |
+| **Sign `/zcar sign`** |  |
+| ![Animation: two lines of your own words pass over a sign, down, up, left and right](images/sign.gif) |  |
 
 [![David Hasselhoff sitting on the hood of KITT with his thumb up (links to Namuwiki, in Korean)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -130,22 +136,24 @@ An item turned on in the pane joins the end of its line, and ← → move it fro
 
 The settings pane, the description and answers of `/zcar`, and the new-version notice follow your system language, or use English if it is not supported. To choose one yourself, type for example `/zcar lang en`. The languages are `en`, `ko`, `ja`, `zh`, `es`, `pt`, `fr`, `de`, `vi`; `/zcar lang` alone shows the one in use. The short labels in the status line (`ctx`, `5h reset` and so on) and the names you type after `/zcar` are English in every language.
 
-### Campfire and candle
+### Choosing the light
 
 `/zcar fire` burns a campfire in the left four rows in place of the scanner. Your items go in rows 1 to 3 beside it, and `tok/s`, the total and the cost in row 4. `/zcar candle` lights a candle instead, about half as wide. `/zcar scanner` switches back. The `Light` button in the pane changes it too.
 
-`/zcar wave` shows a sea that is calm at rest and rises into faster, foaming waves the more tokens you use. `/zcar rocket` shows a rocket that waits on its pad and flies on a longer flame. `/zcar penguin` shows a penguin on the ice that stands in the middle at rest and waddles to and fro at work; with many tokens it flaps its wings and more snow falls. `/zcar cat` shows a cat that sleeps at rest and types on a keyboard at work; with many tokens it types faster, its tail up.
+| Light | At rest | At work | With many tokens |
+| --- | --- | --- | --- |
+| Campfire `/zcar fire` | Logs and embers | Burns | Taller, livelier flames |
+| Candle `/zcar candle` | A red wick | Flickers | A taller, livelier flame |
+| Waves `/zcar wave` | A calm sea | Rolls | Higher, faster, foaming waves |
+| Rocket `/zcar rocket` | Waits on its pad | Flies | A longer flame |
+| Penguin `/zcar penguin` | Stands in the middle of the ice | Waddles to and fro | Flaps its wings, and more snow falls |
+| Cat `/zcar cat` | Sleeps | Types on a keyboard | Types faster, its tail up |
 
 `/zcar sign Ship it today / no bugs allowed` puts your own words on a sign. At work the two lines pass by together, down, up, left and right in turn, pausing in the middle; at rest they stay there. They take the two item colors, and unlike the other lights do not change color with what Claude is doing. A line holds up to 30 columns (East Asian letters take two), and one line alone will do. `/zcar sign` brings back the saved words.
 
-![A status line with the campfire burning](images/campfire.gif)
-
-![A status line with the candle burning](images/candle.gif)
-
-- The more tokens you use, the taller and livelier the flames. When the work ends the campfire dies down to logs and embers, and the candle to a red wick.
-- The output of a `statusLine` of your own goes at the top, right of the fire, and the items take the rows that are left.
-- With fewer than four rows to spare, the fire is drawn smaller.
-- In Codex CLI, choose it with `light` in `~/.codex/zcar.json`. Codex shows three rows of a status line at most, so the fire is three rows tall there.
+- The output of a `statusLine` of your own goes at the top, right of the picture, and the items take the rows that are left.
+- With fewer than four rows to spare, the picture is drawn smaller.
+- In Codex CLI, choose it with `light` in `~/.codex/zcar.json`. Codex shows three rows of a status line at most, so the picture is three rows tall there.
 
 ### Item colors
 

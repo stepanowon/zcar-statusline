@@ -4,7 +4,7 @@
 
 Un plugin que pone el ojo rojo de KITT, de *El coche fantástico* (*Knight Rider*), en la línea de estado de Claude Code.
 Cuantos más tokens usas, más rápido se mueve la luz de un lado a otro; junto a ella aparecen el total de tokens y el coste de la sesión.
-En lugar del escáner puedes encender una [hoguera o una vela](#hoguera-y-vela) y verla arder mientras Claude trabaja.
+En lugar del escáner puedes [elegir](#elegir-la-luz) una hoguera, una vela, un gato que teclea, un pingüino que se balancea, olas, un cohete o un letrero con tu propio texto.
 También puedes mostrar el modelo, el contexto, Git, los límites de uso y más, así que no necesitas otra herramienta para la línea de estado.
 
 ![Animación: la luz roja se mueve de un lado a otro, se acelera al usar más tokens y se apaga cuando termina el trabajo](images/scanner.gif)
@@ -12,6 +12,12 @@ También puedes mostrar el modelo, el contexto, Git, los límites de uso y más,
 | Hoguera `/zcar fire` | Vela `/zcar candle` |
 | --- | --- |
 | ![Animación: una hoguera arde sobre los troncos y se reduce a brasas cuando termina el trabajo](images/campfire.gif) | ![Animación: una vela titila y se apaga cuando termina el trabajo, dejando la mecha al rojo](images/candle.gif) |
+| **Gato `/zcar cat`** | **Pingüino `/zcar penguin`** |
+| ![Animación: un gato dormido se despierta para teclear y vuelve a dormirse cuando termina el trabajo](images/cat.gif) | ![Animación: un pingüino camina balanceándose sobre el hielo y se queda en el centro cuando termina el trabajo](images/penguin.gif) |
+| **Olas `/zcar wave`** | **Cohete `/zcar rocket`** |
+| ![Animación: en un mar en calma se levantan olas que se apaciguan cuando termina el trabajo](images/wave.gif) | ![Animación: un cohete despega de su plataforma con una llama y aterriza cuando termina el trabajo](images/rocket.gif) |
+| **Letrero `/zcar sign`** |  |
+| ![Animación: dos líneas de tu propio texto pasan por un letrero hacia abajo, arriba, la izquierda y la derecha](images/sign.gif) |  |
 
 [![David Hasselhoff sentado en el capó de KITT con el pulgar en alto (enlaza a Namuwiki, en coreano)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -130,22 +136,24 @@ Un elemento activado en el panel se añade al final de su línea y se cambia de 
 
 El panel de configuración, la descripción y las respuestas de `/zcar` y el aviso de nueva versión usan el idioma del sistema, o el inglés si no está disponible. Para elegirlo tú, escribe por ejemplo `/zcar lang es`. Los idiomas son `en`, `ko`, `ja`, `zh`, `es`, `pt`, `fr`, `de`, `vi`; `/zcar lang` sin más muestra el actual. Las etiquetas cortas de la línea de estado (`ctx`, `5h reset`, etc.) y los nombres que escribes después de `/zcar` están en inglés en todos los idiomas.
 
-### Hoguera y vela
+### Elegir la luz
 
 `/zcar fire` enciende una hoguera en las cuatro filas de la izquierda, en lugar del escáner. Tus elementos van a su lado, en las filas 1 a 3, y `tok/s`, el total y el coste, en la fila 4. `/zcar candle` enciende una vela, de más o menos la mitad de ancho. `/zcar scanner` vuelve al escáner. El botón `Luz` del panel también lo cambia.
 
-`/zcar wave` muestra un mar en calma en reposo, con olas más altas, rápidas y espumosas cuantos más tokens usas. `/zcar rocket` muestra un cohete que espera en su plataforma y vuela con una llama cada vez más larga. `/zcar penguin` muestra un pingüino sobre el hielo que en reposo se queda en el centro y al trabajar camina balanceándose de un lado a otro; con muchos tokens aletea y nieva más. `/zcar cat` muestra un gato que duerme en reposo y teclea al trabajar; con muchos tokens teclea más rápido, con la cola en alto.
+| Luz | En reposo | Al trabajar | Con muchos tokens |
+| --- | --- | --- | --- |
+| Hoguera `/zcar fire` | Troncos y brasas | Arde | Llamas más altas y vivas |
+| Vela `/zcar candle` | Una mecha al rojo | Titila | Una llama más alta y viva |
+| Olas `/zcar wave` | Mar en calma | Hay oleaje | Olas más altas, rápidas y espumosas |
+| Cohete `/zcar rocket` | Espera en su plataforma | Vuela | Una llama más larga |
+| Pingüino `/zcar penguin` | De pie en el centro del hielo | Camina balanceándose de un lado a otro | Aletea y nieva más |
+| Gato `/zcar cat` | Duerme | Teclea | Teclea más rápido, con la cola en alto |
 
 `/zcar sign Hoy se publica / sin errores` pone tu propio texto en un letrero. Al trabajar, las dos líneas pasan juntas hacia abajo, arriba, la izquierda y la derecha, con una pausa en el centro; en reposo se quedan allí. Usan los dos colores de los elementos y, a diferencia de las otras luces, no cambian de color según el estado. Cada línea admite hasta 30 columnas, y basta con una sola. `/zcar sign` vuelve a mostrar el texto guardado.
 
-![Línea de estado con la hoguera encendida](images/campfire.gif)
-
-![Línea de estado con la vela encendida](images/candle.gif)
-
-- Cuantos más tokens usas, más altas y vivas son las llamas. Cuando termina el trabajo, la hoguera se reduce a troncos y brasas, y la vela, a una mecha al rojo.
-- La salida de tu propio `statusLine` va arriba, a la derecha del fuego, y los elementos ocupan las filas que quedan.
-- Si hay menos de cuatro filas libres, el fuego se dibuja más pequeño.
-- En Codex CLI se elige con `light` en `~/.codex/zcar.json`. Codex muestra como máximo tres filas de la línea de estado, así que allí el fuego mide tres filas de alto.
+- La salida de tu propio `statusLine` va arriba, a la derecha del dibujo, y los elementos ocupan las filas que quedan.
+- Si hay menos de cuatro filas libres, el dibujo se hace más pequeño.
+- En Codex CLI se elige con `light` en `~/.codex/zcar.json`. Codex muestra como máximo tres filas de la línea de estado, así que allí el dibujo mide tres filas de alto.
 
 ### Colores de los elementos
 

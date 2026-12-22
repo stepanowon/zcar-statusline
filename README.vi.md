@@ -4,7 +4,7 @@
 
 Plugin đưa con mắt đỏ của KITT trong phim *Knight Rider* lên dòng trạng thái của Claude Code.
 Bạn dùng càng nhiều token, ánh đèn quét qua lại càng nhanh; bên cạnh là tổng số token và chi phí của phiên.
-Thay cho đèn quét, bạn có thể đốt [lửa trại hoặc thắp nến](#lửa-trại-và-nến) rồi ngắm lửa cháy trong lúc Claude làm việc.
+Thay cho đèn quét, bạn có thể [chọn](#chọn-ánh-sáng) lửa trại, nến, chú mèo gõ bàn phím, chim cánh cụt lạch bạch, sóng biển, tên lửa hoặc bảng chữ với dòng chữ của riêng bạn.
 Bạn cũng có thể chọn hiển thị mô hình, ngữ cảnh, Git, giới hạn sử dụng và nhiều mục khác, nên không cần thêm công cụ dòng trạng thái nào nữa.
 
 ![Ảnh động: ánh đèn đỏ quét qua lại, nhanh dần khi dùng nhiều token và tắt khi công việc kết thúc](images/scanner.gif)
@@ -12,6 +12,12 @@ Bạn cũng có thể chọn hiển thị mô hình, ngữ cảnh, Git, giới h
 | Lửa trại `/zcar fire` | Nến `/zcar candle` |
 | --- | --- |
 | ![Ảnh động: lửa trại bùng cháy trên những khúc củi rồi lụi dần thành than hồng khi công việc kết thúc](images/campfire.gif) | ![Ảnh động: ngọn nến lung linh rồi tắt khi công việc kết thúc, chỉ còn lại tim nến đỏ](images/candle.gif) |
+| **Mèo `/zcar cat`** | **Chim cánh cụt `/zcar penguin`** |
+| ![Ảnh động: chú mèo đang ngủ thức dậy gõ bàn phím rồi ngủ lại khi công việc kết thúc](images/cat.gif) | ![Ảnh động: chim cánh cụt lạch bạch trên băng rồi đứng lại ở giữa khi công việc kết thúc](images/penguin.gif) |
+| **Sóng biển `/zcar wave`** | **Tên lửa `/zcar rocket`** |
+| ![Ảnh động: mặt biển lặng nổi sóng rồi êm lại khi công việc kết thúc](images/wave.gif) | ![Ảnh động: tên lửa rời bệ phóng trên ngọn lửa rồi đáp xuống khi công việc kết thúc](images/rocket.gif) |
+| **Bảng chữ `/zcar sign`** |  |
+| ![Ảnh động: hai dòng chữ của riêng bạn chạy trên bảng chữ xuống, lên, sang trái và sang phải](images/sign.gif) |  |
 
 [![David Hasselhoff ngồi trên nắp ca-pô của KITT và giơ ngón tay cái (liên kết đến Namuwiki, tiếng Hàn)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -130,22 +136,24 @@ Mục được bật trong bảng sẽ nằm ở cuối dòng của nó và có 
 
 Bảng cài đặt, phần mô tả và câu trả lời của `/zcar` cùng thông báo phiên bản mới dùng ngôn ngữ hệ thống, hoặc tiếng Anh nếu ngôn ngữ đó chưa được hỗ trợ. Để tự chọn, hãy gõ ví dụ `/zcar lang vi`. Các ngôn ngữ gồm `en`, `ko`, `ja`, `zh`, `es`, `pt`, `fr`, `de`, `vi`; chỉ gõ `/zcar lang` sẽ hiện ngôn ngữ đang dùng. Các nhãn ngắn trên dòng trạng thái (`ctx`, `5h reset`, v.v.) và các tên bạn gõ sau `/zcar` luôn là tiếng Anh.
 
-### Lửa trại và nến
+### Chọn ánh sáng
 
 `/zcar fire` đốt lửa trại ở bốn hàng bên trái thay cho đèn quét. Các mục của bạn nằm bên cạnh ở hàng 1 đến 3, còn `tok/s`, tổng số token và chi phí nằm ở hàng 4. `/zcar candle` thì thắp một ngọn nến, rộng chừng một nửa. `/zcar scanner` chuyển về đèn quét. Nút `Ánh sáng` trong bảng cài đặt cũng đổi được.
 
-`/zcar wave` là mặt biển lặng khi nghỉ, sóng càng cao, càng nhanh và tung bọt khi bạn dùng càng nhiều token. `/zcar rocket` là tên lửa chờ trên bệ phóng rồi bay lên với ngọn lửa càng lúc càng dài. `/zcar penguin` là chú chim cánh cụt trên băng: khi nghỉ thì đứng ở giữa, khi làm việc thì lạch bạch đi qua đi lại; khi dùng nhiều token, chú vỗ cánh và tuyết rơi dày hơn. `/zcar cat` là chú mèo ngủ khi nghỉ và gõ bàn phím khi làm việc; khi dùng nhiều token, mèo dựng đuôi và gõ nhanh hơn.
+| Ánh sáng | Khi nghỉ | Khi làm việc | Khi dùng nhiều token |
+| --- | --- | --- | --- |
+| Lửa trại `/zcar fire` | Chỉ còn củi và than hồng | Bùng cháy | Ngọn lửa cao và nhanh hơn |
+| Nến `/zcar candle` | Chỉ còn tim nến đỏ | Lung linh | Ngọn lửa cao và nhanh hơn |
+| Sóng biển `/zcar wave` | Mặt biển lặng | Gợn sóng | Sóng cao, nhanh và tung bọt hơn |
+| Tên lửa `/zcar rocket` | Chờ trên bệ phóng | Bay lên | Ngọn lửa dài hơn |
+| Chim cánh cụt `/zcar penguin` | Đứng giữa mặt băng | Lạch bạch đi qua đi lại | Vỗ cánh và tuyết rơi dày hơn |
+| Mèo `/zcar cat` | Ngủ | Gõ bàn phím | Dựng đuôi và gõ nhanh hơn |
 
 `/zcar sign Hôm nay phát hành / không còn lỗi nào` đưa dòng chữ của riêng bạn lên bảng chữ. Khi làm việc, hai dòng cùng chạy lần lượt xuống, lên, sang trái, sang phải và dừng một chút ở giữa; khi nghỉ thì đứng yên ở giữa. Hai dòng dùng hai màu của các mục và, khác với các ánh sáng khác, không đổi màu theo trạng thái. Mỗi dòng tối đa 30 cột, chỉ viết một dòng cũng được. `/zcar sign` hiện lại chữ đã lưu.
 
-![Dòng trạng thái với lửa trại đang cháy](images/campfire.gif)
-
-![Dòng trạng thái với ngọn nến đang cháy](images/candle.gif)
-
-- Bạn dùng càng nhiều token, ngọn lửa càng cao và càng nhanh. Khi công việc kết thúc, lửa trại lụi dần chỉ còn củi và than hồng, còn nến chỉ còn tim nến đỏ.
-- Nếu bạn có `statusLine` riêng, nội dung của nó nằm trên cùng, bên phải ngọn lửa, và các mục chiếm những hàng còn lại.
-- Nếu còn chưa đến bốn hàng trống, ngọn lửa được vẽ nhỏ hơn.
-- Trong Codex CLI, hãy chọn bằng `light` trong `~/.codex/zcar.json`. Codex chỉ hiện tối đa ba hàng của dòng trạng thái nên ở đó ngọn lửa cao ba hàng.
+- Nếu bạn có `statusLine` riêng, nội dung của nó nằm trên cùng, bên phải hình vẽ, và các mục chiếm những hàng còn lại.
+- Nếu còn chưa đến bốn hàng trống, hình được vẽ nhỏ hơn.
+- Trong Codex CLI, hãy chọn bằng `light` trong `~/.codex/zcar.json`. Codex chỉ hiện tối đa ba hàng của dòng trạng thái nên ở đó hình cao ba hàng.
 
 ### Màu của các mục
 

@@ -4,7 +4,7 @@
 
 Ein Plugin, das K.I.T.T.s rotes Auge aus *Knight Rider* in die Statuszeile von Claude Code bringt.
 Je mehr Tokens du verbrauchst, desto schneller wandert das Licht hin und her; daneben stehen die gesamten Tokens und die Kosten der Sitzung.
-Statt des Scanners kannst du ein [Lagerfeuer oder eine Kerze](#lagerfeuer-und-kerze) anzünden und beim Brennen zusehen, während Claude arbeitet.
+Statt des Scanners kannst du auch ein Lagerfeuer, eine Kerze, eine tippende Katze, einen watschelnden Pinguin, Wellen, eine Rakete oder eine Anzeigetafel mit deinem eigenen Text [wählen](#licht-wählen).
 Auf Wunsch zeigt es auch Modell, Kontext, Git, Nutzungslimits und mehr an, sodass du kein weiteres Werkzeug für die Statuszeile brauchst.
 
 ![Animation: Das rote Licht wandert hin und her, wird bei steigendem Tokenverbrauch schneller und erlischt, wenn die Arbeit endet](images/scanner.gif)
@@ -12,6 +12,12 @@ Auf Wunsch zeigt es auch Modell, Kontext, Git, Nutzungslimits und mehr an, sodas
 | Lagerfeuer `/zcar fire` | Kerze `/zcar candle` |
 | --- | --- |
 | ![Animation: Ein Lagerfeuer lodert über den Holzscheiten und brennt zu Glut herunter, wenn die Arbeit endet](images/campfire.gif) | ![Animation: Eine Kerze flackert und erlischt, wenn die Arbeit endet; nur der Docht glüht rot nach](images/candle.gif) |
+| **Katze `/zcar cat`** | **Pinguin `/zcar penguin`** |
+| ![Animation: Eine schlafende Katze wacht auf, tippt auf der Tastatur und schläft wieder ein, wenn die Arbeit endet](images/cat.gif) | ![Animation: Ein Pinguin watschelt über das Eis und bleibt in der Mitte stehen, wenn die Arbeit endet](images/penguin.gif) |
+| **Wellen `/zcar wave`** | **Rakete `/zcar rocket`** |
+| ![Animation: Auf stiller See türmen sich Wellen auf und legen sich, wenn die Arbeit endet](images/wave.gif) | ![Animation: Eine Rakete hebt auf einer Flamme von der Rampe ab und landet, wenn die Arbeit endet](images/rocket.gif) |
+| **Anzeigetafel `/zcar sign`** |  |
+| ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) |  |
 
 [![David Hasselhoff sitzt mit erhobenem Daumen auf der Motorhaube von K.I.T.T. (Link zu Namuwiki, auf Koreanisch)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -130,22 +136,24 @@ Ein im Fenster eingeschaltetes Element wird ans Ende seiner Zeile gesetzt und l�
 
 Das Einstellungsfenster, die Beschreibung und die Antworten von `/zcar` und der Hinweis auf eine neue Version folgen der Systemsprache; ist sie nicht verfügbar, erscheinen sie auf Englisch. Um sie selbst zu wählen, gib zum Beispiel `/zcar lang de` ein. Verfügbar sind `en`, `ko`, `ja`, `zh`, `es`, `pt`, `fr`, `de`, `vi`; `/zcar lang` allein zeigt die aktuelle Sprache. Die kurzen Beschriftungen in der Statuszeile (`ctx`, `5h reset` usw.) und die Namen, die du nach `/zcar` eingibst, sind in jeder Sprache Englisch.
 
-### Lagerfeuer und Kerze
+### Licht wählen
 
 `/zcar fire` entzündet links über vier Zeilen ein Lagerfeuer anstelle des Scanners. Deine Elemente stehen daneben in den Zeilen 1 bis 3, `tok/s`, die Gesamtzahl und die Kosten in Zeile 4. `/zcar candle` zündet stattdessen eine Kerze an, die etwa halb so breit ist. `/zcar scanner` wechselt zurück. Auch mit der Schaltfläche `Licht` im Fenster lässt sich das umstellen.
 
-`/zcar wave` zeigt ein Meer, das in Ruhe still liegt und umso höhere, schnellere und schaumigere Wellen schlägt, je mehr Tokens du nutzt. `/zcar rocket` zeigt eine Rakete, die auf ihrer Rampe wartet und dann auf einer immer längeren Flamme fliegt. `/zcar penguin` zeigt einen Pinguin auf dem Eis, der in Ruhe in der Mitte steht und bei der Arbeit hin und her watschelt; bei vielen Tokens schlägt er mit den Flügeln und es schneit stärker. `/zcar cat` zeigt eine Katze, die in Ruhe schläft und bei der Arbeit auf der Tastatur tippt; bei vielen Tokens tippt sie schneller und stellt den Schwanz auf.
+| Licht | In Ruhe | Bei der Arbeit | Bei vielen Tokens |
+| --- | --- | --- | --- |
+| Lagerfeuer `/zcar fire` | Holzscheite und Glut | Lodert | Höhere, lebhaftere Flammen |
+| Kerze `/zcar candle` | Ein rot glühender Docht | Flackert | Eine höhere, lebhaftere Flamme |
+| Wellen `/zcar wave` | Stille See | Wogt | Höhere, schnellere, schaumigere Wellen |
+| Rakete `/zcar rocket` | Wartet auf ihrer Rampe | Fliegt | Eine längere Flamme |
+| Pinguin `/zcar penguin` | Steht in der Mitte des Eises | Watschelt hin und her | Schlägt mit den Flügeln, und es schneit stärker |
+| Katze `/zcar cat` | Schläft | Tippt auf der Tastatur | Tippt schneller und stellt den Schwanz auf |
 
 `/zcar sign Heute wird geliefert / ganz ohne Bugs` zeigt deinen eigenen Text auf einer Anzeigetafel. Bei der Arbeit ziehen beide Zeilen gemeinsam nacheinander nach unten, oben, links und rechts durch und halten in der Mitte kurz an; in Ruhe bleiben sie dort stehen. Sie nehmen die beiden Farben der Elemente an und wechseln, anders als die übrigen Lichter, die Farbe nicht je nach Zustand. Eine Zeile fasst bis zu 30 Spalten, und eine einzige genügt. `/zcar sign` zeigt den gespeicherten Text wieder an.
 
-![Eine Statuszeile mit brennendem Lagerfeuer](images/campfire.gif)
-
-![Eine Statuszeile mit brennender Kerze](images/candle.gif)
-
-- Je mehr Tokens du verbrauchst, desto höher und lebhafter werden die Flammen. Wenn die Arbeit endet, bleiben vom Lagerfeuer nur Holzscheite und Glut und von der Kerze ein rot glühender Docht.
-- Die Ausgabe einer eigenen `statusLine` steht ganz oben rechts neben dem Feuer, und die Elemente nutzen die übrigen Zeilen.
-- Sind weniger als vier Zeilen frei, wird das Feuer kleiner gezeichnet.
-- In Codex CLI wählst du es mit `light` in `~/.codex/zcar.json`. Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher ist das Feuer dort drei Zeilen hoch.
+- Die Ausgabe einer eigenen `statusLine` steht ganz oben rechts neben dem Bild, und die Elemente nutzen die übrigen Zeilen.
+- Sind weniger als vier Zeilen frei, wird das Bild kleiner gezeichnet.
+- In Codex CLI wählst du es mit `light` in `~/.codex/zcar.json`. Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher ist das Bild dort drei Zeilen hoch.
 
 ### Farben der Elemente
 

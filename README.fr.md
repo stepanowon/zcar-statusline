@@ -4,7 +4,7 @@
 
 Un plugin qui place l'œil rouge de KITT, la voiture de *K 2000* (*Knight Rider*), dans la ligne d'état de Claude Code.
 Plus vous utilisez de tokens, plus la lumière balaie vite de gauche à droite ; le total de tokens et le coût de la session s'affichent à côté.
-À la place du scanner, vous pouvez allumer un [feu de camp ou une bougie](#feu-de-camp-et-bougie) et les regarder brûler pendant que Claude travaille.
+À la place du scanner, vous pouvez [choisir](#choisir-la-lumière) un feu de camp, une bougie, un chat au clavier, un manchot qui se dandine, des vagues, une fusée ou un panneau avec votre propre texte.
 Vous pouvez aussi afficher le modèle, le contexte, Git, les limites d'utilisation et plus encore : aucun autre outil de ligne d'état n'est nécessaire.
 
 ![Animation : la lumière rouge balaie de gauche à droite, accélère quand des tokens sont utilisés et s'éteint à la fin du travail](images/scanner.gif)
@@ -12,6 +12,12 @@ Vous pouvez aussi afficher le modèle, le contexte, Git, les limites d'utilisati
 | Feu de camp `/zcar fire` | Bougie `/zcar candle` |
 | --- | --- |
 | ![Animation : un feu de camp flambe sur ses bûches et se réduit à des braises à la fin du travail](images/campfire.gif) | ![Animation : une bougie vacille puis s'éteint à la fin du travail, ne laissant qu'une mèche rougeoyante](images/candle.gif) |
+| **Chat `/zcar cat`** | **Manchot `/zcar penguin`** |
+| ![Animation : un chat endormi se réveille pour taper au clavier et se rendort à la fin du travail](images/cat.gif) | ![Animation : un manchot se dandine sur la glace et s'arrête au centre à la fin du travail](images/penguin.gif) |
+| **Vagues `/zcar wave`** | **Fusée `/zcar rocket`** |
+| ![Animation : une mer calme se soulève en vagues et s'apaise à la fin du travail](images/wave.gif) | ![Animation : une fusée quitte son pas de tir sur une flamme et se pose à la fin du travail](images/rocket.gif) |
+| **Panneau `/zcar sign`** |  |
+| ![Animation : deux lignes de votre propre texte défilent sur un panneau vers le bas, le haut, la gauche et la droite](images/sign.gif) |  |
 
 [![David Hasselhoff assis sur le capot de KITT, le pouce levé (lien vers Namuwiki, en coréen)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -130,22 +136,24 @@ Un élément activé dans le panneau s'ajoute à la fin de sa ligne, puis se dé
 
 Le panneau de configuration, la description et les réponses de `/zcar` et l'annonce d'une nouvelle version suivent la langue du système, ou l'anglais si elle n'est pas disponible. Pour la choisir vous-même, saisissez par exemple `/zcar lang fr`. Les langues sont `en`, `ko`, `ja`, `zh`, `es`, `pt`, `fr`, `de`, `vi` ; `/zcar lang` seul affiche la langue actuelle. Les libellés courts de la ligne d'état (`ctx`, `5h reset`, etc.) et les noms saisis après `/zcar` restent en anglais dans toutes les langues.
 
-### Feu de camp et bougie
+### Choisir la lumière
 
 `/zcar fire` allume un feu de camp sur les quatre rangées de gauche, à la place du scanner. Vos éléments se placent à côté, sur les rangées 1 à 3, et `tok/s`, le total et le coût sur la rangée 4. `/zcar candle` allume plutôt une bougie, environ deux fois moins large. `/zcar scanner` revient au scanner. Le bouton `Lumière` du panneau permet aussi d'en changer.
 
-`/zcar wave` affiche une mer calme au repos, aux vagues plus hautes, plus rapides et plus écumeuses à mesure que vous utilisez des tokens. `/zcar rocket` affiche une fusée qui attend sur son pas de tir, puis vole sur une flamme de plus en plus longue. `/zcar penguin` affiche un manchot sur la glace qui reste au centre au repos et se dandine de long en large pendant le travail ; avec beaucoup de tokens, il bat des ailes et la neige redouble. `/zcar cat` affiche un chat qui dort au repos et tape au clavier pendant le travail ; avec beaucoup de tokens, il tape plus vite, la queue dressée.
+| Lumière | Au repos | Pendant le travail | Avec beaucoup de tokens |
+| --- | --- | --- | --- |
+| Feu de camp `/zcar fire` | Des bûches et des braises | Flambe | Des flammes plus hautes et plus vives |
+| Bougie `/zcar candle` | Une mèche rougeoyante | Vacille | Une flamme plus haute et plus vive |
+| Vagues `/zcar wave` | Mer calme | Ondule | Des vagues plus hautes, plus rapides et plus écumeuses |
+| Fusée `/zcar rocket` | Attend sur son pas de tir | Vole | Une flamme plus longue |
+| Manchot `/zcar penguin` | Debout au centre de la glace | Se dandine de long en large | Bat des ailes, et la neige redouble |
+| Chat `/zcar cat` | Dort | Tape au clavier | Tape plus vite, la queue dressée |
 
 `/zcar sign On livre ce soir / sans aucun bug` affiche votre propre texte sur un panneau. Pendant le travail, les deux lignes défilent ensemble vers le bas, le haut, la gauche puis la droite, avec une pause au centre ; au repos, elles y restent. Elles prennent les deux couleurs des éléments et, contrairement aux autres lumières, ne changent pas de couleur selon l'état. Une ligne compte 30 colonnes au plus, et une seule suffit. `/zcar sign` réaffiche le texte enregistré.
 
-![Une ligne d'état avec le feu de camp allumé](images/campfire.gif)
-
-![Une ligne d'état avec la bougie allumée](images/candle.gif)
-
-- Plus vous utilisez de tokens, plus les flammes sont hautes et vives. À la fin du travail, le feu de camp se réduit à des bûches et des braises, et la bougie à une mèche rougeoyante.
-- Si vous avez votre propre `statusLine`, sa sortie se place en haut, à droite du feu, et les éléments occupent les rangées restantes.
-- S'il y a moins de quatre rangées disponibles, le feu est dessiné plus petit.
-- Dans Codex CLI, choisissez-le avec `light` dans `~/.codex/zcar.json`. Codex affiche au plus trois rangées de ligne d'état ; le feu y fait donc trois rangées de haut.
+- Si vous avez votre propre `statusLine`, sa sortie se place en haut, à droite de l'image, et les éléments occupent les rangées restantes.
+- S'il y a moins de quatre rangées disponibles, l'image est dessinée plus petite.
+- Dans Codex CLI, choisissez-le avec `light` dans `~/.codex/zcar.json`. Codex affiche au plus trois rangées de ligne d'état ; l'image y fait donc trois rangées de haut.
 
 ### Couleurs des éléments
 
