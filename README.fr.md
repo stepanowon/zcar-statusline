@@ -151,6 +151,14 @@ Le panneau de configuration, la description et les réponses de `/zcar` et l'ann
 
 `/zcar sign On livre ce soir / sans aucun bug` affiche votre propre texte sur un panneau. Pendant le travail, les deux lignes défilent ensemble vers le bas, le haut, la gauche puis la droite, avec une pause au centre ; au repos, elles y restent. Elles prennent les deux couleurs des éléments et, contrairement aux autres lumières, ne changent pas de couleur selon l'état. Une ligne compte 30 colonnes au plus, et une seule suffit. `/zcar sign` réaffiche le texte enregistré.
 
+Pour deux lignes, écrivez le texte après `sign` et placez un `/`, entouré d'espaces, à l'endroit du retour à la ligne.
+
+```
+/zcar sign On livre ce soir / sans aucun bug
+```
+
+Une virgule ne sépare pas les lignes, elle s'affiche dans le texte, et les guillemets sont inutiles. Sans `sign`, le texte est lu comme des noms d'éléments et provoque une erreur.
+
 - Si vous avez votre propre `statusLine`, sa sortie se place en haut, à droite de l'image, et les éléments occupent les rangées restantes.
 - S'il y a moins de quatre rangées disponibles, l'image est dessinée plus petite.
 - Dans Codex CLI, choisissez-le avec `light` dans `~/.codex/zcar.json`. Codex affiche au plus trois rangées de ligne d'état ; l'image y fait donc trois rangées de haut.

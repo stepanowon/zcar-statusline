@@ -151,6 +151,14 @@ O painel de configuração, a descrição e as respostas de `/zcar` e o aviso de
 
 `/zcar sign Hoje tem entrega / sem nenhum bug` coloca seu próprio texto em um letreiro. Durante o trabalho, as duas linhas passam juntas para baixo, para cima, para a esquerda e para a direita, com uma pausa no centro; em repouso ficam ali. Elas usam as duas cores dos itens e, ao contrário das outras luzes, não mudam de cor conforme o estado. Cada linha tem até 30 colunas, e uma só já basta. `/zcar sign` mostra de novo o texto salvo.
 
+Para duas linhas, escreva o texto depois de `sign` e coloque uma `/`, com um espaço de cada lado, onde a linha deve quebrar.
+
+```
+/zcar sign Hoje tem entrega / sem nenhum bug
+```
+
+A vírgula não separa as linhas, ela aparece no texto, e não é preciso usar aspas. Sem `sign`, o texto é lido como nomes de itens e dá erro.
+
 - A saída do seu próprio `statusLine` fica no topo, à direita do desenho, e os itens ocupam as linhas que sobram.
 - Com menos de quatro linhas livres, o desenho fica menor.
 - No Codex CLI, escolha com `light` em `~/.codex/zcar.json`. O Codex mostra no máximo três linhas na linha de status, então lá o desenho tem três linhas de altura.

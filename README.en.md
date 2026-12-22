@@ -151,6 +151,14 @@ The settings pane, the description and answers of `/zcar`, and the new-version n
 
 `/zcar sign Ship it today / no bugs allowed` puts your own words on a sign. At work the two lines pass by together, down, up, left and right in turn, pausing in the middle; at rest they stay there. They take the two item colors, and unlike the other lights do not change color with what Claude is doing. A line holds up to 30 columns (East Asian letters take two), and one line alone will do. `/zcar sign` brings back the saved words.
 
+For two lines, write the words after `sign` and put one `/`, with a space on each side, where the line breaks.
+
+```
+/zcar sign Ship it today / no bugs allowed
+```
+
+A comma does not break the line but shows as part of the words, and no quotes are needed. Without `sign`, the words are read as item names and you get an `Unknown item` error.
+
 - The output of a `statusLine` of your own goes at the top, right of the picture, and the items take the rows that are left.
 - With fewer than four rows to spare, the picture is drawn smaller.
 - In Codex CLI, choose it with `light` in `~/.codex/zcar.json`. Codex shows three rows of a status line at most, so the picture is three rows tall there.

@@ -151,6 +151,14 @@ Bảng cài đặt, phần mô tả và câu trả lời của `/zcar` cùng th�
 
 `/zcar sign Hôm nay phát hành / không còn lỗi nào` đưa dòng chữ của riêng bạn lên bảng chữ. Khi làm việc, hai dòng cùng chạy lần lượt xuống, lên, sang trái, sang phải và dừng một chút ở giữa; khi nghỉ thì đứng yên ở giữa. Hai dòng dùng hai màu của các mục và, khác với các ánh sáng khác, không đổi màu theo trạng thái. Mỗi dòng tối đa 30 cột, chỉ viết một dòng cũng được. `/zcar sign` hiện lại chữ đã lưu.
 
+Để viết hai dòng, hãy gõ chữ sau `sign` và đặt một dấu `/`, có dấu cách ở hai bên, tại chỗ muốn xuống dòng.
+
+```
+/zcar sign Hôm nay phát hành / không còn lỗi nào
+```
+
+Dấu phẩy không tách dòng mà hiện nguyên trong chữ, và không cần dấu ngoặc kép. Nếu thiếu `sign`, chữ sẽ bị đọc là tên mục và báo lỗi.
+
 - Nếu bạn có `statusLine` riêng, nội dung của nó nằm trên cùng, bên phải hình vẽ, và các mục chiếm những hàng còn lại.
 - Nếu còn chưa đến bốn hàng trống, hình được vẽ nhỏ hơn.
 - Trong Codex CLI, hãy chọn bằng `light` trong `~/.codex/zcar.json`. Codex chỉ hiện tối đa ba hàng của dòng trạng thái nên ở đó hình cao ba hàng.

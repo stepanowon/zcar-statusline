@@ -151,6 +151,14 @@ El panel de configuración, la descripción y las respuestas de `/zcar` y el avi
 
 `/zcar sign Hoy se publica / sin errores` pone tu propio texto en un letrero. Al trabajar, las dos líneas pasan juntas hacia abajo, arriba, la izquierda y la derecha, con una pausa en el centro; en reposo se quedan allí. Usan los dos colores de los elementos y, a diferencia de las otras luces, no cambian de color según el estado. Cada línea admite hasta 30 columnas, y basta con una sola. `/zcar sign` vuelve a mostrar el texto guardado.
 
+Para dos líneas, escribe el texto después de `sign` y pon una `/`, con un espacio a cada lado, donde quieras cambiar de línea.
+
+```
+/zcar sign Hoy se publica / sin errores
+```
+
+La coma no separa las líneas, sino que aparece en el texto, y no hacen falta comillas. Sin `sign`, el texto se lee como nombres de elementos y da un error.
+
 - La salida de tu propio `statusLine` va arriba, a la derecha del dibujo, y los elementos ocupan las filas que quedan.
 - Si hay menos de cuatro filas libres, el dibujo se hace más pequeño.
 - En Codex CLI se elige con `light` en `~/.codex/zcar.json`. Codex muestra como máximo tres filas de la línea de estado, así que allí el dibujo mide tres filas de alto.

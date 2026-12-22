@@ -151,6 +151,14 @@ Das Einstellungsfenster, die Beschreibung und die Antworten von `/zcar` und der 
 
 `/zcar sign Heute wird geliefert / ganz ohne Bugs` zeigt deinen eigenen Text auf einer Anzeigetafel. Bei der Arbeit ziehen beide Zeilen gemeinsam nacheinander nach unten, oben, links und rechts durch und halten in der Mitte kurz an; in Ruhe bleiben sie dort stehen. Sie nehmen die beiden Farben der Elemente an und wechseln, anders als die übrigen Lichter, die Farbe nicht je nach Zustand. Eine Zeile fasst bis zu 30 Spalten, und eine einzige genügt. `/zcar sign` zeigt den gespeicherten Text wieder an.
 
+Für zwei Zeilen schreibst du den Text hinter `sign` und setzt an die Trennstelle ein `/` mit je einem Leerzeichen davor und danach.
+
+```
+/zcar sign Heute wird geliefert / ganz ohne Bugs
+```
+
+Ein Komma trennt die Zeilen nicht, sondern erscheint im Text; Anführungszeichen sind nicht nötig. Ohne `sign` wird der Text als Elementnamen gelesen und es kommt eine Fehlermeldung.
+
 - Die Ausgabe einer eigenen `statusLine` steht ganz oben rechts neben dem Bild, und die Elemente nutzen die übrigen Zeilen.
 - Sind weniger als vier Zeilen frei, wird das Bild kleiner gezeichnet.
 - In Codex CLI wählst du es mit `light` in `~/.codex/zcar.json`. Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher ist das Bild dort drei Zeilen hoch.
