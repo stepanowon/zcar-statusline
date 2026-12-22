@@ -288,6 +288,79 @@ test('git may fetch nothing for the items', async ($, on) => {
   for (const env of envs) expect(env).toMatchObject(GIT_ENV)
 })
 
+/** A saved layout whose store cannot be read while `lock.isOn`. */
+const lockedStore = (on: On) => {
+  const lock = { isOn: true }
+  const saved = {
+    layout: {
+      lines: [['turns'], ['cwd', 'model'], []],
+      isOwnHidden: true,
+      light: 'candle',
+      colors: ['teal', 'pink'],
+    } as Record<string, unknown>,
+  }
+  const toasts: string[] = []
+  on('store.get', (_, e) => {
+    if (e.key !== 'layout') return { value: undefined } as never
+
+    return (lock.isOn ? { deny: 'locked' } : { value: saved.layout }) as never
+  })
+  on('store.set', (_, e) => {
+    if (e.key === 'layout') saved.layout = e.value as never
+
+    return { value: undefined } as never
+  })
+  on('ui.toast', (_, e) => {
+    toasts.push(e.text)
+
+    return { value: undefined } as never
+  })
+
+  return { lock, saved, toasts }
+}
+
+test('a command keeps the saved layout when it cannot be read', async ($, on) => {
+  richSession(on)
+  const { lock, saved } = lockedStore(on)
+  drawOwn(on)
+  const before = saved.layout
+
+  for (const args of ['fire', 'color amber blue', 'model', 'off']) {
+    const { text } = await $.command.run(run(args))
+    expect(text).toMatch(/could not be read, so nothing was changed/)
+  }
+  expect(saved.layout).toBe(before)
+
+  // Read again, it is changed in the one thing asked for.
+  lock.isOn = false
+  expect((await $.command.run(run('fire'))).text).toMatch(/campfire is lit/)
+  expect(saved.layout).toEqual({ ...before, light: 'fire' })
+
+  // Once known, a failure to read it does not stand in the way.
+  lock.isOn = true
+  expect((await $.command.run(run('scanner'))).text).toMatch(/scanner is back/)
+  expect(saved.layout).toEqual({ ...before, light: 'scanner' })
+})
+
+test('the pane keeps the saved layout when it cannot be read', async ($, on) => {
+  richSession(on)
+  const { lock, saved, toasts } = lockedStore(on)
+  drawOwn(on)
+  const before = saved.layout
+
+  await $.command.run(run(''))
+  const pane = await $.ui.mount(PANE)
+  await pane.press({ key: 'clear' })
+  expect(saved.layout).toBe(before)
+  expect(toasts.join()).toMatch(/could not be read, so nothing was changed/)
+
+  lock.isOn = false
+  await pane.press({ key: 'own' })
+  expect(saved.layout).toEqual({ ...before, isOwnHidden: false })
+  expect(toasts.length).toBe(1)
+  await pane.unmount()
+})
+
 test('an unknown item is refused and changes nothing', async ($, on) => {
   richSession(on)
   mock.store(on, { layout: { lines: [['model']], isOwnHidden: false } })

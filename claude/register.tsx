@@ -49,7 +49,7 @@ import {
   setFocused,
   takeKey,
 } from './pane'
-import { changeLayout, currentLayout, loadLayout, saveLayout } from './settings'
+import { changeLayout, currentLayout, loadLayout } from './settings'
 import { beginTool, endTool, setStatus } from './signal'
 import { addStar, currentStar, lookUpStar } from './star'
 import { drawStatusLine } from './statusline'
@@ -79,9 +79,26 @@ async function refresh($: EngineInterface) {
   await gather($)
 }
 
-async function save($: EngineInterface, layout: Layout) {
-  await saveLayout($, layout)
+/** Changes the layout as the store has it now, and answers with `done`. */
+async function changeByCommand(
+  $: EngineInterface,
+  change: Partial<Layout>,
+  done: string,
+) {
+  await loadLayout($)
+  const isChanged = await changeLayout($, layout => ({ ...layout, ...change }))
   await gather($)
+
+  return { text: isChanged ? done : (await currentMessages($)).unread }
+}
+
+/** Changes the layout from the pane, which has no answer but a toast. */
+async function changeInPane(
+  $: EngineInterface,
+  change: (now: Layout) => Layout,
+) {
+  if (await changeLayout($, change)) return
+  $.ui.toast((await currentMessages($)).unread)
 }
 
 /** Puts the command in the menu, or puts it there anew in another language. */
@@ -112,13 +129,13 @@ async function choose($: EngineInterface, stop: Stop) {
 
     return
   }
-  await changeLayout($, layout => press(layout, stop))
+  await changeInPane($, layout => press(layout, stop))
   await gather($)
 }
 
 /** Moves an item within its line, if it is on one and has a place to go. */
 async function moveItem($: EngineInterface, id: ItemId, by: -1 | 1) {
-  await changeLayout($, layout => {
+  await changeInPane($, layout => {
     const lines = reorder(layout.lines, id, by)
 
     return lines === layout.lines ? layout : { ...layout, lines }
@@ -365,15 +382,12 @@ export const register: Register = on => {
     if (color) {
       const read = parseColors(color[1] ?? '', say)
       if ('error' in read) return { text: read.error }
-      await save($, { ...(await loadLayout($)), ...read })
 
-      return { text: say.colorsUpdated }
+      return changeByCommand($, read, say.colorsUpdated)
     }
 
     if (isLight(args)) {
-      await save($, { ...(await loadLayout($)), light: args })
-
-      return { text: say.lit[args] }
+      return changeByCommand($, { light: args }, say.lit[args])
     }
 
     const lines =
@@ -383,9 +397,8 @@ export const register: Register = on => {
           ? SUGGESTED
           : parseLines(args, say)
     if ('error' in lines) return { text: lines.error }
-    await save($, { ...(await loadLayout($)), lines })
 
-    return { text: say.updated }
+    return changeByCommand($, { lines }, say.updated)
   })
 
   on('ui.focus', { requestId: PANE }, async (_, e, next) => {
