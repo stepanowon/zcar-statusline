@@ -3,12 +3,12 @@
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | **Deutsch** | [Tiếng Việt](README.vi.md)
 
 Ein MCP-Server, der in der benutzerdefinierten Statuszeile von Codex CLI ein wanderndes Licht, die Token-Geschwindigkeit und Sitzungsinfos anzeigt.
-Statt des Scanners kannst du auch ein Lagerfeuer oder eine Kerze anzünden.
+Statt des Scanners kannst du auch ein Auto mit dem Scanner in der Front, ein Lagerfeuer oder eine Kerze anzeigen.
 Benutzerdefinierte Statuszeilen sind in Codex noch experimentell, die Schnittstelle kann sich also ändern.
 
-![Statuszeile in Codex CLI mit brennendem Lagerfeuer](../images/codex-campfire.png)
-
-![Statuszeile in Codex CLI mit brennender Kerze](../images/codex-candle.png)
+| Auto `"light": "car"` oder `"light": "kitt"` |
+| :---: |
+| ![Eine dreizeilige Statuszeile in Codex CLI mit dem Auto und seinem Scanner](../images/codex-car.png) |
 
 ## Installation
 
@@ -32,7 +32,7 @@ Lege `~/.codex/zcar.json` an (bzw. dieselbe Datei in deinem `CODEX_HOME`-Ordner)
 {
   "items": "model effort branch / context 5h week",
   "colors": "amber blue",
-  "light": "fire"
+  "light": "car"
 }
 ```
 

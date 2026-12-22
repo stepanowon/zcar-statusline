@@ -3,12 +3,12 @@
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | **Español** | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
 Un servidor MCP que muestra una luz en movimiento, la velocidad de tokens y los datos de la sesión en la línea de estado personalizada de Codex CLI.
-En lugar del escáner también puedes encender una hoguera o una vela.
+En lugar del escáner también puedes poner un coche con el escáner en el morro, una hoguera o una vela.
 Las líneas de estado personalizadas siguen siendo una función experimental de Codex, así que su interfaz puede cambiar.
 
-![Línea de estado de Codex CLI con una hoguera encendida](../images/codex-campfire.png)
-
-![Línea de estado de Codex CLI con una vela encendida](../images/codex-candle.png)
+| Coche `"light": "car"` o `"light": "kitt"` |
+| :---: |
+| ![Línea de estado de tres filas en Codex CLI con el coche y su escáner](../images/codex-car.png) |
 
 ## Instalación
 
@@ -32,7 +32,7 @@ Crea `~/.codex/zcar.json` (o el mismo archivo en tu carpeta `CODEX_HOME`) y el c
 {
   "items": "model effort branch / context 5h week",
   "colors": "amber blue",
-  "light": "fire"
+  "light": "car"
 }
 ```
 

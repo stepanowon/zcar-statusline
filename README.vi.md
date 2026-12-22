@@ -7,7 +7,9 @@ Bạn dùng càng nhiều token, ánh đèn quét qua lại càng nhanh; bên c�
 Ban đầu là chiếc ô tô gắn đèn quét ở mũi xe. Thay cho nó, bạn có thể [chọn](#chọn-ánh-sáng) riêng đèn quét, lửa trại, nến, chú mèo gõ bàn phím, chim cánh cụt lạch bạch, sóng biển, tên lửa hoặc bảng chữ với dòng chữ của riêng bạn.
 Bạn cũng có thể chọn hiển thị mô hình, ngữ cảnh, Git, giới hạn sử dụng và nhiều mục khác, nên không cần thêm công cụ dòng trạng thái nào nữa.
 
-![Ảnh động: ánh đèn ở mũi xe chạy qua lại rồi tắt khi công việc kết thúc](images/kitt.gif)
+| Mặc định · Ô tô `/zcar car` hoặc `/zcar kitt` |
+| :---: |
+| ![Ảnh động: ánh đèn ở mũi xe chạy qua lại rồi tắt khi công việc kết thúc](images/kitt.gif) |
 
 | Lửa trại `/zcar fire` | Nến `/zcar candle` |
 | :---: | :---: |
@@ -213,11 +215,11 @@ Mức sử dụng chuyển sang màu vàng từ 60% và màu đỏ từ 85%. Gi�
 
 ## Cách đọc màn hình
 
-![Dòng trạng thái hiện mô hình, effort, Git, ngữ cảnh, giới hạn sử dụng và chi tiết token trên ba dòng có màu nền, bên dưới là đèn quét đỏ, số token mỗi giây, tổng số token và chi phí](images/color-snapshot.png)
+![Dòng trạng thái hiện mô hình, effort, Git, ngữ cảnh, giới hạn sử dụng và chi tiết token trên ba dòng có màu nền, bên trái là ô tô gắn đèn quét ở mũi xe, bên dưới là trạng thái phiên, số token mỗi giây, tổng số token và chi phí](images/color-snapshot.png)
 
 | Hiển thị | Ý nghĩa |
 | --- | --- |
-| Đèn quét | 5 giây gần nhất dùng càng nhiều token thì quét càng nhanh. Khi công việc kết thúc, đèn chậm lại rồi tắt. |
+| Ô tô, đèn quét | 5 giây gần nhất dùng càng nhiều token thì quét càng nhanh. Khi công việc kết thúc, đèn chậm lại rồi tắt. |
 | Lửa trại, nến | 5 giây gần nhất dùng càng nhiều token thì lửa càng cao và càng nhanh. Khi công việc kết thúc, lửa lụi dần. |
 | `working` | Phiên đang làm gì. Luôn hiện trước `tok/s`, dù bạn chọn mục nào. |
 | `1.2k tok/s` | Số token trung bình mỗi giây trong 5 giây gần nhất; hiện `0 tok/s` khi nghỉ |
@@ -226,7 +228,7 @@ Mức sử dụng chuyển sang màu vàng từ 60% và màu đỏ từ 85%. Gi�
 
 Trong terminal bị tắt màu bằng biến môi trường `NO_COLOR`, độ sáng được thể hiện bằng các ký tự đậm nhạt, kể cả với lửa trại và nến.
 
-![Đèn quét đang hoạt động, được vẽ bằng ký tự đậm nhạt, không có màu](images/no-color-snapshot.png)
+![Dòng trạng thái với chiếc ô tô được vẽ bằng ký tự đậm nhạt, không có màu](images/no-color-snapshot.png)
 
 ### Tốc độ đèn quét và độ mạnh của lửa
 
@@ -285,7 +287,7 @@ Chọn các mục trong `~/.codex/zcar.json`. Dấu `/` bắt đầu một dòng
 {
   "items": "model effort branch / context 5h week",
   "colors": "amber blue",
-  "light": "fire"
+  "light": "car"
 }
 ```
 
@@ -312,9 +314,9 @@ Chọn các mục trong `~/.codex/zcar.json`. Dấu `/` bắt đầu một dòng
 - Nếu tên mục hoặc tên màu bị sai, một thông báo như `zcar: Unknown item: …` sẽ hiện ở vị trí dòng mục thứ hai. Khi sai tên mục, các mục gợi ý được hiện thay thế.
 - Những mục mà Codex không gửi giá trị sẽ hiện `0` hoặc `--`.
 
-![Dòng trạng thái ba hàng trong Codex CLI với lửa trại đang cháy](images/codex-campfire.png)
-
-![Dòng trạng thái ba hàng trong Codex CLI với ngọn nến đang cháy](images/codex-candle.png)
+| Ô tô `"light": "car"` hoặc `"light": "kitt"` |
+| :---: |
+| ![Dòng trạng thái ba hàng trong Codex CLI với ô tô gắn đèn quét](images/codex-car.png) |
 
 Codex chỉ vẽ lại dòng trạng thái mỗi giây một lần, nên trong lúc dùng token, ánh đèn quét di chuyển theo từng nấc với một tốc độ duy nhất, còn lửa trại và nến đổi hình mỗi giây một lần. Chỉ có ba hàng được hiện, vì vậy các mục ở dòng thứ ba và thứ tư nằm tiếp sau chi phí. Không có bảng cài đặt `/zcar`. Chi tiết và cách gỡ bỏ có trong [codex/README.vi.md](codex/README.vi.md).
 

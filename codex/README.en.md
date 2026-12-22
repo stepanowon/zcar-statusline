@@ -3,12 +3,12 @@
 [한국어](README.md) | **English** | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
 An MCP server that shows a moving light, token speed and session details in Codex CLI's custom status line.
-You can light a campfire or a candle in place of the scanner.
+You can have a car with the scanner in its nose, a campfire or a candle in place of the scanner.
 Custom status lines are still an experimental Codex feature, so the interface may change.
 
-![A Codex CLI status line with a campfire burning](../images/codex-campfire.png)
-
-![A Codex CLI status line with a candle burning](../images/codex-candle.png)
+| Car `"light": "car"` or `"light": "kitt"` |
+| :---: |
+| ![A three-row status line in Codex CLI with the car and its scanner](../images/codex-car.png) |
 
 ## Install
 
@@ -32,7 +32,7 @@ Create `~/.codex/zcar.json` (or the same file in your `CODEX_HOME` folder) and i
 {
   "items": "model effort branch / context 5h week",
   "colors": "amber blue",
-  "light": "fire"
+  "light": "car"
 }
 ```
 

@@ -7,7 +7,9 @@
 默认显示一辆带扫描灯的汽车，你也可以把它[换成](#选择灯光)单独的扫描灯、篝火、蜡烛、敲键盘的猫、摇摇摆摆的企鹅、海浪、火箭，或显示你自己文字的电子屏。
 模型、上下文、Git、用量限额等项目也可以自由选择显示，无需再安装其他状态栏工具。
 
-![动画：车头的灯光左右移动，工作结束后熄灭](images/kitt.gif)
+| 默认 · 汽车 `/zcar car` 或 `/zcar kitt` |
+| :---: |
+| ![动画：车头的灯光左右移动，工作结束后熄灭](images/kitt.gif) |
 
 | 篝火 `/zcar fire` | 蜡烛 `/zcar candle` |
 | :---: | :---: |
@@ -213,11 +215,11 @@ claude plugin list
 
 ## 如何看懂显示内容
 
-![状态栏：模型、思考强度、Git、上下文、用量限额和 token 明细以带背景色的三行显示，下方是红色扫描灯、每秒 token 数、token 总数和费用](images/color-snapshot.png)
+![状态栏：模型、思考强度、Git、上下文、用量限额和 token 明细以带背景色的三行显示，左侧是带扫描灯的汽车，最后一行是会话状态、每秒 token 数、token 总数和费用](images/color-snapshot.png)
 
 | 显示 | 含义 |
 | --- | --- |
-| 扫描灯 | 最近 5 秒消耗的 token 越多，扫动越快。工作结束后会减速并熄灭。 |
+| 汽车、扫描灯 | 最近 5 秒消耗的 token 越多，扫动越快。工作结束后会减速并熄灭。 |
 | 篝火、蜡烛 | 最近 5 秒消耗的 token 越多，火焰越高、越活跃。工作结束后火势渐弱。 |
 | `working` | 会话当前的状态。无论选择哪些项目，始终显示在 `tok/s` 之前。 |
 | `1.2k tok/s` | 最近 5 秒平均每秒的 token 数；空闲时为 `0 tok/s` |
@@ -226,7 +228,7 @@ claude plugin list
 
 在通过环境变量 `NO_COLOR` 关闭颜色的终端中，明暗会用深浅不同的字符表示，篝火和蜡烛也是如此。
 
-![工作时以深浅不同的字符绘制的无彩色扫描灯](images/no-color-snapshot.png)
+![以深浅不同的字符绘制的无彩色汽车状态栏](images/no-color-snapshot.png)
 
 ### 扫描灯速度与火势
 
@@ -285,7 +287,7 @@ codex plugin add zcar-statusline@zcar-statusline
 {
   "items": "model effort branch / context 5h week",
   "colors": "amber blue",
-  "light": "fire"
+  "light": "car"
 }
 ```
 
@@ -312,9 +314,9 @@ codex plugin add zcar-statusline@zcar-statusline
 - 如果项目或颜色名称有误，第二行项目的位置会显示 `zcar: Unknown item: …` 之类的提示。项目名称有误时，会改为显示推荐配置。
 - Codex 没有提供值的项目会显示 `0` 或 `--`。
 
-![Codex CLI 中篝火燃烧的三行状态栏](images/codex-campfire.png)
-
-![Codex CLI 中蜡烛燃烧的三行状态栏](images/codex-candle.png)
+| 汽车 `"light": "car"` 或 `"light": "kitt"` |
+| :---: |
+| ![Codex CLI 中显示带扫描灯的汽车的三行状态栏](images/codex-car.png) |
 
 Codex 每秒只重绘一次状态栏，因此在消耗 token 期间，扫描灯会以固定速度一格一格地跳动，篝火和蜡烛也每秒变化一次形状。由于只显示三行，第三行和第四行的项目会接在费用之后。Codex 中没有 `/zcar` 面板。详细说明和卸载方法请参阅 [codex/README.zh.md](codex/README.zh.md)。
 

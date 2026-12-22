@@ -7,7 +7,9 @@ Cuantos más tokens usas, más rápido se mueve la luz de un lado a otro; junto 
 Al principio aparece un coche con el escáner en el morro. En su lugar puedes [elegir](#elegir-la-luz) el escáner solo, una hoguera, una vela, un gato que teclea, un pingüino que se balancea, olas, un cohete o un letrero con tu propio texto.
 También puedes mostrar el modelo, el contexto, Git, los límites de uso y más, así que no necesitas otra herramienta para la línea de estado.
 
-![Animación: la luz del morro de un coche va de un lado a otro y se apaga cuando termina el trabajo](images/kitt.gif)
+| Predeterminado · Coche `/zcar car` o `/zcar kitt` |
+| :---: |
+| ![Animación: la luz del morro de un coche va de un lado a otro y se apaga cuando termina el trabajo](images/kitt.gif) |
 
 | Hoguera `/zcar fire` | Vela `/zcar candle` |
 | :---: | :---: |
@@ -213,11 +215,11 @@ El uso se pone amarillo al 60 % y rojo al 85 %. Los valores se actualizan en tor
 
 ## Cómo leer la pantalla
 
-![Línea de estado con el modelo, el esfuerzo, Git, el contexto, los límites de uso y el desglose de tokens en tres líneas con colores de fondo, encima del escáner rojo, los tokens por segundo, el total de tokens y el coste](images/color-snapshot.png)
+![Línea de estado con el modelo, el esfuerzo, Git, el contexto, los límites de uso y el desglose de tokens en tres líneas con colores de fondo, junto a un coche con el escáner en el morro y encima del estado de la sesión, los tokens por segundo, el total de tokens y el coste](images/color-snapshot.png)
 
 | Indicador | Significado |
 | --- | --- |
-| Escáner | Se mueve más rápido cuantos más tokens se usaron en los últimos 5 segundos. Se frena y se apaga cuando termina el trabajo. |
+| Coche, escáner | Se mueve más rápido cuantos más tokens se usaron en los últimos 5 segundos. Se frena y se apaga cuando termina el trabajo. |
 | Hoguera, vela | Arde más alta y más viva cuantos más tokens se usaron en los últimos 5 segundos. Se va apagando cuando termina el trabajo. |
 | `working` | Lo que hace la sesión ahora. Aparece siempre antes de `tok/s`, sean cuales sean los elementos elegidos. |
 | `1.2k tok/s` | Media de tokens por segundo en los últimos 5 segundos; `0 tok/s` en reposo |
@@ -226,7 +228,7 @@ El uso se pone amarillo al 60 % y rojo al 85 %. Los valores se actualizan en tor
 
 En una terminal donde la variable de entorno `NO_COLOR` desactiva el color, el brillo se dibuja con caracteres sombreados, también en la hoguera y la vela.
 
-![El escáner en funcionamiento, dibujado con caracteres sombreados y sin color](images/no-color-snapshot.png)
+![Línea de estado con el coche dibujado con caracteres sombreados y sin color](images/no-color-snapshot.png)
 
 ### Velocidad del escáner e intensidad del fuego
 
@@ -285,7 +287,7 @@ Elige los elementos en `~/.codex/zcar.json`. Una `/` empieza una línea nueva, y
 {
   "items": "model effort branch / context 5h week",
   "colors": "amber blue",
-  "light": "fire"
+  "light": "car"
 }
 ```
 
@@ -312,9 +314,9 @@ Elige los elementos en `~/.codex/zcar.json`. Una `/` empieza una línea nueva, y
 - Si el nombre de un elemento o de un color es incorrecto, un aviso como `zcar: Unknown item: …` ocupa el lugar de la segunda línea de elementos. Si lo incorrecto es un elemento, se muestran los sugeridos en su lugar.
 - Los elementos para los que Codex no envía ningún valor muestran `0` o `--`.
 
-![Línea de estado de tres filas en Codex CLI con la hoguera encendida](images/codex-campfire.png)
-
-![Línea de estado de tres filas en Codex CLI con la vela encendida](images/codex-candle.png)
+| Coche `"light": "car"` o `"light": "kitt"` |
+| :---: |
+| ![Línea de estado de tres filas en Codex CLI con el coche y su escáner](images/codex-car.png) |
 
 Codex redibuja la línea de estado solo una vez por segundo, así que la luz del escáner avanza a saltos y a una única velocidad mientras se usan tokens, y la hoguera y la vela cambian de forma una vez por segundo. Solo se muestran tres filas, por lo que los elementos de la tercera y la cuarta línea van después del coste. No hay panel `/zcar`. Los detalles y la forma de desinstalarlo están en [codex/README.es.md](codex/README.es.md).
 

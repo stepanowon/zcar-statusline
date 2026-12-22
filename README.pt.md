@@ -7,7 +7,9 @@ Quanto mais tokens você usa, mais rápido a luz se move de um lado para o outro
 No início aparece um carro com o scanner na frente. No lugar dele, você pode [escolher](#escolher-a-luz) só o scanner, uma fogueira, uma vela, um gato que digita, um pinguim gingando, ondas, um foguete ou um letreiro com seu próprio texto.
 Também dá para mostrar o modelo, o contexto, o Git, os limites de uso e mais, sem precisar de outra ferramenta de linha de status.
 
-![Animação: a luz na frente de um carro vai de um lado para o outro e se apaga quando o trabalho termina](images/kitt.gif)
+| Padrão · Carro `/zcar car` ou `/zcar kitt` |
+| :---: |
+| ![Animação: a luz na frente de um carro vai de um lado para o outro e se apaga quando o trabalho termina](images/kitt.gif) |
 
 | Fogueira `/zcar fire` | Vela `/zcar candle` |
 | :---: | :---: |
@@ -213,11 +215,11 @@ O uso fica amarelo em 60% e vermelho em 85%. Os valores são atualizados por vol
 
 ## Como ler a tela
 
-![Linha de status com o modelo, o esforço, o Git, o contexto, os limites de uso e o detalhamento de tokens em três linhas com cores de fundo, acima do scanner vermelho, dos tokens por segundo, do total de tokens e do custo](images/color-snapshot.png)
+![Linha de status com o modelo, o esforço, o Git, o contexto, os limites de uso e o detalhamento de tokens em três linhas com cores de fundo, ao lado de um carro com o scanner na frente e acima do estado da sessão, dos tokens por segundo, do total de tokens e do custo](images/color-snapshot.png)
 
 | Indicador | Significado |
 | --- | --- |
-| Scanner | Move-se mais rápido quanto mais tokens foram usados nos últimos 5 segundos. Desacelera e se apaga quando o trabalho termina. |
+| Carro, scanner | Move-se mais rápido quanto mais tokens foram usados nos últimos 5 segundos. Desacelera e se apaga quando o trabalho termina. |
 | Fogueira, vela | Queima mais alta e mais viva quanto mais tokens foram usados nos últimos 5 segundos. Vai se apagando quando o trabalho termina. |
 | `working` | O que a sessão está fazendo. Aparece sempre antes de `tok/s`, quaisquer que sejam os itens escolhidos. |
 | `1.2k tok/s` | Média de tokens por segundo nos últimos 5 segundos; `0 tok/s` em repouso |
@@ -226,7 +228,7 @@ O uso fica amarelo em 60% e vermelho em 85%. Os valores são atualizados por vol
 
 Em um terminal onde a variável de ambiente `NO_COLOR` desativa as cores, o brilho é desenhado com caracteres sombreados, inclusive na fogueira e na vela.
 
-![O scanner em funcionamento, desenhado com caracteres sombreados e sem cor](images/no-color-snapshot.png)
+![Linha de status com o carro desenhado com caracteres sombreados e sem cor](images/no-color-snapshot.png)
 
 ### Velocidade do scanner e intensidade do fogo
 
@@ -285,7 +287,7 @@ Escolha os itens em `~/.codex/zcar.json`. Uma `/` começa uma nova linha, e uma 
 {
   "items": "model effort branch / context 5h week",
   "colors": "amber blue",
-  "light": "fire"
+  "light": "car"
 }
 ```
 
@@ -312,9 +314,9 @@ Escolha os itens em `~/.codex/zcar.json`. Uma `/` começa uma nova linha, e uma 
 - Se o nome de um item ou de uma cor estiver errado, um aviso como `zcar: Unknown item: …` ocupa o lugar da segunda linha de itens. Se o erro for em um item, os itens sugeridos são mostrados no lugar.
 - Itens para os quais o Codex não envia valor mostram `0` ou `--`.
 
-![Linha de status de três linhas no Codex CLI com a fogueira acesa](images/codex-campfire.png)
-
-![Linha de status de três linhas no Codex CLI com a vela acesa](images/codex-candle.png)
+| Carro `"light": "car"` ou `"light": "kitt"` |
+| :---: |
+| ![Linha de status de três linhas no Codex CLI com o carro e seu scanner](images/codex-car.png) |
 
 O Codex redesenha a linha de status apenas uma vez por segundo, então a luz do scanner avança aos saltos, em uma única velocidade, enquanto tokens são usados, e a fogueira e a vela mudam de forma uma vez por segundo. Só três linhas são mostradas, por isso os itens da terceira e da quarta linha vêm depois do custo. Não há painel `/zcar`. Os detalhes e como desinstalar estão em [codex/README.pt.md](codex/README.pt.md).
 

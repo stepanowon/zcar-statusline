@@ -3,12 +3,12 @@
 [한국어](README.md) | [English](README.en.md) | **日本語** | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
 Codex CLI のカスタムステータスラインに、動く光、トークン速度、セッション情報を表示する MCP サーバーです。
-スキャナーの代わりに焚き火やろうそくを灯すこともできます。
+スキャナーの代わりに、スキャナー付きの車、焚き火、ろうそくも選べます。
 Codex のこの機能はまだ実験段階のため、仕様が変わる可能性があります。
 
-![Codex CLI で焚き火が燃えているステータスライン](../images/codex-campfire.png)
-
-![Codex CLI でろうそくが燃えているステータスライン](../images/codex-candle.png)
+| 車 `"light": "car"` または `"light": "kitt"` |
+| :---: |
+| ![Codex CLI でスキャナー付きの車が表示される 3 行のステータスライン](../images/codex-car.png) |
 
 ## インストール
 
@@ -32,7 +32,7 @@ Codex を再起動し、`/statusline` → **Choose a status line provider** → 
 {
   "items": "model effort branch / context 5h week",
   "colors": "amber blue",
-  "light": "fire"
+  "light": "car"
 }
 ```
 

@@ -3,12 +3,12 @@
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | **简体中文** | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
 一个在 Codex CLI 自定义状态栏中显示移动光点、token 速度和会话信息的 MCP 服务器。
-也可以用篝火或蜡烛代替扫描灯。
+也可以用带扫描灯的汽车、篝火或蜡烛代替单独的扫描灯。
 Codex 的这项功能仍处于实验阶段，规格可能会变化。
 
-![Codex CLI 中篝火燃烧的状态栏](../images/codex-campfire.png)
-
-![Codex CLI 中蜡烛燃烧的状态栏](../images/codex-candle.png)
+| 汽车 `"light": "car"` 或 `"light": "kitt"` |
+| :---: |
+| ![Codex CLI 中显示带扫描灯的汽车的三行状态栏](../images/codex-car.png) |
 
 ## 安装
 
@@ -32,7 +32,7 @@ codex plugin add zcar-statusline@zcar-statusline
 {
   "items": "model effort branch / context 5h week",
   "colors": "amber blue",
-  "light": "fire"
+  "light": "car"
 }
 ```
 

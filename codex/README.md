@@ -3,12 +3,12 @@
 **한국어** | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
 Codex CLI의 사용자 지정 상태 줄에 움직이는 불빛, 토큰 속도와 세션 정보를 표시하는 MCP 서버입니다.
-스캐너 대신 모닥불이나 촛불을 켤 수도 있습니다.
+스캐너만 띄우는 대신 자동차, 모닥불, 촛불을 켤 수도 있습니다.
 Codex의 해당 기능이 아직 실험 단계라 규격이 바뀔 수 있습니다.
 
-![Codex CLI에서 모닥불이 타오르는 상태 줄](../images/codex-campfire.png)
-
-![Codex CLI에서 촛불이 타오르는 상태 줄](../images/codex-candle.png)
+| 자동차 `"light": "car"` 또는 `"light": "kitt"` |
+| :---: |
+| ![Codex CLI에서 스캐너를 단 자동차가 나오는 세 줄짜리 상태 줄](../images/codex-car.png) |
 
 ## 설치
 
@@ -32,7 +32,7 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 {
   "items": "model effort branch / context 5h week",
   "colors": "amber blue",
-  "light": "fire"
+  "light": "car"
 }
 ```
 

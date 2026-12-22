@@ -3,12 +3,12 @@
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | **Français** | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
 Un serveur MCP qui affiche une lumière en mouvement, la vitesse des tokens et les informations de session dans la ligne d'état personnalisée de Codex CLI.
-À la place du scanner, vous pouvez aussi allumer un feu de camp ou une bougie.
+À la place du scanner, vous pouvez aussi afficher une voiture avec le scanner à l'avant, un feu de camp ou une bougie.
 Les lignes d'état personnalisées sont encore une fonctionnalité expérimentale de Codex : leur interface peut changer.
 
-![Ligne d'état de Codex CLI avec un feu de camp allumé](../images/codex-campfire.png)
-
-![Ligne d'état de Codex CLI avec une bougie allumée](../images/codex-candle.png)
+| Voiture `"light": "car"` ou `"light": "kitt"` |
+| :---: |
+| ![Une ligne d'état de trois rangées dans Codex CLI avec la voiture et son scanner](../images/codex-car.png) |
 
 ## Installation
 
@@ -32,7 +32,7 @@ Créez `~/.codex/zcar.json` (ou le même fichier dans votre dossier `CODEX_HOME`
 {
   "items": "model effort branch / context 5h week",
   "colors": "amber blue",
-  "light": "fire"
+  "light": "car"
 }
 ```
 

@@ -3,12 +3,12 @@
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | **Tiếng Việt**
 
 Một máy chủ MCP hiển thị ánh đèn chuyển động, tốc độ token và thông tin phiên trong dòng trạng thái tùy chỉnh của Codex CLI.
-Thay cho đèn quét, bạn cũng có thể đốt lửa trại hoặc thắp nến.
+Thay cho đèn quét, bạn cũng có thể chọn ô tô gắn đèn quét ở mũi xe, lửa trại hoặc nến.
 Dòng trạng thái tùy chỉnh vẫn là tính năng thử nghiệm của Codex nên giao diện có thể thay đổi.
 
-![Dòng trạng thái của Codex CLI với lửa trại đang cháy](../images/codex-campfire.png)
-
-![Dòng trạng thái của Codex CLI với ngọn nến đang cháy](../images/codex-candle.png)
+| Ô tô `"light": "car"` hoặc `"light": "kitt"` |
+| :---: |
+| ![Dòng trạng thái ba hàng trong Codex CLI với ô tô gắn đèn quét](../images/codex-car.png) |
 
 ## Cài đặt
 
@@ -32,7 +32,7 @@ Tạo `~/.codex/zcar.json` (hoặc cùng tệp đó trong thư mục `CODEX_HOME
 {
   "items": "model effort branch / context 5h week",
   "colors": "amber blue",
-  "light": "fire"
+  "light": "car"
 }
 ```
 

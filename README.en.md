@@ -7,7 +7,9 @@ The more tokens you use, the faster the light sweeps from side to side, with the
 It starts with a car that has the scanner in its nose. Instead you can [choose](#choosing-the-light) the scanner alone, a campfire, a candle, a cat at its keyboard, a waddling penguin, waves, a rocket, or a sign with your own words.
 You can also choose to show the model, context, Git, usage limits and more, so you need no separate status line tool.
 
-![Animation: the light in the nose of a car runs to and fro and goes out when the work ends](images/kitt.gif)
+| Default · Car `/zcar car` or `/zcar kitt` |
+| :---: |
+| ![Animation: the light in the nose of a car runs to and fro and goes out when the work ends](images/kitt.gif) |
 
 | Campfire `/zcar fire` | Candle `/zcar candle` |
 | :---: | :---: |
@@ -213,11 +215,11 @@ Usage turns yellow at 60% and red at 85%. Values are refreshed around each reque
 
 ## Reading the display
 
-![A status line with the model, effort, Git, context, usage limits and token breakdown on three lines with background colors, above the red scanner, tokens per second, total tokens and cost](images/color-snapshot.png)
+![A status line with the model, effort, Git, context, usage limits and token breakdown on three lines with background colors, beside a car with the scanner in its nose, above the session state, tokens per second, total tokens and cost](images/color-snapshot.png)
 
 | Display | Meaning |
 | --- | --- |
-| Scanner | Sweeps faster the more tokens the last 5 seconds used. It slows down and goes dark when the work ends. |
+| Car, scanner | Sweeps faster the more tokens the last 5 seconds used. It slows down and goes dark when the work ends. |
 | Campfire, candle | Burns taller and livelier the more tokens the last 5 seconds used. It dies down when the work ends. |
 | `working` | What the session is doing ([the words](#light-colors)). Always shown before `tok/s`, whatever items you choose. |
 | `1.2k tok/s` | Average tokens per second over the last 5 seconds; `0 tok/s` at rest |
@@ -226,7 +228,7 @@ Usage turns yellow at 60% and red at 85%. Values are refreshed around each reque
 
 In a terminal where the `NO_COLOR` environment variable turns color off, brightness is drawn with shaded characters, for the campfire and the candle as well.
 
-![The scanner drawn with shaded characters and no color while working](images/no-color-snapshot.png)
+![A status line with the car drawn in shaded characters and no color](images/no-color-snapshot.png)
 
 ### Scanner speed and heat of the fire
 
@@ -285,7 +287,7 @@ Choose the items in `~/.codex/zcar.json`. A `/` starts a new line, and a saved c
 {
   "items": "model effort branch / context 5h week",
   "colors": "amber blue",
-  "light": "fire"
+  "light": "car"
 }
 ```
 
@@ -312,9 +314,9 @@ Choose the items in `~/.codex/zcar.json`. A `/` starts a new line, and a saved c
 - If an item or color name is wrong, a note such as `zcar: Unknown item: …` takes the place of the second line of items. With a wrong item, the suggested items are shown instead.
 - Items Codex sends no value for show `0` or `--`.
 
-![A three-row status line in Codex CLI with the campfire burning](images/codex-campfire.png)
-
-![A three-row status line in Codex CLI with the candle burning](images/codex-candle.png)
+| Car `"light": "car"` or `"light": "kitt"` |
+| :---: |
+| ![A three-row status line in Codex CLI with the car and its scanner](images/codex-car.png) |
 
 Codex redraws the status line only once a second, so the scanner's light moves in steps, at one speed, while tokens are used, and the campfire and candle change shape once a second. Only three rows are shown, so items on the third and fourth lines follow the cost. There is no `/zcar` pane. Details and how to remove it are in [codex/README.en.md](codex/README.en.md).
 

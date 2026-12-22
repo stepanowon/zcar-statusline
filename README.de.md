@@ -7,7 +7,9 @@ Je mehr Tokens du verbrauchst, desto schneller wandert das Licht hin und her; da
 Zu Beginn erscheint ein Auto mit dem Scanner in der Front. Stattdessen kannst du auch den Scanner allein, ein Lagerfeuer, eine Kerze, eine tippende Katze, einen watschelnden Pinguin, Wellen, eine Rakete oder eine Anzeigetafel mit deinem eigenen Text [wählen](#licht-wählen).
 Auf Wunsch zeigt es auch Modell, Kontext, Git, Nutzungslimits und mehr an, sodass du kein weiteres Werkzeug für die Statuszeile brauchst.
 
-![Animation: Das Licht in der Front eines Autos wandert hin und her und erlischt, wenn die Arbeit endet](images/kitt.gif)
+| Standard · Auto `/zcar car` oder `/zcar kitt` |
+| :---: |
+| ![Animation: Das Licht in der Front eines Autos wandert hin und her und erlischt, wenn die Arbeit endet](images/kitt.gif) |
 
 | Lagerfeuer `/zcar fire` | Kerze `/zcar candle` |
 | :---: | :---: |
@@ -213,11 +215,11 @@ Die Nutzung wird ab 60 % gelb und ab 85 % rot. Die Werte werden rund um jede A
 
 ## Die Anzeige lesen
 
-![Eine Statuszeile mit Modell, Effort, Git, Kontext, Nutzungslimits und Token-Aufschlüsselung auf drei Zeilen mit farbigem Hintergrund, darunter der rote Scanner, Tokens pro Sekunde, gesamte Tokens und Kosten](images/color-snapshot.png)
+![Eine Statuszeile mit Modell, Effort, Git, Kontext, Nutzungslimits und Token-Aufschlüsselung auf drei Zeilen mit farbigem Hintergrund, links daneben ein Auto mit dem Scanner in der Front, darunter der Sitzungsstatus, Tokens pro Sekunde, gesamte Tokens und Kosten](images/color-snapshot.png)
 
 | Anzeige | Bedeutung |
 | --- | --- |
-| Scanner | Bewegt sich umso schneller, je mehr Tokens in den letzten 5 Sekunden verbraucht wurden. Er wird langsamer und erlischt, wenn die Arbeit endet. |
+| Auto, Scanner | Bewegt sich umso schneller, je mehr Tokens in den letzten 5 Sekunden verbraucht wurden. Er wird langsamer und erlischt, wenn die Arbeit endet. |
 | Lagerfeuer, Kerze | Brennt umso höher und lebhafter, je mehr Tokens in den letzten 5 Sekunden verbraucht wurden. Das Feuer brennt herunter, wenn die Arbeit endet. |
 | `working` | Was die Sitzung gerade tut. Steht immer vor `tok/s`, egal welche Elemente du wählst. |
 | `1.2k tok/s` | Durchschnittliche Tokens pro Sekunde in den letzten 5 Sekunden; `0 tok/s` im Ruhezustand |
@@ -226,7 +228,7 @@ Die Nutzung wird ab 60 % gelb und ab 85 % rot. Die Werte werden rund um jede A
 
 In einem Terminal, in dem die Umgebungsvariable `NO_COLOR` die Farben abschaltet, wird die Helligkeit mit schattierten Zeichen dargestellt, auch bei Lagerfeuer und Kerze.
 
-![Der Scanner während der Arbeit, ohne Farbe mit schattierten Zeichen gezeichnet](images/no-color-snapshot.png)
+![Eine Statuszeile mit dem Auto, ohne Farbe mit schattierten Zeichen gezeichnet](images/no-color-snapshot.png)
 
 ### Geschwindigkeit des Scanners und Stärke des Feuers
 
@@ -285,7 +287,7 @@ Die Elemente legst du in `~/.codex/zcar.json` fest. Ein `/` beginnt eine neue Ze
 {
   "items": "model effort branch / context 5h week",
   "colors": "amber blue",
-  "light": "fire"
+  "light": "car"
 }
 ```
 
@@ -312,9 +314,9 @@ Die Elemente legst du in `~/.codex/zcar.json` fest. Ein `/` beginnt eine neue Ze
 - Ist der Name eines Elements oder einer Farbe falsch, erscheint anstelle der zweiten Elementzeile ein Hinweis wie `zcar: Unknown item: …`. Bei einem falschen Element werden stattdessen die vorgeschlagenen Elemente angezeigt.
 - Elemente, für die Codex keinen Wert sendet, zeigen `0` oder `--`.
 
-![Eine dreizeilige Statuszeile in Codex CLI mit brennendem Lagerfeuer](images/codex-campfire.png)
-
-![Eine dreizeilige Statuszeile in Codex CLI mit brennender Kerze](images/codex-candle.png)
+| Auto `"light": "car"` oder `"light": "kitt"` |
+| :---: |
+| ![Eine dreizeilige Statuszeile in Codex CLI mit dem Auto und seinem Scanner](images/codex-car.png) |
 
 Codex zeichnet die Statuszeile nur einmal pro Sekunde neu. Deshalb bewegt sich das Licht des Scanners ruckweise und mit gleichbleibender Geschwindigkeit, solange Tokens verbraucht werden, und Lagerfeuer und Kerze ändern einmal pro Sekunde ihre Form. Es werden nur drei Zeilen angezeigt, daher folgen die Elemente der dritten und vierten Zeile auf die Kosten. Ein `/zcar`-Fenster gibt es nicht. Einzelheiten und eine Anleitung zum Entfernen stehen in [codex/README.de.md](codex/README.de.md).
 

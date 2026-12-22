@@ -7,7 +7,9 @@ Plus vous utilisez de tokens, plus la lumière balaie vite de gauche à droite 
 Au départ s'affiche une voiture avec le scanner à l'avant. À sa place, vous pouvez [choisir](#choisir-la-lumière) le scanner seul, un feu de camp, une bougie, un chat au clavier, un manchot qui se dandine, des vagues, une fusée ou un panneau avec votre propre texte.
 Vous pouvez aussi afficher le modèle, le contexte, Git, les limites d'utilisation et plus encore : aucun autre outil de ligne d'état n'est nécessaire.
 
-![Animation : la lumière à l'avant d'une voiture va et vient, puis s'éteint à la fin du travail](images/kitt.gif)
+| Par défaut · Voiture `/zcar car` ou `/zcar kitt` |
+| :---: |
+| ![Animation : la lumière à l'avant d'une voiture va et vient, puis s'éteint à la fin du travail](images/kitt.gif) |
 
 | Feu de camp `/zcar fire` | Bougie `/zcar candle` |
 | :---: | :---: |
@@ -213,11 +215,11 @@ L'utilisation passe au jaune à 60 % et au rouge à 85 %. Les valeurs sont actu
 
 ## Lire l'affichage
 
-![Une ligne d'état avec le modèle, l'effort, Git, le contexte, les limites d'utilisation et le détail des tokens sur trois lignes à arrière-plans colorés, au-dessus du scanner rouge, des tokens par seconde, du total de tokens et du coût](images/color-snapshot.png)
+![Une ligne d'état avec le modèle, l'effort, Git, le contexte, les limites d'utilisation et le détail des tokens sur trois lignes à arrière-plans colorés, à côté d'une voiture avec le scanner à l'avant et au-dessus de l'état de la session, des tokens par seconde, du total de tokens et du coût](images/color-snapshot.png)
 
 | Affichage | Signification |
 | --- | --- |
-| Scanner | Balaie d'autant plus vite que les 5 dernières secondes ont utilisé de tokens. Il ralentit puis s'éteint à la fin du travail. |
+| Voiture, scanner | Balaie d'autant plus vite que les 5 dernières secondes ont utilisé de tokens. Il ralentit puis s'éteint à la fin du travail. |
 | Feu de camp, bougie | Brûle d'autant plus haut et plus vivement que les 5 dernières secondes ont utilisé de tokens. Le feu retombe à la fin du travail. |
 | `working` | Ce que fait la session. Toujours affiché avant `tok/s`, quels que soient les éléments choisis. |
 | `1.2k tok/s` | Moyenne de tokens par seconde sur les 5 dernières secondes ; `0 tok/s` au repos |
@@ -226,7 +228,7 @@ L'utilisation passe au jaune à 60 % et au rouge à 85 %. Les valeurs sont actu
 
 Dans un terminal où la variable d'environnement `NO_COLOR` désactive la couleur, la luminosité est rendue par des caractères ombrés, y compris pour le feu de camp et la bougie.
 
-![Le scanner en plein travail, dessiné en caractères ombrés et sans couleur](images/no-color-snapshot.png)
+![Une ligne d'état avec la voiture dessinée en caractères ombrés et sans couleur](images/no-color-snapshot.png)
 
 ### Vitesse du scanner et intensité du feu
 
@@ -285,7 +287,7 @@ Choisissez les éléments dans `~/.codex/zcar.json`. Un `/` commence une nouvell
 {
   "items": "model effort branch / context 5h week",
   "colors": "amber blue",
-  "light": "fire"
+  "light": "car"
 }
 ```
 
@@ -312,9 +314,9 @@ Choisissez les éléments dans `~/.codex/zcar.json`. Un `/` commence une nouvell
 - Si un nom d'élément ou de couleur est erroné, un message comme `zcar: Unknown item: …` remplace la deuxième ligne d'éléments. Si c'est un élément qui est erroné, les éléments suggérés s'affichent à la place.
 - Les éléments pour lesquels Codex n'envoie pas de valeur affichent `0` ou `--`.
 
-![Une ligne d'état de trois rangées dans Codex CLI avec le feu de camp allumé](images/codex-campfire.png)
-
-![Une ligne d'état de trois rangées dans Codex CLI avec la bougie allumée](images/codex-candle.png)
+| Voiture `"light": "car"` ou `"light": "kitt"` |
+| :---: |
+| ![Une ligne d'état de trois rangées dans Codex CLI avec la voiture et son scanner](images/codex-car.png) |
 
 Codex ne redessine la ligne d'état qu'une fois par seconde : la lumière du scanner avance donc par à-coups, à une seule vitesse, tant que des tokens sont utilisés, et le feu de camp et la bougie changent de forme une fois par seconde. Seules trois rangées sont affichées ; les éléments des troisième et quatrième lignes suivent donc le coût. Il n'y a pas de panneau `/zcar`. Les détails et la marche à suivre pour le supprimer se trouvent dans [codex/README.fr.md](codex/README.fr.md).
 
