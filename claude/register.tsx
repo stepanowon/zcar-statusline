@@ -41,6 +41,7 @@ import {
   addTokens,
   beginStep,
   endStep,
+  lastFrameAt,
   readMeter,
   setWorking,
   wake,
@@ -274,7 +275,7 @@ export const register: Register = on => {
     try {
       return await next(e)
     } finally {
-      endTool()
+      endTool(lastFrameAt())
     }
   })
 

@@ -183,6 +183,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | --- | --- | --- |
 | `model` | モデル | `Opus 5.5` |
 | `effort` | Thinking effort | `effort high` |
+| `state` | セッションの今の状態 | `working` |
 | `context` | コンテキストの使用量と割合 | `ctx 230.0k/1M 23%` |
 | `branch` | Git ブランチ | `git main` |
 | `diff` | コミットしていない変更（追跡中のファイル） | `+81 -45` |
@@ -197,7 +198,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | `turns` | 送信したプロンプトの数 | `prompts 12` |
 | `version` | Claude Code のバージョン | `v2.1.348` |
 
-おすすめの項目は `model effort branch diff cwd / context 5h 5h-reset week week-reset` です。
+おすすめの項目は `state model effort branch diff cwd / context 5h 5h-reset week week-reset` です。
 
 ### 値が `--` のとき、項目が表示されないとき
 
@@ -248,6 +249,8 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 
 何も実行していないときも、スキャナーは色を見せるために点いたままになり、焚き火の熾火やろうそくの芯もその色で光ります。`NO_COLOR` が設定された端末では、色の代わりにスキャナーが止まって点いた状態で知らせます。
 
+`state` 項目は同じ状態を文字で示します。表の上から順に `waiting`、`ctx full`、`tool`、`done` で、それ以外は作業中なら `working`、休んでいれば `idle` です。色が変わらない電光掲示板や `NO_COLOR` の端末でも状態がわかります。短いツールが続いてもちらつかないよう、`tool` はツールの終了後も 1 秒間残ります。
+
 ### 集計の基準
 
 | トークンの種類 | `tok/s` | `total` |
@@ -288,6 +291,7 @@ Codex を再起動し、`/statusline` → **Choose a status line provider** → 
 | --- | --- |
 | `model` | モデル |
 | `effort` | 推論の強さ |
+| `state` | セッションの状態: `ctx full`、`working`、`idle` |
 | `context` | コンテキストの使用量と割合 |
 | `branch` | Git ブランチ |
 | `diff` | 未コミットの変更で追加・削除された行数 |

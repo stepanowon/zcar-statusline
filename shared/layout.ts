@@ -69,7 +69,7 @@ export const SCENES = {
 }
 
 const SUGGESTED_LINES: ItemId[][] = [
-  ['model', 'effort', 'branch', 'diff', 'cwd'],
+  ['state', 'model', 'effort', 'branch', 'diff', 'cwd'],
   ['context', '5h', '5h-reset', 'week', 'week-reset'],
 ]
 export const SUGGESTED = fill(at => SUGGESTED_LINES[at])

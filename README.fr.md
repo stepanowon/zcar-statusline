@@ -183,6 +183,7 @@ Les alertes d'utilisation (jaune, rouge) ainsi que le vert et le rouge de `diff`
 | --- | --- | --- |
 | `model` | Modèle | `Opus 5.5` |
 | `effort` | Effort de réflexion (thinking effort) | `effort high` |
+| `state` | Ce que fait la session | `working` |
 | `context` | Contexte utilisé, en tokens et en pourcentage | `ctx 230.0k/1M 23%` |
 | `branch` | Branche Git | `git main` |
 | `diff` | Modifications non validées (fichiers suivis) | `+81 -45` |
@@ -197,7 +198,7 @@ Les alertes d'utilisation (jaune, rouge) ainsi que le vert et le rouge de `diff`
 | `turns` | Prompts envoyés | `prompts 12` |
 | `version` | Version de Claude Code | `v2.1.348` |
 
-Les éléments suggérés sont `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
+Les éléments suggérés sont `state model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
 ### Si un élément affiche `--` ou n'apparaît pas
 
@@ -248,6 +249,8 @@ Le scanner, le feu de camp et la bougie changent de couleur pour indiquer ce que
 
 Même quand rien ne tourne, le scanner reste allumé pour montrer la couleur, et les braises du feu de camp ou la mèche de la bougie la prennent. Avec `NO_COLOR` défini, le scanner l'indique en restant immobile, sans la couleur.
 
+L'élément `state` dit la même chose en mots : dans l'ordre du tableau, `waiting`, `ctx full`, `tool` et `done` ; sinon `working` pendant le travail ou `idle` au repos. L'état reste ainsi visible à côté du panneau, dont les couleurs ne changent pas, et dans un terminal avec `NO_COLOR`. `tool` reste affiché une seconde après la fin d'un outil, pour ne pas clignoter quand de courts outils s'enchaînent.
+
 ### Ce qui est compté
 
 | Tokens | `tok/s` | `total` |
@@ -288,6 +291,7 @@ Choisissez les éléments dans `~/.codex/zcar.json`. Un `/` commence une nouvell
 | --- | --- |
 | `model` | Modèle |
 | `effort` | Effort de raisonnement |
+| `state` | État de la session : `ctx full`, `working` ou `idle` |
 | `context` | Contexte utilisé et sa part de la fenêtre |
 | `branch` | Branche Git |
 | `diff` | Lignes ajoutées et supprimées depuis le dernier commit |

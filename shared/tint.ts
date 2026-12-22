@@ -8,6 +8,9 @@ import type { Ramp, Rgb } from './rgb'
 export const SIGNALS = ['waiting', 'context', 'tool', 'done'] as const
 export type Signal = (typeof SIGNALS)[number]
 
+/** What the session is doing, in words: a signal, or whether anything runs. */
+export type State = Signal | 'working' | 'idle'
+
 /** The hue each signal gives the light, in degrees. */
 const HUES: Record<Signal, number> = {
   waiting: 40,

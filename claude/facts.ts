@@ -6,11 +6,13 @@ import {
   ITEM_IDS,
   type ItemId,
   MODEL_LIMIT_IDS,
+  isContextFull,
   modelName,
   shortPath,
 } from '../shared/items'
 import { configuredEffort } from './effort'
 import { readModelLimits } from './limits'
+import { readState } from './meter'
 import { loadLayout } from './settings'
 import { readTotals, setCost } from './totals'
 
@@ -197,9 +199,10 @@ export function setPreviewing(isNowPreviewing: boolean) {
   isPreviewing = isNowPreviewing
 }
 
-/** The items' facts, with the token counts as they stand now. */
+/** The items' facts, with the state and the token counts as they stand now. */
 export const currentFacts = (): Facts => ({
   ...facts,
+  state: readState(isContextFull(facts)),
   // The engine's own figures come first, should it report these one day.
   limits: [...facts.limits, ...modelLimits],
   tokens: readTotals().usage,

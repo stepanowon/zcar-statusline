@@ -152,17 +152,19 @@ test('left and right move an item within its line, not the keyboard', async () =
 
   await focus('effort')
   await press('left')
-  expect(line(1)).toBe('effort model branch diff cwd')
+  expect(line(1)).toBe('state effort model branch diff cwd')
   await press('left')
-  expect(line(1)).toBe('effort model branch diff cwd')
-  for (const key of ['right', 'right']) await press(key)
-  expect(line(1)).toBe('model branch effort diff cwd')
+  expect(line(1)).toBe('effort state model branch diff cwd')
+  await press('left')
+  expect(line(1)).toBe('effort state model branch diff cwd')
+  for (const key of ['right', 'right', 'right']) await press(key)
+  expect(line(1)).toBe('state model branch effort diff cwd')
   expect(line(2)).toBe('context 5h 5h-reset week week-reset')
 
   // One that is off has no place to change, and keeps the keyboard.
   await focus('version')
   await press('right')
-  expect(line(1)).toBe('model branch effort diff cwd')
+  expect(line(1)).toBe('state model branch effort diff cwd')
   expect(moved.length + passed.length).toBe(0)
 })
 
@@ -188,8 +190,8 @@ test('a change by key that cannot be saved is told and taken back', async () => 
   store.isFull = false
   await focus('effort')
   await press('left')
-  expect(before).toBe('model effort branch diff cwd')
-  expect(line(1)).toBe('effort model branch diff cwd')
+  expect(before).toBe('state model effort branch diff cwd')
+  expect(line(1)).toBe('state effort model branch diff cwd')
   expect(toasts.length).toBe(3)
 })
 
@@ -203,14 +205,14 @@ test("a change leaves another session's in place", async () => {
   await focus('model')
   await press('right')
   expect(store.read()!.light).toBe('candle')
-  expect(line(1)).toBe('effort model branch diff cwd')
+  expect(line(1)).toBe('state effort model branch diff cwd')
 
   // Saved elsewhere between this session's reading and writing.
   store.beforeSet = () => store.save({ isOwnHidden: true })
   await press('right')
   expect(store.read()!.isOwnHidden).toBe(true)
   expect(store.read()!.light).toBe('candle')
-  expect(line(1)).toBe('effort branch model diff cwd')
+  expect(line(1)).toBe('state effort branch model diff cwd')
 })
 
 test('keys that come at once all count, however slow the store is', async () => {
@@ -222,11 +224,11 @@ test('keys that come at once all count, however slow the store is', async () => 
     await Promise.all(['right', 'right', 'right'].map(key => press(key)))
     // Lets the writes still under way finish.
     for (let i = 0; i < 4; i++) await press('x')
-    expect(line(1)).toBe('effort branch diff model cwd')
+    expect(line(1)).toBe('state effort branch diff model cwd')
 
     // What is kept in memory is no older than the store.
     await press('right')
-    expect(line(1)).toBe('effort branch diff cwd model')
+    expect(line(1)).toBe('state effort branch diff cwd model')
   }
 })
 

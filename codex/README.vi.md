@@ -40,6 +40,7 @@ Tạo `~/.codex/zcar.json` (hoặc cùng tệp đó trong thư mục `CODEX_HOME
 | --- | --- |
 | `model` | Mô hình |
 | `effort` | Mức suy luận |
+| `state` | Trạng thái phiên: `ctx full`, `working` hoặc `idle` |
 | `context` | Lượng ngữ cảnh đã dùng và tỷ lệ của nó |
 | `branch` | Nhánh Git |
 | `diff` | Số dòng thêm và xóa chưa commit |
@@ -76,7 +77,7 @@ Trong terminal có đặt `NO_COLOR`, các mục được ngăn cách bằng `|`
 - `duration` được đo từ lúc tạo luồng, nên một luồng được mở lại sẽ hiện thời gian dài.
 - Không có `turns`, `week-opus`, `week-sonnet`, `week-fable` và bảng cài đặt.
 - Chi phí chỉ hiện khi Codex cung cấp giá trị.
-- Đèn chuyển sang màu tím khi ngữ cảnh đạt 85% cửa sổ, vì Codex không cho biết khi nào nó nén. Màu cho lời nhắc đang chờ, công cụ đang chạy và lượt đã kết thúc chỉ có ở bản cho Claude Code.
+- Đèn chuyển sang màu tím khi ngữ cảnh đạt 85% cửa sổ, vì Codex không cho biết khi nào nó nén. Màu cho lời nhắc đang chờ, công cụ đang chạy và lượt đã kết thúc chỉ có ở bản cho Claude Code. Cũng vì vậy, `state` chỉ hiện `ctx full`, `working` và `idle`.
 
 ## Phát triển
 

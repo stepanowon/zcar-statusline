@@ -183,6 +183,7 @@ Màu cảnh báo mức sử dụng (vàng, đỏ) và màu xanh lá, đỏ của
 | --- | --- | --- |
 | `model` | Mô hình | `Opus 5.5` |
 | `effort` | Mức độ suy nghĩ (thinking effort) | `effort high` |
+| `state` | Phiên đang làm gì | `working` |
 | `context` | Ngữ cảnh đã dùng, theo token và phần trăm | `ctx 230.0k/1M 23%` |
 | `branch` | Nhánh Git | `git main` |
 | `diff` | Thay đổi chưa commit (các tệp đang được theo dõi) | `+81 -45` |
@@ -197,7 +198,7 @@ Màu cảnh báo mức sử dụng (vàng, đỏ) và màu xanh lá, đỏ của
 | `turns` | Số prompt đã gửi | `prompts 12` |
 | `version` | Phiên bản Claude Code | `v2.1.348` |
 
-Các mục gợi ý là `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
+Các mục gợi ý là `state model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
 ### Khi một mục hiện `--` hoặc không xuất hiện
 
@@ -248,6 +249,8 @@ Trong terminal bị tắt màu bằng biến môi trường `NO_COLOR`, độ s�
 
 Ngay cả khi không có gì đang chạy, đèn quét vẫn sáng để hiện màu, và than hồng của lửa trại hay bấc nến cũng mang màu đó. Khi đặt `NO_COLOR`, đèn quét báo hiệu bằng cách đứng yên và sáng, không có màu.
 
+Mục `state` cho biết cùng trạng thái đó bằng chữ: theo thứ tự trong bảng là `waiting`, `ctx full`, `tool` và `done`; các trường hợp khác là `working` khi đang làm việc hoặc `idle` khi nghỉ. Nhờ vậy bạn vẫn biết trạng thái khi dùng bảng chữ, vốn không đổi màu, và trong terminal có `NO_COLOR`. `tool` còn hiện thêm một giây sau khi công cụ kết thúc để không nhấp nháy khi nhiều công cụ ngắn chạy liên tiếp.
+
 ### Những gì được tính
 
 | Token | `tok/s` | `total` |
@@ -288,6 +291,7 @@ Chọn các mục trong `~/.codex/zcar.json`. Dấu `/` bắt đầu một dòng
 | --- | --- |
 | `model` | Mô hình |
 | `effort` | Mức độ suy luận |
+| `state` | Trạng thái phiên: `ctx full`, `working` hoặc `idle` |
 | `context` | Ngữ cảnh đã dùng và tỷ lệ so với cửa sổ ngữ cảnh |
 | `branch` | Nhánh Git |
 | `diff` | Số dòng thêm và xóa kể từ commit gần nhất |

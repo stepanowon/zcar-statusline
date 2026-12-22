@@ -183,6 +183,7 @@ Nutzungswarnungen (Gelb, Rot) sowie das Grün und Rot von `diff` bleiben als Tex
 | --- | --- | --- |
 | `model` | Modell | `Opus 5.5` |
 | `effort` | Denkaufwand (Thinking effort) | `effort high` |
+| `state` | Was die Sitzung gerade tut | `working` |
 | `context` | Belegter Kontext in Tokens und Prozent | `ctx 230.0k/1M 23%` |
 | `branch` | Git-Branch | `git main` |
 | `diff` | Nicht committete Änderungen (versionierte Dateien) | `+81 -45` |
@@ -197,7 +198,7 @@ Nutzungswarnungen (Gelb, Rot) sowie das Grün und Rot von `diff` bleiben als Tex
 | `turns` | Gesendete Prompts | `prompts 12` |
 | `version` | Version von Claude Code | `v2.1.348` |
 
-Die vorgeschlagenen Elemente sind `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
+Die vorgeschlagenen Elemente sind `state model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
 ### Wenn ein Element `--` zeigt oder fehlt
 
@@ -248,6 +249,8 @@ Scanner, Lagerfeuer und Kerze wechseln die Farbe, um zu zeigen, was Claude gerad
 
 Auch wenn nichts läuft, bleibt der Scanner an, um die Farbe zu zeigen, und die Glut des Lagerfeuers oder der Docht der Kerze nehmen sie an. Mit gesetztem `NO_COLOR` zeigt der Scanner das, indem er stillsteht, ohne die Farbe.
 
+Das Element `state` sagt dasselbe in Worten: in der Reihenfolge der Tabelle `waiting`, `ctx full`, `tool` und `done`, sonst `working` bei der Arbeit oder `idle` in Ruhe. So erkennst du den Zustand auch neben der Anzeigetafel, deren Farben sich nicht ändern, und in einem Terminal mit `NO_COLOR`. `tool` bleibt nach dem Ende eines Werkzeugs noch eine Sekunde stehen, damit es bei kurzen Werkzeugen nicht flackert.
+
 ### Was gezählt wird
 
 | Tokens | `tok/s` | `total` |
@@ -288,6 +291,7 @@ Die Elemente legst du in `~/.codex/zcar.json` fest. Ein `/` beginnt eine neue Ze
 | --- | --- |
 | `model` | Modell |
 | `effort` | Denkaufwand (Reasoning effort) |
+| `state` | Sitzungsstatus: `ctx full`, `working` oder `idle` |
 | `context` | Belegter Kontext und sein Anteil am Kontextfenster |
 | `branch` | Git-Branch |
 | `diff` | Seit dem letzten Commit hinzugefügte und entfernte Zeilen |

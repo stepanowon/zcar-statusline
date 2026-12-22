@@ -183,6 +183,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | --- | --- | --- |
 | `model` | 모델 | `Opus 5.5` |
 | `effort` | Thinking effort | `effort high` |
+| `state` | 지금 상태 ([문구](#불빛-색)) | `working` |
 | `context` | 컨텍스트 사용량과 비율 | `ctx 230.0k/1M 23%` |
 | `branch` | Git 브랜치 | `git main` |
 | `diff` | 커밋하지 않은 변경 (추적 중인 파일) | `+81 -45` |
@@ -197,7 +198,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | `turns` | 보낸 프롬프트 수 | `prompts 12` |
 | `version` | Claude Code 버전 | `v2.1.348` |
 
-추천 구성은 `model effort branch diff cwd / context 5h 5h-reset week week-reset`입니다.
+추천 구성은 `state model effort branch diff cwd / context 5h 5h-reset week week-reset`입니다.
 
 ### 값이 `--`이거나 항목이 보이지 않을 때
 
@@ -248,6 +249,8 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 
 아무것도 실행되지 않을 때도 스캐너는 색을 보여 주려고 켜진 채로 있고, 모닥불의 잉걸불과 촛불의 심지도 그 색으로 빛납니다. `NO_COLOR`가 설정된 터미널에서는 색 대신 스캐너가 멈춰서 켜진 모습으로 알려 줍니다.
 
+`state` 항목은 같은 상태를 글로 보여 줍니다. 위에서부터 `waiting`, `ctx full`, `tool`, `done`이고, 그 밖에는 작업 중이면 `working`, 쉬고 있으면 `idle`입니다. 색이 바뀌지 않는 전광판이나 `NO_COLOR` 터미널에서도 상태를 알 수 있습니다. 짧은 도구가 이어질 때 깜박이지 않도록 `tool`은 도구가 끝난 뒤에도 1초 동안 남습니다.
+
 ### 집계 기준
 
 | 토큰 종류 | `tok/s` | `total` |
@@ -288,6 +291,7 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 | --- | --- |
 | `model` | 모델 |
 | `effort` | 추론 강도 |
+| `state` | 세션 상태: `ctx full`, `working`, `idle` |
 | `context` | 컨텍스트 사용량과 비율 |
 | `branch` | Git 브랜치 |
 | `diff` | 커밋하지 않은 변경의 추가·삭제 줄 수 |

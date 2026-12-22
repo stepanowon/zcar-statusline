@@ -1,3 +1,4 @@
+import type { State } from './tint'
 import { type Usage, formatTokens, inputTokens } from './usage'
 
 /**
@@ -9,6 +10,8 @@ const UNKNOWN = '--'
 /** What the items are drawn from. A figure not known yet is left out. */
 export type Facts = {
   now: number
+  /** What the session is doing; the light's color tells the same. */
+  state?: State
   model?: string
   effort?: string
   context?: { tokens?: number; window: number; percent?: number }
@@ -30,6 +33,20 @@ export type Part = {
   value: string
   tone?: 'success' | 'warning' | 'error'
 }
+
+/** How each state is told, and which of them ask to be noticed. */
+const STATES: Record<State, Part> = {
+  waiting: { value: 'waiting', tone: 'warning' },
+  context: { value: 'ctx full', tone: 'error' },
+  tool: { value: 'tool' },
+  done: { value: 'done', tone: 'success' },
+  working: { value: 'working' },
+  idle: { value: 'idle' },
+}
+/** As wide as any state, so that what follows stays put. */
+const STATE_COLUMNS = Math.max(
+  ...Object.values(STATES).map(({ value }) => value.length),
+)
 
 type Item = {
   name: string
@@ -137,6 +154,14 @@ export const ITEMS = {
   effort: {
     name: 'Thinking effort',
     draw: ({ effort }) => [{ label: 'effort', value: effort || UNKNOWN }],
+  },
+  state: {
+    name: 'Session state',
+    draw: ({ state = 'idle' }) => {
+      const { value, tone } = STATES[state]
+
+      return [{ value: value.padEnd(STATE_COLUMNS), tone }]
+    },
   },
   context: {
     name: 'Context usage',

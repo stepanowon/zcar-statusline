@@ -123,6 +123,16 @@ test('draws the suggested items and measures the rate', async () => {
   assert.ok(shown.includes('week reset --'))
 })
 
+test('tells the state in words', () => {
+  const { show, wait } = provider()
+  assert.match(show(state(6000, 'words')), / working /)
+  wait(10_000)
+  assert.match(show(state(6000, 'words', 'ready')), / idle {5}/)
+  const full = state(6000, 'words', 'ready')
+  full.thread.usage.context.used_percentage = 85
+  assert.match(show(full), / ctx full /)
+})
+
 test("a workspace's git config cannot run commands through the status line", async () => {
   const repo = mkdtempSync(join(tmpdir(), 'zcar-repo-'))
   const git = (...args) => execFileSync('git', args, { cwd: repo, stdio: 'ignore' })

@@ -470,7 +470,7 @@ test('the suggested items stand in for a missing status line', async ($, on) => 
   await $.command.run(run(''))
 
   const ui = await $.ui.mount({ ...SITE, props: { ...PROPS, text: null } })
-  expect(await ui.find({ type: 'Text', text: /^ Opus 5\.5  effort/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^ idle      Opus 5\.5  effort/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /^ ctx 46\.0k/ })).toBeDefined()
   // The account is not asked; the release check alone goes out.
   expect(
@@ -612,7 +612,7 @@ test('items take the two chosen colors in turn, warnings aside', async ($, on) =
 
   // Choosing other items keeps the colors.
   await $.command.run(run('default'))
-  expect(await colorOf(/^Opus 5\.5$/)).toBe(COLORS.cyan.text)
+  expect(await colorOf(/^idle {4}$/)).toBe(COLORS.cyan.text)
   await $.command.run(run('color off'))
   expect(await colorOf(/^Opus 5\.5$/)).toBeUndefined()
   const off = await $.ui.mount({ ...SITE, props: PROPS })
@@ -1147,6 +1147,64 @@ test('the lamps are blue while a tool runs', async ($, on) => {
   await call
   await clock.advance(100)
   expect(strongest(await firstLamp($))).toBe('red')
+})
+
+/** The `state` item's word, as the status line draws it now. */
+const stateWord = async ($: Engine, props: object = {}) => {
+  const ui = await $.ui.mount({ ...SITE, props: { ...PROPS, ...props } })
+  // As wide whatever it says; the scanner's own `idle` is padded in front.
+  const found = await ui.findAll({
+    type: 'Text',
+    text: /^(waiting |ctx full|tool    |done    |working |idle    )$/,
+  })
+  await ui.unmount()
+  expect(found.length > 0).toBe(true)
+
+  return found[0]!.text.trim()
+}
+
+test('the state is told in words, the sign and NO_COLOR included', async ($, on) => {
+  const clock = mock.clock(on, { now: 1_000_000 })
+  mock.env(on, { ...ENGLISH, NO_COLOR: '1' })
+  mock.store(on, {
+    layout: { lines: [['state']], isOwnHidden: true, light: 'sign', sign: ['hi'] },
+  })
+  drawOwn(on)
+  on('session.state', (_, e) => ({ status: e.status }))
+  let finish = () => {}
+  on('tool.call', { tool: 'Bash' }, async () => {
+    await new Promise<void>(resolve => {
+      finish = resolve
+    })
+
+    return { result: 'done' } as never
+  })
+  const busy = { isWorking: true }
+
+  expect(await stateWord($)).toBe('idle')
+  await $.session.state({ status: 'busy' })
+  await clock.advance(100)
+  expect(await stateWord($, busy)).toBe('working')
+
+  const call = $.tool.call({ tool: 'Bash', command: 'ls' })
+  await clock.advance(100)
+  expect(await stateWord($, busy)).toBe('tool')
+  finish()
+  await call
+  // Stays a moment, so that short tools in a row do not flicker.
+  await clock.advance(500)
+  expect(await stateWord($, busy)).toBe('tool')
+  await clock.advance(600)
+  expect(await stateWord($, busy)).toBe('working')
+
+  await $.session.state({ status: 'waiting', waitingFor: 'permission prompt' })
+  expect(await stateWord($, busy)).toBe('waiting')
+  await $.session.state({ status: 'busy' })
+  await $.session.state({ status: 'idle' })
+  await clock.advance(100)
+  expect(await stateWord($)).toBe('done')
+  await clock.advance(3000)
+  expect(await stateWord($)).toBe('idle')
 })
 
 /** Stands for a release on GitHub and this copy's own manifest. */

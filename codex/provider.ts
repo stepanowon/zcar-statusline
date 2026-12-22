@@ -494,6 +494,10 @@ export function createProvider(clock: () => number = Date.now) {
       version: state.app?.cli_version,
     }
 
+    // Codex tells no point where it compacts, so a full context is 85%.
+    const isFull = isContextFull(facts)
+    facts.state = isFull ? 'context' : isBusy ? 'working' : 'idle'
+
     return render(
       facts,
       {
@@ -502,8 +506,7 @@ export function createProvider(clock: () => number = Date.now) {
         fire: fire(isActive, rate, now),
         isColorless,
         costUsd: usage?.cost?.total_cost_usd,
-        // Codex tells no point where it compacts, so a full context is 85%.
-        tint: isContextFull(facts) ? tintFor('context', now) : undefined,
+        tint: isFull ? tintFor('context', now) : undefined,
       },
       config,
     )

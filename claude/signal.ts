@@ -1,9 +1,12 @@
-import { type Signal, topSignal } from '../shared/tint'
+import { type Signal, type State, topSignal } from '../shared/tint'
 
 /** How long the light shows that a turn has ended. */
 export const DONE_MS = 2500
 /** How long a waiting prompt makes the light pulse; it stays lit after. */
 export const PULSE_MS = 60_000
+
+/** How long `tool` stays in words after a tool, so that short ones do not flicker. */
+export const TOOL_MS = 1000
 
 type Status = 'busy' | 'waiting' | 'idle'
 
@@ -14,6 +17,8 @@ let waitingSince: number | undefined
 let doneAt: number | undefined
 /** Tool calls under way, the subagents' among them. */
 let openTools = 0
+/** When the last tool call ended. */
+let toolEndedAt = -Infinity
 
 /** What the session is doing now, as `session.state` tells it. */
 export function setStatus(next: Status, now: number) {
@@ -28,7 +33,8 @@ export function beginTool() {
   openTools++
 }
 
-export function endTool() {
+export function endTool(now: number) {
+  toolEndedAt = now
   openTools = Math.max(0, openTools - 1)
 }
 
@@ -40,6 +46,15 @@ export function signalAt(now: number, isContextFull: boolean): Signal | undefine
     tool: openTools > 0,
     done: doneAt !== undefined && now - doneAt < DONE_MS,
   })
+}
+
+/** The signal at `now` as a state, or whether the session works or rests. */
+export function stateAt(now: number, isContextFull: boolean, isBusy: boolean): State {
+  const signal = signalAt(now, isContextFull)
+  if (signal) return signal
+  if (!isBusy) return 'idle'
+
+  return now - toolEndedAt < TOOL_MS ? 'tool' : 'working'
 }
 
 /** Whether the light still changes by itself: a pulse, or a turn's end fading. */

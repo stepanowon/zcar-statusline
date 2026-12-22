@@ -40,6 +40,7 @@ Create `~/.codex/zcar.json` (or the same file in your `CODEX_HOME` folder) and i
 | --- | --- |
 | `model` | Model |
 | `effort` | Reasoning effort |
+| `state` | Session state: `ctx full`, `working` or `idle` |
 | `context` | Context used, and its share of the window |
 | `branch` | Git branch |
 | `diff` | Lines added and removed since the last commit |
@@ -76,7 +77,7 @@ In a terminal with `NO_COLOR` set, items are separated by `|` in place of backgr
 - `duration` is measured from when the thread was created, so a resumed thread shows a long time.
 - There is no `turns`, `week-opus`, `week-sonnet` or `week-fable`, and no settings pane.
 - The cost is shown only when Codex provides it.
-- The light turns violet when the context reaches 85% of the window, as Codex does not tell where it compacts. The colors for a waiting prompt, a running tool and a finished turn are in the Claude Code version only.
+- The light turns violet when the context reaches 85% of the window, as Codex does not tell where it compacts. The colors for a waiting prompt, a running tool and a finished turn are in the Claude Code version only. For the same reason `state` shows only `ctx full`, `working` and `idle`.
 
 ## Development
 

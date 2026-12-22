@@ -4,7 +4,7 @@ import { type Burning, burn } from '../shared/scene'
 import { createRate } from '../shared/rate'
 import { glow, speedFor } from '../shared/scanner'
 import { tintFor } from '../shared/tint'
-import { doneLeft, isPulsing, isSignalMoving, signalAt } from './signal'
+import { doneLeft, isPulsing, isSignalMoving, signalAt, stateAt } from './signal'
 
 /** The engine redraws a status line ten times a second at most. */
 const FRAME_MS = 100
@@ -80,6 +80,13 @@ export function setWorking($: EngineInterface, isNowWorking: boolean) {
 export function wake($: EngineInterface) {
   run($)
 }
+
+/** The time of the last frame, which runs a tenth of a second behind at most. */
+export const lastFrameAt = () => lastNow
+
+/** What the session is doing, in words. Tokens just used do not make it busy. */
+export const readState = (isContextFull: boolean) =>
+  stateAt(lastNow, isContextFull, isWorking || openSteps > 0)
 
 /**
  * Each lamp's brightness, the fire's state, the tokens a second or undefined

@@ -183,6 +183,7 @@ Os avisos de uso (amarelo, vermelho) e o verde e o vermelho de `diff` continuam 
 | --- | --- | --- |
 | `model` | Modelo | `Opus 5.5` |
 | `effort` | Esforço de raciocínio (thinking effort) | `effort high` |
+| `state` | O que a sessão está fazendo | `working` |
 | `context` | Contexto usado, em tokens e porcentagem | `ctx 230.0k/1M 23%` |
 | `branch` | Branch do Git | `git main` |
 | `diff` | Alterações sem commit (arquivos rastreados) | `+81 -45` |
@@ -197,7 +198,7 @@ Os avisos de uso (amarelo, vermelho) e o verde e o vermelho de `diff` continuam 
 | `turns` | Prompts enviados | `prompts 12` |
 | `version` | Versão do Claude Code | `v2.1.348` |
 
-Os itens sugeridos são `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
+Os itens sugeridos são `state model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
 ### Quando um item mostra `--` ou não aparece
 
@@ -248,6 +249,8 @@ O scanner, a fogueira e a vela mudam de cor para mostrar o que o Claude está fa
 
 Mesmo quando nada está rodando, o scanner fica aceso para mostrar a cor, e as brasas da fogueira ou o pavio da vela assumem essa cor. Com `NO_COLOR` definido, o scanner mostra isso ficando parado, sem a cor.
 
+O item `state` diz o mesmo em palavras: na ordem da tabela, `waiting`, `ctx full`, `tool` e `done`; nos demais casos, `working` durante o trabalho ou `idle` em repouso. Assim você também vê o estado ao lado do letreiro, cujas cores não mudam, e em um terminal com `NO_COLOR`. `tool` permanece por um segundo depois que uma ferramenta termina, para não piscar com ferramentas curtas em sequência.
+
 ### O que é contado
 
 | Tokens | `tok/s` | `total` |
@@ -288,6 +291,7 @@ Escolha os itens em `~/.codex/zcar.json`. Uma `/` começa uma nova linha, e uma 
 | --- | --- |
 | `model` | Modelo |
 | `effort` | Esforço de raciocínio |
+| `state` | Estado da sessão: `ctx full`, `working` ou `idle` |
 | `context` | Contexto usado e quanto ele ocupa da janela |
 | `branch` | Branch do Git |
 | `diff` | Linhas adicionadas e removidas desde o último commit |

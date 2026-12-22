@@ -183,6 +183,7 @@ Los avisos de uso (amarillo, rojo) y el verde y el rojo de `diff` se mantienen c
 | --- | --- | --- |
 | `model` | Modelo | `Opus 5.5` |
 | `effort` | Esfuerzo de razonamiento (thinking effort) | `effort high` |
+| `state` | Lo que hace la sesión ahora | `working` |
 | `context` | Contexto usado, en tokens y porcentaje | `ctx 230.0k/1M 23%` |
 | `branch` | Rama de Git | `git main` |
 | `diff` | Cambios sin confirmar (archivos con seguimiento) | `+81 -45` |
@@ -197,7 +198,7 @@ Los avisos de uso (amarillo, rojo) y el verde y el rojo de `diff` se mantienen c
 | `turns` | Prompts enviados | `prompts 12` |
 | `version` | Versión de Claude Code | `v2.1.348` |
 
-Los elementos sugeridos son `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
+Los elementos sugeridos son `state model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
 ### Si un elemento muestra `--` o no aparece
 
@@ -248,6 +249,8 @@ El escáner, la hoguera y la vela cambian de color para indicar qué está hacie
 
 Aunque no se esté ejecutando nada, el escáner se queda encendido para mostrar el color, y las brasas de la hoguera o la mecha de la vela lo toman. Con `NO_COLOR` definido, el escáner lo indica quedándose quieto, sin el color.
 
+El elemento `state` dice lo mismo con palabras: en el orden de la tabla, `waiting`, `ctx full`, `tool` y `done`; en los demás casos, `working` mientras trabaja o `idle` en reposo. Así también ves el estado junto al letrero, cuyos colores no cambian, y en una terminal con `NO_COLOR`. `tool` permanece un segundo después de terminar una herramienta, para que no parpadee con herramientas breves seguidas.
+
 ### Qué se cuenta
 
 | Tokens | `tok/s` | `total` |
@@ -288,6 +291,7 @@ Elige los elementos en `~/.codex/zcar.json`. Una `/` empieza una línea nueva, y
 | --- | --- |
 | `model` | Modelo |
 | `effort` | Esfuerzo de razonamiento |
+| `state` | Estado de la sesión: `ctx full`, `working` o `idle` |
 | `context` | Contexto usado y qué parte de la ventana ocupa |
 | `branch` | Rama de Git |
 | `diff` | Líneas añadidas y eliminadas desde el último commit |

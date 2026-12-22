@@ -40,6 +40,7 @@ codex plugin add zcar-statusline@zcar-statusline
 | --- | --- |
 | `model` | 模型 |
 | `effort` | 推理强度 |
+| `state` | 会话状态：`ctx full`、`working`、`idle` |
 | `context` | 上下文用量及占比 |
 | `branch` | Git 分支 |
 | `diff` | 未提交更改的新增、删除行数 |
@@ -76,7 +77,7 @@ codex plugin add zcar-statusline@zcar-statusline
 - `duration` 从线程创建时开始计算，因此恢复的线程会显示较长的时间。
 - 没有 `turns`、`week-opus`、`week-sonnet`、`week-fable` 和设置面板。
 - 只有当 Codex 提供费用时才会显示。
-- 上下文达到窗口的 85% 时灯光变为紫色，因为 Codex 不会告知何时压缩。等待回应、工具运行和一轮结束的颜色只在 Claude Code 版中提供。
+- 上下文达到窗口的 85% 时灯光变为紫色，因为 Codex 不会告知何时压缩。等待回应、工具运行和一轮结束的颜色只在 Claude Code 版中提供。出于同样的原因，`state` 只显示 `ctx full`、`working` 和 `idle`。
 
 ## 开发
 

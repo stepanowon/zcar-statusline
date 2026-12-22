@@ -183,6 +183,7 @@ claude plugin list
 | --- | --- | --- |
 | `model` | 模型 | `Opus 5.5` |
 | `effort` | 思考强度（Thinking effort） | `effort high` |
+| `state` | 会话当前的状态 | `working` |
 | `context` | 上下文用量（token 数和百分比） | `ctx 230.0k/1M 23%` |
 | `branch` | Git 分支 | `git main` |
 | `diff` | 未提交的更改（已跟踪的文件） | `+81 -45` |
@@ -197,7 +198,7 @@ claude plugin list
 | `turns` | 已发送的提示词数量 | `prompts 12` |
 | `version` | Claude Code 版本 | `v2.1.348` |
 
-推荐配置为 `model effort branch diff cwd / context 5h 5h-reset week week-reset`。
+推荐配置为 `state model effort branch diff cwd / context 5h 5h-reset week week-reset`。
 
 ### 项目显示 `--` 或没有出现时
 
@@ -248,6 +249,8 @@ claude plugin list
 
 即使没有任何东西在运行，扫描灯也会保持点亮来显示颜色，篝火的余烬和蜡烛的灯芯也会呈现该颜色。设置了 `NO_COLOR` 的终端不显示颜色，而是让扫描灯停住并保持点亮来提示。
 
+`state` 项目用文字显示同样的状态：按表中从上到下的顺序为 `waiting`、`ctx full`、`tool`、`done`，其他情况下工作时为 `working`，空闲时为 `idle`。使用不变色的电子屏或 `NO_COLOR` 终端时，也能知道当前状态。为避免连续运行短工具时闪烁，`tool` 会在工具结束后再保留 1 秒。
+
 ### 统计范围
 
 | Token | `tok/s` | `total` |
@@ -288,6 +291,7 @@ codex plugin add zcar-statusline@zcar-statusline
 | --- | --- |
 | `model` | 模型 |
 | `effort` | 推理强度 |
+| `state` | 会话状态：`ctx full`、`working`、`idle` |
 | `context` | 上下文用量及其占窗口的比例 |
 | `branch` | Git 分支 |
 | `diff` | 自上次提交以来增加和删除的行数 |

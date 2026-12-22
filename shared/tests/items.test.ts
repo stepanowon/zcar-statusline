@@ -30,7 +30,7 @@ const NONE: Facts = { now: 1, limits: [], tokens: {} }
 
 test('an item keeps its place before its value is known', () => {
   expect(ITEM_IDS.map(id => plain(drawItem(id, NONE))).join(' | ')).toBe(
-    'model -- | effort -- | ctx 0/-- 0% | git -- | +0 -0 | 5h -- | ' +
+    'model -- | effort -- | idle     | ctx 0/-- 0% | git -- | +0 -0 | 5h -- | ' +
       '5h reset -- | 5h pace -- | week -- | week reset -- | week pace -- | ' +
       'week opus -- | ' +
       'week sonnet -- | week fable -- | cwd -- | in 0 out 0 cached 0 | ' +
