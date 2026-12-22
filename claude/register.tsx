@@ -25,6 +25,12 @@ import { drawBand } from './band'
 import { forgetEffort, namedEffort, rememberEffort } from './effort'
 import { currentFacts, gatherFacts, setEffort, setPreviewing } from './facts'
 import {
+  chooseLanguage,
+  currentMessages,
+  loadLanguage,
+  nextLanguage,
+} from './language'
+import {
   addTokens,
   beginStep,
   endStep,
@@ -52,12 +58,6 @@ import { currentVersion, lookUpLatest, newerVersion } from './version'
 /** How often the items are read again while nothing happens. */
 const POLL_MS = 10_000
 const PANE = 'zcar-items'
-/** What the command answers once a light is chosen. */
-const LIT = {
-  scanner: 'The scanner is back.',
-  fire: 'The campfire is lit. /zcar scanner brings the scanner back.',
-  candle: 'The candle is lit. /zcar scanner brings the scanner back.',
-}
 
 let poll: Timer | undefined
 let isColorless: boolean | undefined
@@ -83,6 +83,15 @@ async function save($: EngineInterface, layout: Layout) {
   await gather($)
 }
 
+/** Puts the command in the menu, or puts it there anew in another language. */
+async function registerCommand($: EngineInterface) {
+  await $.command.register({
+    name: 'zcar',
+    description: (await currentMessages($)).description,
+    argumentHint: '[model effort / context 5h | default | off | fire | candle | scanner | color amber blue | lang en]',
+  })
+}
+
 /** Presses one of the pane's buttons. */
 async function choose($: EngineInterface, stop: Stop) {
   if (stop === 'star') {
@@ -92,6 +101,13 @@ async function choose($: EngineInterface, stop: Stop) {
       setFocused(BEFORE_STAR)
       await $.ui.focus({ requestId: PANE, key: BEFORE_STAR })
     }
+
+    return
+  }
+  if (stop === 'language') {
+    await nextLanguage($)
+    // The command's description is in the language too.
+    await registerCommand($).catch(() => undefined)
 
     return
   }
@@ -172,11 +188,7 @@ export const register: Register = on => {
       // Drawing the pane again, if it is still open, sets this anew.
       setPreviewing(false)
     })
-    await $.command.register({
-      name: 'zcar',
-      description: 'Choose what the status line shows',
-      argumentHint: '[model effort / context 5h | default | off | fire | candle | scanner | color amber blue]',
-    })
+    await registerCommand($)
 
     return result
   })
@@ -312,10 +324,20 @@ export const register: Register = on => {
 
   on('command.run', { command: 'zcar' }, async ($, e) => {
     const args = e.args.trim()
+
+    const lang = /^lang(?:uage)?(?:\s+(.*))?$/s.exec(args)
+    if (lang) {
+      const text = await chooseLanguage($, (lang[1] ?? '').trim())
+      await registerCommand($).catch(() => undefined)
+
+      return { text }
+    }
+
+    const say = await loadLanguage($)
     if (args === '') {
       await $.ui.open({
         id: PANE,
-        title: 'Status line',
+        title: say.title,
         focus: true,
         closeOnEscape: true,
         rows: PANE_ROWS,
@@ -325,22 +347,22 @@ export const register: Register = on => {
       void lookUpStar($).catch(() => undefined)
       void lookUpLatest($).catch(() => undefined)
 
-      return { text: 'Choose the status line items in the pane.' }
+      return { text: say.opened }
     }
 
     const color = /^colors?(?:\s+(.*))?$/s.exec(args)
     if (color) {
-      const read = parseColors(color[1] ?? '')
+      const read = parseColors(color[1] ?? '', say)
       if ('error' in read) return { text: read.error }
       await save($, { ...(await loadLayout($)), ...read })
 
-      return { text: 'Status line colors updated.' }
+      return { text: say.colorsUpdated }
     }
 
     if (isLight(args)) {
       await save($, { ...(await loadLayout($)), light: args })
 
-      return { text: LIT[args] }
+      return { text: say.lit[args] }
     }
 
     const lines =
@@ -348,11 +370,11 @@ export const register: Register = on => {
         ? EMPTY.lines
         : args === 'default'
           ? SUGGESTED
-          : parseLines(args)
+          : parseLines(args, say)
     if ('error' in lines) return { text: lines.error }
     await save($, { ...(await loadLayout($)), lines })
 
-    return { text: 'Status line updated.' }
+    return { text: say.updated }
   })
 
   on('ui.focus', { requestId: PANE }, async (_, e, next) => {
@@ -382,6 +404,7 @@ export const register: Register = on => {
     setPreviewing(true)
 
     return drawPane($.ui.resolve(e), {
+      say: await currentMessages($),
       layout: await currentLayout($),
       facts: currentFacts(),
       isColorless: await readColorless($),

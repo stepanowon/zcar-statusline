@@ -89,15 +89,16 @@ Escribe `/zcar` en Claude Code para abrir el panel de configuración. Los cambio
 | Espacio | Cambiar el elemento seleccionado: `apagado → línea 1 → línea 2 → línea 3` |
 | Esc | Cerrar el panel |
 
-`[1]`, `[2]` y `[3]` delante de un elemento indican su línea; `[ ]` significa que está apagado. A los botones de arriba también se llega con las flechas y se pulsan con Espacio. El panel muestra este orden en la parte superior y, debajo de los botones, un enlace para dar una estrella al repositorio en GitHub. Si has iniciado sesión en GitHub CLI (`gh`), al abrir el panel se comprueba si ya le diste una estrella y, si no, aparece el botón `★ Star on GitHub` en lugar del enlace. La estrella solo se añade cuando pulsas ese botón.
+`[1]`, `[2]` y `[3]` delante de un elemento indican su línea; `[ ]` significa que está apagado. A los botones de arriba también se llega con las flechas y se pulsan con Espacio. El panel muestra este orden en la parte superior y, debajo de los botones, un enlace para dar una estrella al repositorio en GitHub. Si has iniciado sesión en GitHub CLI (`gh`), al abrir el panel se comprueba si ya le diste una estrella y, si no, aparece el botón `★ Dar una estrella en GitHub` en lugar del enlace. La estrella solo se añade cuando pulsas ese botón.
 
 | Botón | Acción |
 | --- | --- |
-| `Suggested` | Usar los elementos sugeridos |
-| `Clear` | Apagar todos los elementos añadidos |
-| `Hide own status line` / `Show own status line` | Ocultar o mostrar la salida de tu propio `statusLine` |
-| `Colors: …` | Cambiar los dos colores que se alternan en los elementos |
-| `Light: …` | Recorrer `scanner → fire → candle` |
+| `Sugeridos` | Usar los elementos sugeridos |
+| `Apagar todo` | Apagar todos los elementos añadidos |
+| `Ocultar tu línea de estado` / `Mostrar tu línea de estado` | Ocultar o mostrar la salida de tu propio `statusLine` |
+| `Colores: …` | Cambiar los dos colores que se alternan en los elementos |
+| `Luz: …` | Recorrer `scanner → fire → candle` |
+| `Idioma: …` | Recorrer `auto` (el idioma del sistema) y los nueve idiomas |
 
 ### Definir elementos con un comando
 
@@ -116,12 +117,18 @@ Los elementos se muestran en el orden en que los escribes. Una `/` empieza una l
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Cambiar a la hoguera / la vela / el escáner |
 | `/zcar color <color> <color>` | Definir los dos colores que se alternan en los elementos |
 | `/zcar color off` | Desactivar los colores de los elementos |
+| `/zcar lang <idioma>` | Cambiar el idioma de la configuración |
+| `/zcar lang auto` | Seguir el idioma del sistema |
 
 Un elemento activado en el panel se añade al final de su línea, así que el comando es más cómodo cuando importa el orden.
 
+### Idioma
+
+El panel de configuración, la descripción y las respuestas de `/zcar` y el aviso de nueva versión usan el idioma del sistema, o el inglés si no está disponible. Para elegirlo tú, escribe por ejemplo `/zcar lang es`. Los idiomas son `en`, `ko`, `ja`, `zh`, `es`, `pt`, `fr`, `de`, `vi`; `/zcar lang` sin más muestra el actual. Las etiquetas cortas de la línea de estado (`ctx`, `5h reset`, etc.) y los nombres que escribes después de `/zcar` están en inglés en todos los idiomas.
+
 ### Hoguera y vela
 
-`/zcar fire` enciende una hoguera en las cuatro filas de la izquierda, en lugar del escáner. Tus elementos van a su lado, en las filas 1 a 3, y `tok/s`, el total y el coste, en la fila 4. `/zcar candle` enciende una vela, de más o menos la mitad de ancho. `/zcar scanner` vuelve al escáner. El botón `Light` del panel también lo cambia.
+`/zcar fire` enciende una hoguera en las cuatro filas de la izquierda, en lugar del escáner. Tus elementos van a su lado, en las filas 1 a 3, y `tok/s`, el total y el coste, en la fila 4. `/zcar candle` enciende una vela, de más o menos la mitad de ancho. `/zcar scanner` vuelve al escáner. El botón `Luz` del panel también lo cambia.
 
 ![Línea de estado con la hoguera encendida](images/campfire.gif)
 
@@ -134,7 +141,7 @@ Un elemento activado en el panel se añade al final de su línea, así que el co
 
 ### Colores de los elementos
 
-Elige dos colores y los elementos los alternan como fondo, cada uno con un color de texto adecuado, en lugar de los separadores `|`. Los `tok/s`, el `total` y el coste de la última línea también los usan. El valor predeterminado es `amber + blue`; las configuraciones sin colores guardadas por una versión anterior los mantienen desactivados. Cada pulsación del botón `Colors` del panel pasa a la siguiente pareja:
+Elige dos colores y los elementos los alternan como fondo, cada uno con un color de texto adecuado, en lugar de los separadores `|`. Los `tok/s`, el `total` y el coste de la última línea también los usan. El valor predeterminado es `amber + blue`; las configuraciones sin colores guardadas por una versión anterior los mantienen desactivados. Cada pulsación del botón `Colores` del panel pasa a la siguiente pareja:
 
 `amber + blue → cyan + pink → teal + purple → amber + purple → teal + pink → cyan + purple → off → amber + blue`
 
@@ -171,7 +178,7 @@ Los elementos sugeridos son `model effort branch diff cwd / context 5h 5h-reset 
 ### Si un elemento muestra `--` o no aparece
 
 - **Todavía no se conoce su valor.** El elemento ocupa su lugar con un valor inicial: `0` para lo que se cuenta y `--` para lo que aún no se puede saber. `context` se rellena tras la primera respuesta. `effort` empieza con el nivel que tengas configurado o con el último que usó ese modelo; si no hay ninguno, se rellena tras la primera solicitud.
-- **No hay espacio.** La línea de estado tiene cinco filas en total. Si tu propio `statusLine` ocupa tres, solo cabe una línea además del escáner, y las últimas líneas son las primeras en ocultarse. `Hide own status line` en el panel libera espacio.
+- **No hay espacio.** La línea de estado tiene cinco filas en total. Si tu propio `statusLine` ocupa tres, solo cabe una línea además del escáner, y las últimas líneas son las primeras en ocultarse. `Ocultar tu línea de estado` en el panel libera espacio.
 - **El modelo no tiene un límite propio.** `week-opus`, `week-sonnet` y `week-fable` se quedan en `--` si tu cuenta no tiene un límite semanal para ese modelo.
 - **No usas una suscripción.** Los elementos `5h` y `week` se quedan en `--` si no has iniciado sesión con una suscripción de claude.ai.
 - **Tu Git es anterior a 2.26.** `diff` no se muestra: antes de leerlo, zcar lee la configuración de Git, y eso requiere Git 2.26 o posterior.

@@ -1,3 +1,5 @@
+import { ENGLISH, type Messages } from './messages'
+
 /** The color of each warning, good news included. */
 export type Tones<T extends string = string> = {
   success: T
@@ -70,16 +72,17 @@ export function nextPair(pair: ColorPair | undefined): ColorPair | undefined {
   return PAIRS[at + 1]
 }
 
-/** Reads `amber blue`, or `off`. */
+/** Reads `amber blue`, or `off`; `say` words the error. */
 export function parseColors(
   text: string,
+  say: Messages = ENGLISH,
 ): { colors: ColorPair | undefined } | { error: string } {
   const words = text.split(/[\s,+]+/).filter(word => word !== '')
   if (words.join() === 'off') return { colors: undefined }
   if (isPair(words)) return { colors: words }
 
   return {
-    error: `Name two different colors, or off.\nColors: ${Object.keys(COLORS).join(' ')}`,
+    error: `${say.twoColors}\n${say.colors}: ${Object.keys(COLORS).join(' ')}`,
   }
 }
 

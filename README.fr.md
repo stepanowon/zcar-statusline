@@ -89,15 +89,16 @@ Saisissez `/zcar` dans Claude Code pour ouvrir le panneau de configuration. Les 
 | Espace | Faire avancer l'élément sélectionné : `désactivé → ligne 1 → ligne 2 → ligne 3` |
 | Échap | Fermer le panneau |
 
-`[1]`, `[2]` et `[3]` devant un élément indiquent sa ligne ; `[ ]` signifie qu'il est désactivé. Les boutons du haut s'atteignent aussi avec les flèches et s'actionnent avec Espace. Le panneau rappelle cet ordre en haut et propose, sous les boutons, un lien pour ajouter une étoile au dépôt sur GitHub. Si vous êtes connecté à GitHub CLI (`gh`), l'ouverture du panneau vérifie si vous avez déjà ajouté une étoile et, sinon, affiche le bouton `★ Star on GitHub` à la place du lien. L'étoile n'est ajoutée que lorsque vous actionnez ce bouton.
+`[1]`, `[2]` et `[3]` devant un élément indiquent sa ligne ; `[ ]` signifie qu'il est désactivé. Les boutons du haut s'atteignent aussi avec les flèches et s'actionnent avec Espace. Le panneau rappelle cet ordre en haut et propose, sous les boutons, un lien pour ajouter une étoile au dépôt sur GitHub. Si vous êtes connecté à GitHub CLI (`gh`), l'ouverture du panneau vérifie si vous avez déjà ajouté une étoile et, sinon, affiche le bouton `★ Ajouter une étoile sur GitHub` à la place du lien. L'étoile n'est ajoutée que lorsque vous actionnez ce bouton.
 
 | Bouton | Action |
 | --- | --- |
-| `Suggested` | Utiliser les éléments suggérés |
-| `Clear` | Désactiver tous les éléments ajoutés |
-| `Hide own status line` / `Show own status line` | Masquer ou afficher la sortie de votre propre `statusLine` |
-| `Colors: …` | Changer les deux couleurs qui alternent sur les éléments |
-| `Light: …` | Parcourir `scanner → fire → candle` |
+| `Suggérés` | Utiliser les éléments suggérés |
+| `Tout désactiver` | Désactiver tous les éléments ajoutés |
+| `Masquer votre ligne d'état` / `Afficher votre ligne d'état` | Masquer ou afficher la sortie de votre propre `statusLine` |
+| `Couleurs: …` | Changer les deux couleurs qui alternent sur les éléments |
+| `Lumière: …` | Parcourir `scanner → fire → candle` |
+| `Langue : …` | Parcourir `auto` (la langue du système) et les neuf langues |
 
 ### Définir les éléments avec une commande
 
@@ -116,12 +117,18 @@ Les éléments s'affichent dans l'ordre où vous les saisissez. Un `/` commence 
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Passer au feu de camp / à la bougie / au scanner |
 | `/zcar color <couleur> <couleur>` | Définir les deux couleurs qui alternent sur les éléments |
 | `/zcar color off` | Désactiver les couleurs des éléments |
+| `/zcar lang <langue>` | Changer la langue des réglages |
+| `/zcar lang auto` | Suivre la langue du système |
 
 Un élément activé dans le panneau s'ajoute à la fin de sa ligne ; la commande est donc plus pratique quand l'ordre compte.
 
+### Langue
+
+Le panneau de configuration, la description et les réponses de `/zcar` et l'annonce d'une nouvelle version suivent la langue du système, ou l'anglais si elle n'est pas disponible. Pour la choisir vous-même, saisissez par exemple `/zcar lang fr`. Les langues sont `en`, `ko`, `ja`, `zh`, `es`, `pt`, `fr`, `de`, `vi` ; `/zcar lang` seul affiche la langue actuelle. Les libellés courts de la ligne d'état (`ctx`, `5h reset`, etc.) et les noms saisis après `/zcar` restent en anglais dans toutes les langues.
+
 ### Feu de camp et bougie
 
-`/zcar fire` allume un feu de camp sur les quatre rangées de gauche, à la place du scanner. Vos éléments se placent à côté, sur les rangées 1 à 3, et `tok/s`, le total et le coût sur la rangée 4. `/zcar candle` allume plutôt une bougie, environ deux fois moins large. `/zcar scanner` revient au scanner. Le bouton `Light` du panneau permet aussi d'en changer.
+`/zcar fire` allume un feu de camp sur les quatre rangées de gauche, à la place du scanner. Vos éléments se placent à côté, sur les rangées 1 à 3, et `tok/s`, le total et le coût sur la rangée 4. `/zcar candle` allume plutôt une bougie, environ deux fois moins large. `/zcar scanner` revient au scanner. Le bouton `Lumière` du panneau permet aussi d'en changer.
 
 ![Une ligne d'état avec le feu de camp allumé](images/campfire.gif)
 
@@ -134,7 +141,7 @@ Un élément activé dans le panneau s'ajoute à la fin de sa ligne ; la comman
 
 ### Couleurs des éléments
 
-Choisissez deux couleurs et elles alternent d'un élément à l'autre, chacune avec son arrière-plan et une couleur de texte assortie, à la place des séparateurs `|`. `tok/s`, `total` et le coût, sur la dernière ligne, les prennent aussi. La valeur par défaut est `amber + blue` ; les réglages enregistrés sans couleurs par une version antérieure restent sans couleurs. Chaque appui sur le bouton `Colors` du panneau passe à la paire suivante :
+Choisissez deux couleurs et elles alternent d'un élément à l'autre, chacune avec son arrière-plan et une couleur de texte assortie, à la place des séparateurs `|`. `tok/s`, `total` et le coût, sur la dernière ligne, les prennent aussi. La valeur par défaut est `amber + blue` ; les réglages enregistrés sans couleurs par une version antérieure restent sans couleurs. Chaque appui sur le bouton `Couleurs` du panneau passe à la paire suivante :
 
 `amber + blue → cyan + pink → teal + purple → amber + purple → teal + pink → cyan + purple → off → amber + blue`
 
@@ -171,7 +178,7 @@ Les éléments suggérés sont `model effort branch diff cwd / context 5h 5h-res
 ### Si un élément affiche `--` ou n'apparaît pas
 
 - **Sa valeur n'est pas encore connue.** L'élément occupe sa place avec une valeur initiale : `0` pour ce qui se compte, `--` pour ce qu'on ne peut pas encore savoir. `context` se remplit après la première réponse. `effort` commence par le niveau que vous avez défini, ou par le dernier utilisé avec ce modèle ; à défaut, il se remplit après la première requête.
-- **Il n'y a pas de place.** Une ligne d'état compte cinq rangées en tout. Si votre propre `statusLine` en occupe trois, une seule ligne tient en plus du scanner, et les dernières lignes sont masquées en premier. `Hide own status line` dans le panneau libère de la place.
+- **Il n'y a pas de place.** Une ligne d'état compte cinq rangées en tout. Si votre propre `statusLine` en occupe trois, une seule ligne tient en plus du scanner, et les dernières lignes sont masquées en premier. `Masquer votre ligne d'état` dans le panneau libère de la place.
 - **Le modèle n'a pas de limite propre.** `week-opus`, `week-sonnet` et `week-fable` restent à `--` si votre compte n'a pas de limite hebdomadaire pour ce modèle.
 - **Vous n'utilisez pas d'abonnement.** Les éléments `5h` et `week` restent à `--` si vous n'êtes pas connecté avec un abonnement claude.ai.
 - **Votre Git est antérieur à 2.26.** `diff` n'est pas affiché : avant de le lire, zcar lit la configuration de Git, ce qui demande Git 2.26 ou plus récent.

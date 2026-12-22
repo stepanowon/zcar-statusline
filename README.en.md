@@ -98,6 +98,7 @@ Type `/zcar` in Claude Code to open the settings pane. Changes show in the statu
 | `Hide own status line` / `Show own status line` | Hide or show the output of your own `statusLine` setting |
 | `Colors: …` | Change the two colors the items take in turn |
 | `Light: …` | Step through `scanner → fire → candle` |
+| `Language: …` | Step through `auto` (the system language) and the nine languages |
 
 ### Set items with a command
 
@@ -116,8 +117,14 @@ Items are shown in the order you type them. A `/` starts a new line, up to three
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Switch to the campfire / the candle / the scanner |
 | `/zcar color <color> <color>` | Set the two colors the items take in turn |
 | `/zcar color off` | Turn the item colors off |
+| `/zcar lang <language>` | Change the language of the settings |
+| `/zcar lang auto` | Follow the system language |
 
 An item turned on in the pane joins the end of its line, so the command is easier when the order matters.
+
+### Language
+
+The settings pane, the description and answers of `/zcar`, and the new-version notice follow your system language, or use English if it is not supported. To choose one yourself, type for example `/zcar lang en`. The languages are `en`, `ko`, `ja`, `zh`, `es`, `pt`, `fr`, `de`, `vi`; `/zcar lang` alone shows the one in use. The short labels in the status line (`ctx`, `5h reset` and so on) and the names you type after `/zcar` are English in every language.
 
 ### Campfire and candle
 

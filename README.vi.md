@@ -89,15 +89,16 @@ Gõ `/zcar` trong Claude Code để mở bảng cài đặt. Thay đổi hiện 
 | Phím cách | Chuyển mục đang chọn theo thứ tự `tắt → dòng 1 → dòng 2 → dòng 3` |
 | Esc | Đóng bảng |
 
-`[1]`, `[2]` và `[3]` trước mỗi mục cho biết mục đó nằm ở dòng nào; `[ ]` nghĩa là đang tắt. Các nút ở trên cũng được chọn bằng phím mũi tên và nhấn bằng phím cách. Thứ tự này được ghi ở đầu bảng, còn bên dưới các nút có liên kết để tặng sao cho kho mã trên GitHub. Nếu bạn đã đăng nhập GitHub CLI (`gh`), khi mở bảng, plugin sẽ kiểm tra xem bạn đã tặng sao chưa; nếu chưa, nút `★ Star on GitHub` sẽ hiện thay cho liên kết. Sao chỉ được thêm khi bạn nhấn nút đó.
+`[1]`, `[2]` và `[3]` trước mỗi mục cho biết mục đó nằm ở dòng nào; `[ ]` nghĩa là đang tắt. Các nút ở trên cũng được chọn bằng phím mũi tên và nhấn bằng phím cách. Thứ tự này được ghi ở đầu bảng, còn bên dưới các nút có liên kết để tặng sao cho kho mã trên GitHub. Nếu bạn đã đăng nhập GitHub CLI (`gh`), khi mở bảng, plugin sẽ kiểm tra xem bạn đã tặng sao chưa; nếu chưa, nút `★ Tặng sao trên GitHub` sẽ hiện thay cho liên kết. Sao chỉ được thêm khi bạn nhấn nút đó.
 
 | Nút | Thao tác |
 | --- | --- |
-| `Suggested` | Dùng các mục gợi ý |
-| `Clear` | Tắt tất cả các mục đã thêm |
-| `Hide own status line` / `Show own status line` | Ẩn hoặc hiện nội dung từ thiết lập `statusLine` của riêng bạn |
-| `Colors: …` | Đổi cặp màu tô xen kẽ cho các mục |
-| `Light: …` | Chuyển lần lượt `scanner → fire → candle` |
+| `Gợi ý` | Dùng các mục gợi ý |
+| `Tắt tất cả` | Tắt tất cả các mục đã thêm |
+| `Ẩn dòng trạng thái của bạn` / `Hiện dòng trạng thái của bạn` | Ẩn hoặc hiện nội dung từ thiết lập `statusLine` của riêng bạn |
+| `Màu: …` | Đổi cặp màu tô xen kẽ cho các mục |
+| `Ánh sáng: …` | Chuyển lần lượt `scanner → fire → candle` |
+| `Ngôn ngữ: …` | Chuyển lần lượt giữa `auto` (ngôn ngữ hệ thống) và chín ngôn ngữ |
 
 ### Đặt mục bằng lệnh
 
@@ -116,12 +117,18 @@ Các mục hiện theo đúng thứ tự bạn gõ. Dấu `/` bắt đầu một
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Chuyển sang lửa trại / nến / đèn quét |
 | `/zcar color <màu> <màu>` | Đặt hai màu tô xen kẽ cho các mục |
 | `/zcar color off` | Tắt màu của các mục |
+| `/zcar lang <ngôn ngữ>` | Đổi ngôn ngữ của phần cài đặt |
+| `/zcar lang auto` | Theo ngôn ngữ hệ thống |
 
 Mục được bật trong bảng sẽ nằm ở cuối dòng của nó, nên khi thứ tự quan trọng thì dùng lệnh tiện hơn.
 
+### Ngôn ngữ
+
+Bảng cài đặt, phần mô tả và câu trả lời của `/zcar` cùng thông báo phiên bản mới dùng ngôn ngữ hệ thống, hoặc tiếng Anh nếu ngôn ngữ đó chưa được hỗ trợ. Để tự chọn, hãy gõ ví dụ `/zcar lang vi`. Các ngôn ngữ gồm `en`, `ko`, `ja`, `zh`, `es`, `pt`, `fr`, `de`, `vi`; chỉ gõ `/zcar lang` sẽ hiện ngôn ngữ đang dùng. Các nhãn ngắn trên dòng trạng thái (`ctx`, `5h reset`, v.v.) và các tên bạn gõ sau `/zcar` luôn là tiếng Anh.
+
 ### Lửa trại và nến
 
-`/zcar fire` đốt lửa trại ở bốn hàng bên trái thay cho đèn quét. Các mục của bạn nằm bên cạnh ở hàng 1 đến 3, còn `tok/s`, tổng số token và chi phí nằm ở hàng 4. `/zcar candle` thì thắp một ngọn nến, rộng chừng một nửa. `/zcar scanner` chuyển về đèn quét. Nút `Light` trong bảng cài đặt cũng đổi được.
+`/zcar fire` đốt lửa trại ở bốn hàng bên trái thay cho đèn quét. Các mục của bạn nằm bên cạnh ở hàng 1 đến 3, còn `tok/s`, tổng số token và chi phí nằm ở hàng 4. `/zcar candle` thì thắp một ngọn nến, rộng chừng một nửa. `/zcar scanner` chuyển về đèn quét. Nút `Ánh sáng` trong bảng cài đặt cũng đổi được.
 
 ![Dòng trạng thái với lửa trại đang cháy](images/campfire.gif)
 
@@ -134,7 +141,7 @@ Mục được bật trong bảng sẽ nằm ở cuối dòng của nó, nên kh
 
 ### Màu của các mục
 
-Chọn hai màu thì các mục được tô xen kẽ, mỗi mục có màu nền và màu chữ phù hợp với nền đó, thay cho dấu phân cách `|`. `tok/s`, `total` và chi phí ở dòng cuối cũng được tô như vậy. Mặc định là `amber + blue`; thiết lập không có màu được lưu từ phiên bản trước vẫn giữ trạng thái tắt màu. Mỗi lần nhấn nút `Colors` trong bảng sẽ chuyển sang cặp tiếp theo:
+Chọn hai màu thì các mục được tô xen kẽ, mỗi mục có màu nền và màu chữ phù hợp với nền đó, thay cho dấu phân cách `|`. `tok/s`, `total` và chi phí ở dòng cuối cũng được tô như vậy. Mặc định là `amber + blue`; thiết lập không có màu được lưu từ phiên bản trước vẫn giữ trạng thái tắt màu. Mỗi lần nhấn nút `Màu` trong bảng sẽ chuyển sang cặp tiếp theo:
 
 `amber + blue → cyan + pink → teal + purple → amber + purple → teal + pink → cyan + purple → off → amber + blue`
 
@@ -171,7 +178,7 @@ Các mục gợi ý là `model effort branch diff cwd / context 5h 5h-reset week
 ### Khi một mục hiện `--` hoặc không xuất hiện
 
 - **Chưa biết giá trị.** Mục vẫn nằm đúng vị trí với giá trị ban đầu: `0` cho những gì được đếm, `--` cho những gì chưa thể biết. `context` có giá trị sau câu trả lời đầu tiên. `effort` ban đầu hiện mức bạn đã đặt hoặc mức dùng gần nhất với mô hình đó; nếu không có cả hai, mục này có giá trị sau yêu cầu đầu tiên.
-- **Không đủ chỗ.** Dòng trạng thái có tổng cộng năm hàng. Nếu `statusLine` của riêng bạn chiếm ba hàng thì ngoài đèn quét chỉ còn chỗ cho một dòng, và các dòng cuối bị ẩn trước. `Hide own status line` trong bảng cài đặt sẽ giải phóng chỗ.
+- **Không đủ chỗ.** Dòng trạng thái có tổng cộng năm hàng. Nếu `statusLine` của riêng bạn chiếm ba hàng thì ngoài đèn quét chỉ còn chỗ cho một dòng, và các dòng cuối bị ẩn trước. `Ẩn dòng trạng thái của bạn` trong bảng cài đặt sẽ giải phóng chỗ.
 - **Mô hình không có giới hạn riêng.** `week-opus`, `week-sonnet` và `week-fable` giữ nguyên `--` nếu tài khoản của bạn không có giới hạn hằng tuần cho mô hình đó.
 - **Bạn không dùng gói đăng ký.** Các mục `5h` và `week` giữ nguyên `--` nếu bạn không đăng nhập bằng gói đăng ký claude.ai.
 - **Git cũ hơn 2.26.** `diff` không hiển thị: trước khi đọc diff, zcar đọc cấu hình Git, việc này cần Git 2.26 trở lên.

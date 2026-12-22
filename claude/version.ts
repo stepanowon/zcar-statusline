@@ -1,5 +1,7 @@
 import type { EngineInterface } from 'claude-code'
 
+import { currentMessages } from './language'
+
 /** The released manifest: the default branch, which marketplace updates fetch. */
 const LATEST_URL =
   'https://raw.githubusercontent.com/stepanowon/zcar-statusline/main/.claude-plugin/plugin.json'
@@ -101,9 +103,7 @@ export async function lookUpLatest($: EngineInterface) {
     if (newer === undefined) return
     if ((await $.store.get('notified').catch(() => undefined)) === newer) return
     await $.store.set('notified', newer).catch(() => undefined)
-    $.ui.toast(
-      `zcar-statusline v${newer} is out (you have v${version}). Update it in /plugin → Marketplaces.`,
-    )
+    $.ui.toast((await currentMessages($)).toast(newer, version!))
   } finally {
     isLooking = false
   }

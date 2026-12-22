@@ -119,8 +119,8 @@ test('the arrows stop at the star only while it has a button', () => {
 
     return takeKey({ key }, star)
   }
-  expect(from('light', 'down', 'unstarred')).toEqual({ move: 'star' })
+  expect(from('language', 'down', 'unstarred')).toEqual({ move: 'star' })
   expect(from('star', 'space', 'unstarred')).toEqual({ press: 'star' })
-  expect(from('light', 'down', 'starred')).toEqual({ move: 'model' })
-  expect(from('model', 'up', 'starred')).toEqual({ move: 'light' })
+  expect(from('language', 'down', 'starred')).toEqual({ move: 'model' })
+  expect(from('model', 'up', 'starred')).toEqual({ move: 'language' })
 })

@@ -2,6 +2,7 @@ import { CAMPFIRE } from './campfire'
 import { CANDLE } from './candle'
 import { type ColorPair, isPair } from './colors'
 import { ITEM_IDS, type ItemId } from './items'
+import { ENGLISH, type Messages } from './messages'
 
 /** The engine gives a status line five rows; the scanner and one more need room. */
 export const MAX_LINES = 3
@@ -75,8 +76,11 @@ export function cycle(lines: ItemId[][], id: ItemId): ItemId[][] {
   })
 }
 
-/** Reads `model effort / context 5h`, a slash between lines. */
-export function parseLines(text: string): ItemId[][] | { error: string } {
+/** Reads `model effort / context 5h`, a slash between lines; `say` words the error. */
+export function parseLines(
+  text: string,
+  say: Messages = ENGLISH,
+): ItemId[][] | { error: string } {
   const lines = text
     .split('/')
     .map(line => line.split(/[\s,]+/).filter(word => word !== ''))
@@ -85,14 +89,14 @@ export function parseLines(text: string): ItemId[][] | { error: string } {
 
   if (unknown.length > 0) {
     return {
-      error: `Unknown item: ${unknown.join(', ')}\nItems: ${ITEM_IDS.join(' ')}`,
+      error: `${say.unknownItem(unknown.join(', '))}\n${say.items}: ${ITEM_IDS.join(' ')}`,
     }
   }
   if (new Set(words).size < words.length) {
-    return { error: 'Each item can be listed once.' }
+    return { error: say.listedOnce }
   }
   if (lines.length > MAX_LINES) {
-    return { error: `At most ${MAX_LINES} lines fit.` }
+    return { error: say.tooManyLines(MAX_LINES) }
   }
 
   return fill(i => lines[i] as ItemId[] | undefined)

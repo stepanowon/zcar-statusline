@@ -89,15 +89,16 @@ Gib in Claude Code `/zcar` ein, um das Einstellungsfenster zu öffnen. Änderung
 | Leertaste | Das gewählte Element weiterschalten: `aus → Zeile 1 → Zeile 2 → Zeile 3` |
 | Esc | Fenster schließen |
 
-`[1]`, `[2]` und `[3]` vor einem Element geben seine Zeile an; `[ ]` bedeutet, dass es ausgeschaltet ist. Auch die Schaltflächen oben erreichst du mit den Pfeiltasten und drückst sie mit der Leertaste. Das Fenster zeigt diese Reihenfolge oben an und unter den Schaltflächen einen Link, über den du dem Repository auf GitHub einen Stern geben kannst. Wenn du in der GitHub CLI (`gh`) angemeldet bist, wird beim Öffnen geprüft, ob du schon einen Stern vergeben hast; falls nicht, erscheint statt des Links die Schaltfläche `★ Star on GitHub`. Ein Stern wird nur vergeben, wenn du sie drückst.
+`[1]`, `[2]` und `[3]` vor einem Element geben seine Zeile an; `[ ]` bedeutet, dass es ausgeschaltet ist. Auch die Schaltflächen oben erreichst du mit den Pfeiltasten und drückst sie mit der Leertaste. Das Fenster zeigt diese Reihenfolge oben an und unter den Schaltflächen einen Link, über den du dem Repository auf GitHub einen Stern geben kannst. Wenn du in der GitHub CLI (`gh`) angemeldet bist, wird beim Öffnen geprüft, ob du schon einen Stern vergeben hast; falls nicht, erscheint statt des Links die Schaltfläche `★ Stern auf GitHub geben`. Ein Stern wird nur vergeben, wenn du sie drückst.
 
 | Schaltfläche | Aktion |
 | --- | --- |
-| `Suggested` | Die vorgeschlagenen Elemente verwenden |
-| `Clear` | Alle hinzugefügten Elemente ausschalten |
-| `Hide own status line` / `Show own status line` | Die Ausgabe deiner eigenen `statusLine`-Einstellung aus- oder einblenden |
-| `Colors: …` | Die beiden Farben ändern, die sich bei den Elementen abwechseln |
-| `Light: …` | Der Reihe nach umschalten: `scanner → fire → candle` |
+| `Vorschlag` | Die vorgeschlagenen Elemente verwenden |
+| `Alle aus` | Alle hinzugefügten Elemente ausschalten |
+| `Eigene Statuszeile ausblenden` / `Eigene Statuszeile einblenden` | Die Ausgabe deiner eigenen `statusLine`-Einstellung aus- oder einblenden |
+| `Farben: …` | Die beiden Farben ändern, die sich bei den Elementen abwechseln |
+| `Licht: …` | Der Reihe nach umschalten: `scanner → fire → candle` |
+| `Sprache: …` | Der Reihe nach umschalten: `auto` (die Systemsprache) und die neun Sprachen |
 
 ### Elemente per Befehl festlegen
 
@@ -116,12 +117,18 @@ Die Elemente erscheinen in der Reihenfolge, in der du sie eingibst. Ein `/` begi
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Zum Lagerfeuer / zur Kerze / zum Scanner wechseln |
 | `/zcar color <Farbe> <Farbe>` | Die beiden Farben festlegen, die sich bei den Elementen abwechseln |
 | `/zcar color off` | Die Farben der Elemente ausschalten |
+| `/zcar lang <Sprache>` | Die Sprache der Einstellungen ändern |
+| `/zcar lang auto` | Der Systemsprache folgen |
 
 Ein im Fenster eingeschaltetes Element wird ans Ende seiner Zeile gesetzt. Wenn es auf die Reihenfolge ankommt, ist der Befehl daher einfacher.
 
+### Sprache
+
+Das Einstellungsfenster, die Beschreibung und die Antworten von `/zcar` und der Hinweis auf eine neue Version folgen der Systemsprache; ist sie nicht verfügbar, erscheinen sie auf Englisch. Um sie selbst zu wählen, gib zum Beispiel `/zcar lang de` ein. Verfügbar sind `en`, `ko`, `ja`, `zh`, `es`, `pt`, `fr`, `de`, `vi`; `/zcar lang` allein zeigt die aktuelle Sprache. Die kurzen Beschriftungen in der Statuszeile (`ctx`, `5h reset` usw.) und die Namen, die du nach `/zcar` eingibst, sind in jeder Sprache Englisch.
+
 ### Lagerfeuer und Kerze
 
-`/zcar fire` entzündet links über vier Zeilen ein Lagerfeuer anstelle des Scanners. Deine Elemente stehen daneben in den Zeilen 1 bis 3, `tok/s`, die Gesamtzahl und die Kosten in Zeile 4. `/zcar candle` zündet stattdessen eine Kerze an, die etwa halb so breit ist. `/zcar scanner` wechselt zurück. Auch mit der Schaltfläche `Light` im Fenster lässt sich das umstellen.
+`/zcar fire` entzündet links über vier Zeilen ein Lagerfeuer anstelle des Scanners. Deine Elemente stehen daneben in den Zeilen 1 bis 3, `tok/s`, die Gesamtzahl und die Kosten in Zeile 4. `/zcar candle` zündet stattdessen eine Kerze an, die etwa halb so breit ist. `/zcar scanner` wechselt zurück. Auch mit der Schaltfläche `Licht` im Fenster lässt sich das umstellen.
 
 ![Eine Statuszeile mit brennendem Lagerfeuer](images/campfire.gif)
 
@@ -134,7 +141,7 @@ Ein im Fenster eingeschaltetes Element wird ans Ende seiner Zeile gesetzt. Wenn 
 
 ### Farben der Elemente
 
-Wähle zwei Farben, und die Elemente erhalten sie abwechselnd, jeweils als Hintergrund mit passender Textfarbe; die Trennzeichen `|` entfallen. Das gilt auch für `tok/s`, `total` und die Kosten in der letzten Zeile. Voreingestellt ist `amber + blue`; Einstellungen, die eine frühere Version ohne Farben gespeichert hat, bleiben ohne Farben. Jeder Druck auf die Schaltfläche `Colors` im Fenster wechselt zum nächsten Paar:
+Wähle zwei Farben, und die Elemente erhalten sie abwechselnd, jeweils als Hintergrund mit passender Textfarbe; die Trennzeichen `|` entfallen. Das gilt auch für `tok/s`, `total` und die Kosten in der letzten Zeile. Voreingestellt ist `amber + blue`; Einstellungen, die eine frühere Version ohne Farben gespeichert hat, bleiben ohne Farben. Jeder Druck auf die Schaltfläche `Farben` im Fenster wechselt zum nächsten Paar:
 
 `amber + blue → cyan + pink → teal + purple → amber + purple → teal + pink → cyan + purple → off → amber + blue`
 
@@ -171,7 +178,7 @@ Die vorgeschlagenen Elemente sind `model effort branch diff cwd / context 5h 5h-
 ### Wenn ein Element `--` zeigt oder fehlt
 
 - **Sein Wert ist noch nicht bekannt.** Das Element steht mit einem Anfangswert an seinem Platz: `0` bei gezählten Werten, `--` bei Werten, die noch nicht bekannt sein können. `context` wird nach der ersten Antwort gefüllt. `effort` beginnt mit der eingestellten Stufe oder mit der zuletzt bei diesem Modell verwendeten; gibt es keine von beiden, wird es nach der ersten Anfrage gefüllt.
-- **Es ist kein Platz.** Eine Statuszeile hat insgesamt fünf Zeilen. Belegt deine eigene `statusLine` drei davon, passt neben dem Scanner nur noch eine Zeile, und die letzten Zeilen werden zuerst ausgeblendet. `Hide own status line` im Fenster schafft Platz.
+- **Es ist kein Platz.** Eine Statuszeile hat insgesamt fünf Zeilen. Belegt deine eigene `statusLine` drei davon, passt neben dem Scanner nur noch eine Zeile, und die letzten Zeilen werden zuerst ausgeblendet. `Eigene Statuszeile ausblenden` im Fenster schafft Platz.
 - **Das Modell hat kein eigenes Limit.** `week-opus`, `week-sonnet` und `week-fable` bleiben bei `--`, wenn dein Konto kein wöchentliches Limit für dieses Modell hat.
 - **Du nutzt kein Abo.** Die Elemente `5h` und `week` bleiben bei `--`, wenn du nicht mit einem claude.ai-Abo angemeldet bist.
 - **Dein Git ist älter als 2.26.** `diff` wird nicht angezeigt: Bevor zcar den Diff liest, liest es die Git-Konfiguration, und dafür braucht es Git 2.26 oder neuer.

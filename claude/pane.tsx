@@ -3,7 +3,6 @@ import type { Elements } from 'claude-code'
 import { nextPair, paint } from '../shared/colors'
 import {
   type Facts,
-  ITEMS,
   ITEM_IDS,
   type ItemId,
   drawItem,
@@ -17,23 +16,29 @@ import {
   SUGGESTED,
   cycle,
 } from '../shared/layout'
+import { type Messages, columnsOf } from '../shared/messages'
+import { languageName } from './language'
 import { REPOSITORY_URL, type Star } from './star'
 
 /** The buttons above the items, in order, each with what it reads. */
 const BUTTONS = [
-  { id: 'suggested', label: () => 'Suggested' },
-  { id: 'clear', label: () => 'Clear' },
+  { id: 'suggested', label: (_, say) => say.suggested },
+  { id: 'clear', label: (_, say) => say.clear },
   {
     id: 'own',
-    label: layout =>
-      layout.isOwnHidden ? 'Show own status line' : 'Hide own status line',
+    label: (layout, say) => (layout.isOwnHidden ? say.showOwn : say.hideOwn),
   },
   {
     id: 'colors',
-    label: layout => `Colors: ${layout.colors?.join(' + ') ?? 'off'}`,
+    label: (layout, say) =>
+      `${say.colors}: ${layout.colors?.join(' + ') ?? 'off'}`,
   },
-  { id: 'light', label: layout => `Light: ${layout.light}` },
-] as const satisfies readonly { id: string; label: (layout: Layout) => string }[]
+  { id: 'light', label: (layout, say) => `${say.light}: ${layout.light}` },
+  { id: 'language', label: (_, say) => say.language(languageName()) },
+] as const satisfies readonly {
+  id: string
+  label: (layout: Layout, say: Messages) => string
+}[]
 
 /** The pane's buttons from top to bottom, the order the arrows walk. */
 const STOPS = [...BUTTONS.map(({ id }) => id), 'star', ...ITEM_IDS] as const
@@ -46,17 +51,21 @@ export const BEFORE_STAR = BUTTONS[BUTTONS.length - 1]!.id
 export const PANE_ROWS = STOPS.length + 5
 
 /** `[ ] off → [1] 1st line → … → off`, the way Space moves an item. */
-const ORDER = [
-  '[ ] off',
-  ...Array.from(
-    { length: MAX_LINES },
-    (_, at) => `[${at + 1}] ${at + 1}${['st', 'nd', 'rd'][at] ?? 'th'} line`,
-  ),
-  'off',
-].join(' → ')
+const orderOf = (say: Messages) =>
+  [
+    `[ ] ${say.off}`,
+    ...Array.from(
+      { length: MAX_LINES },
+      (_, at) => `[${at + 1}] ${say.line(at + 1)}`,
+    ),
+    say.off,
+  ].join(' → ')
 
-/** The layout once one of the pane's buttons is pressed. */
-export function press(layout: Layout, stop: Exclude<Stop, 'star'>): Layout {
+/** The layout once one of the pane's buttons that change it is pressed. */
+export function press(
+  layout: Layout,
+  stop: Exclude<Stop, 'star' | 'language'>,
+): Layout {
   switch (stop) {
     case 'suggested':
       return { ...layout, lines: SUGGESTED }
@@ -122,6 +131,8 @@ export function takeKey(
 }
 
 export type Pane = {
+  /** The words, in the person's language. */
+  say: Messages
   layout: Layout
   facts: Facts
   isColorless: boolean
@@ -143,10 +154,25 @@ export function drawPane(
     Link,
     Text,
   }: Pick<Elements['terminal'], 'Box' | 'Button' | 'Link' | 'Text'>,
-  { layout, facts, isColorless, hiddenLines, star, version, newer, onPress }: Pane,
+  {
+    say,
+    layout,
+    facts,
+    isColorless,
+    hiddenLines,
+    star,
+    version,
+    newer,
+    onPress,
+  }: Pane,
 ) {
+  const nameColumns = Math.max(
+    ...ITEM_IDS.map(id => columnsOf(say.names[id])),
+  )
   const item = (id: ItemId) => {
     const line = layout.lines.findIndex(one => one.includes(id)) + 1
+    const name = say.names[id]
+    const gap = ' '.repeat(nameColumns - columnsOf(name))
 
     return (
       <Box gap={1}>
@@ -156,7 +182,7 @@ export function drawPane(
           autoFocus={id === ITEM_IDS[0] ? true : undefined}
           onPress={() => onPress(id)}
         >
-          {`[${line || ' '}] ${ITEMS[id].name.padEnd(24)}`}
+          {`[${line || ' '}] ${name}${gap}`}
         </Button>
         <Text dimColor={line === 0} wrap="truncate-end">
           {plain(drawItem(id, facts))}
@@ -182,24 +208,24 @@ export function drawPane(
   return (
     <Box flexDirection="column">
       <Text dimColor>
-        {`Space: change line · Up/Down: move · Esc: close${version ? ` · zcar-statusline v${version}` : ''}`}
+        {`${say.keys}${version ? ` · zcar-statusline v${version}` : ''}`}
       </Text>
-      <Text dimColor>{ORDER}</Text>
+      <Text dimColor>{orderOf(say)}</Text>
       {newer && (
         <Text color="warning" wrap="truncate-end">
-          {`v${newer} is out: /plugin → Marketplaces → zcar-statusline → Update marketplace, then /reload-plugins`}
+          {say.newer(newer)}
         </Text>
       )}
       {/* Above the items: a low pane cuts the list, not the buttons. */}
       {hiddenLines > 0 && (
         <Text color="warning">
-          {`No room for ${hiddenLines} line(s): hide your own status line or use fewer lines.`}
+          {say.noRoom(hiddenLines)}
         </Text>
       )}
       <Box gap={1} flexWrap="wrap">
         {BUTTONS.flatMap(({ id, label }) => [
           <Button key={id} onPress={() => onPress(id)}>
-            {label(layout)}
+            {label(layout, say)}
           </Button>,
           // The chosen colors, shown beside their button.
           ...(id === 'colors' ? [samples] : []),
@@ -207,20 +233,20 @@ export function drawPane(
       </Box>
       {star === 'unstarred' ? (
         <Box gap={1}>
-          <Text dimColor>Like it?</Text>
+          <Text dimColor>{say.likeIt}</Text>
           <Button key="star" onPress={() => onPress('star')}>
-            ★ Star on GitHub
+            {`★ ${say.star}`}
           </Button>
         </Box>
       ) : star === 'starred' ? (
-        <Text color="warning">★ Starred, thank you!</Text>
+        <Text color="warning">{`★ ${say.starred}`}</Text>
       ) : (
         <Text>
           <Text color="warning">★ </Text>
           <Text dimColor>
-            {star === 'failed' ? 'That did not work. ' : 'Like it? '}
+            {`${star === 'failed' ? say.starFailed : say.likeIt} `}
           </Text>
-          <Link href={REPOSITORY_URL}>Star zcar-statusline on GitHub</Link>
+          <Link href={REPOSITORY_URL}>{say.starLink}</Link>
         </Text>
       )}
       {ITEM_IDS.map(item)}

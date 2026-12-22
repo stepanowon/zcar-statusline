@@ -89,15 +89,16 @@ Digite `/zcar` no Claude Code para abrir o painel de configuração. As mudança
 | Espaço | Alternar o item selecionado: `desligado → linha 1 → linha 2 → linha 3` |
 | Esc | Fechar o painel |
 
-`[1]`, `[2]` e `[3]` antes de um item indicam a linha dele; `[ ]` significa que está desligado. Os botões no topo também são alcançados com as setas e acionados com Espaço. O painel mostra essa ordem no topo e, abaixo dos botões, um link para dar uma estrela ao repositório no GitHub. Se você estiver conectado ao GitHub CLI (`gh`), ao abrir o painel é verificado se você já deu uma estrela e, se não, aparece o botão `★ Star on GitHub` no lugar do link. A estrela só é adicionada quando você aciona esse botão.
+`[1]`, `[2]` e `[3]` antes de um item indicam a linha dele; `[ ]` significa que está desligado. Os botões no topo também são alcançados com as setas e acionados com Espaço. O painel mostra essa ordem no topo e, abaixo dos botões, um link para dar uma estrela ao repositório no GitHub. Se você estiver conectado ao GitHub CLI (`gh`), ao abrir o painel é verificado se você já deu uma estrela e, se não, aparece o botão `★ Dar uma estrela no GitHub` no lugar do link. A estrela só é adicionada quando você aciona esse botão.
 
 | Botão | Ação |
 | --- | --- |
-| `Suggested` | Usar os itens sugeridos |
-| `Clear` | Desligar todos os itens adicionados |
-| `Hide own status line` / `Show own status line` | Ocultar ou mostrar a saída do seu próprio `statusLine` |
-| `Colors: …` | Mudar as duas cores que se alternam nos itens |
-| `Light: …` | Percorrer `scanner → fire → candle` |
+| `Sugeridos` | Usar os itens sugeridos |
+| `Desligar tudo` | Desligar todos os itens adicionados |
+| `Ocultar sua linha de status` / `Mostrar sua linha de status` | Ocultar ou mostrar a saída do seu próprio `statusLine` |
+| `Cores: …` | Mudar as duas cores que se alternam nos itens |
+| `Luz: …` | Percorrer `scanner → fire → candle` |
+| `Idioma: …` | Percorrer `auto` (o idioma do sistema) e os nove idiomas |
 
 ### Definir itens com um comando
 
@@ -116,12 +117,18 @@ Os itens aparecem na ordem em que você os digita. Uma `/` começa uma nova linh
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Mudar para a fogueira / a vela / o scanner |
 | `/zcar color <cor> <cor>` | Definir as duas cores que se alternam nos itens |
 | `/zcar color off` | Desativar as cores dos itens |
+| `/zcar lang <idioma>` | Mudar o idioma da configuração |
+| `/zcar lang auto` | Seguir o idioma do sistema |
 
 Um item ligado no painel vai para o fim da linha, então o comando é mais prático quando a ordem importa.
 
+### Idioma
+
+O painel de configuração, a descrição e as respostas de `/zcar` e o aviso de nova versão usam o idioma do sistema, ou o inglês se ele não estiver disponível. Para escolher por conta própria, digite por exemplo `/zcar lang pt`. Os idiomas são `en`, `ko`, `ja`, `zh`, `es`, `pt`, `fr`, `de`, `vi`; `/zcar lang` sozinho mostra o atual. Os rótulos curtos da linha de status (`ctx`, `5h reset` etc.) e os nomes digitados depois de `/zcar` ficam em inglês em todos os idiomas.
+
 ### Fogueira e vela
 
-`/zcar fire` acende uma fogueira nas quatro linhas da esquerda, no lugar do scanner. Seus itens ficam ao lado, nas linhas 1 a 3, e `tok/s`, o total e o custo, na linha 4. `/zcar candle` acende uma vela, com cerca de metade da largura. `/zcar scanner` volta ao scanner. O botão `Light` do painel também faz a troca.
+`/zcar fire` acende uma fogueira nas quatro linhas da esquerda, no lugar do scanner. Seus itens ficam ao lado, nas linhas 1 a 3, e `tok/s`, o total e o custo, na linha 4. `/zcar candle` acende uma vela, com cerca de metade da largura. `/zcar scanner` volta ao scanner. O botão `Luz` do painel também faz a troca.
 
 ![Linha de status com a fogueira acesa](images/campfire.gif)
 
@@ -134,7 +141,7 @@ Um item ligado no painel vai para o fim da linha, então o comando é mais prát
 
 ### Cores dos itens
 
-Escolha duas cores e os itens as alternam como fundo, cada um com uma cor de texto adequada, no lugar dos separadores `|`. Os `tok/s`, o `total` e o custo na última linha também as usam. O padrão é `amber + blue`; configurações sem cores salvas por uma versão anterior continuam com elas desativadas. Cada vez que você aciona o botão `Colors` do painel, ele passa para o próximo par:
+Escolha duas cores e os itens as alternam como fundo, cada um com uma cor de texto adequada, no lugar dos separadores `|`. Os `tok/s`, o `total` e o custo na última linha também as usam. O padrão é `amber + blue`; configurações sem cores salvas por uma versão anterior continuam com elas desativadas. Cada vez que você aciona o botão `Cores` do painel, ele passa para o próximo par:
 
 `amber + blue → cyan + pink → teal + purple → amber + purple → teal + pink → cyan + purple → off → amber + blue`
 
@@ -171,7 +178,7 @@ Os itens sugeridos são `model effort branch diff cwd / context 5h 5h-reset week
 ### Quando um item mostra `--` ou não aparece
 
 - **O valor ainda não é conhecido.** O item ocupa o seu lugar com um valor inicial: `0` para o que é contado e `--` para o que ainda não dá para saber. `context` é preenchido após a primeira resposta. `effort` começa com o nível que você configurou ou com o último usado por esse modelo; sem nenhum dos dois, é preenchido após a primeira solicitação.
-- **Não há espaço.** A linha de status tem cinco linhas ao todo. Se o seu próprio `statusLine` ocupa três, só cabe mais uma além do scanner, e as últimas linhas são as primeiras a serem ocultadas. `Hide own status line` no painel libera espaço.
+- **Não há espaço.** A linha de status tem cinco linhas ao todo. Se o seu próprio `statusLine` ocupa três, só cabe mais uma além do scanner, e as últimas linhas são as primeiras a serem ocultadas. `Ocultar sua linha de status` no painel libera espaço.
 - **O modelo não tem um limite próprio.** `week-opus`, `week-sonnet` e `week-fable` ficam em `--` se a sua conta não tiver um limite semanal para esse modelo.
 - **Você não usa uma assinatura.** Os itens `5h` e `week` ficam em `--` se você não entrou com uma assinatura do claude.ai.
 - **Seu Git é anterior ao 2.26.** `diff` não aparece: antes de lê-lo, o zcar lê a configuração do Git, o que exige Git 2.26 ou mais recente.
