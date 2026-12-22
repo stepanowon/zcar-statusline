@@ -28,6 +28,7 @@ import {
   type Facts,
   type ItemId,
   type Part,
+  drawState,
   isContextFull,
   shortPath,
 } from '../shared/items'
@@ -327,12 +328,13 @@ export function render(
   ].flat()
   const figures = drawFigures(rate, totalTokens(facts.tokens), costUsd)
   const lamps = text(
-    {},
+    { preserveWhitespace: true },
     '[',
     // Told apart by shape too, for a terminal without color. Unlit lamps are
     // raised to a red that can be seen on black.
     ...lit.map(level => text({ color: color(Math.max(0.3, level), tint) }, shade(level))),
-    ']',
+    // A background is padded already.
+    colors ? ']' : '] ',
   )
 
   const body: Node = {
@@ -352,7 +354,11 @@ export function render(
       ...(error ? [text({ color: ALERT_COLOR, maxLines: 1 }, `zcar: ${error}`)] : []),
       line([
         ...(isBeside ? [] : [lamps]),
-        ...[...figures.map((figure, i) => [asPart(figure, i)]), ...rest].map(
+        ...[
+          drawState(facts),
+          ...figures.map((figure, i) => [asPart(figure, i)]),
+          ...rest,
+        ].map(
           (parts, i) => block(parts, paint(colors, rows.length, i), i),
         ),
       ]),

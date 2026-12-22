@@ -180,7 +180,6 @@ export const MESSAGES: Record<Language, Messages> = {
     names: {
       model: '모델',
       effort: 'Thinking effort',
-      state: '세션 상태',
       context: '컨텍스트 사용량',
       branch: 'Git 브랜치',
       diff: 'Git 변경 줄 수',
@@ -251,7 +250,6 @@ export const MESSAGES: Record<Language, Messages> = {
     names: {
       model: 'モデル',
       effort: 'Thinking effort',
-      state: 'セッションの状態',
       context: 'コンテキスト使用量',
       branch: 'Git ブランチ',
       diff: 'Git 変更行数',
@@ -321,7 +319,6 @@ export const MESSAGES: Record<Language, Messages> = {
     names: {
       model: '模型',
       effort: 'Thinking effort',
-      state: '会话状态',
       context: '上下文用量',
       branch: 'Git 分支',
       diff: 'Git 改动行数',
@@ -393,7 +390,6 @@ export const MESSAGES: Record<Language, Messages> = {
     names: {
       model: 'Modelo',
       effort: 'Thinking effort',
-      state: 'Estado de la sesión',
       context: 'Uso del contexto',
       branch: 'Rama de Git',
       diff: 'Cambios en Git',
@@ -465,7 +461,6 @@ export const MESSAGES: Record<Language, Messages> = {
     names: {
       model: 'Modelo',
       effort: 'Thinking effort',
-      state: 'Estado da sessão',
       context: 'Uso do contexto',
       branch: 'Branch do Git',
       diff: 'Alterações no Git',
@@ -537,7 +532,6 @@ export const MESSAGES: Record<Language, Messages> = {
     names: {
       model: 'Modèle',
       effort: 'Thinking effort',
-      state: 'État de la session',
       context: 'Contexte utilisé',
       branch: 'Branche Git',
       diff: 'Modifications Git',
@@ -610,7 +604,6 @@ export const MESSAGES: Record<Language, Messages> = {
     names: {
       model: 'Modell',
       effort: 'Thinking effort',
-      state: 'Sitzungsstatus',
       context: 'Kontextnutzung',
       branch: 'Git-Branch',
       diff: 'Git-Änderungen',
@@ -681,7 +674,6 @@ export const MESSAGES: Record<Language, Messages> = {
     names: {
       model: 'Mô hình',
       effort: 'Thinking effort',
-      state: 'Trạng thái phiên',
       context: 'Mức dùng ngữ cảnh',
       branch: 'Nhánh Git',
       diff: 'Thay đổi Git',

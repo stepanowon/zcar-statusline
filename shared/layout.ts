@@ -11,7 +11,7 @@ import { WAVE } from './wave'
 
 /** Lines with a row of their own, of the five the engine gives a status line. */
 export const OWN_LINES = 3
-/** The last line has none: its items go on after the tokens and the cost. */
+/** The last line has none: its items go on after the state, the tokens and the cost. */
 export const MAX_LINES = OWN_LINES + 1
 
 /** Makes it `MAX_LINES` lines, each what `line` gives for its place. */
@@ -71,7 +71,7 @@ export const SCENES = {
 }
 
 const SUGGESTED_LINES: ItemId[][] = [
-  ['state', 'model', 'effort', 'branch', 'diff', 'cwd'],
+  ['model', 'effort', 'branch', 'diff', 'cwd'],
   ['context', '5h', '5h-reset', 'week', 'week-reset'],
 ]
 export const SUGGESTED = fill(at => SUGGESTED_LINES[at])
@@ -124,6 +124,9 @@ export function reorder(lines: ItemId[][], id: ItemId, by: -1 | 1): ItemId[][] {
   )
 }
 
+/** An item once, now always shown before the figures: still taken, but left out. */
+const FORMER_ITEM = 'state'
+
 /** Reads `model effort / context 5h`, a slash between lines; `say` words the error. */
 export function parseLines(
   text: string,
@@ -131,7 +134,7 @@ export function parseLines(
 ): ItemId[][] | { error: string } {
   const lines = text
     .split('/')
-    .map(line => line.split(/[\s,]+/).filter(word => word !== ''))
+    .map(line => line.split(/[\s,]+/).filter(word => word !== '' && word !== FORMER_ITEM))
   const words = lines.flat()
   const unknown = words.filter(word => !isItem(word))
 

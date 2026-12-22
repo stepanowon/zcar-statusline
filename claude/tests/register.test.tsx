@@ -3,7 +3,9 @@ import { type Engine, expect, mock, test } from 'claude-code/testing'
 
 import { COLORS } from '../../shared/colors'
 import { GIT_ENV } from '../../shared/git'
+import { hex } from '../../shared/rgb'
 import { color } from '../../shared/scanner'
+import { tintRgb } from '../../shared/tint'
 
 /** Which of red, green and blue is strongest in a `#rrggbb` color. */
 function strongest(hex: string | undefined) {
@@ -470,7 +472,7 @@ test('the suggested items stand in for a missing status line', async ($, on) => 
   await $.command.run(run(''))
 
   const ui = await $.ui.mount({ ...SITE, props: { ...PROPS, text: null } })
-  expect(await ui.find({ type: 'Text', text: /^ idle      Opus 5\.5  effort/ })).toBeDefined()
+  expect(await ui.find({ type: 'Text', text: /^ Opus 5\.5  effort/ })).toBeDefined()
   expect(await ui.find({ type: 'Text', text: /^ ctx 46\.0k/ })).toBeDefined()
   // The account is not asked; the release check alone goes out.
   expect(
@@ -590,8 +592,9 @@ test('items take the two chosen colors in turn, warnings aside', async ($, on) =
   expect(await backOf(/^ ~\/app $/)).toBe(COLORS.pink.back)
   expect(await backOf(/^ \+81 -45 $/)).toBe(COLORS.pink.back)
   // The scanner's figures go on in turn, as the second line.
-  expect(await backOf(/^ +idle $/)).toBe(COLORS.pink.back)
-  expect(await backOf(/^ total .* tok $/)).toBe(COLORS.teal.back)
+  expect(await backOf(/^ idle {5}$/)).toBe(COLORS.pink.back)
+  expect(await backOf(/^ +0 tok\/s $/)).toBe(COLORS.teal.back)
+  expect(await backOf(/^ total .* tok $/)).toBe(COLORS.pink.back)
   expect(
     await ui.find({
       type: 'Text',
@@ -612,12 +615,13 @@ test('items take the two chosen colors in turn, warnings aside', async ($, on) =
 
   // Choosing other items keeps the colors.
   await $.command.run(run('default'))
+  expect(await colorOf(/^Opus 5\.5$/)).toBe(COLORS.cyan.text)
   expect(await colorOf(/^idle {4}$/)).toBe(COLORS.cyan.text)
   await $.command.run(run('color off'))
   expect(await colorOf(/^Opus 5\.5$/)).toBeUndefined()
   const off = await $.ui.mount({ ...SITE, props: PROPS })
   expect(
-    await off.find({ type: 'Text', text: /idle \| total .* tok/ }),
+    await off.find({ type: 'Text', text: /idle {5}\| +0 tok\/s \| total .* tok/ }),
   ).toBeDefined()
   await off.unmount()
 })
@@ -648,7 +652,7 @@ test('the fourth line goes on after the tokens and the cost', async ($, on) => {
 
     return found !== undefined
   }
-  const row = /idle \| total .* tok.* \| v2\.1\.348 \| ~\/app$/
+  const row = /idle {5}\| +0 tok\/s \| total .* tok.* \| v2\.1\.348 \| ~\/app$/
   expect(await has(row)).toBe(true)
   // Beside a scene, too, and with no other row left.
   await $.command.run(run('cat'))
@@ -691,7 +695,7 @@ test('a campfire takes four rows, with the items and figures beside it', async (
   const alone = await texts({ text: null })
   expect(alone.filter(isFireRow).length).toBe(4)
   expect(alone.some(text => /\[▄+\]/.test(text))).toBe(false)
-  const rows = alone.filter(text => /^(Opus 5\.5| |5h 90%|.*idle \| total.*)$/.test(text))
+  const rows = alone.filter(text => /^(Opus 5\.5| |5h 90%|idle {5}\| +0 tok\/s \| total.*)$/.test(text))
   const at = (pattern: RegExp) => rows.findIndex(text => pattern.test(text))
   expect(at(/^5h/) > at(/^Opus/)).toBe(true)
   expect(at(/idle/) > at(/^5h/)).toBe(true)
@@ -840,7 +844,8 @@ for (const surface of ['desktop', 'vscode'] as const) {
       (await ui.find({ type: 'Text', text })) !== undefined
     expect(await has(/^Opus 5\.5$/)).toBe(true)
     expect(await has(/^5h 90%$/)).toBe(true)
-    expect(await has(/^idle$/)).toBe(true)
+    expect(await has(/^idle {4}$/)).toBe(true)
+    expect(await has(/^0 tok\/s$/)).toBe(true)
     expect(await has(/^total 0 tok$/)).toBe(true)
     expect(await has(/▄/)).toBe(false)
     await ui.unmount()
@@ -1184,10 +1189,60 @@ test('the lamps are blue while a tool runs', async ($, on) => {
   expect(strongest(await firstLamp($))).toBe('red')
 })
 
-/** The `state` item's word, as the status line draws it now. */
+test('the cat changes color along with the state in words', async ($, on) => {
+  const clock = mock.clock(on, { now: 1_000_000 })
+  mock.env(on, ENGLISH)
+  mock.store(on, {
+    layout: { isOwnHidden: true, light: 'cat' },
+  })
+  drawOwn(on)
+  on('session.state', (_, e) => ({ status: e.status }))
+  let finish = () => {}
+  on('tool.call', { tool: 'Bash' }, async () => {
+    await new Promise<void>(resolve => {
+      finish = resolve
+    })
+
+    return { result: 'done' } as never
+  })
+  const busy = { isWorking: true }
+  /** Whether any of the cat's fur is in the hue of a running tool. */
+  const isCyan = async () => {
+    const ui = await $.ui.mount({ ...SITE, props: { ...PROPS, ...busy } })
+    const texts = await ui.findAll({ type: 'Text' })
+    await ui.unmount()
+    const fur = tintRgb([0xf2, 0x9a, 0x3e], { hue: 195, gain: 1 })
+
+    return texts.some(({ props }) =>
+      [props.color, props.backgroundColor].includes(hex(fur)),
+    )
+  }
+
+  await $.session.state({ status: 'busy' })
+  await stateWord($, busy)
+  await clock.advance(1000)
+  expect(await stateWord($, busy)).toBe('working')
+  expect(await isCyan()).toBe(false)
+
+  const call = $.tool.call({ tool: 'Bash', command: 'ls' })
+  await clock.advance(100)
+  expect(await stateWord($, busy)).toBe('tool')
+  expect(await isCyan()).toBe(true)
+
+  finish()
+  await call
+  await clock.advance(500)
+  expect(await stateWord($, busy)).toBe('tool')
+  expect(await isCyan()).toBe(true)
+  await clock.advance(600)
+  expect(await stateWord($, busy)).toBe('working')
+  expect(await isCyan()).toBe(false)
+})
+
+/** The state's word, as the status line draws it now. */
 const stateWord = async ($: Engine, props: object = {}) => {
   const ui = await $.ui.mount({ ...SITE, props: { ...PROPS, ...props } })
-  // As wide whatever it says; the scanner's own `idle` is padded in front.
+  // As wide whatever it says.
   const found = await ui.findAll({
     type: 'Text',
     text: /^(waiting |ctx full|tool    |done    |working |idle    )$/,
@@ -1202,7 +1257,7 @@ test('the state is told in words, the sign and NO_COLOR included', async ($, on)
   const clock = mock.clock(on, { now: 1_000_000 })
   mock.env(on, { ...ENGLISH, NO_COLOR: '1' })
   mock.store(on, {
-    layout: { lines: [['state']], isOwnHidden: true, light: 'sign', sign: ['hi'] },
+    layout: { isOwnHidden: true, light: 'sign', sign: ['hi'] },
   })
   drawOwn(on)
   on('session.state', (_, e) => ({ status: e.status }))

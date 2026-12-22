@@ -37,18 +37,22 @@ export type Figure = {
   mark?: string
   value: string
   unit?: string
+  /** Nothing runs, so it does not stand out. */
+  isAtRest?: boolean
 }
 
-/** The scanner's figures; a rate of undefined is idle. */
+/** The scanner's figures; at rest the rate is undefined, and shown as 0. */
 export function drawFigures(
   rate: number | undefined,
   total: number,
   costUsd: number | undefined,
 ): Figure[] {
   return [
-    rate === undefined
-      ? { value: 'idle' }
-      : { value: formatTokens(rate), unit: ' tok/s' },
+    {
+      value: formatTokens(rate ?? 0),
+      unit: ' tok/s',
+      isAtRest: rate === undefined,
+    },
     { label: 'total', value: formatTokens(total), unit: ' tok' },
     ...(costUsd === undefined
       ? []
@@ -61,5 +65,5 @@ export function drawFigures(
 export const figureValue = ({ mark = '', value, unit = '' }: Figure) =>
   `${mark}${value}${unit}`
 
-/** As wide as any rate or `idle`, so that what follows stays put. */
+/** As wide as any rate, so that what follows stays put. */
 export const RATE_COLUMNS = 12

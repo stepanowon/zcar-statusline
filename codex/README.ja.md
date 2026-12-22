@@ -40,7 +40,6 @@ Codex を再起動し、`/statusline` → **Choose a status line provider** → 
 | --- | --- |
 | `model` | モデル |
 | `effort` | 推論の強さ |
-| `state` | セッションの状態: `ctx full`、`working`、`idle` |
 | `context` | コンテキストの使用量と割合 |
 | `branch` | Git ブランチ |
 | `diff` | コミットしていない変更の追加・削除行数 |
@@ -77,7 +76,7 @@ Codex を再起動し、`/statusline` → **Choose a status line provider** → 
 - `duration` はスレッドを作成したときからの時間なので、再開したスレッドでは長く表示されます。
 - `turns`、`week-opus`、`week-sonnet`、`week-fable` と設定パネルはありません。
 - コストは Codex が値を渡したときだけ表示されます。
-- コンテキストがウィンドウの 85% に達すると光が紫になります。Codex は圧縮の地点を知らせないためです。応答待ち、ツール実行、ターン終了の色は Claude Code 版だけにあります。同じ理由で、`state` に出るのは `ctx full`、`working`、`idle` だけです。
+- コンテキストがウィンドウの 85% に達すると光が紫になります。Codex は圧縮の地点を知らせないためです。応答待ち、ツール実行、ターン終了の色は Claude Code 版だけにあります。同じ理由で、`tok/s` の前に常に表示されるセッションの状態は `ctx full`、`working`、`idle` だけです。
 
 ## 開発
 

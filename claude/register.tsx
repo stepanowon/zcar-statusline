@@ -2,7 +2,7 @@ import type { EngineInterface, Register, Timer } from 'claude-code'
 
 import { parseColors } from '../shared/colors'
 import { drawFigures, drawLines, placeLines } from '../shared/display'
-import { type Facts, type ItemId, isContextFull } from '../shared/items'
+import { type Facts, type ItemId, drawState, isContextFull } from '../shared/items'
 import {
   EMPTY,
   type Layout,
@@ -237,6 +237,7 @@ function drawLight<T>(
   return {
     lit,
     tint,
+    state: drawState(facts),
     figures: drawFigures(rate, totalTokens(usage), costUsd),
     after: hasRow ? after : [],
     fire: scene

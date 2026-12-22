@@ -40,7 +40,6 @@ Crea `~/.codex/zcar.json` (o el mismo archivo en tu carpeta `CODEX_HOME`) y el c
 | --- | --- |
 | `model` | Modelo |
 | `effort` | Nivel de razonamiento |
-| `state` | Estado de la sesión: `ctx full`, `working` o `idle` |
 | `context` | Contexto usado y su proporción de la ventana |
 | `branch` | Rama de Git |
 | `diff` | Líneas añadidas y eliminadas desde el último commit |
@@ -77,7 +76,7 @@ En un terminal con `NO_COLOR` definido, los elementos se separan con `|` en luga
 - `duration` se mide desde que se creó el hilo, así que un hilo reanudado muestra un tiempo largo.
 - No hay `turns`, `week-opus`, `week-sonnet` ni `week-fable`, ni panel de ajustes.
 - El coste solo se muestra cuando Codex lo proporciona.
-- La luz se vuelve violeta cuando el contexto llega al 85% de la ventana, porque Codex no indica cuándo compacta. Los colores de una respuesta pendiente, una herramienta en ejecución y un turno terminado solo están en la versión de Claude Code. Por la misma razón, `state` solo muestra `ctx full`, `working` e `idle`.
+- La luz se vuelve violeta cuando el contexto llega al 85% de la ventana, porque Codex no indica cuándo compacta. Los colores de una respuesta pendiente, una herramienta en ejecución y un turno terminado solo están en la versión de Claude Code. Por la misma razón, el estado de la sesión, siempre visible antes de `tok/s`, solo muestra `ctx full`, `working` e `idle`.
 
 ## Desarrollo
 

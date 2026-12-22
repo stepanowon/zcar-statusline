@@ -138,7 +138,7 @@ Le panneau de configuration, la description et les réponses de `/zcar` et l'ann
 
 ### Choisir la lumière
 
-`/zcar fire` allume un feu de camp sur les quatre rangées de gauche, à la place du scanner. Vos éléments se placent à côté, sur les rangées 1 à 3, et `tok/s`, le total et le coût sur la rangée 4, suivis des éléments de la ligne 4. `/zcar candle` allume plutôt une bougie, environ deux fois moins large. `/zcar scanner` revient au scanner. Le bouton `Lumière` du panneau permet aussi d'en changer.
+`/zcar fire` allume un feu de camp sur les quatre rangées de gauche, à la place du scanner. Vos éléments se placent à côté, sur les rangées 1 à 3, et l'état de la session, `tok/s`, le total et le coût sur la rangée 4, suivis des éléments de la ligne 4. `/zcar candle` allume plutôt une bougie, environ deux fois moins large. `/zcar scanner` revient au scanner. Le bouton `Lumière` du panneau permet aussi d'en changer.
 
 | Lumière | Au repos | Pendant le travail | Avec beaucoup de tokens |
 | --- | --- | --- | --- |
@@ -183,7 +183,6 @@ Les alertes d'utilisation (jaune, rouge) ainsi que le vert et le rouge de `diff`
 | --- | --- | --- |
 | `model` | Modèle | `Opus 5.5` |
 | `effort` | Effort de réflexion (thinking effort) | `effort high` |
-| `state` | Ce que fait la session | `working` |
 | `context` | Contexte utilisé, en tokens et en pourcentage | `ctx 230.0k/1M 23%` |
 | `branch` | Branche Git | `git main` |
 | `diff` | Modifications non validées (fichiers suivis) | `+81 -45` |
@@ -198,7 +197,7 @@ Les alertes d'utilisation (jaune, rouge) ainsi que le vert et le rouge de `diff`
 | `turns` | Prompts envoyés | `prompts 12` |
 | `version` | Version de Claude Code | `v2.1.348` |
 
-Les éléments suggérés sont `state model effort branch diff cwd / context 5h 5h-reset week week-reset`.
+Les éléments suggérés sont `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
 ### Si un élément affiche `--` ou n'apparaît pas
 
@@ -218,7 +217,8 @@ L'utilisation passe au jaune à 60 % et au rouge à 85 %. Les valeurs sont actu
 | --- | --- |
 | Scanner | Balaie d'autant plus vite que les 5 dernières secondes ont utilisé de tokens. Il ralentit puis s'éteint à la fin du travail. |
 | Feu de camp, bougie | Brûle d'autant plus haut et plus vivement que les 5 dernières secondes ont utilisé de tokens. Le feu retombe à la fin du travail. |
-| `1.2k tok/s` | Moyenne de tokens par seconde sur les 5 dernières secondes ; `idle` au repos |
+| `working` | Ce que fait la session. Toujours affiché avant `tok/s`, quels que soient les éléments choisis. |
+| `1.2k tok/s` | Moyenne de tokens par seconde sur les 5 dernières secondes ; `0 tok/s` au repos |
 | `total 2.73M tok` | Tous les tokens utilisés par cette session |
 | `~$3.41` | Coût estimé de cette session, le même chiffre que `/cost` |
 
@@ -249,7 +249,7 @@ Le scanner, le feu de camp et la bougie changent de couleur pour indiquer ce que
 
 Même quand rien ne tourne, le scanner reste allumé pour montrer la couleur, et les braises du feu de camp ou la mèche de la bougie la prennent. Avec `NO_COLOR` défini, le scanner l'indique en restant immobile, sans la couleur.
 
-L'élément `state` dit la même chose en mots : dans l'ordre du tableau, `waiting`, `ctx full`, `tool` et `done` ; sinon `working` pendant le travail ou `idle` au repos. L'état reste ainsi visible à côté du panneau, dont les couleurs ne changent pas, et dans un terminal avec `NO_COLOR`. `tool` reste affiché une seconde après la fin d'un outil, pour ne pas clignoter quand de courts outils s'enchaînent.
+L'état de la session, avant `tok/s`, dit la même chose en mots : dans l'ordre du tableau, `waiting`, `ctx full`, `tool` et `done` ; sinon `working` pendant le travail ou `idle` au repos. L'état reste ainsi visible à côté du panneau, dont les couleurs ne changent pas, et dans un terminal avec `NO_COLOR`. `tool` et sa couleur restent affichés une seconde après la fin d'un outil, pour ne pas clignoter quand de courts outils s'enchaînent.
 
 ### Ce qui est compté
 
@@ -291,7 +291,6 @@ Choisissez les éléments dans `~/.codex/zcar.json`. Un `/` commence une nouvell
 | --- | --- |
 | `model` | Modèle |
 | `effort` | Effort de raisonnement |
-| `state` | État de la session : `ctx full`, `working` ou `idle` |
 | `context` | Contexte utilisé et sa part de la fenêtre |
 | `branch` | Branche Git |
 | `diff` | Lignes ajoutées et supprimées depuis le dernier commit |

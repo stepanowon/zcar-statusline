@@ -40,7 +40,6 @@ Lege `~/.codex/zcar.json` an (bzw. dieselbe Datei in deinem `CODEX_HOME`-Ordner)
 | --- | --- |
 | `model` | Modell |
 | `effort` | Denkaufwand |
-| `state` | Sitzungsstatus: `ctx full`, `working` oder `idle` |
 | `context` | Genutzter Kontext und sein Anteil am Fenster |
 | `branch` | Git-Branch |
 | `diff` | Hinzugefügte und entfernte Zeilen seit dem letzten Commit |
@@ -77,7 +76,7 @@ In einem Terminal mit gesetztem `NO_COLOR` werden die Elemente statt durch Hinte
 - `duration` wird ab dem Anlegen des Threads gemessen, daher zeigt ein fortgesetzter Thread eine lange Zeit.
 - Es gibt kein `turns`, `week-opus`, `week-sonnet` oder `week-fable` und kein Einstellungsfenster.
 - Die Kosten werden nur angezeigt, wenn Codex sie liefert.
-- Das Licht wird violett, wenn der Kontext 85% des Fensters erreicht, da Codex nicht mitteilt, wann es komprimiert. Die Farben für eine wartende Eingabe, ein laufendes Werkzeug und einen beendeten Durchgang gibt es nur in der Version für Claude Code. Aus demselben Grund zeigt `state` nur `ctx full`, `working` und `idle`.
+- Das Licht wird violett, wenn der Kontext 85% des Fensters erreicht, da Codex nicht mitteilt, wann es komprimiert. Die Farben für eine wartende Eingabe, ein laufendes Werkzeug und einen beendeten Durchgang gibt es nur in der Version für Claude Code. Aus demselben Grund zeigt der Sitzungsstatus, der immer vor `tok/s` steht, nur `ctx full`, `working` und `idle`.
 
 ## Entwicklung
 

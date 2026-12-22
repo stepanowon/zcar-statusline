@@ -138,7 +138,7 @@ Bảng cài đặt, phần mô tả và câu trả lời của `/zcar` cùng th�
 
 ### Chọn ánh sáng
 
-`/zcar fire` đốt lửa trại ở bốn hàng bên trái thay cho đèn quét. Các mục của bạn nằm bên cạnh ở hàng 1 đến 3, còn `tok/s`, tổng số token và chi phí nằm ở hàng 4, tiếp theo là các mục của dòng 4. `/zcar candle` thì thắp một ngọn nến, rộng chừng một nửa. `/zcar scanner` chuyển về đèn quét. Nút `Ánh sáng` trong bảng cài đặt cũng đổi được.
+`/zcar fire` đốt lửa trại ở bốn hàng bên trái thay cho đèn quét. Các mục của bạn nằm bên cạnh ở hàng 1 đến 3, còn trạng thái phiên, `tok/s`, tổng số token và chi phí nằm ở hàng 4, tiếp theo là các mục của dòng 4. `/zcar candle` thì thắp một ngọn nến, rộng chừng một nửa. `/zcar scanner` chuyển về đèn quét. Nút `Ánh sáng` trong bảng cài đặt cũng đổi được.
 
 | Ánh sáng | Khi nghỉ | Khi làm việc | Khi dùng nhiều token |
 | --- | --- | --- | --- |
@@ -183,7 +183,6 @@ Màu cảnh báo mức sử dụng (vàng, đỏ) và màu xanh lá, đỏ của
 | --- | --- | --- |
 | `model` | Mô hình | `Opus 5.5` |
 | `effort` | Mức độ suy nghĩ (thinking effort) | `effort high` |
-| `state` | Phiên đang làm gì | `working` |
 | `context` | Ngữ cảnh đã dùng, theo token và phần trăm | `ctx 230.0k/1M 23%` |
 | `branch` | Nhánh Git | `git main` |
 | `diff` | Thay đổi chưa commit (các tệp đang được theo dõi) | `+81 -45` |
@@ -198,7 +197,7 @@ Màu cảnh báo mức sử dụng (vàng, đỏ) và màu xanh lá, đỏ của
 | `turns` | Số prompt đã gửi | `prompts 12` |
 | `version` | Phiên bản Claude Code | `v2.1.348` |
 
-Các mục gợi ý là `state model effort branch diff cwd / context 5h 5h-reset week week-reset`.
+Các mục gợi ý là `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
 ### Khi một mục hiện `--` hoặc không xuất hiện
 
@@ -218,7 +217,8 @@ Mức sử dụng chuyển sang màu vàng từ 60% và màu đỏ từ 85%. Gi�
 | --- | --- |
 | Đèn quét | 5 giây gần nhất dùng càng nhiều token thì quét càng nhanh. Khi công việc kết thúc, đèn chậm lại rồi tắt. |
 | Lửa trại, nến | 5 giây gần nhất dùng càng nhiều token thì lửa càng cao và càng nhanh. Khi công việc kết thúc, lửa lụi dần. |
-| `1.2k tok/s` | Số token trung bình mỗi giây trong 5 giây gần nhất; hiện `idle` khi nghỉ |
+| `working` | Phiên đang làm gì. Luôn hiện trước `tok/s`, dù bạn chọn mục nào. |
+| `1.2k tok/s` | Số token trung bình mỗi giây trong 5 giây gần nhất; hiện `0 tok/s` khi nghỉ |
 | `total 2.73M tok` | Tổng số token phiên này đã dùng |
 | `~$3.41` | Chi phí ước tính của phiên này, cùng con số với `/cost` |
 
@@ -249,7 +249,7 @@ Trong terminal bị tắt màu bằng biến môi trường `NO_COLOR`, độ s�
 
 Ngay cả khi không có gì đang chạy, đèn quét vẫn sáng để hiện màu, và than hồng của lửa trại hay bấc nến cũng mang màu đó. Khi đặt `NO_COLOR`, đèn quét báo hiệu bằng cách đứng yên và sáng, không có màu.
 
-Mục `state` cho biết cùng trạng thái đó bằng chữ: theo thứ tự trong bảng là `waiting`, `ctx full`, `tool` và `done`; các trường hợp khác là `working` khi đang làm việc hoặc `idle` khi nghỉ. Nhờ vậy bạn vẫn biết trạng thái khi dùng bảng chữ, vốn không đổi màu, và trong terminal có `NO_COLOR`. `tool` còn hiện thêm một giây sau khi công cụ kết thúc để không nhấp nháy khi nhiều công cụ ngắn chạy liên tiếp.
+Trạng thái phiên đứng trước `tok/s` cho biết cùng trạng thái đó bằng chữ: theo thứ tự trong bảng là `waiting`, `ctx full`, `tool` và `done`; các trường hợp khác là `working` khi đang làm việc hoặc `idle` khi nghỉ. Nhờ vậy bạn vẫn biết trạng thái khi dùng bảng chữ, vốn không đổi màu, và trong terminal có `NO_COLOR`. `tool` và màu của nó còn hiện thêm một giây sau khi công cụ kết thúc để không nhấp nháy khi nhiều công cụ ngắn chạy liên tiếp.
 
 ### Những gì được tính
 
@@ -291,7 +291,6 @@ Chọn các mục trong `~/.codex/zcar.json`. Dấu `/` bắt đầu một dòng
 | --- | --- |
 | `model` | Mô hình |
 | `effort` | Mức độ suy luận |
-| `state` | Trạng thái phiên: `ctx full`, `working` hoặc `idle` |
 | `context` | Ngữ cảnh đã dùng và tỷ lệ so với cửa sổ ngữ cảnh |
 | `branch` | Nhánh Git |
 | `diff` | Số dòng thêm và xóa kể từ commit gần nhất |

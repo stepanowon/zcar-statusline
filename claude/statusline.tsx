@@ -27,6 +27,8 @@ export type StatusLine = {
   isColorless: boolean
   colors: ColorPair | undefined
   lines: Part[][][]
+  /** The session's state, before the figures. */
+  state: Part[]
   figures: Figure[]
   /** The items that go on after the figures. */
   after: Part[][]
@@ -39,7 +41,7 @@ export type StatusLine = {
 /** The status line for the terminal. */
 export function drawStatusLine(
   { Box, Text }: Pick<Elements['terminal'], 'Box' | 'Text'>,
-  { lit, tint, fire: scene, sign, isColorless, colors, lines, figures, after, own, isStacked }: StatusLine,
+  { lit, tint, fire: scene, sign, isColorless, colors, lines, state, figures, after, own, isStacked }: StatusLine,
 ) {
   const fire = scene ?? sign
   const pair = isColorless ? undefined : colors
@@ -102,9 +104,8 @@ export function drawStatusLine(
     const pad = ' '.repeat(
       Math.max(0, RATE_COLUMNS - figureValue(figure).length),
     )
-    // Idle has no unit, and nothing in it stands out.
-    if (!figure.unit) {
-      return <Text dimColor={isPlain}>{pad + figure.value}</Text>
+    if (figure.isAtRest) {
+      return <Text dimColor={isPlain}>{pad + figureValue(figure)}</Text>
     }
 
     return (
@@ -124,23 +125,27 @@ export function drawStatusLine(
     </Text>
   )
 
+  const stateColors = paint(pair, lines.length, 0)
   const scanner = (
     <Box flexShrink={0}>
       {/* The figures come first, so a narrow terminal cuts the items. */}
       <Text wrap={isStacked ? 'truncate-end' : undefined}>
         {!fire && lamps}
+        {/* A background is padded already. */}
+        {!fire && isPlain && ' '}
+        {/* The state and the figures take their turn as the line below the items. */}
+        {frame(stateColors, 0, item(state, stateColors))}
         {figures.map((figure, i) => {
-          // The figures take their turn as the line below the items.
-          const painted = paint(pair, lines.length, i)
+          const painted = paint(pair, lines.length, i + 1)
 
           return frame(
             painted,
-            i,
+            i + 1,
             i === 0 ? speed(figure, painted) : total(figure),
           )
         })}
         {after.map((parts, i) => {
-          const place = figures.length + i
+          const place = figures.length + 1 + i
           const painted = paint(pair, lines.length, place)
 
           return frame(painted, place, item(parts, painted))

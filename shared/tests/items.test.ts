@@ -30,7 +30,7 @@ const NONE: Facts = { now: 1, limits: [], tokens: {} }
 
 test('an item keeps its place before its value is known', () => {
   expect(ITEM_IDS.map(id => plain(drawItem(id, NONE))).join(' | ')).toBe(
-    'model -- | effort -- | idle     | ctx 0/-- 0% | git -- | +0 -0 | 5h -- | ' +
+    'model -- | effort -- | ctx 0/-- 0% | git -- | +0 -0 | 5h -- | ' +
       '5h reset -- | 5h pace -- | week -- | week reset -- | week pace -- | ' +
       'week opus -- | ' +
       'week sonnet -- | week fable -- | cwd -- | in 0 out 0 cached 0 | ' +
@@ -154,6 +154,9 @@ test('lines are read from words and from what was stored', () => {
   expect(JSON.stringify(parseLines('model, effort / 5h'))).toBe(
     '[["model","effort"],["5h"],[],[]]',
   )
+  // Once an item, the state may still be in what was typed or saved.
+  expect(parseLines('state model / state')).toEqual([['model'], [], [], []])
+  expect(readLayout({ lines: [['state', 'model']] }).lines[0]).toEqual(['model'])
   expect('error' in parseLines('model model')).toBe(true)
   expect('error' in parseLines('model/effort/5h/week/cwd')).toBe(true)
   expect(JSON.stringify(readLayout({ lines: [['gone', 'model'], 7] }))).toBe(

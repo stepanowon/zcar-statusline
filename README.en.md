@@ -138,7 +138,7 @@ The settings pane, the description and answers of `/zcar`, and the new-version n
 
 ### Choosing the light
 
-`/zcar fire` burns a campfire in the left four rows in place of the scanner. Your items go in rows 1 to 3 beside it, and `tok/s`, the total and the cost in row 4, followed by the items on line 4. `/zcar candle` lights a candle instead, about half as wide. `/zcar scanner` switches back. The `Light` button in the pane changes it too.
+`/zcar fire` burns a campfire in the left four rows in place of the scanner. Your items go in rows 1 to 3 beside it, and the session state, `tok/s`, the total and the cost in row 4, followed by the items on line 4. `/zcar candle` lights a candle instead, about half as wide. `/zcar scanner` switches back. The `Light` button in the pane changes it too.
 
 | Light | At rest | At work | With many tokens |
 | --- | --- | --- | --- |
@@ -183,7 +183,6 @@ Usage warnings (yellow, red) and the green and red of `diff` stay as the text co
 | --- | --- | --- |
 | `model` | Model | `Opus 5.5` |
 | `effort` | Thinking effort | `effort high` |
-| `state` | What the session is doing ([the words](#light-colors)) | `working` |
 | `context` | Context used, in tokens and percent | `ctx 230.0k/1M 23%` |
 | `branch` | Git branch | `git main` |
 | `diff` | Uncommitted changes (tracked files) | `+81 -45` |
@@ -198,7 +197,7 @@ Usage warnings (yellow, red) and the green and red of `diff` stay as the text co
 | `turns` | Prompts sent | `prompts 12` |
 | `version` | Claude Code version | `v2.1.348` |
 
-The suggested items are `state model effort branch diff cwd / context 5h 5h-reset week week-reset`.
+The suggested items are `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
 ### When an item shows `--` or is missing
 
@@ -218,7 +217,8 @@ Usage turns yellow at 60% and red at 85%. Values are refreshed around each reque
 | --- | --- |
 | Scanner | Sweeps faster the more tokens the last 5 seconds used. It slows down and goes dark when the work ends. |
 | Campfire, candle | Burns taller and livelier the more tokens the last 5 seconds used. It dies down when the work ends. |
-| `1.2k tok/s` | Average tokens per second over the last 5 seconds; `idle` at rest |
+| `working` | What the session is doing ([the words](#light-colors)). Always shown before `tok/s`, whatever items you choose. |
+| `1.2k tok/s` | Average tokens per second over the last 5 seconds; `0 tok/s` at rest |
 | `total 2.73M tok` | All tokens this session used |
 | `~$3.41` | Estimated cost of this session, the same figure as `/cost` |
 
@@ -249,7 +249,7 @@ The scanner, the campfire and the candle change color to tell what Claude is doi
 
 While nothing runs, the scanner stays lit to show the color, and a campfire's embers or a candle's wick take it. With `NO_COLOR` set, the scanner shows these by holding still, without the color.
 
-The `state` item says the same in words: from the top of the table `waiting`, `ctx full`, `tool` and `done`, and otherwise `working` while Claude works or `idle` at rest. It also tells you the state beside the sign, whose colors do not change, and in a `NO_COLOR` terminal. `tool` stays for a second after a tool ends, so that short tools in a row do not flicker.
+The session state before `tok/s` says the same in words: from the top of the table `waiting`, `ctx full`, `tool` and `done`, and otherwise `working` while Claude works or `idle` at rest. It also tells you the state beside the sign, whose colors do not change, and in a `NO_COLOR` terminal. `tool` and its color stay for a second after a tool ends, so that short tools in a row do not flicker.
 
 ### What is counted
 
@@ -291,7 +291,6 @@ Choose the items in `~/.codex/zcar.json`. A `/` starts a new line, and a saved c
 | --- | --- |
 | `model` | Model |
 | `effort` | Reasoning effort |
-| `state` | Session state: `ctx full`, `working` or `idle` |
 | `context` | Context used, and its share of the window |
 | `branch` | Git branch |
 | `diff` | Lines added and removed since the last commit |

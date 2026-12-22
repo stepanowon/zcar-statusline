@@ -138,7 +138,7 @@ claude plugin list
 
 ### 选择灯光
 
-输入 `/zcar fire` 后，左侧四行会燃起篝火，取代扫描灯。所选项目显示在右侧第 1 至 3 行，`tok/s`、token 总数和费用显示在第 4 行，第 4 行的项目接在其后。输入 `/zcar candle` 则会点亮宽度约为一半的蜡烛。用 `/zcar scanner` 可以切换回来。面板中的 `灯光` 按钮也能切换。
+输入 `/zcar fire` 后，左侧四行会燃起篝火，取代扫描灯。所选项目显示在右侧第 1 至 3 行，会话状态、`tok/s`、token 总数和费用显示在第 4 行，第 4 行的项目接在其后。输入 `/zcar candle` 则会点亮宽度约为一半的蜡烛。用 `/zcar scanner` 可以切换回来。面板中的 `灯光` 按钮也能切换。
 
 | 灯光 | 空闲时 | 工作时 | 使用大量 token 时 |
 | --- | --- | --- | --- |
@@ -183,7 +183,6 @@ claude plugin list
 | --- | --- | --- |
 | `model` | 模型 | `Opus 5.5` |
 | `effort` | 思考强度（Thinking effort） | `effort high` |
-| `state` | 会话当前的状态 | `working` |
 | `context` | 上下文用量（token 数和百分比） | `ctx 230.0k/1M 23%` |
 | `branch` | Git 分支 | `git main` |
 | `diff` | 未提交的更改（已跟踪的文件） | `+81 -45` |
@@ -198,7 +197,7 @@ claude plugin list
 | `turns` | 已发送的提示词数量 | `prompts 12` |
 | `version` | Claude Code 版本 | `v2.1.348` |
 
-推荐配置为 `state model effort branch diff cwd / context 5h 5h-reset week week-reset`。
+推荐配置为 `model effort branch diff cwd / context 5h 5h-reset week week-reset`。
 
 ### 项目显示 `--` 或没有出现时
 
@@ -218,7 +217,8 @@ claude plugin list
 | --- | --- |
 | 扫描灯 | 最近 5 秒消耗的 token 越多，扫动越快。工作结束后会减速并熄灭。 |
 | 篝火、蜡烛 | 最近 5 秒消耗的 token 越多，火焰越高、越活跃。工作结束后火势渐弱。 |
-| `1.2k tok/s` | 最近 5 秒平均每秒的 token 数；空闲时为 `idle` |
+| `working` | 会话当前的状态。无论选择哪些项目，始终显示在 `tok/s` 之前。 |
+| `1.2k tok/s` | 最近 5 秒平均每秒的 token 数；空闲时为 `0 tok/s` |
 | `total 2.73M tok` | 本次会话使用的全部 token |
 | `~$3.41` | 本次会话的估算费用，与 `/cost` 的数值相同 |
 
@@ -249,7 +249,7 @@ claude plugin list
 
 即使没有任何东西在运行，扫描灯也会保持点亮来显示颜色，篝火的余烬和蜡烛的灯芯也会呈现该颜色。设置了 `NO_COLOR` 的终端不显示颜色，而是让扫描灯停住并保持点亮来提示。
 
-`state` 项目用文字显示同样的状态：按表中从上到下的顺序为 `waiting`、`ctx full`、`tool`、`done`，其他情况下工作时为 `working`，空闲时为 `idle`。使用不变色的电子屏或 `NO_COLOR` 终端时，也能知道当前状态。为避免连续运行短工具时闪烁，`tool` 会在工具结束后再保留 1 秒。
+`tok/s` 前的会话状态用文字显示同样的状态：按表中从上到下的顺序为 `waiting`、`ctx full`、`tool`、`done`，其他情况下工作时为 `working`，空闲时为 `idle`。使用不变色的电子屏或 `NO_COLOR` 终端时，也能知道当前状态。为避免连续运行短工具时闪烁，`tool` 及其颜色会在工具结束后再保留 1 秒。
 
 ### 统计范围
 
@@ -291,7 +291,6 @@ codex plugin add zcar-statusline@zcar-statusline
 | --- | --- |
 | `model` | 模型 |
 | `effort` | 推理强度 |
-| `state` | 会话状态：`ctx full`、`working`、`idle` |
 | `context` | 上下文用量及其占窗口的比例 |
 | `branch` | Git 分支 |
 | `diff` | 自上次提交以来增加和删除的行数 |

@@ -138,7 +138,7 @@ O painel de configuração, a descrição e as respostas de `/zcar` e o aviso de
 
 ### Escolher a luz
 
-`/zcar fire` acende uma fogueira nas quatro linhas da esquerda, no lugar do scanner. Seus itens ficam ao lado, nas linhas 1 a 3, e `tok/s`, o total e o custo, na linha 4, seguidos dos itens da linha 4. `/zcar candle` acende uma vela, com cerca de metade da largura. `/zcar scanner` volta ao scanner. O botão `Luz` do painel também faz a troca.
+`/zcar fire` acende uma fogueira nas quatro linhas da esquerda, no lugar do scanner. Seus itens ficam ao lado, nas linhas 1 a 3, e o estado da sessão, `tok/s`, o total e o custo, na linha 4, seguidos dos itens da linha 4. `/zcar candle` acende uma vela, com cerca de metade da largura. `/zcar scanner` volta ao scanner. O botão `Luz` do painel também faz a troca.
 
 | Luz | Em repouso | Durante o trabalho | Com muitos tokens |
 | --- | --- | --- | --- |
@@ -183,7 +183,6 @@ Os avisos de uso (amarelo, vermelho) e o verde e o vermelho de `diff` continuam 
 | --- | --- | --- |
 | `model` | Modelo | `Opus 5.5` |
 | `effort` | Esforço de raciocínio (thinking effort) | `effort high` |
-| `state` | O que a sessão está fazendo | `working` |
 | `context` | Contexto usado, em tokens e porcentagem | `ctx 230.0k/1M 23%` |
 | `branch` | Branch do Git | `git main` |
 | `diff` | Alterações sem commit (arquivos rastreados) | `+81 -45` |
@@ -198,7 +197,7 @@ Os avisos de uso (amarelo, vermelho) e o verde e o vermelho de `diff` continuam 
 | `turns` | Prompts enviados | `prompts 12` |
 | `version` | Versão do Claude Code | `v2.1.348` |
 
-Os itens sugeridos são `state model effort branch diff cwd / context 5h 5h-reset week week-reset`.
+Os itens sugeridos são `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
 ### Quando um item mostra `--` ou não aparece
 
@@ -218,7 +217,8 @@ O uso fica amarelo em 60% e vermelho em 85%. Os valores são atualizados por vol
 | --- | --- |
 | Scanner | Move-se mais rápido quanto mais tokens foram usados nos últimos 5 segundos. Desacelera e se apaga quando o trabalho termina. |
 | Fogueira, vela | Queima mais alta e mais viva quanto mais tokens foram usados nos últimos 5 segundos. Vai se apagando quando o trabalho termina. |
-| `1.2k tok/s` | Média de tokens por segundo nos últimos 5 segundos; `idle` em repouso |
+| `working` | O que a sessão está fazendo. Aparece sempre antes de `tok/s`, quaisquer que sejam os itens escolhidos. |
+| `1.2k tok/s` | Média de tokens por segundo nos últimos 5 segundos; `0 tok/s` em repouso |
 | `total 2.73M tok` | Todos os tokens usados nesta sessão |
 | `~$3.41` | Custo estimado desta sessão, o mesmo valor de `/cost` |
 
@@ -249,7 +249,7 @@ O scanner, a fogueira e a vela mudam de cor para mostrar o que o Claude está fa
 
 Mesmo quando nada está rodando, o scanner fica aceso para mostrar a cor, e as brasas da fogueira ou o pavio da vela assumem essa cor. Com `NO_COLOR` definido, o scanner mostra isso ficando parado, sem a cor.
 
-O item `state` diz o mesmo em palavras: na ordem da tabela, `waiting`, `ctx full`, `tool` e `done`; nos demais casos, `working` durante o trabalho ou `idle` em repouso. Assim você também vê o estado ao lado do letreiro, cujas cores não mudam, e em um terminal com `NO_COLOR`. `tool` permanece por um segundo depois que uma ferramenta termina, para não piscar com ferramentas curtas em sequência.
+O estado da sessão, antes de `tok/s`, diz o mesmo em palavras: na ordem da tabela, `waiting`, `ctx full`, `tool` e `done`; nos demais casos, `working` durante o trabalho ou `idle` em repouso. Assim você também vê o estado ao lado do letreiro, cujas cores não mudam, e em um terminal com `NO_COLOR`. `tool` e sua cor permanecem por um segundo depois que uma ferramenta termina, para não piscarem com ferramentas curtas em sequência.
 
 ### O que é contado
 
@@ -291,7 +291,6 @@ Escolha os itens em `~/.codex/zcar.json`. Uma `/` começa uma nova linha, e uma 
 | --- | --- |
 | `model` | Modelo |
 | `effort` | Esforço de raciocínio |
-| `state` | Estado da sessão: `ctx full`, `working` ou `idle` |
 | `context` | Contexto usado e quanto ele ocupa da janela |
 | `branch` | Branch do Git |
 | `diff` | Linhas adicionadas e removidas desde o último commit |

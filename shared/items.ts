@@ -48,6 +48,13 @@ const STATE_COLUMNS = Math.max(
   ...Object.values(STATES).map(({ value }) => value.length),
 )
 
+/** The session's state, which always stands before the figures. */
+export function drawState({ state = 'idle' }: Facts): Part[] {
+  const { value, tone } = STATES[state]
+
+  return [{ value: value.padEnd(STATE_COLUMNS), tone }]
+}
+
 type Item = {
   name: string
   /** Always something: until its value is known, what stands in for it. */
@@ -154,14 +161,6 @@ export const ITEMS = {
   effort: {
     name: 'Thinking effort',
     draw: ({ effort }) => [{ label: 'effort', value: effort || UNKNOWN }],
-  },
-  state: {
-    name: 'Session state',
-    draw: ({ state = 'idle' }) => {
-      const { value, tone } = STATES[state]
-
-      return [{ value: value.padEnd(STATE_COLUMNS), tone }]
-    },
   },
   context: {
     name: 'Context usage',

@@ -138,7 +138,7 @@ Das Einstellungsfenster, die Beschreibung und die Antworten von `/zcar` und der 
 
 ### Licht wählen
 
-`/zcar fire` entzündet links über vier Zeilen ein Lagerfeuer anstelle des Scanners. Deine Elemente stehen daneben in den Zeilen 1 bis 3, `tok/s`, die Gesamtzahl und die Kosten in Zeile 4, gefolgt von den Elementen der Zeile 4. `/zcar candle` zündet stattdessen eine Kerze an, die etwa halb so breit ist. `/zcar scanner` wechselt zurück. Auch mit der Schaltfläche `Licht` im Fenster lässt sich das umstellen.
+`/zcar fire` entzündet links über vier Zeilen ein Lagerfeuer anstelle des Scanners. Deine Elemente stehen daneben in den Zeilen 1 bis 3, der Sitzungsstatus, `tok/s`, die Gesamtzahl und die Kosten in Zeile 4, gefolgt von den Elementen der Zeile 4. `/zcar candle` zündet stattdessen eine Kerze an, die etwa halb so breit ist. `/zcar scanner` wechselt zurück. Auch mit der Schaltfläche `Licht` im Fenster lässt sich das umstellen.
 
 | Licht | In Ruhe | Bei der Arbeit | Bei vielen Tokens |
 | --- | --- | --- | --- |
@@ -183,7 +183,6 @@ Nutzungswarnungen (Gelb, Rot) sowie das Grün und Rot von `diff` bleiben als Tex
 | --- | --- | --- |
 | `model` | Modell | `Opus 5.5` |
 | `effort` | Denkaufwand (Thinking effort) | `effort high` |
-| `state` | Was die Sitzung gerade tut | `working` |
 | `context` | Belegter Kontext in Tokens und Prozent | `ctx 230.0k/1M 23%` |
 | `branch` | Git-Branch | `git main` |
 | `diff` | Nicht committete Änderungen (versionierte Dateien) | `+81 -45` |
@@ -198,7 +197,7 @@ Nutzungswarnungen (Gelb, Rot) sowie das Grün und Rot von `diff` bleiben als Tex
 | `turns` | Gesendete Prompts | `prompts 12` |
 | `version` | Version von Claude Code | `v2.1.348` |
 
-Die vorgeschlagenen Elemente sind `state model effort branch diff cwd / context 5h 5h-reset week week-reset`.
+Die vorgeschlagenen Elemente sind `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
 ### Wenn ein Element `--` zeigt oder fehlt
 
@@ -218,7 +217,8 @@ Die Nutzung wird ab 60 % gelb und ab 85 % rot. Die Werte werden rund um jede A
 | --- | --- |
 | Scanner | Bewegt sich umso schneller, je mehr Tokens in den letzten 5 Sekunden verbraucht wurden. Er wird langsamer und erlischt, wenn die Arbeit endet. |
 | Lagerfeuer, Kerze | Brennt umso höher und lebhafter, je mehr Tokens in den letzten 5 Sekunden verbraucht wurden. Das Feuer brennt herunter, wenn die Arbeit endet. |
-| `1.2k tok/s` | Durchschnittliche Tokens pro Sekunde in den letzten 5 Sekunden; `idle` im Ruhezustand |
+| `working` | Was die Sitzung gerade tut. Steht immer vor `tok/s`, egal welche Elemente du wählst. |
+| `1.2k tok/s` | Durchschnittliche Tokens pro Sekunde in den letzten 5 Sekunden; `0 tok/s` im Ruhezustand |
 | `total 2.73M tok` | Alle in dieser Sitzung verbrauchten Tokens |
 | `~$3.41` | Geschätzte Kosten dieser Sitzung, derselbe Wert wie bei `/cost` |
 
@@ -249,7 +249,7 @@ Scanner, Lagerfeuer und Kerze wechseln die Farbe, um zu zeigen, was Claude gerad
 
 Auch wenn nichts läuft, bleibt der Scanner an, um die Farbe zu zeigen, und die Glut des Lagerfeuers oder der Docht der Kerze nehmen sie an. Mit gesetztem `NO_COLOR` zeigt der Scanner das, indem er stillsteht, ohne die Farbe.
 
-Das Element `state` sagt dasselbe in Worten: in der Reihenfolge der Tabelle `waiting`, `ctx full`, `tool` und `done`, sonst `working` bei der Arbeit oder `idle` in Ruhe. So erkennst du den Zustand auch neben der Anzeigetafel, deren Farben sich nicht ändern, und in einem Terminal mit `NO_COLOR`. `tool` bleibt nach dem Ende eines Werkzeugs noch eine Sekunde stehen, damit es bei kurzen Werkzeugen nicht flackert.
+Der Sitzungsstatus vor `tok/s` sagt dasselbe in Worten: in der Reihenfolge der Tabelle `waiting`, `ctx full`, `tool` und `done`, sonst `working` bei der Arbeit oder `idle` in Ruhe. So erkennst du den Zustand auch neben der Anzeigetafel, deren Farben sich nicht ändern, und in einem Terminal mit `NO_COLOR`. `tool` und seine Farbe bleiben nach dem Ende eines Werkzeugs noch eine Sekunde stehen, damit es bei kurzen Werkzeugen nicht flackert.
 
 ### Was gezählt wird
 
@@ -291,7 +291,6 @@ Die Elemente legst du in `~/.codex/zcar.json` fest. Ein `/` beginnt eine neue Ze
 | --- | --- |
 | `model` | Modell |
 | `effort` | Denkaufwand (Reasoning effort) |
-| `state` | Sitzungsstatus: `ctx full`, `working` oder `idle` |
 | `context` | Belegter Kontext und sein Anteil am Kontextfenster |
 | `branch` | Git-Branch |
 | `diff` | Seit dem letzten Commit hinzugefügte und entfernte Zeilen |

@@ -40,7 +40,6 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 | --- | --- |
 | `model` | 모델 |
 | `effort` | 추론 강도 |
-| `state` | 세션 상태: `ctx full`, `working`, `idle` |
 | `context` | 컨텍스트 사용량과 비율 |
 | `branch` | Git 브랜치 |
 | `diff` | 커밋하지 않은 변경의 추가·삭제 줄 수 |
@@ -77,7 +76,7 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 - `duration`은 스레드를 만든 때부터 잰 시간이라, 이어서 연 스레드는 길게 나옵니다.
 - `turns`, `week-opus`, `week-sonnet`, `week-fable`과 설정 창은 없습니다.
 - 비용은 Codex가 값을 줄 때만 표시합니다.
-- 컨텍스트가 창의 85%에 도달하면 불빛이 보라색으로 바뀝니다. Codex는 자동 압축 지점을 알려 주지 않기 때문입니다. 응답 대기, 도구 실행, 턴 종료 색은 Claude Code용에만 있습니다. `state`도 그래서 `ctx full`, `working`, `idle`만 표시합니다.
+- 컨텍스트가 창의 85%에 도달하면 불빛이 보라색으로 바뀝니다. Codex는 자동 압축 지점을 알려 주지 않기 때문입니다. 응답 대기, 도구 실행, 턴 종료 색은 Claude Code용에만 있습니다. `tok/s` 앞에 항상 나오는 세션 상태도 그래서 `ctx full`, `working`, `idle`만 표시합니다.
 
 ## 개발
 

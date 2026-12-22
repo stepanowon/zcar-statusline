@@ -335,7 +335,7 @@ test('the rate leaves after five seconds', () => {
   wait(4999)
   assert.match(show(state(6000, 'rate', 'ready')), /1\.0k tok\/s/)
   wait(1)
-  assert.match(show(state(6000, 'rate', 'ready')), /idle/)
+  assert.match(show(state(6000, 'rate', 'ready')), /idle +\| +0 tok\/s|idle +0 tok\/s/)
 })
 
 test('keeps threads apart and goes idle', async () => {

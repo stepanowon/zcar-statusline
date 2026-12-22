@@ -19,6 +19,8 @@ export type Band = {
   sign: Cell[][] | undefined
   colors: ColorPair | undefined
   lines: Part[][][]
+  /** The session's state, before the figures. */
+  state: Part[]
   figures: Figure[]
   /** The items that go on after the figures. */
   after: Part[][]
@@ -33,7 +35,7 @@ const FILL = ' '.repeat(8)
  */
 export function drawBand(
   { Box, Text }: Pick<Elements['desktop'], 'Box' | 'Text'>,
-  { surface, lit, tint, fire, sign, colors, lines, figures, after }: Band,
+  { surface, lit, tint, fire, sign, colors, lines, state, figures, after }: Band,
 ) {
   // VS Code rounds the corners of every Box with a background, which turns a
   // dot this small into an oval. It leaves a Text's square, so that is painted.
@@ -100,15 +102,16 @@ export function drawBand(
       ))}
       <Box flexWrap="wrap" alignItems="center">
         {!isBeside && lamps}
+        {/* The state and the figures take their turn as the line below the items. */}
+        {item(state, paint(colors, lines.length, 0))}
         {figures.map((figure, i) =>
           frame(
-            // The figures take their turn as the line below the items.
-            paint(colors, lines.length, i),
+            paint(colors, lines.length, i + 1),
             `${figure.label ? `${figure.label} ` : ''}${figureValue(figure)}`,
           ),
         )}
         {after.map((parts, i) =>
-          item(parts, paint(colors, lines.length, figures.length + i)),
+          item(parts, paint(colors, lines.length, figures.length + 1 + i)),
         )}
       </Box>
     </Box>

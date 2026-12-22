@@ -138,7 +138,7 @@ El panel de configuración, la descripción y las respuestas de `/zcar` y el avi
 
 ### Elegir la luz
 
-`/zcar fire` enciende una hoguera en las cuatro filas de la izquierda, en lugar del escáner. Tus elementos van a su lado, en las filas 1 a 3, y `tok/s`, el total y el coste, en la fila 4, seguidos de los elementos de la línea 4. `/zcar candle` enciende una vela, de más o menos la mitad de ancho. `/zcar scanner` vuelve al escáner. El botón `Luz` del panel también lo cambia.
+`/zcar fire` enciende una hoguera en las cuatro filas de la izquierda, en lugar del escáner. Tus elementos van a su lado, en las filas 1 a 3, y el estado de la sesión, `tok/s`, el total y el coste, en la fila 4, seguidos de los elementos de la línea 4. `/zcar candle` enciende una vela, de más o menos la mitad de ancho. `/zcar scanner` vuelve al escáner. El botón `Luz` del panel también lo cambia.
 
 | Luz | En reposo | Al trabajar | Con muchos tokens |
 | --- | --- | --- | --- |
@@ -183,7 +183,6 @@ Los avisos de uso (amarillo, rojo) y el verde y el rojo de `diff` se mantienen c
 | --- | --- | --- |
 | `model` | Modelo | `Opus 5.5` |
 | `effort` | Esfuerzo de razonamiento (thinking effort) | `effort high` |
-| `state` | Lo que hace la sesión ahora | `working` |
 | `context` | Contexto usado, en tokens y porcentaje | `ctx 230.0k/1M 23%` |
 | `branch` | Rama de Git | `git main` |
 | `diff` | Cambios sin confirmar (archivos con seguimiento) | `+81 -45` |
@@ -198,7 +197,7 @@ Los avisos de uso (amarillo, rojo) y el verde y el rojo de `diff` se mantienen c
 | `turns` | Prompts enviados | `prompts 12` |
 | `version` | Versión de Claude Code | `v2.1.348` |
 
-Los elementos sugeridos son `state model effort branch diff cwd / context 5h 5h-reset week week-reset`.
+Los elementos sugeridos son `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
 ### Si un elemento muestra `--` o no aparece
 
@@ -218,7 +217,8 @@ El uso se pone amarillo al 60 % y rojo al 85 %. Los valores se actualizan en tor
 | --- | --- |
 | Escáner | Se mueve más rápido cuantos más tokens se usaron en los últimos 5 segundos. Se frena y se apaga cuando termina el trabajo. |
 | Hoguera, vela | Arde más alta y más viva cuantos más tokens se usaron en los últimos 5 segundos. Se va apagando cuando termina el trabajo. |
-| `1.2k tok/s` | Media de tokens por segundo en los últimos 5 segundos; `idle` en reposo |
+| `working` | Lo que hace la sesión ahora. Aparece siempre antes de `tok/s`, sean cuales sean los elementos elegidos. |
+| `1.2k tok/s` | Media de tokens por segundo en los últimos 5 segundos; `0 tok/s` en reposo |
 | `total 2.73M tok` | Todos los tokens usados en esta sesión |
 | `~$3.41` | Coste estimado de esta sesión, la misma cifra que `/cost` |
 
@@ -249,7 +249,7 @@ El escáner, la hoguera y la vela cambian de color para indicar qué está hacie
 
 Aunque no se esté ejecutando nada, el escáner se queda encendido para mostrar el color, y las brasas de la hoguera o la mecha de la vela lo toman. Con `NO_COLOR` definido, el escáner lo indica quedándose quieto, sin el color.
 
-El elemento `state` dice lo mismo con palabras: en el orden de la tabla, `waiting`, `ctx full`, `tool` y `done`; en los demás casos, `working` mientras trabaja o `idle` en reposo. Así también ves el estado junto al letrero, cuyos colores no cambian, y en una terminal con `NO_COLOR`. `tool` permanece un segundo después de terminar una herramienta, para que no parpadee con herramientas breves seguidas.
+El estado de la sesión, antes de `tok/s`, dice lo mismo con palabras: en el orden de la tabla, `waiting`, `ctx full`, `tool` y `done`; en los demás casos, `working` mientras trabaja o `idle` en reposo. Así también ves el estado junto al letrero, cuyos colores no cambian, y en una terminal con `NO_COLOR`. `tool` y su color permanecen un segundo después de terminar una herramienta, para que no parpadeen con herramientas breves seguidas.
 
 ### Qué se cuenta
 
@@ -291,7 +291,6 @@ Elige los elementos en `~/.codex/zcar.json`. Una `/` empieza una línea nueva, y
 | --- | --- |
 | `model` | Modelo |
 | `effort` | Esfuerzo de razonamiento |
-| `state` | Estado de la sesión: `ctx full`, `working` o `idle` |
 | `context` | Contexto usado y qué parte de la ventana ocupa |
 | `branch` | Rama de Git |
 | `diff` | Líneas añadidas y eliminadas desde el último commit |
