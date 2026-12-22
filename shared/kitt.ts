@@ -1,5 +1,5 @@
 import { type Rgb, ramp } from './rgb'
-import { LAMP, glow } from './scanner'
+import { LAMP, glow, shade } from './scanner'
 import { type Scene, clamp } from './scene'
 import { tintRamp } from './tint'
 
@@ -37,6 +37,18 @@ const LOW = [
   'BFFDDDDDDDDDDDDDFFB',
   ' TTT           TTT ',
 ]
+/** The same without color, as wide: in lines, as its shades would run together. */
+const WHOLE_LETTERS = [
+  '    ___________    ',
+  '  _/           \\_  ',
+  '[(O)===========(O)]',
+  ' [_]-----------[_] ',
+]
+const LOW_LETTERS = [
+  '  _/-----------\\_  ',
+  '[(O)===========(O)]',
+  ' [_]-----------[_] ',
+]
 const COLUMNS = 19
 const FIRST_LAMP = 4
 const LAMPS = 11
@@ -46,14 +58,17 @@ const GLOW = 14
 /** How bright the lamps are held at rest to show a signal. */
 const HOLD = 0.7
 
-const scene = (picture: string[]): Scene => ({
+/** The lamps go dark as the work ends. */
+const powerAt = (heat: number) => clamp(heat / 0.6)
+
+const scene = (picture: string[], letters: string[]): Scene => ({
   rows: picture.length / 2,
   columns: COLUMNS,
   width: COLUMNS,
   isSweeping: true,
   at: (swept, heat, tint) => {
-    // The lamps go dark as the work ends, unless there is a signal to show.
-    const power = clamp(heat / 0.6)
+    // Dark lamps are lit again if there is a signal to show.
+    const power = powerAt(heat)
     const hold = tint ? HOLD * (1 - power) : 0
     const colors = tintRamp(LAMP, tint)
     const lamps = glow(swept, GLOW, LAMPS).map(level =>
@@ -71,7 +86,18 @@ const scene = (picture: string[]): Scene => ({
           : undefined
     }
   },
+  letters: (swept, heat, rows) => {
+    if (rows !== letters.length) return undefined
+    const lamps = glow(swept, GLOW, LAMPS)
+      .map(level => shade(level * powerAt(heat)))
+      .join('')
+
+    return letters.map(row => row.replace(LAMP_LETTER.repeat(LAMPS), lamps))
+  },
 })
 
 /** A black car seen from the front, the scanner's light running in its nose. */
-export const KITT: Scene = { ...scene(WHOLE), short: scene(LOW) }
+export const KITT: Scene = {
+  ...scene(WHOLE, WHOLE_LETTERS),
+  short: scene(LOW, LOW_LETTERS),
+}

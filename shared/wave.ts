@@ -1,5 +1,5 @@
 import { type Ramp, type Rgb, mix, ramp } from './rgb'
-import { type Scene, clamp, hash, noise } from './scene'
+import { type Scene, SOLID, clamp, hash, noise } from './scene'
 import { type Tint, tintRamp } from './tint'
 
 /** The water from the deep up to its surface: navy, clear of a tool's cyan. */
@@ -59,6 +59,33 @@ function sprayAt(time: number, heat: number) {
   }).filter(({ isUp, y }) => isUp && y < 8)
 }
 
+/** The sea in lines: its surface, and ripples in the water below. */
+function lettersAt(time: number, heat: number, rows: number): string[] | undefined {
+  if (rows < 3) return undefined
+  const columns = Math.round((WAVE.columns * rows) / WAVE.rows)
+  // The surface over each column, in rows from the bottom.
+  const tops = Array.from({ length: columns + 2 }, (_, i) => {
+    const x = ((i - 0.5) / columns - 0.5) * WAVE.width
+
+    return Math.min(rows - 0.01, (surface(x, time, heat) * rows) / (WAVE.rows * 2))
+  })
+
+  return Array.from({ length: rows }, (_, row) => {
+    const up = rows - 1 - row
+
+    return Array.from({ length: columns }, (_, column) => {
+      const [before, top, after] = [column, column + 1, column + 2].map(i => tops[i]!) as [number, number, number]
+      const level = Math.floor(top)
+      if (up > level) return ' '
+      if (up < level) return (column + 2 * row) % 4 === 0 ? '~' : SOLID
+      if (Math.floor(after) > level) return '/'
+      if (Math.floor(before) > level) return '\\'
+
+      return top - level < 0.35 ? '_' : top - level < 0.7 ? '-' : '~'
+    }).join('')
+  })
+}
+
 /** A sea: calm at rest, with higher and faster waves the more tokens are used. */
 export const WAVE: Scene = {
   rows: 4,
@@ -66,5 +93,6 @@ export const WAVE: Scene = {
   width: 14,
   at: (time, heat, tint) => (x, y) => look(x, y, time, heat, tint),
   sparks: sprayAt,
+  letters: lettersAt,
   sparkColor: FOAM,
 }

@@ -81,17 +81,56 @@ const TAIL = 10
 const TEMPO = 3
 const FAST = 5
 
+/** What it does at a moment. */
+function poseAt(time: number, heat: number) {
+  const isFast = heat > 0.88
+
+  return {
+    isAwake: heat > 0.1,
+    isFast,
+    /** Which paw is on its key. */
+    tap: Math.floor(time * (isFast ? FAST : TEMPO)) % 2,
+    isBlinking: time % 5 > 4.8,
+    // The tail sways, and stands up with many tokens.
+    sway: Math.floor(time * (isFast ? 3 : 1)) % 2,
+  }
+}
+
+/** The cat in lines. */
+function lettersAt(time: number, heat: number, rows: number): string[] | undefined {
+  if (rows < 3) return undefined
+  const { isAwake, isFast, tap, isBlinking, sway } = poseAt(time, heat)
+  const ears = '  /\\_/\\  '
+  const none = ' '.repeat(COLUMNS)
+  if (!isAwake) {
+    const asleep = [ears.padEnd(COLUMNS), ' ( -.- )____  ', ' (_________)~ ']
+
+    return rows === 3 ? asleep : [none, ...asleep]
+  }
+  // The paw on its key is down, the other raised.
+  const [left, right] = tap === 0 ? ['u', 'n'] : ['n', 'u']
+  const eyes = isBlinking ? '-.-' : 'o.o'
+  const tail = sway === 0 ? ')' : '('
+  const keys = Array.from('[========]', (key, i) => (i === PAWS[tap] ? '#' : key)).join('')
+  const keyboard = keys.padEnd(COLUMNS)
+  if (rows === 3) {
+    return [`${ears}  ${tail}  `, ` (${left}${eyes}${right})___/  `, keyboard]
+  }
+
+  return [
+    `${ears}  ${isFast ? tail : ' '}  `,
+    ` ( ${eyes} )   ${isFast ? '|' : tail}  `,
+    ` (${left}   ${right})___/  `,
+    keyboard,
+  ]
+}
+
 const scene = (rows: number, { asleep, awake }: Pictures): Scene => ({
   rows,
   columns: COLUMNS,
   width: COLUMNS,
   at: (time, heat, tint) => {
-    const isAwake = heat > 0.1
-    const isFast = heat > 0.88
-    const tap = Math.floor(time * (isFast ? FAST : TEMPO)) % 2
-    const isBlinking = time % 5 > 4.8
-    // The tail sways, and stands up with many tokens.
-    const sway = Math.floor(time * (isFast ? 3 : 1)) % 2
+    const { isAwake, isFast, tap, isBlinking, sway } = poseAt(time, heat)
     const last = rows * 2 - 1
     const tip = isFast ? 1 : last - 4
 
@@ -126,6 +165,7 @@ const scene = (rows: number, { asleep, awake }: Pictures): Scene => ({
       return FUR.includes(letter) ? tintRgb(paint, tint) : paint
     }
   },
+  letters: lettersAt,
   sparks: (_, heat) =>
     heat > 0.1
       ? []

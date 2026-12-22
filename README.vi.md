@@ -226,9 +226,11 @@ Mức sử dụng chuyển sang màu vàng từ 60% và màu đỏ từ 85%. Gi�
 | `total 2.73M tok` | Tổng số token phiên này đã dùng |
 | `~$3.41` | Chi phí ước tính của phiên này, cùng con số với `/cost` |
 
-Trong terminal bị tắt màu bằng biến môi trường `NO_COLOR`, độ sáng được thể hiện bằng các ký tự đậm nhạt, kể cả với lửa trại và nến.
+Trong terminal bị tắt màu bằng biến môi trường `NO_COLOR`, độ sáng của đèn quét được thể hiện bằng các ký tự đậm nhạt (`·░▒▓█`), còn các ánh sáng khác được vẽ bằng ASCII art; đèn quét trên ô tô cũng dùng ký tự đậm nhạt.
 
-![Dòng trạng thái với chiếc ô tô được vẽ bằng ký tự đậm nhạt, không có màu](images/no-color-snapshot.png)
+![Dòng trạng thái không màu, ô tô vẽ bằng các nét và ánh đèn bằng ký tự đậm nhạt](images/no-color-snapshot.png)
+
+![Hoạt ảnh ô tô, đèn quét, lửa trại, nến, sóng, tên lửa, chim cánh cụt và mèo được vẽ không màu, chuyển động khi đang làm việc và dừng lại khi xong](images/no-color-lights.gif)
 
 ### Tốc độ đèn quét và độ mạnh của lửa
 

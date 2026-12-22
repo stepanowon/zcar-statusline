@@ -226,9 +226,11 @@ Die Nutzung wird ab 60 % gelb und ab 85 % rot. Die Werte werden rund um jede A
 | `total 2.73M tok` | Alle in dieser Sitzung verbrauchten Tokens |
 | `~$3.41` | Geschätzte Kosten dieser Sitzung, derselbe Wert wie bei `/cost` |
 
-In einem Terminal, in dem die Umgebungsvariable `NO_COLOR` die Farben abschaltet, wird die Helligkeit mit schattierten Zeichen dargestellt, auch bei Lagerfeuer und Kerze.
+In einem Terminal, in dem die Umgebungsvariable `NO_COLOR` die Farben abschaltet, wird die Helligkeit des Scanners mit schattierten Zeichen (`·░▒▓█`) dargestellt, die übrigen Lichter als ASCII-Art; der Scanner des Autos ist ebenso schattiert.
 
-![Eine Statuszeile mit dem Auto, ohne Farbe mit schattierten Zeichen gezeichnet](images/no-color-snapshot.png)
+![Eine Statuszeile ohne Farbe, das Auto mit Linien und sein Licht mit schattierten Zeichen gezeichnet](images/no-color-snapshot.png)
+
+![Animation von Auto, Scanner, Lagerfeuer, Kerze, Welle, Rakete, Pinguin und Katze ohne Farbe, die sich während der Arbeit bewegen und danach zur Ruhe kommen](images/no-color-lights.gif)
 
 ### Geschwindigkeit des Scanners und Stärke des Feuers
 

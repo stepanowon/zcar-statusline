@@ -66,7 +66,7 @@ Crie `~/.codex/zcar.json` (ou o mesmo arquivo na sua pasta `CODEX_HOME`) e a mud
 
 ### Sem cor
 
-Em um terminal com `NO_COLOR` definido, os itens são separados por `|` em vez de cores de fundo, e o brilho da luz é desenhado com caracteres sombreados (`·░▒▓█`). O mesmo vale para a fogueira e a vela.
+Em um terminal com `NO_COLOR` definido, os itens são separados por `|` em vez de cores de fundo, e o brilho do scanner é desenhado com caracteres sombreados (`·░▒▓█`). As outras luzes são desenhadas como arte ASCII; o scanner do carro usa o mesmo sombreado.
 
 ## Diferenças em relação à versão para Claude Code
 

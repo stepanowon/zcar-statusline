@@ -82,6 +82,12 @@ export type Scene = {
   sparks?: (time: number, heat: number) => Spark[]
   /** The sparks' color at their brightest; without one, the flames'. */
   sparkColor?: Rgb
+  /**
+   * Its rows drawn in lines, for a terminal without color, where its shapes
+   * would run together in shades; undefined for rows too few to draw it in.
+   * Sparks show at its spaces, but not at what is `SOLID`.
+   */
+  letters?: (time: number, heat: number, rows: number) => string[] | undefined
   /** Whether its time is the lamps passed, not the seconds burnt. */
   isSweeping?: boolean
   /** Drawn instead where its rows are enough, rather than shrinking this. */
@@ -135,6 +141,9 @@ export function noise(x: number, y: number): number {
 
   return (row(low) + (row(low + 1) - row(low)) * up) * 2 - 1
 }
+
+/** An empty place inside a shape drawn in lines. */
+export const SOLID = '\u00a0'
 
 /** One character of a scene; no `back` lets the terminal's own show. */
 export type Cell = { glyph: string; color?: string; back?: string }
@@ -273,7 +282,7 @@ export function drawDots(
   )
 }
 
-/** The scene by density alone, for terminals that show no color. */
+/** The scene in lines, or else by density alone, for terminals that show no color. */
 export function drawShades(
   scene: Scene,
   time: number,
@@ -281,9 +290,19 @@ export function drawShades(
   rows: number,
 ): Cell[][] {
   const whole = fitting(scene, rows)
+  const sparks = sparkCells(whole, time, heat, rows)
+  const letters = whole.letters?.(time, heat, rows)
+  if (letters) {
+    return letters.map((line, row) =>
+      Array.from(line, (glyph, column) => {
+        const spark = glyph === ' ' && sparks.get(`${row},${column}`)
+
+        return { glyph: spark ? (spark.glyph ?? '·') : glyph === SOLID ? ' ' : glyph }
+      }),
+    )
+  }
   const columns = sceneColumns(scene, rows)
   const seen = survey(whole, time, heat, columns * 2, rows * 4)
-  const sparks = sparkCells(whole, time, heat, rows)
 
   return Array.from({ length: rows }, (_, row) =>
     Array.from({ length: columns }, (_, column) => {

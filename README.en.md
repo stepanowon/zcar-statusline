@@ -226,9 +226,11 @@ Usage turns yellow at 60% and red at 85%. Values are refreshed around each reque
 | `total 2.73M tok` | All tokens this session used |
 | `~$3.41` | Estimated cost of this session, the same figure as `/cost` |
 
-In a terminal where the `NO_COLOR` environment variable turns color off, brightness is drawn with shaded characters, for the campfire and the candle as well.
+In a terminal where the `NO_COLOR` environment variable turns color off, the scanner's brightness is drawn with shaded characters (`·░▒▓█`) and the other lights as ASCII art, the car with its scanner in the same shades.
 
-![A status line with the car drawn in shaded characters and no color](images/no-color-snapshot.png)
+![A status line without color, the car drawn in lines and its light in shaded characters](images/no-color-snapshot.png)
+
+![An animation of the car, scanner, campfire, candle, wave, rocket, penguin and cat drawn without color, moving at work and coming to rest when it ends](images/no-color-lights.gif)
 
 ### Scanner speed and heat of the fire
 

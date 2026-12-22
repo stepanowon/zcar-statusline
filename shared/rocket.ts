@@ -46,6 +46,21 @@ const starsAt = (rows: number) => (time: number, heat: number) =>
     }
   }).filter(({ y }) => heat > 0.3 && y >= 0)
 
+/** The rocket in lines: on its pad, or above its flame. */
+function lettersAt(time: number, heat: number, rows: number): string[] | undefined {
+  if (rows < 3) return undefined
+  const none = ' '.repeat(9)
+  const hull = rows === 3 ? ['   /o\\   '] : ['    ^    ', '   |o|   ']
+  if (heat < 0.3) return [none, ...hull, ' _/|_|\\_ ']
+  const isOdd = Math.floor(time * 6) % 2 === 1
+  const flame =
+    heat > 0.88
+      ? isOdd ? '  ((|))  ' : '  )\\|/(  '
+      : isOdd ? '   (|)   ' : '   \\|/   '
+
+  return [...hull, '  /|_|\\  ', flame]
+}
+
 /**
  * A rocket `tall` high: it stands on its pad at rest, and at work it flies
  * `lift` above it on a flame that is longer the hotter it burns.
@@ -75,6 +90,7 @@ const scene = (rows: number, tall: number, lift: number): Scene => ({
     }
   },
   sparks: starsAt(rows),
+  letters: lettersAt,
   sparkColor: STAR,
 })
 

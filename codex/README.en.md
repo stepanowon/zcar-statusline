@@ -66,7 +66,7 @@ Create `~/.codex/zcar.json` (or the same file in your `CODEX_HOME` folder) and i
 
 ### Without color
 
-In a terminal with `NO_COLOR` set, items are separated by `|` in place of background colors, and the light's brightness is drawn with shaded characters (`·░▒▓█`). The same goes for the campfire and the candle.
+In a terminal with `NO_COLOR` set, items are separated by `|` in place of background colors, and the scanner's brightness is drawn with shaded characters (`·░▒▓█`). The other lights are drawn as ASCII art, the car's own scanner in the same shades.
 
 ## How it differs from the Claude Code version
 

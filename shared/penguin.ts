@@ -1,5 +1,5 @@
 import type { Rgb } from './rgb'
-import { type Scene, clamp, hash } from './scene'
+import { type Scene, SOLID, clamp, hash } from './scene'
 import { tintRgb } from './tint'
 
 /** What each letter of the pictures below is painted in. */
@@ -42,22 +42,51 @@ const PATH = COLUMNS - 1 - 2 * REACH
  */
 const TEMPO = 2
 
+/** Where it is at a moment, and how it stands. */
+function poseAt(time: number, heat: number) {
+  const isWalking = heat > 0.1
+  const step = Math.floor(time * TEMPO)
+  // To and fro, a column a step.
+  const along = step % (2 * PATH)
+  const place = (along < PATH ? along : 2 * PATH - along) - PATH / 2
+
+  return {
+    // It comes back to the middle as the work dies down, and stands there.
+    middle: REACH + PATH / 2 + Math.round(place * clamp(heat / 0.7)),
+    // It stands on one foot and lifts the wing on that side.
+    lean: isWalking ? (step % 2 === 0 ? -1 : 1) : 0,
+    // With many tokens it flaps as it goes.
+    isFlapping: heat > 0.88 && (time * TEMPO) % 1 < 0.5,
+  }
+}
+
+/** The penguin in lines, on its ice. */
+function lettersAt(time: number, heat: number, rows: number): string[] | undefined {
+  if (rows < 3) return undefined
+  const { middle, lean, isFlapping } = poseAt(time, heat)
+  const left = isFlapping || lean < 0 ? '\\' : '/'
+  const right = isFlapping || lean > 0 ? '/' : '\\'
+  const body = [
+    ...(rows === 3 ? [] : ['  .---.  ']),
+    ` (o${SOLID}v${SOLID}o) `,
+    `${left}(${SOLID.repeat(5)})${right}`,
+  ].map(row => ' '.repeat(middle - REACH) + row.padEnd(COLUMNS - middle + REACH))
+  const ice = Array.from({ length: COLUMNS }, (_, column) => {
+    const across = column - middle
+    const isFoot = Math.abs(across) === 1 || Math.abs(across) === 2
+
+    return isFoot && lean !== -Math.sign(across) ? '^' : '_'
+  })
+
+  return [...body, ice.join('')]
+}
+
 const scene = (rows: number, picture: string[]): Scene => ({
   rows,
   columns: COLUMNS,
   width: COLUMNS,
   at: (time, heat, tint) => {
-    const isWalking = heat > 0.1
-    const step = Math.floor(time * TEMPO)
-    // To and fro, a column a step.
-    const along = step % (2 * PATH)
-    const place = (along < PATH ? along : 2 * PATH - along) - PATH / 2
-    // It comes back to the middle as the work dies down, and stands there.
-    const middle = REACH + PATH / 2 + Math.round(place * clamp(heat / 0.7))
-    // It stands on one foot and lifts the wing on that side.
-    const lean = isWalking ? (step % 2 === 0 ? -1 : 1) : 0
-    // With many tokens it flaps as it goes.
-    const isFlapping = heat > 0.88 && (time * TEMPO) % 1 < 0.5
+    const { middle, lean, isFlapping } = poseAt(time, heat)
     const last = picture.length - 1
 
     return (x, y) => {
@@ -85,6 +114,7 @@ const scene = (rows: number, picture: string[]): Scene => ({
       return letter === 'B' ? tintRgb(paint, tint) : paint
     }
   },
+  letters: lettersAt,
   // Snowfall, thicker once many tokens are used.
   sparks: (time, heat) =>
     Array.from({ length: 6 }, (_, i) => {

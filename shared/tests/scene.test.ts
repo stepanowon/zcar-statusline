@@ -54,11 +54,26 @@ test('the flames move, and only logs and embers are left without heat', () => {
   expect(cold[3]!.every(({ glyph }) => glyph !== ' ')).toBe(true)
 })
 
-test('without color the fire is drawn in shades', () => {
-  const rows = drawShades(CAMPFIRE, 1, 1, FIRE_ROWS)
-  expect(rows.length).toBe(FIRE_ROWS)
-  const glyphs = rows.map(row => row.map(({ glyph }) => glyph).join(''))
-  expect(glyphs.every(row => /^[ ·░▒▓█]{13}$/.test(row))).toBe(true)
+test('without color every scene is drawn in lines, in its place, and moves at work', () => {
+  for (const scene of Object.values(SCENES)) {
+    if (!scene) continue
+    for (const rows of [3, FIRE_ROWS]) {
+      const text = (time: number, heat: number) =>
+        drawShades(scene, time, heat, rows).map(row => row.map(({ glyph }) => glyph).join(''))
+      const columns = sceneColumns(scene, rows)
+      for (const heat of [0, 0.15, 0.4, heatFor(0), 1]) {
+        for (const time of TIMES) {
+          const drawn = text(time, heat)
+          expect(drawn.length).toBe(rows)
+          expect(drawn.every(row => row.length === columns)).toBe(true)
+          // Letters any terminal has; the car's lamps alone are shades.
+          expect(drawn.every(row => /^[ -~·]*$/.test(scene === KITT ? row.replace(/[░▒▓█]/g, '') : row))).toBe(true)
+        }
+      }
+      expect(new Set(TIMES.map(time => text(time, 1).join())).size).toBeGreaterThan(3)
+      expect(text(1, 0)).not.toEqual(text(1, 1))
+    }
+  }
 })
 
 test('a candle without heat keeps its wax and a glowing wick', () => {
@@ -225,4 +240,25 @@ test('the light in the car runs faster with more tokens, and does not jump', () 
   expect(sweep(5000) > sweep(0)).toBe(true)
   // Two lamps and a bit at most from one frame to the next.
   expect(sweep(1e9, { heat: 1, burnt: 0, swept: 100 })).toBeLessThan(2.5)
+})
+
+test('without color the car is drawn in lines, its light in shades', () => {
+  const text = (rows: number, time: number, heat: number) =>
+    drawShades(KITT, time, heat, rows).map(row => row.map(({ glyph }) => glyph).join(''))
+  expect(text(4, 5, 1)).toEqual([
+    '    ___________    ',
+    '  _/           \\_  ',
+    '[(O)░░▒▒▓█░····(O)]',
+    ' [_]-----------[_] ',
+  ])
+  expect(text(4, 5, 0)[2]).toBe('[(O)···········(O)]')
+  expect(text(3, 5, 0)).toEqual([
+    '  _/-----------\\_  ',
+    '[(O)···········(O)]',
+    ' [_]-----------[_] ',
+  ])
+  // Smaller still it has no letters of its own, but keeps its place.
+  for (const rows of [1, 2, 3, 4]) {
+    expect(text(rows, 5, 1).every(row => row.length === sceneColumns(KITT, rows))).toBe(true)
+  }
 })

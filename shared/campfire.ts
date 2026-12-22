@@ -1,5 +1,5 @@
 import { type Rgb, mix } from './rgb'
-import { type Scene, clamp, flameColor, hash, noise } from './scene'
+import { type Scene, SOLID, clamp, flameColor, hash, noise } from './scene'
 import { type Tint, tintRgb } from './tint'
 
 const BARK: Rgb = [0x5a, 0x32, 0x1c]
@@ -134,6 +134,52 @@ function sparksAt(time: number, heat: number) {
   }).filter(({ isLit }) => isLit)
 }
 
+/**
+ * The fire in lines: the outline of the flames as they stand, over the logs
+ * and the embers between them.
+ */
+function lettersAt(time: number, heat: number, rows: number): string[] | undefined {
+  if (rows < 3) return undefined
+  const { columns: whole, width } = CAMPFIRE
+  const columns = Math.round((whole * rows) / CAMPFIRE.rows)
+  const tongues = tonguesAt(time, heat)
+  const isLit = (row: number, column: number) => {
+    // The logs' row is no part of the flames, nor is what lies outside.
+    if (row < 0 || row >= rows - 1 || column < 0 || column >= columns) return false
+    const x = ((column + 0.5) / columns - 0.5) * width
+    // At its foot, so that a row is lit as soon as the flames reach it.
+    const y = (1 - (row + 0.95) / rows) * CAMPFIRE.rows * 2
+
+    return heat > 0 && depth(x, y, time, tongues) > 0
+  }
+  const flameAt = (row: number, column: number) => {
+    if (!isLit(row, column)) return ' '
+    const isTip = !isLit(row - 1, column)
+    const isLeft = !isLit(row, column - 1)
+    const isRight = !isLit(row, column + 1)
+    if (isLeft && isRight) return isTip ? '^' : '|'
+    if (isLeft) return isTip ? '/' : '('
+    if (isRight) return isTip ? '\\' : ')'
+    if (isTip) return '^'
+
+    // Tongues that flicker inside.
+    const flicker = hash(column, row + Math.floor(time * 6))
+
+    return flicker < 0.25 ? '(' : flicker < 0.5 ? ')' : flicker < 0.65 ? '*' : SOLID
+  }
+  const log = '='.repeat(rows - 1)
+  const embers = Array.from({ length: columns - 2 * rows }, (_, i) =>
+    hash(i, Math.floor(time * 3)) < 0.5 ? '*' : '.',
+  ).join('')
+
+  return [
+    ...Array.from({ length: rows - 1 }, (_, row) =>
+      Array.from({ length: columns }, (_, column) => flameAt(row, column)).join(''),
+    ),
+    `(${log}${embers}${log})`,
+  ]
+}
+
 /** Crossed logs, and flames that leap and sway above them. */
 export const CAMPFIRE: Scene = {
   rows: 4,
@@ -145,4 +191,5 @@ export const CAMPFIRE: Scene = {
     return (x, y) => look(x, y, time, heat, tongues, tint)
   },
   sparks: sparksAt,
+  letters: lettersAt,
 }

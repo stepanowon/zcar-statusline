@@ -226,9 +226,11 @@ L'utilisation passe au jaune à 60 % et au rouge à 85 %. Les valeurs sont actu
 | `total 2.73M tok` | Tous les tokens utilisés par cette session |
 | `~$3.41` | Coût estimé de cette session, le même chiffre que `/cost` |
 
-Dans un terminal où la variable d'environnement `NO_COLOR` désactive la couleur, la luminosité est rendue par des caractères ombrés, y compris pour le feu de camp et la bougie.
+Dans un terminal où la variable d'environnement `NO_COLOR` désactive la couleur, la luminosité du scanner est rendue par des caractères ombrés (`·░▒▓█`) et les autres lumières sont dessinées en art ASCII ; le scanner de la voiture utilise les mêmes caractères ombrés.
 
-![Une ligne d'état avec la voiture dessinée en caractères ombrés et sans couleur](images/no-color-snapshot.png)
+![Une ligne d'état sans couleur, la voiture dessinée au trait et sa lumière en caractères ombrés](images/no-color-snapshot.png)
+
+![Animation de la voiture, du scanner, du feu de camp, de la bougie, de la vague, de la fusée, du pingouin et du chat dessinés sans couleur, qui bougent pendant le travail et s'arrêtent à la fin](images/no-color-lights.gif)
 
 ### Vitesse du scanner et intensité du feu
 

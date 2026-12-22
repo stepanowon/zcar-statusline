@@ -226,9 +226,11 @@ O uso fica amarelo em 60% e vermelho em 85%. Os valores são atualizados por vol
 | `total 2.73M tok` | Todos os tokens usados nesta sessão |
 | `~$3.41` | Custo estimado desta sessão, o mesmo valor de `/cost` |
 
-Em um terminal onde a variável de ambiente `NO_COLOR` desativa as cores, o brilho é desenhado com caracteres sombreados, inclusive na fogueira e na vela.
+Em um terminal onde a variável de ambiente `NO_COLOR` desativa as cores, o brilho do scanner é desenhado com caracteres sombreados (`·░▒▓█`) e as outras luzes como arte ASCII; o scanner do carro usa o mesmo sombreado.
 
-![Linha de status com o carro desenhado com caracteres sombreados e sem cor](images/no-color-snapshot.png)
+![Linha de status sem cor, com o carro desenhado com linhas e a luz com caracteres sombreados](images/no-color-snapshot.png)
+
+![Animação do carro, do scanner, da fogueira, da vela, da onda, do foguete, do pinguim e do gato desenhados sem cor, que se movem durante o trabalho e param quando ele termina](images/no-color-lights.gif)
 
 ### Velocidade do scanner e intensidade do fogo
 

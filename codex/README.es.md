@@ -66,7 +66,7 @@ Crea `~/.codex/zcar.json` (o el mismo archivo en tu carpeta `CODEX_HOME`) y el c
 
 ### Sin color
 
-En un terminal con `NO_COLOR` definido, los elementos se separan con `|` en lugar de colores de fondo, y el brillo de la luz se dibuja con caracteres sombreados (`·░▒▓█`). Lo mismo vale para la hoguera y la vela.
+En un terminal con `NO_COLOR` definido, los elementos se separan con `|` en lugar de colores de fondo, y el brillo del escáner se dibuja con caracteres sombreados (`·░▒▓█`). Las demás luces se dibujan como arte ASCII; el escáner del coche usa el mismo sombreado.
 
 ## Diferencias con la versión de Claude Code
 

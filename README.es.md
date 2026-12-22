@@ -226,9 +226,11 @@ El uso se pone amarillo al 60 % y rojo al 85 %. Los valores se actualizan en tor
 | `total 2.73M tok` | Todos los tokens usados en esta sesión |
 | `~$3.41` | Coste estimado de esta sesión, la misma cifra que `/cost` |
 
-En una terminal donde la variable de entorno `NO_COLOR` desactiva el color, el brillo se dibuja con caracteres sombreados, también en la hoguera y la vela.
+En una terminal donde la variable de entorno `NO_COLOR` desactiva el color, el brillo del escáner se dibuja con caracteres sombreados (`·░▒▓█`) y las demás luces como arte ASCII; el escáner del coche usa el mismo sombreado.
 
-![Línea de estado con el coche dibujado con caracteres sombreados y sin color](images/no-color-snapshot.png)
+![Línea de estado sin color, con el coche dibujado con líneas y su luz con caracteres sombreados](images/no-color-snapshot.png)
+
+![Animación del coche, el escáner, la hoguera, la vela, la ola, el cohete, el pingüino y el gato dibujados sin color, que se mueven durante el trabajo y se detienen al terminar](images/no-color-lights.gif)
 
 ### Velocidad del escáner e intensidad del fuego
 

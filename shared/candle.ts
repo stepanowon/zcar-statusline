@@ -51,6 +51,23 @@ function look(
   return undefined
 }
 
+/** The candle in lines: its flame leans and leaps, or its wick glows. */
+function lettersAt(time: number, heat: number, rows: number): string[] | undefined {
+  if (rows < 3) return undefined
+  const wax = ['  | |  ', ' _|_|_ ']
+  const none = ' '.repeat(7)
+  const isHot = heat > 0.88
+  const lean = noise(time * 1.3, 9) + 0.5 * noise(time * 4, 5)
+  const heart =
+    lean < -0.15 ? '\\' : lean > 0.15 ? '/' : noise(time * 3.2, 3) > 0 ? '*' : '^'
+  const flame =
+    heat < LOW_HEAT ? '   .   ' : isHot ? `  {${heart}}  ` : `  (${heart})  `
+  const tip =
+    heat < 0.5 ? none : isHot ? '  /^\\  ' : lean < -0.15 ? '  \\    ' : lean > 0.15 ? '    /  ' : '   ^   '
+
+  return rows === 3 ? [flame, ...wax] : [tip, flame, ...wax]
+}
+
 /**
  * A candle whose wax ends at `top`: one quiet flame, taller up to its `reach`
  * and less steady the hotter it burns.
@@ -68,6 +85,7 @@ const candle = (rows: number, top: number, reach: number): Scene => ({
 
     return (x, y) => look(x, y, heat, top, height, sway, tint)
   },
+  letters: lettersAt,
 })
 
 export const CANDLE: Scene = { ...candle(4, 3, 4.8), short: candle(3, 2, 3.8) }

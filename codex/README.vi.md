@@ -66,7 +66,7 @@ Tạo `~/.codex/zcar.json` (hoặc cùng tệp đó trong thư mục `CODEX_HOME
 
 ### Không dùng màu
 
-Trong terminal có đặt `NO_COLOR`, các mục được ngăn cách bằng `|` thay cho màu nền, và độ sáng của ánh đèn được vẽ bằng ký tự tô bóng (`·░▒▓█`). Lửa trại và nến cũng vậy.
+Trong terminal có đặt `NO_COLOR`, các mục được ngăn cách bằng `|` thay cho màu nền, và độ sáng của đèn quét được vẽ bằng ký tự đậm nhạt (`·░▒▓█`). Các ánh sáng khác được vẽ bằng ASCII art; đèn quét trên ô tô cũng dùng ký tự đậm nhạt.
 
 ## Khác biệt so với bản cho Claude Code
 

@@ -66,7 +66,7 @@ Lege `~/.codex/zcar.json` an (bzw. dieselbe Datei in deinem `CODEX_HOME`-Ordner)
 
 ### Ohne Farbe
 
-In einem Terminal mit gesetztem `NO_COLOR` werden die Elemente statt durch Hintergrundfarben durch `|` getrennt, und die Helligkeit des Lichts wird mit schattierten Zeichen (`·░▒▓█`) dargestellt. Das gilt auch für Lagerfeuer und Kerze.
+In einem Terminal mit gesetztem `NO_COLOR` werden die Elemente statt durch Hintergrundfarben durch `|` getrennt, und die Helligkeit des Scanners wird mit schattierten Zeichen (`·░▒▓█`) dargestellt. Die übrigen Lichter werden als ASCII-Art gezeichnet; der Scanner des Autos ist ebenso schattiert.
 
 ## Unterschiede zur Version für Claude Code
 

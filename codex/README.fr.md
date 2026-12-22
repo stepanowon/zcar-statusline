@@ -66,7 +66,7 @@ Créez `~/.codex/zcar.json` (ou le même fichier dans votre dossier `CODEX_HOME`
 
 ### Sans couleur
 
-Dans un terminal où `NO_COLOR` est défini, les éléments sont séparés par `|` au lieu de couleurs de fond, et la luminosité de la lumière est rendue par des caractères ombrés (`·░▒▓█`). Il en va de même pour le feu de camp et la bougie.
+Dans un terminal où `NO_COLOR` est défini, les éléments sont séparés par `|` au lieu de couleurs de fond, et la luminosité du scanner est rendue par des caractères ombrés (`·░▒▓█`). Les autres lumières sont dessinées en art ASCII ; le scanner de la voiture utilise les mêmes caractères ombrés.
 
 ## Différences avec la version pour Claude Code
 
