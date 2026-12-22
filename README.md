@@ -98,7 +98,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | `추가 항목 모두 끄기` | 추가한 항목 모두 끄기 (기존 `statusLine` 출력은 남습니다) |
 | `기존 상태 줄 숨기기` / `기존 상태 줄 보이기` | 기존 `statusLine` 출력 숨기기 / 다시 보이기 |
 | `색: …` | 항목에 번갈아 칠할 두 색 조합 바꾸기 |
-| `불빛: …` | `scanner → fire → candle → wave → rocket` 순서로 바꾸기 |
+| `불빛: …` | `scanner → fire → candle → wave → rocket → penguin` 순서로 바꾸기 |
 | `언어: …` | `auto`(시스템 언어)와 9개 언어를 차례로 바꾸기 |
 
 ### 명령으로 정하기
@@ -116,7 +116,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | `/zcar default` | 추천 구성으로 바꾸기 |
 | `/zcar off` | 추가한 항목 모두 끄기 (스캐너, 모닥불, 촛불은 남습니다) |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | 모닥불 / 촛불 / 스캐너로 바꾸기 |
-| `/zcar wave` / `/zcar rocket` | 파도 / 로켓으로 바꾸기 |
+| `/zcar wave` / `/zcar rocket` / `/zcar penguin` | 파도 / 로켓 / 펭귄으로 바꾸기 |
 | `/zcar color <색> <색>` | 항목에 번갈아 칠할 두 색 정하기 |
 | `/zcar color off` | 항목 색 끄기 |
 | `/zcar lang <언어>` | 설정 화면의 언어 바꾸기 |
@@ -132,7 +132,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 
 `/zcar fire`를 입력하면 스캐너 대신 왼쪽 네 줄에 모닥불이 타오릅니다. 고른 항목은 오른쪽 1~3번째 줄에, `tok/s`와 총 토큰, 비용은 4번째 줄에 나옵니다. `/zcar candle`을 입력하면 폭이 절반쯤인 촛불이 켜집니다. `/zcar scanner`로 되돌립니다. 패널의 `불빛` 버튼으로도 바꿀 수 있습니다.
 
-`/zcar wave`는 쉴 때는 잔잔하다가 토큰을 많이 쓸수록 높고 빠르게 물보라를 일으키는 파도입니다. `/zcar rocket`은 발사대에 서 있다가 작업 중에 날아오르며, 토큰을 많이 쓸수록 불꽃이 길어집니다.
+`/zcar wave`는 쉴 때는 잔잔하다가 토큰을 많이 쓸수록 높고 빠르게 물보라를 일으키는 파도입니다. `/zcar rocket`은 발사대에 서 있다가 작업 중에 날아오르며, 토큰을 많이 쓸수록 불꽃이 길어집니다. `/zcar penguin`은 빙판 위의 펭귄입니다. 쉴 때는 가운데에 서 있다가 작업 중에는 뒤뚱거리며 좌우로 걸어 다니고, 토큰을 많이 쓰면 날개를 파닥이며 눈이 더 많이 내립니다.
 
 ![모닥불이 타오르는 상태 줄](images/campfire.gif)
 
@@ -282,7 +282,7 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 | `version` | Codex 버전 |
 
 - 색상: `cyan teal amber blue purple pink` 중 서로 다른 두 가지 또는 `off`
-- 불빛(`light`): `scanner`(기본값), `fire`(모닥불), `candle`(촛불), `wave`(파도), `rocket`(로켓)
+- 불빛(`light`): `scanner`(기본값), `fire`(모닥불), `candle`(촛불), `wave`(파도), `rocket`(로켓), `penguin`(펭귄)
 - 항목이나 색상 이름이 틀리면 두 번째 항목 줄 자리에 `zcar: Unknown item: …` 같은 안내가 나옵니다. 항목이 틀렸을 때는 추천 구성이 대신 표시됩니다.
 - Codex가 값을 보내지 않은 항목은 `0`이나 `--`로 표시됩니다.
 

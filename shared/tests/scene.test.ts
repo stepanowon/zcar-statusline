@@ -3,10 +3,12 @@ import { expect, test } from 'claude-code/testing'
 import { CAMPFIRE } from '../campfire'
 import { CANDLE } from '../candle'
 import { SCENES } from '../layout'
+import { PENGUIN } from '../penguin'
 import { ROCKET } from '../rocket'
 import {
   FIRE_ROWS,
   type Scene,
+  burn,
   drawCells,
   drawShades,
   heatFor,
@@ -73,7 +75,7 @@ const glyphs = (scene: Scene, time: number, heat: number) =>
     .join('\n')
 
 test('every scene moves at work and shows a signal, at rest as well', () => {
-  for (const scene of [WAVE, ROCKET]) {
+  for (const scene of [WAVE, ROCKET, PENGUIN]) {
     const frames = TIMES.map(time => JSON.stringify(drawCells(scene, time, 0.8, FIRE_ROWS)))
     expect(new Set(frames).size).toBeGreaterThan(5)
     for (const heat of [0, 1]) {
@@ -107,4 +109,34 @@ test('the rocket stands on its pad at rest and leaves it at work', () => {
   // At rest nothing changes: no flame, no stars.
   expect(glyphs(ROCKET, 1, 0)).toBe(glyphs(ROCKET, 2.3, 0))
   expect(rows(0).join('').includes('·')).toBe(false)
+})
+
+test('the penguin waddles to and fro at work and stands in the middle at rest', () => {
+  // The columns of its feet: orange dots just above the ice.
+  const feet = (time: number, heat: number, rows: number) => {
+    const at = (rows === FIRE_ROWS ? PENGUIN : PENGUIN.short!).at(time, heat)
+
+    return Array.from({ length: PENGUIN.columns }, (_, x) => x).filter(
+      x => at(x - PENGUIN.columns / 2 + 0.5, 1.5) !== undefined,
+    )
+  }
+  for (const rows of [FIRE_ROWS, FIRE_ROWS - 1]) {
+    // Whenever the work ended, it stands on both feet and does not slide.
+    for (const time of TIMES) expect(feet(time, 0, rows)).toEqual([6, 8])
+
+    // Redrawn once a second, it still changes feet and gets to both sides.
+    for (const heat of [heatFor(0), 1]) {
+      let fire = { heat, burnt: 0 }
+      const walked = Array.from({ length: 40 }, () => {
+        fire = burn(fire, true, heat === 1 ? 1e9 : 0, 1000)
+
+        return { step: Math.floor(fire.burnt * 2), feet: feet(fire.burnt, fire.heat, rows) }
+      })
+      expect(walked.every(one => one.feet.length === 1)).toBe(true)
+      const changes = walked.filter((one, i) => i > 0 && (one.step - walked[i - 1]!.step) % 2 === 1)
+      expect(changes.length).toBeGreaterThan(20)
+      const places = walked.map(one => one.feet[0]!)
+      expect(Math.min(...places) < 5 && Math.max(...places) > 9).toBe(true)
+    }
+  }
 })

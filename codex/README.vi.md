@@ -57,7 +57,7 @@ Tạo `~/.codex/zcar.json` (hoặc cùng tệp đó trong thư mục `CODEX_HOME
 
 - `items`: dấu `/` bắt đầu một dòng mới, tối đa ba dòng. Codex chỉ hiện tối đa ba hàng của dòng trạng thái, vì vậy các mục ở dòng thứ ba nằm tiếp sau chi phí. `off` chỉ hiện ánh đèn, token và chi phí.
 - `colors`: hai màu khác nhau, hoặc `off`. `cyan teal amber blue purple pink`
-- `light`: `scanner` (mặc định), `fire` (lửa trại) hoặc `candle` (nến). Lửa trại và nến chiếm ba hàng bên trái, các mục ở hàng 1–2 bên phải, còn token và chi phí ở hàng 3. `wave` (sóng biển), `rocket` (tên lửa): chúng cũng chiếm ba hàng bên trái.
+- `light`: `scanner` (mặc định), `fire` (lửa trại) hoặc `candle` (nến). Lửa trại và nến chiếm ba hàng bên trái, các mục ở hàng 1–2 bên phải, còn token và chi phí ở hàng 3. `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt): chúng cũng chiếm ba hàng bên trái.
 - Nếu tên mục hoặc tên màu sai, một thông báo như `zcar: Unknown item: …` sẽ hiện ở vị trí dòng mục thứ hai. Khi tên mục sai, các mục đề xuất sẽ được hiện thay thế.
 - Các mục mà Codex không gửi giá trị sẽ hiện `0` hoặc `--`.
 - Nếu Git cũ hơn 2.26 thì `diff` không hiển thị: trước khi đọc diff, zcar đọc cấu hình Git, việc này cần Git 2.26 trở lên.
