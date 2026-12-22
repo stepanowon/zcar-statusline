@@ -13,7 +13,8 @@ const PANE = { component: 'Pane', requestId: 'zcar-items' }
 /**
  * The pane's own key and focus hooks, called directly: a test's engine raises
  * no `ui.key`. Each write to the store takes the next of `delays`, in ticks,
- * and fails while `store.isFull`.
+ * and fails while `store.isFull`. `store.save` is another session's write, and
+ * `store.beforeSet` runs once, right before this session's next one.
  */
 function openPane(delays: number[] = []) {
   const hooks = new Map<string, Hook>()
@@ -27,7 +28,16 @@ function openPane(delays: number[] = []) {
   )
 
   let layout: Layout | undefined
-  const store = { isFull: false }
+  let version = 0
+  const store = {
+    isFull: false,
+    beforeSet: undefined as (() => void) | undefined,
+    read: () => layout,
+    save: (change: Partial<Layout>) => {
+      layout = { ...layout!, ...change }
+      version++
+    },
+  }
   const toasts: string[] = []
   const passed: unknown[] = []
   const moved: string[] = []
@@ -45,11 +55,24 @@ function openPane(delays: number[] = []) {
     },
     settings: { read: async () => 'a status line of their own' },
     store: {
-      get: async (key: string) => (key === 'layout' ? layout : undefined),
-      set: async (key: string, value: Layout) => {
+      get: async (key: string, options?: Event) => {
+        const value = key === 'layout' ? layout : undefined
+
+        return options?.isVersioned ? { value, version } : value
+      },
+      set: async (key: string, value: Layout, options?: { ifVersion: number }) => {
         for (let left = delays.shift() ?? 0; left > 0; left--) await Promise.resolve()
         if (store.isFull) throw new Error('full')
-        if (key === 'layout') layout = value
+        if (key !== 'layout') return undefined
+        store.beforeSet?.()
+        store.beforeSet = undefined
+        const isSet = options === undefined || options.ifVersion === version
+        if (isSet) {
+          layout = value
+          version++
+        }
+
+        return { isSet, version }
       },
     },
     ui: {
@@ -168,6 +191,26 @@ test('a change by key that cannot be saved is told and taken back', async () => 
   expect(before).toBe('model effort branch diff cwd')
   expect(line(1)).toBe('effort model branch diff cwd')
   expect(toasts.length).toBe(3)
+})
+
+test("a change leaves another session's in place", async () => {
+  const { press, focus, line, store } = openPane()
+  await focus('suggested')
+  await press('space')
+
+  // Saved elsewhere since this session last read the store.
+  store.save({ light: 'candle' })
+  await focus('model')
+  await press('right')
+  expect(store.read()!.light).toBe('candle')
+  expect(line(1)).toBe('effort model branch diff cwd')
+
+  // Saved elsewhere between this session's reading and writing.
+  store.beforeSet = () => store.save({ isOwnHidden: true })
+  await press('right')
+  expect(store.read()!.isOwnHidden).toBe(true)
+  expect(store.read()!.light).toBe('candle')
+  expect(line(1)).toBe('effort branch model diff cwd')
 })
 
 test('keys that come at once all count, however slow the store is', async () => {
