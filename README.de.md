@@ -132,7 +132,7 @@ Das Einstellungsfenster, die Beschreibung und die Antworten von `/zcar` und der 
 
 `/zcar fire` entzündet links über vier Zeilen ein Lagerfeuer anstelle des Scanners. Deine Elemente stehen daneben in den Zeilen 1 bis 3, `tok/s`, die Gesamtzahl und die Kosten in Zeile 4. `/zcar candle` zündet stattdessen eine Kerze an, die etwa halb so breit ist. `/zcar scanner` wechselt zurück. Auch mit der Schaltfläche `Licht` im Fenster lässt sich das umstellen.
 
-`/zcar wave` zeigt ein Meer, das in Ruhe still liegt und umso höhere, schnellere und schaumigere Wellen schlägt, je mehr Tokens du nutzt. `/zcar rocket` zeigt eine Rakete, die auf ihrer Rampe wartet und dann auf einer immer längeren Flamme fliegt. `/zcar bestie` bringt vier Pixel-Tänzerinnen auf die Bühne, eine Hommage an die Girlgroup BESTie; bei hohem Tempo springen sie im Konfetti. Es ist eine Fan-Hommage ohne offizielle Verbindung zur Gruppe.
+`/zcar wave` zeigt ein Meer, das in Ruhe still liegt und umso höhere, schnellere und schaumigere Wellen schlägt, je mehr Tokens du nutzt. `/zcar rocket` zeigt eine Rakete, die auf ihrer Rampe wartet und dann auf einer immer längeren Flamme fliegt. `/zcar bestie` bringt eine Pixel-Tänzerin auf die Bühne, eine Hommage an die Girlgroup BESTie. Sie wiederholt acht Schläge nach dem Tanz zu „Love Options“: Sie zählt mit erhobener Hand Bedingungen auf, wendet den Kopf ab und streckt Arme und Beine weit aus. Bei hohem Tempo wird der Tanz schneller und Konfetti fällt. Es ist eine Fan-Hommage ohne offizielle Verbindung zur Gruppe.
 
 ![Eine Statuszeile mit brennendem Lagerfeuer](images/campfire.gif)
 

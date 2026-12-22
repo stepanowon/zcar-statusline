@@ -132,7 +132,7 @@ O painel de configuração, a descrição e as respostas de `/zcar` e o aviso de
 
 `/zcar fire` acende uma fogueira nas quatro linhas da esquerda, no lugar do scanner. Seus itens ficam ao lado, nas linhas 1 a 3, e `tok/s`, o total e o custo, na linha 4. `/zcar candle` acende uma vela, com cerca de metade da largura. `/zcar scanner` volta ao scanner. O botão `Luz` do painel também faz a troca.
 
-`/zcar wave` mostra um mar calmo em repouso, com ondas mais altas, rápidas e espumosas quanto mais tokens você usa. `/zcar rocket` mostra um foguete que espera na plataforma e voa com uma chama cada vez mais longa. `/zcar bestie` põe no palco quatro dançarinas de pixels, uma homenagem ao grupo feminino BESTie; em alta velocidade elas saltam entre confetes. É uma homenagem de fãs, sem ligação oficial com o grupo.
+`/zcar wave` mostra um mar calmo em repouso, com ondas mais altas, rápidas e espumosas quanto mais tokens você usa. `/zcar rocket` mostra um foguete que espera na plataforma e voa com uma chama cada vez mais longa. `/zcar bestie` põe no palco uma dançarina de pixels, uma homenagem ao grupo feminino BESTie. Ela repete oito tempos inspirados na dança de “Love Options”: enumera condições com a mão erguida, vira o rosto e abre braços e pernas. Em alta velocidade a dança acelera e caem confetes. É uma homenagem de fãs, sem ligação oficial com o grupo.
 
 ![Linha de status com a fogueira acesa](images/campfire.gif)
 

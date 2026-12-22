@@ -110,10 +110,28 @@ test('the rocket stands on its pad at rest and leaves it at work', () => {
   expect(rows(0).join('').includes('·')).toBe(false)
 })
 
-test('four dancers stand at rest and dance at work', () => {
+test('one dancer stands at rest and repeats eight beats at work', () => {
   expect(glyphs(BESTIE, 1, 0)).toBe(glyphs(BESTIE, 2.3, 0))
-  // Each stands in the middle of its own columns.
-  const heads = [...glyphs(BESTIE, 1, 0).split('\n')[0]!]
-  expect(heads.flatMap((glyph, at) => (glyph === ' ' ? [] : [at]))).toEqual([1, 5, 9, 13])
-  expect(new Set(TIMES.map(time => glyphs(BESTIE, time, 0.8))).size).toBeGreaterThan(3)
+  // Alone, in the middle of the stage: the sides are empty above the floor.
+  const rows = glyphs(BESTIE, 1, 0).split('\n').slice(0, 3)
+  for (const row of rows) {
+    expect(row.length).toBe(13)
+    expect(row.slice(0, 3).trim() + row.slice(10).trim()).toBe('')
+    expect(row.slice(5, 8).trim()).not.toBe('')
+  }
+
+  const beat = 1 / 1.39
+  const at = (beats: number) => glyphs(BESTIE, (beats + 0.8) * beat, 0.8).split('\n').slice(0, 3)
+  const routine = Array.from({ length: 8 }, (_, i) => at(i).join('\n'))
+  // Two of the counts come twice; every other beat has a pose of its own.
+  expect(new Set(routine).size).toBe(6)
+  expect(Array.from({ length: 8 }, (_, i) => at(i + 8).join('\n'))).toEqual(routine)
+  // The seventh throws her arms wider than any other.
+  const width = (pose: string[]) => {
+    const inked = pose.flatMap(row => [...row].flatMap((glyph, x) => (glyph === ' ' ? [] : [x])))
+
+    return Math.max(...inked) - Math.min(...inked)
+  }
+  const widths = Array.from({ length: 8 }, (_, i) => width(at(i)))
+  expect(widths.indexOf(Math.max(...widths))).toBe(6)
 })

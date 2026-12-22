@@ -132,7 +132,7 @@ Le panneau de configuration, la description et les réponses de `/zcar` et l'ann
 
 `/zcar fire` allume un feu de camp sur les quatre rangées de gauche, à la place du scanner. Vos éléments se placent à côté, sur les rangées 1 à 3, et `tok/s`, le total et le coût sur la rangée 4. `/zcar candle` allume plutôt une bougie, environ deux fois moins large. `/zcar scanner` revient au scanner. Le bouton `Lumière` du panneau permet aussi d'en changer.
 
-`/zcar wave` affiche une mer calme au repos, aux vagues plus hautes, plus rapides et plus écumeuses à mesure que vous utilisez des tokens. `/zcar rocket` affiche une fusée qui attend sur son pas de tir, puis vole sur une flamme de plus en plus longue. `/zcar bestie` met en scène quatre danseuses en pixels, un hommage au girl group BESTie ; à grande vitesse, elles sautent sous les confettis. C'est un hommage de fan, sans lien officiel avec le groupe.
+`/zcar wave` affiche une mer calme au repos, aux vagues plus hautes, plus rapides et plus écumeuses à mesure que vous utilisez des tokens. `/zcar rocket` affiche une fusée qui attend sur son pas de tir, puis vole sur une flamme de plus en plus longue. `/zcar bestie` met en scène une danseuse en pixels, un hommage au girl group BESTie. Elle répète huit temps inspirés de la danse de « Love Options » : elle énumère des conditions la main levée, détourne la tête, puis ouvre grand les bras et les jambes. À grande vitesse, la danse s'accélère et des confettis tombent. C'est un hommage de fan, sans lien officiel avec le groupe.
 
 ![Une ligne d'état avec le feu de camp allumé](images/campfire.gif)
 
