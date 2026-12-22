@@ -6,6 +6,7 @@ import {
   ITEM_IDS,
   type ItemId,
   MODEL_LIMIT_IDS,
+  modelName,
   shortPath,
 } from '../shared/items'
 import { configuredEffort } from './effort'
@@ -18,10 +19,13 @@ let facts: Facts = { now: 0, limits: [], tokens: {} }
 let modelLimits: Facts['limits'] = []
 /** The main conversation's effort: its last request's, or a later `/effort`. */
 let effort: string | undefined
+/** The model whose last request carried no effort, as one that takes none. */
+let effortless: string | undefined
 /** Where auto-compaction runs, in context tokens; undefined while it is off. */
 let compactAt: number | undefined
-/** When that was last read: it changes only with the model or the settings. */
+/** When that was last read, and for which model: another has its own. */
 let compactReadAt = -Infinity
+let compactModel: string | undefined
 const COMPACT_EVERY_MS = 60_000
 let isGitRunning = false
 /** What was asked of git last and has not been read yet. */
@@ -56,18 +60,38 @@ function gitOf($: EngineInterface): RunGit {
 }
 
 /**
- * Where auto-compaction runs, read once a minute: the breakdown it comes with
- * is estimated locally, without a request, but is more than a glance.
+ * Where auto-compaction runs, read once a minute and for each new model: the
+ * breakdown it comes with is estimated locally, without a request, but is more
+ * than a glance.
  */
-async function readCompactAt($: EngineInterface, now: number) {
+async function readCompactAt(
+  $: EngineInterface,
+  now: number,
+  model: string | undefined,
+) {
+  if (model !== undefined && model !== compactModel) {
+    compactModel = model
+    compactAt = undefined
+    compactReadAt = -Infinity
+  }
   if (now - compactReadAt < COMPACT_EVERY_MS) return compactAt
   compactReadAt = now
+  const askedFor = compactModel
   const { breakdown } = (await $.session.usage({ breakdown: 'summary' })).context
+  // The model was changed meanwhile, and its own is being read.
+  if (askedFor !== compactModel) return compactAt
   compactAt = breakdown?.isAutoCompactEnabled
     ? breakdown.autoCompactThreshold
     : undefined
 
   return compactAt
+}
+
+/** The effort `model` runs at; none for one that was seen to take none. */
+async function readEffort($: EngineInterface, model: string | undefined) {
+  if (model !== undefined && modelName(model) === effortless) return undefined
+
+  return effort ?? (await configuredEffort($))
 }
 
 /** What the engine answers at once. */
@@ -76,22 +100,22 @@ async function readSession($: EngineInterface, wanted: ReadonlySet<ItemId>) {
   const home =
     (await $.env.get('HOME').catch(() => undefined)) ||
     (await $.env.get('USERPROFILE').catch(() => undefined))
-  const [usage, model, level, cwd, turns, version, compact] = await Promise.all([
+  const model = await $.session.model().catch(() => undefined)
+  const [usage, level, cwd, turns, version, compact] = await Promise.all([
     // Read for the cost as well, which is shown whatever the items are.
     $.session.usage().catch(() => undefined),
-    readIfWanted(wanted, 'model', () => $.session.model()),
-    readIfWanted(wanted, 'effort', async () => effort ?? (await configuredEffort($))),
+    readIfWanted(wanted, 'effort', () => readEffort($, model)),
     readIfWanted(wanted, 'cwd', () => $.session.cwd()),
     readIfWanted(wanted, 'turns', () => $.session.turns()),
     readIfWanted(wanted, 'version', async () => (await $.session.version()).version),
     // The light warns of a full context whatever the items are.
-    readCompactAt($, now).catch(() => compactAt),
+    readCompactAt($, now, model).catch(() => compactAt),
   ])
 
   if (usage) setCost(usage.cost?.usd)
   put($, {
     now,
-    model,
+    model: wanted.has('model') ? model : undefined,
     effort: level,
     context: usage?.context,
     compactAt: compact,
@@ -158,6 +182,15 @@ export async function gatherFacts($: EngineInterface) {
 /** Without a level, as after `/effort auto`, the one set is read anew. */
 export function setEffort(level: string | undefined) {
   effort = level
+  effortless = undefined
+}
+
+/**
+ * Notes that `model` was sent a request without an effort. The one known is
+ * kept, as it holds again once the person returns to a model that takes it.
+ */
+export function setEffortless(model: string) {
+  effortless = modelName(model)
 }
 
 export function setPreviewing(isNowPreviewing: boolean) {

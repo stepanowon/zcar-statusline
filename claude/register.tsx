@@ -24,7 +24,13 @@ import type { Tint } from '../shared/tint'
 import { estimateTokens, inputTokens, totalTokens } from '../shared/usage'
 import { drawBand } from './band'
 import { forgetEffort, namedEffort, rememberEffort } from './effort'
-import { currentFacts, gatherFacts, setEffort, setPreviewing } from './facts'
+import {
+  currentFacts,
+  gatherFacts,
+  setEffort,
+  setEffortless,
+  setPreviewing,
+} from './facts'
 import {
   chooseLanguage,
   currentMessages,
@@ -79,6 +85,18 @@ async function refresh($: EngineInterface) {
   await gather($)
 }
 
+/** Changes the layout, and tells what went wrong if it could not. */
+async function tryChange(
+  $: EngineInterface,
+  change: (now: Layout) => Layout,
+): Promise<string | undefined> {
+  const isRead = await changeLayout($, change).catch(() => undefined)
+  if (isRead) return undefined
+  const say = await currentMessages($)
+
+  return isRead === undefined ? say.unsaved : say.unread
+}
+
 /** Changes the layout as the store has it now, and answers with `done`. */
 async function changeByCommand(
   $: EngineInterface,
@@ -86,10 +104,10 @@ async function changeByCommand(
   done: string,
 ) {
   await loadLayout($)
-  const isChanged = await changeLayout($, layout => ({ ...layout, ...change }))
+  const wrong = await tryChange($, layout => ({ ...layout, ...change }))
   await gather($)
 
-  return { text: isChanged ? done : (await currentMessages($)).unread }
+  return { text: wrong ?? done }
 }
 
 /** Changes the layout from the pane, which has no answer but a toast. */
@@ -97,8 +115,11 @@ async function changeInPane(
   $: EngineInterface,
   change: (now: Layout) => Layout,
 ) {
-  if (await changeLayout($, change)) return
-  $.ui.toast((await currentMessages($)).unread)
+  const wrong = await tryChange($, change)
+  if (wrong === undefined) return
+  $.ui.toast(wrong)
+  // Shows again what the store still has.
+  await gather($)
 }
 
 /** Puts the command in the menu, or puts it there anew in another language. */
@@ -110,20 +131,30 @@ async function registerCommand($: EngineInterface) {
   })
 }
 
-/** Presses one of the pane's buttons. */
+/**
+ * Presses one of the pane's buttons. A key does not await it, so it may not
+ * reject.
+ */
 async function choose($: EngineInterface, stop: Stop) {
   if (stop === 'star') {
     await addStar($)
     // Its button is gone, and the keyboard would go with it.
     if (isFocused('star')) {
       setFocused(BEFORE_STAR)
-      await $.ui.focus({ requestId: PANE, key: BEFORE_STAR })
+      await $.ui
+        .focus({ requestId: PANE, key: BEFORE_STAR })
+        .catch(() => undefined)
     }
 
     return
   }
   if (stop === 'language') {
-    await nextLanguage($)
+    try {
+      await nextLanguage($)
+    } catch {
+      // Goes back to the language that is still saved.
+      $.ui.toast((await loadLanguage($)).unsaved)
+    }
     // The command's description is in the language too.
     await registerCommand($).catch(() => undefined)
 
@@ -256,7 +287,9 @@ export const register: Register = on => {
       addTokens(tokens)
     }
 
-    if (e.agentId === undefined && e.effort !== undefined) {
+    if (e.agentId === undefined && e.effort === undefined) {
+      setEffortless(e.model)
+    } else if (e.agentId === undefined) {
       const effort = String(e.effort)
       setEffort(effort)
       void rememberEffort($, e.model, effort).catch(() => undefined)
@@ -416,7 +449,9 @@ export const register: Register = on => {
 
     const taken = takeKey(e, currentStar())
     if (taken && 'move' in taken) {
-      void $.ui.focus({ requestId: PANE, key: taken.move })
+      void $.ui
+        .focus({ requestId: PANE, key: taken.move })
+        .catch(() => undefined)
     } else if (taken && 'reorder' in taken) {
       void moveItem($, taken.reorder, taken.by)
     } else if (taken) {

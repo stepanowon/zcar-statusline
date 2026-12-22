@@ -66,6 +66,11 @@ test('names, durations, paths and diffs are short', () => {
   expect(shortPath('C:\\Users\\me\\app', 'C:\\Users\\me')).toBe('~\\app')
   expect(shortPath(`/${'deep/'.repeat(9)}my/app`, undefined)).toBe('…/my/app')
   expect(shortPath('/home/meg', '/home/me')).toBe('/home/meg')
+  // Too few folders to leave any out.
+  const long = 'x'.repeat(45)
+  expect(shortPath(`/home/me/${long}`, '/home/me')).toBe(`~/${long}`)
+  expect(shortPath(`/${long}`, '/home/me')).toBe(`/${long}`)
+  expect(shortPath(`/a/${long}`, '/home/me')).toBe(`/a/${long}`)
   expect(parseShortstat('').added).toBe(0)
   expect(parseShortstat(' 1 file changed, 1 insertion(+)').added).toBe(1)
 })
