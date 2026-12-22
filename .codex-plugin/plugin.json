@@ -1,6 +1,6 @@
 {
   "name": "zcar-statusline",
-  "version": "0.7.0",
+  "version": "0.7.1",
   "description": "A custom status line for Codex CLI: a scanner, campfire, candle, waves, rocket, penguin, cat or sign with your own words that moves while tokens are used, token totals and session details",
   "author": { "name": "stepanowon" },
   "homepage": "https://github.com/stepanowon/zcar-statusline",
