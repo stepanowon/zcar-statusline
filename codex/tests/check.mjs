@@ -330,7 +330,14 @@ test('stays within the node limit with every item', async () => {
   assert.match(words(tree), /session \d+d/)
 })
 
-for (const [light, columns] of [['fire', 10], ['candle', 7]]) {
+// The last of each: whether its top row is empty at rest.
+for (const [light, columns, isLow] of [
+  ['fire', 10, true],
+  ['candle', 7, true],
+  ['wave', 11, true],
+  ['rocket', 9, false],
+  ['bestie', 15, false],
+]) {
   test(`${light} burns beside the items, dies down and fits the limits`, () => {
     const everything = 'model effort context branch diff 5h / 5h-reset week week-reset cwd tokens / cache-hit duration version'
     for (const [items, colors] of [['model / / 5h', 'off'], [everything, 'cyan pink'], ['off', 'off']]) {
@@ -357,7 +364,7 @@ for (const [light, columns] of [['fire', 10], ['candle', 7]]) {
         now += 1000
       }
       const [embers] = draw(state(1000, light, 'ready')).children
-      assert.equal(words(embers.children[0]).trim(), '')
+      assert.equal(words(embers.children[0]).trim() === '', isLow)
       assert.notEqual(words(embers.children[2]).trim(), '')
     }
   })

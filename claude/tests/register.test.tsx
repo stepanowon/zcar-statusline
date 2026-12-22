@@ -674,7 +674,12 @@ test('a campfire takes four rows, with the items and figures beside it', async (
   await pane.press({ key: 'light' })
   expect(await pane.find({ type: 'Button', text: /Light: candle/ })).toBeDefined()
   expect((await texts({})).filter(text => /^[ ▁-█▌▐▖-▟]{7}$/.test(text)).length).toBe(4)
-  await pane.press({ key: 'light' })
+  for (const light of ['wave', 'rocket', 'bestie', 'scanner']) {
+    await pane.press({ key: 'light' })
+    expect(
+      await pane.find({ type: 'Button', text: new RegExp(`Light: ${light}`) }),
+    ).toBeDefined()
+  }
   await pane.unmount()
   expect((await texts({})).filter(isFireRow).length).toBe(0)
   expect((await texts({})).some(text => /\[▄+\]/.test(text))).toBe(true)
@@ -699,7 +704,7 @@ test('VS Code keeps the dots square and the items beside the fire', async ($, on
   mock.store(on, { layout: { lines: [['model']] } })
   emptyBand(on)
 
-  for (const light of ['fire', 'candle', 'scanner']) {
+  for (const light of ['fire', 'candle', 'wave', 'rocket', 'bestie', 'scanner']) {
     await $.command.run(run(light))
     const ui = await $.ui.mount({ ...BAND, surface: 'vscode', props: BAND_PROPS })
     // Or the items drop below the fire.

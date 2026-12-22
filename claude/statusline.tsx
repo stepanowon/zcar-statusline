@@ -19,7 +19,7 @@ export type StatusLine = {
   lit: number[]
   /** The lamps' colors, if a signal gives them its own. */
   tint: Tint
-  /** The campfire's or candle's rows, drawn in place of the scanner; shades if colorless. */
+  /** The scene's rows, drawn in place of the scanner; shades if colorless. */
   fire: Cell[][] | undefined
   /** NO_COLOR: the lamps are told apart by shape alone. */
   isColorless: boolean

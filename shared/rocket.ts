@@ -1,0 +1,81 @@
+import { type Rgb, mix } from './rgb'
+import { type Scene, clamp, flameColor, hash, noise } from './scene'
+import { type Tint, tintRgb } from './tint'
+
+const HULL: Rgb = [0xe4, 0xe8, 0xf0]
+const SHADED_HULL: Rgb = [0x8c, 0x94, 0xa8]
+const RED: Rgb = [0xd8, 0x30, 0x30]
+const PORTHOLE: Rgb = [0x3c, 0x9c, 0xe8]
+const PAD: Rgb = [0x60, 0x66, 0x74]
+const STAR: Rgb = [0xe0, 0xe6, 0xff]
+
+/** Half the hull's width, and how far the fins stand out of it. */
+const RADIUS = 1.5
+const FINS = 2.5
+/** The launch pad's height: the rocket stands on it. */
+const GROUND = 0.5
+
+/** The rocket at a point, `up` from its engine. */
+function rocket(x: number, up: number, tall: number, tint: Tint): Rgb | undefined {
+  const off = Math.abs(x)
+  const nose = tall - 1.6
+  if (up < 0 || up >= tall) return undefined
+  if (up >= nose) {
+    // Drawn in to a point.
+    return off < RADIUS * (1 - (up - nose) / 1.6) ** 0.7 ? RED : undefined
+  }
+  if (off >= RADIUS) return up < 1.5 && off < FINS - up * 0.5 ? RED : undefined
+  // Its light tells the signals, so that a rocket at rest still shows them.
+  if (off < 0.5 && up >= nose - 1.1 && up < nose - 0.1) return tintRgb(PORTHOLE, tint)
+
+  return mix(HULL, SHADED_HULL, clamp((x + RADIUS) / (2 * RADIUS)))
+}
+
+/** The stars that go by, and how many at once. */
+const STARS = 6
+
+const starsAt = (rows: number) => (time: number, heat: number) =>
+  Array.from({ length: STARS }, (_, i) => {
+    const beat = time * (0.5 + 0.8 * heat ** 4) + i / STARS
+    const age = beat - Math.floor(beat)
+
+    return {
+      x: (hash(Math.floor(beat), i + 30) - 0.5) * 8.9,
+      y: rows * 2 * (1 - age) - 0.01,
+      light: 0.4 + 0.6 * hash(i, 7),
+    }
+  }).filter(({ y }) => heat > 0.3 && y >= 0)
+
+/**
+ * A rocket `tall` high: it stands on its pad at rest, and at work it flies
+ * `lift` above it on a flame that is longer the hotter it burns.
+ */
+const scene = (rows: number, tall: number, lift: number): Scene => ({
+  rows,
+  columns: 9,
+  width: 9,
+  at: (time, heat, tint) => {
+    const flight = clamp(heat / 0.75)
+    const base = GROUND + lift * flight + 0.12 * flight * noise(time * 5, 2)
+    const flame =
+      base * clamp(0.6 * flight + 1.6 * (heat - 0.75)) * (0.9 + 0.25 * noise(time * 7, 4))
+    const width = 0.8 + 0.6 * heat ** 4
+
+    return (x, y) => {
+      const hull = rocket(x, y - base, tall, tint)
+      if (hull) return hull
+      const down = (base - y) / Math.max(0.01, flame)
+      if (down >= 0 && down < 1 && heat > 0) {
+        const inside = 1 - Math.abs(x + 0.4 * down * noise(time * 6, y)) / (width * (1 - down) ** 0.6)
+        if (inside > 0) return flameColor(clamp(0.45 + 0.8 * inside - 0.6 * down), tint)
+      }
+
+      // The pad is left behind once it has taken off.
+      return y < GROUND && flight < 0.3 && Math.abs(x) < 3.5 ? PAD : undefined
+    }
+  },
+  sparks: starsAt(rows),
+  sparkColor: STAR,
+})
+
+export const ROCKET: Scene = { ...scene(4, 5, 2.4), short: scene(3, 4, 1.4) }

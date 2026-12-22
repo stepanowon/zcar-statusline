@@ -98,7 +98,7 @@ Digite `/zcar` no Claude Code para abrir o painel de configuração. As mudança
 | `Desligar os adicionados` | Desligar todos os itens adicionados (seu próprio `statusLine` continua) |
 | `Ocultar sua linha de status` / `Mostrar sua linha de status` | Ocultar ou mostrar a saída do seu próprio `statusLine` |
 | `Cores: …` | Mudar as duas cores que se alternam nos itens |
-| `Luz: …` | Percorrer `scanner → fire → candle` |
+| `Luz: …` | Percorrer `scanner → fire → candle → wave → rocket → bestie` |
 | `Idioma: …` | Percorrer `auto` (o idioma do sistema) e os nove idiomas |
 
 ### Definir itens com um comando
@@ -116,6 +116,7 @@ Os itens aparecem na ordem em que você os digita. Uma `/` começa uma nova linh
 | `/zcar default` | Usar os itens sugeridos |
 | `/zcar off` | Desligar todos os itens adicionados (o scanner, a fogueira ou a vela continua) |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Mudar para a fogueira / a vela / o scanner |
+| `/zcar wave` / `/zcar rocket` / `/zcar bestie` | Mudar para as ondas / o foguete / BESTie |
 | `/zcar color <cor> <cor>` | Definir as duas cores que se alternam nos itens |
 | `/zcar color off` | Desativar as cores dos itens |
 | `/zcar lang <idioma>` | Mudar o idioma da configuração |
@@ -130,6 +131,8 @@ O painel de configuração, a descrição e as respostas de `/zcar` e o aviso de
 ### Fogueira e vela
 
 `/zcar fire` acende uma fogueira nas quatro linhas da esquerda, no lugar do scanner. Seus itens ficam ao lado, nas linhas 1 a 3, e `tok/s`, o total e o custo, na linha 4. `/zcar candle` acende uma vela, com cerca de metade da largura. `/zcar scanner` volta ao scanner. O botão `Luz` do painel também faz a troca.
+
+`/zcar wave` mostra um mar calmo em repouso, com ondas mais altas, rápidas e espumosas quanto mais tokens você usa. `/zcar rocket` mostra um foguete que espera na plataforma e voa com uma chama cada vez mais longa. `/zcar bestie` põe no palco quatro dançarinas de pixels, uma homenagem ao grupo feminino BESTie; em alta velocidade elas saltam entre confetes. É uma homenagem de fãs, sem ligação oficial com o grupo.
 
 ![Linha de status com a fogueira acesa](images/campfire.gif)
 
@@ -279,7 +282,7 @@ Escolha os itens em `~/.codex/zcar.json`. Uma `/` começa uma nova linha, e uma 
 | `version` | Versão do Codex |
 
 - Cores: duas diferentes entre `cyan teal amber blue purple pink`, ou `off`
-- Luz (`light`): `scanner` (padrão), `fire` ou `candle`
+- Luz (`light`): `scanner` (padrão), `fire`, `candle`, `wave` (ondas), `rocket` (foguete) ou `bestie` (BESTie)
 - Se o nome de um item ou de uma cor estiver errado, um aviso como `zcar: Unknown item: …` ocupa o lugar da segunda linha de itens. Se o erro for em um item, os itens sugeridos são mostrados no lugar.
 - Itens para os quais o Codex não envia valor mostram `0` ou `--`.
 

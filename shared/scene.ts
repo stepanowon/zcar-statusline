@@ -1,6 +1,6 @@
 import { rateLevel } from './rate'
-import { type Ramp, type Rgb, hex, ramp } from './rgb'
-import { type Tint, tintRamp } from './tint'
+import { type Ramp, type Rgb, hex, mix, ramp } from './rgb'
+import { type Tint, tintRamp, tintRgb } from './tint'
 
 /** The rows a whole fire takes; with fewer to spare it is drawn smaller. */
 export const FIRE_ROWS = 4
@@ -60,6 +60,8 @@ export type Scene = {
   ) => (x: number, y: number) => Rgb | undefined
   /** The sparks in the air, where they are and how bright from 0 to 1. */
   sparks?: (time: number, heat: number) => { x: number; y: number; light: number }[]
+  /** The sparks' color at their brightest; without one, the flames'. */
+  sparkColor?: Rgb
   /** Drawn instead where its rows are enough, rather than shrinking this. */
   short?: Scene
 }
@@ -273,6 +275,11 @@ export function drawShades(
   )
 }
 
+const sparkColor = ({ sparkColor: own }: Scene, light: number, tint?: Tint): Rgb =>
+  own
+    ? tintRgb(mix([0, 0, 0], own, 0.3 + 0.7 * light), tint)
+    : flameColor(0.25 + 0.6 * light, tint)
+
 /** The scene in characters, for a terminal. */
 export function drawCells(
   scene: Scene,
@@ -300,7 +307,7 @@ export function drawCells(
       const spark = sparks.get(`${row},${column}`)
 
       return cell.glyph === ' ' && spark !== undefined
-        ? { glyph: '·', color: hex(flameColor(0.25 + 0.6 * spark, tint)) }
+        ? { glyph: '·', color: hex(sparkColor(whole, spark, tint)) }
         : cell
     }),
   )

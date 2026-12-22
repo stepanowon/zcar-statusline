@@ -12,7 +12,7 @@ export type Band = {
   lit: number[]
   /** The lamps' colors, if a signal gives them its own. */
   tint: Tint
-  /** The campfire's or candle's dots, two rows to a line, in place of the scanner. */
+  /** The scene's dots, two rows to a line, in place of the scanner. */
   fire: (string | undefined)[][] | undefined
   colors: ColorPair | undefined
   lines: Part[][][]
