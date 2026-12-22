@@ -26,7 +26,8 @@ export function createRate() {
     },
     /** Tokens a second as of `now`, or undefined once none are recent. */
     read(now: number): number | undefined {
-      samples = samples.filter(sample => now - sample.at < WINDOW_MS)
+      // Either way: a clock set back leaves samples in the future, which would stay.
+      samples = samples.filter(sample => Math.abs(now - sample.at) < WINDOW_MS)
       if (samples.length === 0) return undefined
       const used = samples.reduce((sum, sample) => sum + sample.tokens, 0)
 

@@ -1457,6 +1457,16 @@ test('a chosen language is kept, renames the command and leaves the labels', asy
   expect((await $.command.run(run('lang auto'))).text).toBe('Language: English (auto)')
 })
 
+test('a language that cannot be saved is not kept, and the command says so', async ($, on) => {
+  richSession(on)
+  on('store.get', () => ({ value: undefined }) as never)
+  on('store.set', () => {
+    throw new Error('disk full')
+  })
+  expect((await $.command.run(run('lang ko'))).text).toMatch(/^Your change could not be saved/)
+  expect((await $.command.run(run('lang'))).text).toMatch(/^Language: English \(auto\)/)
+})
+
 test('the language kept in the store comes before the system one', async ($, on) => {
   richSession(on, {}, { LANG: 'ko_KR.UTF-8' })
   mock.store(on, { language: 'ja' })

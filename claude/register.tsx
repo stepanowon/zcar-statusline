@@ -406,7 +406,10 @@ export const register: Register = on => {
 
     const lang = /^lang(?:uage)?(?:\s+(.*))?$/s.exec(args)
     if (lang) {
-      const text = await chooseLanguage($, (lang[1] ?? '').trim())
+      const text = await chooseLanguage($, (lang[1] ?? '').trim()).catch(
+        // Goes back to the language that is still saved.
+        async () => (await loadLanguage($)).unsaved,
+      )
       await registerCommand($).catch(() => undefined)
 
       return { text }

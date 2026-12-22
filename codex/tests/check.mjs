@@ -92,6 +92,7 @@ function provider() {
   const draw = createProvider(() => now)
 
   return {
+    draw,
     show: snapshot => words(draw(snapshot)),
     wait: ms => {
       now += ms
@@ -336,6 +337,27 @@ test('the rate leaves after five seconds', () => {
   assert.match(show(state(6000, 'rate', 'ready')), /1\.0k tok\/s/)
   wait(1)
   assert.match(show(state(6000, 'rate', 'ready')), /idle +\| +0 tok\/s|idle +0 tok\/s/)
+})
+
+test('a clock set back neither stops the light nor holds the rate', () => {
+  for (const back of [60_000, 3_600_000]) {
+    for (const light of ['scanner', 'kitt', 'fire', 'cat']) {
+      configure({ light, items: 'off' })
+      const { draw, show, wait } = provider()
+      show(state(1000, 'back'))
+      wait(1000)
+      show(state(6000, 'back'))
+      wait(-back)
+      assert.match(show(state(6000, 'back')), / 0 tok\/s/, light)
+      const frames = Array.from({ length: 10 }, () => {
+        wait(1000)
+        // The car's light moves by color alone.
+        return JSON.stringify(draw(state(6000, 'back')))
+      })
+      assert.ok(new Set(frames).size > 3, `${light} stands still ${back} ms back`)
+    }
+  }
+  configure({})
 })
 
 test('keeps threads apart and goes idle', async () => {

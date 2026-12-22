@@ -105,6 +105,9 @@ const MAX_ROWS = 3
 const MAX_NODES = 256
 /** The longest step between two reads: one after a pause moves on no further. */
 const MAX_STEP_MS = 2000
+/** The time from one read to the next; none if the clock was set back. */
+const stepFrom = (last: number, now: number) =>
+  Math.min(MAX_STEP_MS, Math.max(0, now - last))
 /** Limits are told apart by their length, in minutes. */
 const KINDS: Record<number, string> = { 300: 'five_hour', 10080: 'seven_day' }
 const TONES: Tones = { success: 'green', warning: 'yellow', error: 'red' }
@@ -193,7 +196,7 @@ export function createLight() {
       return Array<number>(TRACK_CELLS).fill(0)
     }
     if (last !== undefined) {
-      distance += (CELLS_PER_SECOND * Math.min(MAX_STEP_MS, now - last)) / 1000
+      distance += (CELLS_PER_SECOND * stepFrom(last, now)) / 1000
     }
     last = now
 
@@ -207,7 +210,7 @@ export function createFire() {
   let fire: Burning = { heat: 0, burnt: 0, swept: 0 }
 
   return (isActive: boolean, rate: number, now: number): Burning => {
-    const step = Math.min(MAX_STEP_MS, now - (last ?? now))
+    const step = stepFrom(last ?? now, now)
     fire = {
       ...burn(fire, isActive, rate, step),
       // At one speed, as the scanner: a faster light would seem to hop about.
@@ -448,7 +451,8 @@ function createGit() {
 
   return (cwd: string, now: number): Pick<Facts, 'branch' | 'diff'> => {
     const last = known.get(cwd)
-    if (!last || now - last.at >= GIT_EVERY_MS) {
+    // Either way, or a clock set back would hold it up until it caught up.
+    if (!last || Math.abs(now - last.at) >= GIT_EVERY_MS) {
       known.set(cwd, { ...last, at: now })
       void (async () => {
         const run = runIn(cwd)
