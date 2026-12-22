@@ -25,7 +25,7 @@ const WHOLE = [
   '  HGGGGGGGGGGGGGH  ',
   ' HHHHHHHHHHHHHHHHH ',
   'BBBBBBBBBBBBBBBBBBB',
-  'BBBB===========BBBB',
+  'BFFB===========BFFB',
   'BFFDDDDDDDDDDDDDFFB',
   ' TTT           TTT ',
 ]
@@ -33,7 +33,7 @@ const LOW = [
   '   HHHHHHHHHHHHH   ',
   '  HGGGGGGGGGGGGGH  ',
   ' HHHHHHHHHHHHHHHHH ',
-  'BBBB===========BBBB',
+  'BFFB===========BFFB',
   'BFFDDDDDDDDDDDDDFFB',
   ' TTT           TTT ',
 ]
