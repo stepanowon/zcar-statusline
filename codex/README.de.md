@@ -56,7 +56,7 @@ Lege `~/.codex/zcar.json` an (bzw. dieselbe Datei in deinem `CODEX_HOME`-Ordner)
 | `duration` | Zeit seit dem Anlegen der Unterhaltung |
 | `version` | Codex-Version |
 
-- `items`: Ein `/` beginnt eine neue Zeile, höchstens drei Zeilen. Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher folgen die Elemente der dritten Zeile auf die Kosten. `off` zeigt nur das Licht, die Tokens und die Kosten.
+- `items`: Ein `/` beginnt eine neue Zeile, höchstens vier Zeilen. Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher folgen die Elemente der dritten und vierten Zeile auf die Kosten. `off` zeigt nur das Licht, die Tokens und die Kosten.
 - `colors`: zwei verschiedene Farben oder `off`. `cyan teal amber blue purple pink`
 - `light`: `scanner` (Standard), `fire` (Lagerfeuer) oder `candle` (Kerze). Lagerfeuer und Kerze belegen links drei Zeilen, die Elemente rechts die Zeilen 1 und 2, Tokens und Kosten die Zeile 3. `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze): auch sie belegen links drei Zeilen.
 - `sign`: der Text der Anzeigetafel, eine oder zwei Zeilen wie `"sign": ["Zeile eins", "Zeile zwei"]` mit je höchstens 30 Spalten. Er erscheint, wenn `light` auf `sign` steht.

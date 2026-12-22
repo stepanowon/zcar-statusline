@@ -130,7 +130,7 @@ test("the diff blanks the repository's filters, not the person's own", async () 
 test('an item moves within its line and stops at its ends', () => {
   const lines = parseLines('model effort branch / context') as ItemId[][]
   const moved = reorder(lines, 'model', 1)
-  expect(moved).toEqual([['effort', 'model', 'branch'], ['context'], []])
+  expect(moved).toEqual([['effort', 'model', 'branch'], ['context'], [], []])
   expect(reorder(moved, 'model', -1)).toEqual(lines)
 
   // At an end, alone on its line or off, it stays where it is.
@@ -143,23 +143,23 @@ test('an item moves within its line and stops at its ends', () => {
 test('an item cycles through the lines and off', () => {
   let lines = EMPTY.lines
   const seen: number[] = []
-  for (let i = 0; i < 4; i++) {
+  for (let i = 0; i < 5; i++) {
     lines = cycle(lines, 'model')
     seen.push(lines.findIndex(line => line.includes('model')))
   }
-  expect(seen.join()).toBe('0,1,2,-1')
+  expect(seen.join()).toBe('0,1,2,3,-1')
 })
 
 test('lines are read from words and from what was stored', () => {
   expect(JSON.stringify(parseLines('model, effort / 5h'))).toBe(
-    '[["model","effort"],["5h"],[]]',
+    '[["model","effort"],["5h"],[],[]]',
   )
   expect('error' in parseLines('model model')).toBe(true)
-  expect('error' in parseLines('model/effort/5h/week')).toBe(true)
+  expect('error' in parseLines('model/effort/5h/week/cwd')).toBe(true)
   expect(JSON.stringify(readLayout({ lines: [['gone', 'model'], 7] }))).toBe(
-    '{"lines":[["model"],[],[]],"isOwnHidden":false,"light":"scanner"}',
+    '{"lines":[["model"],[],[],[]],"isOwnHidden":false,"light":"scanner"}',
   )
-  expect(readLayout(undefined).lines.length).toBe(3)
+  expect(readLayout(undefined).lines.length).toBe(4)
 })
 
 test('two colors are chosen, kept and taken in turn', () => {

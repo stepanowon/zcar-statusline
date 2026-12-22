@@ -92,11 +92,11 @@ Type `/zcar` in Claude Code to open the settings pane. Changes show in the statu
 | Key | Action |
 | --- | --- |
 | ↑ ↓ or Tab | Move between items |
-| Space | Move the selected item on: `off → line 1 → line 2 → line 3` |
+| Space | Move the selected item on: `off → line 1 → line 2 → line 3 → line 4` |
 | ← → | Move the selected item earlier or later in its line (on the buttons: move between them) |
 | Esc | Close the pane |
 
-`[1]`, `[2]` and `[3]` before an item give its line; `[ ]` means it is off. The buttons at the top are reached with the arrows and pressed with Space as well. The pane shows this order at the top, and a link to star the repository on GitHub below the buttons. If you are logged in to the GitHub CLI (`gh`), opening the pane checks whether you have starred it and, if not, shows a `★ Star on GitHub` button instead of the link. A star is added only when you press that button.
+`[1]` to `[4]` before an item give its line; `[ ]` means it is off. The buttons at the top are reached with the arrows and pressed with Space as well. The pane shows this order at the top, and a link to star the repository on GitHub below the buttons. If you are logged in to the GitHub CLI (`gh`), opening the pane checks whether you have starred it and, if not, shows a `★ Star on GitHub` button instead of the link. A star is added only when you press that button.
 
 | Button | Action |
 | --- | --- |
@@ -109,7 +109,7 @@ Type `/zcar` in Claude Code to open the settings pane. Changes show in the statu
 
 ### Set items with a command
 
-Items are shown in the order you type them. A `/` starts a new line, up to three lines.
+Items are shown in the order you type them. A `/` starts a new line, up to four lines. Items on line 4 go on after `tok/s`, `total` and the cost on the last row. To leave lines empty, type only the slashes, as in `/zcar model / / / cwd duration`. A narrow terminal cuts the row from its right end.
 
 ```
 /zcar model effort branch diff / context 5h 5h-reset week
@@ -138,7 +138,7 @@ The settings pane, the description and answers of `/zcar`, and the new-version n
 
 ### Choosing the light
 
-`/zcar fire` burns a campfire in the left four rows in place of the scanner. Your items go in rows 1 to 3 beside it, and `tok/s`, the total and the cost in row 4. `/zcar candle` lights a candle instead, about half as wide. `/zcar scanner` switches back. The `Light` button in the pane changes it too.
+`/zcar fire` burns a campfire in the left four rows in place of the scanner. Your items go in rows 1 to 3 beside it, and `tok/s`, the total and the cost in row 4, followed by the items on line 4. `/zcar candle` lights a candle instead, about half as wide. `/zcar scanner` switches back. The `Light` button in the pane changes it too.
 
 | Light | At rest | At work | With many tokens |
 | --- | --- | --- | --- |
@@ -315,7 +315,7 @@ Choose the items in `~/.codex/zcar.json`. A `/` starts a new line, and a saved c
 
 ![A three-row status line in Codex CLI with the candle burning](images/codex-candle.png)
 
-Codex redraws the status line only once a second, so the scanner's light moves in steps, at one speed, while tokens are used, and the campfire and candle change shape once a second. Only three rows are shown, so items on the third line follow the cost. There is no `/zcar` pane. Details and how to remove it are in [codex/README.en.md](codex/README.en.md).
+Codex redraws the status line only once a second, so the scanner's light moves in steps, at one speed, while tokens are used, and the campfire and candle change shape once a second. Only three rows are shown, so items on the third and fourth lines follow the cost. There is no `/zcar` pane. Details and how to remove it are in [codex/README.en.md](codex/README.en.md).
 
 ## Uninstall
 

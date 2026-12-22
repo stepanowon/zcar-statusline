@@ -56,7 +56,7 @@ codex plugin add zcar-statusline@zcar-statusline
 | `duration` | 对话创建以来经过的时间 |
 | `version` | Codex 版本 |
 
-- `items`：用 `/` 换行，最多三行。Codex 的状态栏最多显示三行，因此第三行的项目会接在费用之后。设为 `off` 时只显示光点、token 和费用。
+- `items`：用 `/` 换行，最多四行。Codex 的状态栏最多显示三行，因此第三行和第四行的项目会接在费用之后。设为 `off` 时只显示光点、token 和费用。
 - `colors`：两种不同的颜色，或 `off`。`cyan teal amber blue purple pink`
 - `light`：`scanner`（默认）、`fire`（篝火）、`candle`（蜡烛）。篝火和蜡烛占据左侧三行，项目显示在右侧第 1～2 行，token 和费用显示在第 3 行。`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）：这四种也占据左侧三行。
 - `sign`: 电子屏上的文字，一行或两行，如 `"sign": ["第一行", "第二行"]`，每行最多 30 列（15 个汉字）。`light` 为 `sign` 时显示。

@@ -123,6 +123,17 @@ test('draws the suggested items and measures the rate', async () => {
   assert.ok(shown.includes('week reset --'))
 })
 
+test('the fourth line goes on after the figures, whatever the light', () => {
+  for (const light of ['scanner', 'cat']) {
+    configure({ items: 'model / / / version', colors: 'off', light })
+    const rows = words(createProvider(() => Date.now())(state())).split('\n')
+    const last = rows.find(row => row.includes('total'))
+    assert.match(last, /total .* v0\.177\.3/)
+    assert.doesNotMatch(last, /test-model/)
+  }
+  configure({})
+})
+
 test('tells the state in words', () => {
   const { show, wait } = provider()
   assert.match(show(state(6000, 'words')), / working /)

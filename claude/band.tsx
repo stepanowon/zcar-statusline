@@ -20,6 +20,8 @@ export type Band = {
   colors: ColorPair | undefined
   lines: Part[][][]
   figures: Figure[]
+  /** The items that go on after the figures. */
+  after: Part[][]
 }
 
 /** Wider than any dot in whatever font the surface has; the dot cuts it off. */
@@ -31,7 +33,7 @@ const FILL = ' '.repeat(8)
  */
 export function drawBand(
   { Box, Text }: Pick<Elements['desktop'], 'Box' | 'Text'>,
-  { surface, lit, tint, fire, sign, colors, lines, figures }: Band,
+  { surface, lit, tint, fire, sign, colors, lines, figures, after }: Band,
 ) {
   // VS Code rounds the corners of every Box with a background, which turns a
   // dot this small into an oval. It leaves a Text's square, so that is painted.
@@ -72,29 +74,28 @@ export function drawBand(
     </Box>
   )
 
+  const item = (parts: Part[], painted: Paint | undefined) =>
+    frame(
+      painted,
+      parts.map(({ label, value, tone }, i) => (
+        <Text>
+          {i > 0 && ' '}
+          {label && `${label} `}
+          <Text
+            bold={painted !== undefined}
+            color={toneColor(tone, painted, THEME_TONES) ?? painted?.text}
+          >
+            {value}
+          </Text>
+        </Text>
+      )),
+    )
+
   const body = (
     <Box flexDirection="column">
       {lines.map((line, at) => (
         <Box flexWrap="wrap" minHeight={isBeside ? 1 : undefined}>
-          {line.map((parts, place) => {
-            const painted = paint(colors, at, place)
-
-            return frame(
-              painted,
-              parts.map(({ label, value, tone }, i) => (
-                <Text>
-                  {i > 0 && ' '}
-                  {label && `${label} `}
-                  <Text
-                    bold={painted !== undefined}
-                    color={toneColor(tone, painted, THEME_TONES) ?? painted?.text}
-                  >
-                    {value}
-                  </Text>
-                </Text>
-              )),
-            )
-          })}
+          {line.map((parts, place) => item(parts, paint(colors, at, place)))}
         </Box>
       ))}
       <Box flexWrap="wrap" alignItems="center">
@@ -105,6 +106,9 @@ export function drawBand(
             paint(colors, lines.length, i),
             `${figure.label ? `${figure.label} ` : ''}${figureValue(figure)}`,
           ),
+        )}
+        {after.map((parts, i) =>
+          item(parts, paint(colors, lines.length, figures.length + i)),
         )}
       </Box>
     </Box>

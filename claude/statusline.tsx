@@ -28,6 +28,8 @@ export type StatusLine = {
   colors: ColorPair | undefined
   lines: Part[][][]
   figures: Figure[]
+  /** The items that go on after the figures. */
+  after: Part[][]
   /** The person's own status line, if it is shown, and other mods' rows. */
   own: RenderChildren
   /** Whether a row is left for the figures; else they go beside `own`. */
@@ -37,7 +39,7 @@ export type StatusLine = {
 /** The status line for the terminal. */
 export function drawStatusLine(
   { Box, Text }: Pick<Elements['terminal'], 'Box' | 'Text'>,
-  { lit, tint, fire: scene, sign, isColorless, colors, lines, figures, own, isStacked }: StatusLine,
+  { lit, tint, fire: scene, sign, isColorless, colors, lines, figures, after, own, isStacked }: StatusLine,
 ) {
   const fire = scene ?? sign
   const pair = isColorless ? undefined : colors
@@ -124,7 +126,8 @@ export function drawStatusLine(
 
   const scanner = (
     <Box flexShrink={0}>
-      <Text>
+      {/* The figures come first, so a narrow terminal cuts the items. */}
+      <Text wrap={isStacked ? 'truncate-end' : undefined}>
         {!fire && lamps}
         {figures.map((figure, i) => {
           // The figures take their turn as the line below the items.
@@ -135,6 +138,12 @@ export function drawStatusLine(
             i,
             i === 0 ? speed(figure, painted) : total(figure),
           )
+        })}
+        {after.map((parts, i) => {
+          const place = figures.length + i
+          const painted = paint(pair, lines.length, place)
+
+          return frame(painted, place, item(parts, painted))
         })}
       </Text>
     </Box>

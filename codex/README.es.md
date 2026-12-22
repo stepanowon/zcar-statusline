@@ -56,7 +56,7 @@ Crea `~/.codex/zcar.json` (o el mismo archivo en tu carpeta `CODEX_HOME`) y el c
 | `duration` | Tiempo desde que se creó la conversación |
 | `version` | Versión de Codex |
 
-- `items`: una `/` empieza una línea nueva, hasta tres líneas. Codex muestra como máximo tres filas de la línea de estado, así que los elementos de la tercera línea van después del coste. `off` muestra solo la luz, los tokens y el coste.
+- `items`: una `/` empieza una línea nueva, hasta cuatro líneas. Codex muestra como máximo tres filas de la línea de estado, así que los elementos de la tercera y la cuarta línea van después del coste. `off` muestra solo la luz, los tokens y el coste.
 - `colors`: dos colores distintos, u `off`. `cyan teal amber blue purple pink`
 - `light`: `scanner` (predeterminado), `fire` (hoguera) o `candle` (vela). La hoguera y la vela ocupan las tres filas de la izquierda, los elementos las filas 1 y 2 de la derecha, y los tokens y el coste la fila 3. `wave` (olas), `rocket` (cohete), `penguin` (pingüino), `cat` (gato): también ocupan las tres filas de la izquierda.
 - `sign`: el texto del letrero, una o dos líneas como `"sign": ["línea uno", "línea dos"]`, de hasta 30 columnas cada una. Se muestra cuando `light` es `sign`.

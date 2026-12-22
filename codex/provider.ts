@@ -36,6 +36,7 @@ import {
   LIGHTS,
   type Light,
   SCENES,
+  OWN_LINES,
   SUGGESTED,
   isLight,
   parseLines,
@@ -317,10 +318,13 @@ export function render(
         Array.from({ length: MAX_ROWS }, (_, at) => lines[at] ?? []),
         facts,
       )
-    : drawLines(lines, facts)
+    : drawLines(lines.slice(0, OWN_LINES), facts)
   const rows = drawn.slice(0, MAX_ROWS - 1)
-  // A line with no row of its own goes on after the figures.
-  const rest = drawn.slice(MAX_ROWS - 1).flat()
+  // A line with no row of its own goes on after the figures, as the last does.
+  const rest = [
+    ...drawn.slice(MAX_ROWS - 1),
+    ...placeLines(lines.slice(OWN_LINES), facts),
+  ].flat()
   const figures = drawFigures(rate, totalTokens(facts.tokens), costUsd)
   const lamps = text(
     {},

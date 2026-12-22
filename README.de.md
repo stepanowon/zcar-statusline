@@ -92,11 +92,11 @@ Gib in Claude Code `/zcar` ein, um das Einstellungsfenster zu öffnen. Änderung
 | Taste | Aktion |
 | --- | --- |
 | ↑ ↓ oder Tab | Zwischen den Elementen wechseln |
-| Leertaste | Das gewählte Element weiterschalten: `aus → Zeile 1 → Zeile 2 → Zeile 3` |
+| Leertaste | Das gewählte Element weiterschalten: `aus → Zeile 1 → Zeile 2 → Zeile 3 → Zeile 4` |
 | ← → | Das gewählte Element in seiner Zeile nach vorn oder hinten verschieben (bei den Schaltflächen: zwischen ihnen wechseln) |
 | Esc | Fenster schließen |
 
-`[1]`, `[2]` und `[3]` vor einem Element geben seine Zeile an; `[ ]` bedeutet, dass es ausgeschaltet ist. Auch die Schaltflächen oben erreichst du mit den Pfeiltasten und drückst sie mit der Leertaste. Das Fenster zeigt diese Reihenfolge oben an und unter den Schaltflächen einen Link, über den du dem Repository auf GitHub einen Stern geben kannst. Wenn du in der GitHub CLI (`gh`) angemeldet bist, wird beim Öffnen geprüft, ob du schon einen Stern vergeben hast; falls nicht, erscheint statt des Links die Schaltfläche `★ Stern auf GitHub geben`. Ein Stern wird nur vergeben, wenn du sie drückst.
+`[1]` bis `[4]` vor einem Element geben seine Zeile an; `[ ]` bedeutet, dass es ausgeschaltet ist. Auch die Schaltflächen oben erreichst du mit den Pfeiltasten und drückst sie mit der Leertaste. Das Fenster zeigt diese Reihenfolge oben an und unter den Schaltflächen einen Link, über den du dem Repository auf GitHub einen Stern geben kannst. Wenn du in der GitHub CLI (`gh`) angemeldet bist, wird beim Öffnen geprüft, ob du schon einen Stern vergeben hast; falls nicht, erscheint statt des Links die Schaltfläche `★ Stern auf GitHub geben`. Ein Stern wird nur vergeben, wenn du sie drückst.
 
 | Schaltfläche | Aktion |
 | --- | --- |
@@ -109,7 +109,7 @@ Gib in Claude Code `/zcar` ein, um das Einstellungsfenster zu öffnen. Änderung
 
 ### Elemente per Befehl festlegen
 
-Die Elemente erscheinen in der Reihenfolge, in der du sie eingibst. Ein `/` beginnt eine neue Zeile, bis zu drei Zeilen sind möglich.
+Die Elemente erscheinen in der Reihenfolge, in der du sie eingibst. Ein `/` beginnt eine neue Zeile, bis zu vier Zeilen sind möglich. Die Elemente der Zeile 4 folgen in der untersten Zeile auf `tok/s`, `total` und die Kosten. Um Zeilen leer zu lassen, gibst du nur die Schrägstriche ein, etwa `/zcar model / / / cwd duration`. Ein schmales Terminal schneidet die Zeile rechts ab.
 
 ```
 /zcar model effort branch diff / context 5h 5h-reset week
@@ -138,7 +138,7 @@ Das Einstellungsfenster, die Beschreibung und die Antworten von `/zcar` und der 
 
 ### Licht wählen
 
-`/zcar fire` entzündet links über vier Zeilen ein Lagerfeuer anstelle des Scanners. Deine Elemente stehen daneben in den Zeilen 1 bis 3, `tok/s`, die Gesamtzahl und die Kosten in Zeile 4. `/zcar candle` zündet stattdessen eine Kerze an, die etwa halb so breit ist. `/zcar scanner` wechselt zurück. Auch mit der Schaltfläche `Licht` im Fenster lässt sich das umstellen.
+`/zcar fire` entzündet links über vier Zeilen ein Lagerfeuer anstelle des Scanners. Deine Elemente stehen daneben in den Zeilen 1 bis 3, `tok/s`, die Gesamtzahl und die Kosten in Zeile 4, gefolgt von den Elementen der Zeile 4. `/zcar candle` zündet stattdessen eine Kerze an, die etwa halb so breit ist. `/zcar scanner` wechselt zurück. Auch mit der Schaltfläche `Licht` im Fenster lässt sich das umstellen.
 
 | Licht | In Ruhe | Bei der Arbeit | Bei vielen Tokens |
 | --- | --- | --- | --- |
@@ -315,7 +315,7 @@ Die Elemente legst du in `~/.codex/zcar.json` fest. Ein `/` beginnt eine neue Ze
 
 ![Eine dreizeilige Statuszeile in Codex CLI mit brennender Kerze](images/codex-candle.png)
 
-Codex zeichnet die Statuszeile nur einmal pro Sekunde neu. Deshalb bewegt sich das Licht des Scanners ruckweise und mit gleichbleibender Geschwindigkeit, solange Tokens verbraucht werden, und Lagerfeuer und Kerze ändern einmal pro Sekunde ihre Form. Es werden nur drei Zeilen angezeigt, daher folgen die Elemente der dritten Zeile auf die Kosten. Ein `/zcar`-Fenster gibt es nicht. Einzelheiten und eine Anleitung zum Entfernen stehen in [codex/README.de.md](codex/README.de.md).
+Codex zeichnet die Statuszeile nur einmal pro Sekunde neu. Deshalb bewegt sich das Licht des Scanners ruckweise und mit gleichbleibender Geschwindigkeit, solange Tokens verbraucht werden, und Lagerfeuer und Kerze ändern einmal pro Sekunde ihre Form. Es werden nur drei Zeilen angezeigt, daher folgen die Elemente der dritten und vierten Zeile auf die Kosten. Ein `/zcar`-Fenster gibt es nicht. Einzelheiten und eine Anleitung zum Entfernen stehen in [codex/README.de.md](codex/README.de.md).
 
 ## Deinstallation
 

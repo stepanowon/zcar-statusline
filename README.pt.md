@@ -92,11 +92,11 @@ Digite `/zcar` no Claude Code para abrir o painel de configuração. As mudança
 | Tecla | Ação |
 | --- | --- |
 | ↑ ↓ ou Tab | Mover entre os itens |
-| Espaço | Alternar o item selecionado: `desligado → linha 1 → linha 2 → linha 3` |
+| Espaço | Alternar o item selecionado: `desligado → linha 1 → linha 2 → linha 3 → linha 4` |
 | ← → | Adiantar ou atrasar o item selecionado na linha dele (nos botões: mover entre eles) |
 | Esc | Fechar o painel |
 
-`[1]`, `[2]` e `[3]` antes de um item indicam a linha dele; `[ ]` significa que está desligado. Os botões no topo também são alcançados com as setas e acionados com Espaço. O painel mostra essa ordem no topo e, abaixo dos botões, um link para dar uma estrela ao repositório no GitHub. Se você estiver conectado ao GitHub CLI (`gh`), ao abrir o painel é verificado se você já deu uma estrela e, se não, aparece o botão `★ Dar uma estrela no GitHub` no lugar do link. A estrela só é adicionada quando você aciona esse botão.
+`[1]` a `[4]` antes de um item indicam a linha dele; `[ ]` significa que está desligado. Os botões no topo também são alcançados com as setas e acionados com Espaço. O painel mostra essa ordem no topo e, abaixo dos botões, um link para dar uma estrela ao repositório no GitHub. Se você estiver conectado ao GitHub CLI (`gh`), ao abrir o painel é verificado se você já deu uma estrela e, se não, aparece o botão `★ Dar uma estrela no GitHub` no lugar do link. A estrela só é adicionada quando você aciona esse botão.
 
 | Botão | Ação |
 | --- | --- |
@@ -109,7 +109,7 @@ Digite `/zcar` no Claude Code para abrir o painel de configuração. As mudança
 
 ### Definir itens com um comando
 
-Os itens aparecem na ordem em que você os digita. Uma `/` começa uma nova linha, até o máximo de três.
+Os itens aparecem na ordem em que você os digita. Uma `/` começa uma nova linha, até o máximo de quatro. Os itens da linha 4 vêm depois de `tok/s`, `total` e do custo, na última linha. Para deixar linhas vazias, digite só as barras, como em `/zcar model / / / cwd duration`. Um terminal estreito corta a linha pela direita.
 
 ```
 /zcar model effort branch diff / context 5h 5h-reset week
@@ -138,7 +138,7 @@ O painel de configuração, a descrição e as respostas de `/zcar` e o aviso de
 
 ### Escolher a luz
 
-`/zcar fire` acende uma fogueira nas quatro linhas da esquerda, no lugar do scanner. Seus itens ficam ao lado, nas linhas 1 a 3, e `tok/s`, o total e o custo, na linha 4. `/zcar candle` acende uma vela, com cerca de metade da largura. `/zcar scanner` volta ao scanner. O botão `Luz` do painel também faz a troca.
+`/zcar fire` acende uma fogueira nas quatro linhas da esquerda, no lugar do scanner. Seus itens ficam ao lado, nas linhas 1 a 3, e `tok/s`, o total e o custo, na linha 4, seguidos dos itens da linha 4. `/zcar candle` acende uma vela, com cerca de metade da largura. `/zcar scanner` volta ao scanner. O botão `Luz` do painel também faz a troca.
 
 | Luz | Em repouso | Durante o trabalho | Com muitos tokens |
 | --- | --- | --- | --- |
@@ -315,7 +315,7 @@ Escolha os itens em `~/.codex/zcar.json`. Uma `/` começa uma nova linha, e uma 
 
 ![Linha de status de três linhas no Codex CLI com a vela acesa](images/codex-candle.png)
 
-O Codex redesenha a linha de status apenas uma vez por segundo, então a luz do scanner avança aos saltos, em uma única velocidade, enquanto tokens são usados, e a fogueira e a vela mudam de forma uma vez por segundo. Só três linhas são mostradas, por isso os itens da terceira linha vêm depois do custo. Não há painel `/zcar`. Os detalhes e como desinstalar estão em [codex/README.pt.md](codex/README.pt.md).
+O Codex redesenha a linha de status apenas uma vez por segundo, então a luz do scanner avança aos saltos, em uma única velocidade, enquanto tokens são usados, e a fogueira e a vela mudam de forma uma vez por segundo. Só três linhas são mostradas, por isso os itens da terceira e da quarta linha vêm depois do custo. Não há painel `/zcar`. Os detalhes e como desinstalar estão em [codex/README.pt.md](codex/README.pt.md).
 
 ## Desinstalação
 

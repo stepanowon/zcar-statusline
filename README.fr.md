@@ -92,11 +92,11 @@ Saisissez `/zcar` dans Claude Code pour ouvrir le panneau de configuration. Les 
 | Touche | Action |
 | --- | --- |
 | ↑ ↓ ou Tab | Passer d'un élément à l'autre |
-| Espace | Faire avancer l'élément sélectionné : `désactivé → ligne 1 → ligne 2 → ligne 3` |
+| Espace | Faire avancer l'élément sélectionné : `désactivé → ligne 1 → ligne 2 → ligne 3 → ligne 4` |
 | ← → | Avancer ou reculer l'élément sélectionné dans sa ligne (sur les boutons : passer de l'un à l'autre) |
 | Échap | Fermer le panneau |
 
-`[1]`, `[2]` et `[3]` devant un élément indiquent sa ligne ; `[ ]` signifie qu'il est désactivé. Les boutons du haut s'atteignent aussi avec les flèches et s'actionnent avec Espace. Le panneau rappelle cet ordre en haut et propose, sous les boutons, un lien pour ajouter une étoile au dépôt sur GitHub. Si vous êtes connecté à GitHub CLI (`gh`), l'ouverture du panneau vérifie si vous avez déjà ajouté une étoile et, sinon, affiche le bouton `★ Ajouter une étoile sur GitHub` à la place du lien. L'étoile n'est ajoutée que lorsque vous actionnez ce bouton.
+`[1]` à `[4]` devant un élément indiquent sa ligne ; `[ ]` signifie qu'il est désactivé. Les boutons du haut s'atteignent aussi avec les flèches et s'actionnent avec Espace. Le panneau rappelle cet ordre en haut et propose, sous les boutons, un lien pour ajouter une étoile au dépôt sur GitHub. Si vous êtes connecté à GitHub CLI (`gh`), l'ouverture du panneau vérifie si vous avez déjà ajouté une étoile et, sinon, affiche le bouton `★ Ajouter une étoile sur GitHub` à la place du lien. L'étoile n'est ajoutée que lorsque vous actionnez ce bouton.
 
 | Bouton | Action |
 | --- | --- |
@@ -109,7 +109,7 @@ Saisissez `/zcar` dans Claude Code pour ouvrir le panneau de configuration. Les 
 
 ### Définir les éléments avec une commande
 
-Les éléments s'affichent dans l'ordre où vous les saisissez. Un `/` commence une nouvelle ligne, jusqu'à trois lignes.
+Les éléments s'affichent dans l'ordre où vous les saisissez. Un `/` commence une nouvelle ligne, jusqu'à quatre lignes. Les éléments de la ligne 4 suivent `tok/s`, `total` et le coût, sur la dernière rangée. Pour laisser des lignes vides, saisissez seulement les barres, comme dans `/zcar model / / / cwd duration`. Un terminal étroit coupe la rangée par la droite.
 
 ```
 /zcar model effort branch diff / context 5h 5h-reset week
@@ -138,7 +138,7 @@ Le panneau de configuration, la description et les réponses de `/zcar` et l'ann
 
 ### Choisir la lumière
 
-`/zcar fire` allume un feu de camp sur les quatre rangées de gauche, à la place du scanner. Vos éléments se placent à côté, sur les rangées 1 à 3, et `tok/s`, le total et le coût sur la rangée 4. `/zcar candle` allume plutôt une bougie, environ deux fois moins large. `/zcar scanner` revient au scanner. Le bouton `Lumière` du panneau permet aussi d'en changer.
+`/zcar fire` allume un feu de camp sur les quatre rangées de gauche, à la place du scanner. Vos éléments se placent à côté, sur les rangées 1 à 3, et `tok/s`, le total et le coût sur la rangée 4, suivis des éléments de la ligne 4. `/zcar candle` allume plutôt une bougie, environ deux fois moins large. `/zcar scanner` revient au scanner. Le bouton `Lumière` du panneau permet aussi d'en changer.
 
 | Lumière | Au repos | Pendant le travail | Avec beaucoup de tokens |
 | --- | --- | --- | --- |
@@ -315,7 +315,7 @@ Choisissez les éléments dans `~/.codex/zcar.json`. Un `/` commence une nouvell
 
 ![Une ligne d'état de trois rangées dans Codex CLI avec la bougie allumée](images/codex-candle.png)
 
-Codex ne redessine la ligne d'état qu'une fois par seconde : la lumière du scanner avance donc par à-coups, à une seule vitesse, tant que des tokens sont utilisés, et le feu de camp et la bougie changent de forme une fois par seconde. Seules trois rangées sont affichées ; les éléments de la troisième ligne suivent donc le coût. Il n'y a pas de panneau `/zcar`. Les détails et la marche à suivre pour le supprimer se trouvent dans [codex/README.fr.md](codex/README.fr.md).
+Codex ne redessine la ligne d'état qu'une fois par seconde : la lumière du scanner avance donc par à-coups, à une seule vitesse, tant que des tokens sont utilisés, et le feu de camp et la bougie changent de forme une fois par seconde. Seules trois rangées sont affichées ; les éléments des troisième et quatrième lignes suivent donc le coût. Il n'y a pas de panneau `/zcar`. Les détails et la marche à suivre pour le supprimer se trouvent dans [codex/README.fr.md](codex/README.fr.md).
 
 ## Désinstallation
 

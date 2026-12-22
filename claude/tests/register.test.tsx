@@ -294,7 +294,7 @@ const lockedStore = (on: On) => {
   const lock = { isOn: true }
   const saved = {
     layout: {
-      lines: [['turns'], ['cwd', 'model'], []],
+      lines: [['turns'], ['cwd', 'model'], [], []],
       isOwnHidden: true,
       light: 'candle',
       colors: ['teal', 'pink'],
@@ -381,7 +381,7 @@ test('the pane moves an item and hides the own status line', async ($, on) => {
 
   const pane = await $.ui.mount(PANE)
   expect(
-    await pane.find({ type: 'Text', text: /\[1\] 1st line → \[2\] 2nd line/ }),
+    await pane.find({ type: 'Text', text: /\[1\] 1st line → \[2\] → \[3\] → \[4\] tok\/s → off$/ }),
   ).toBeDefined()
   expect(
     await pane.find({ type: 'Link', text: /Star zcar-statusline on GitHub/ }),
@@ -633,6 +633,41 @@ test('NO_COLOR leaves the chosen colors out', async ($, on) => {
   expect(found).toBeDefined()
   expect((found?.props as { color?: string }).color).toBeUndefined()
   await ui.unmount()
+})
+
+test('the fourth line goes on after the tokens and the cost', async ($, on) => {
+  richSession(on)
+  mock.store(on)
+  drawOwn(on)
+  await $.command.run(run('model / / / version cwd'))
+  await $.command.run(run('color off'))
+  const has = async (text: RegExp, props: object = {}) => {
+    const ui = await $.ui.mount({ ...SITE, props: { ...PROPS, ...props } })
+    const found = await ui.find({ type: 'Text', text })
+    await ui.unmount()
+
+    return found !== undefined
+  }
+  const row = /idle \| total .* tok.* \| v2\.1\.348 \| ~\/app$/
+  expect(await has(row)).toBe(true)
+  // Beside a scene, too, and with no other row left.
+  await $.command.run(run('cat'))
+  expect(await has(row)).toBe(true)
+  expect(await has(row, { text: null, maxRows: 1 })).toBe(true)
+
+  // Without a row for the figures the items are left out, and the pane says so.
+  expect(await has(/v2\.1\.348/, { maxRows: 1 })).toBe(false)
+  await $.command.run(run('/ / / version'))
+  expect(await has(/idle/, { maxRows: 1 })).toBe(true)
+  const pane = await $.ui.mount(PANE)
+  expect(
+    await pane.find({ type: 'Text', text: /^No room for 1 line/ }),
+  ).toBeDefined()
+  await pane.unmount()
+
+  // In colors they take their turn after the figures.
+  await $.command.run(run('color teal pink'))
+  expect(await has(/ tok .* v2\.1\.348 $/)).toBe(true)
 })
 
 test('a campfire takes four rows, with the items and figures beside it', async ($, on) => {

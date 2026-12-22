@@ -124,11 +124,11 @@ test('keys walk the pane, choose with Space and otherwise stay in it', async () 
 
   await focus('model')
   const lines: number[] = []
-  for (const key of ['space', ' ', 'space', 'space']) {
+  for (const key of ['space', ' ', 'space', 'space', 'space']) {
     await press(key)
     lines.push(lineOf('model'))
   }
-  expect(lines.join()).toBe('1,2,3,0')
+  expect(lines.join()).toBe('1,2,3,4,0')
   await focus('suggested')
   await press('space')
   expect([lineOf('model'), lineOf('context')].join()).toBe('1,2')

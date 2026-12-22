@@ -6,6 +6,7 @@ import { type Facts, type ItemId, isContextFull } from '../shared/items'
 import {
   EMPTY,
   type Layout,
+  OWN_LINES,
   SCENES,
   SUGGESTED,
   isLight,
@@ -224,15 +225,20 @@ function drawLight<T>(
   const { lit, fire, rate, tint } = readMeter(isContextFull(facts))
   const { usage, costUsd } = readTotals()
   const height = Math.min(FIRE_ROWS, rows)
+  const own = lines.slice(0, OWN_LINES)
   const fitted = light !== 'scanner'
-    ? fitBeside(lines, facts, rows, taken)
-    : fitLines(lines, facts, rows - taken - 1)
-  hiddenLines = fitted.hidden
+    ? fitBeside(own, facts, rows, taken)
+    : fitLines(own, facts, rows - taken - 1)
+  // Without a row of their own the figures stand beside the person's status line.
+  const after = placeLines(lines.slice(OWN_LINES), facts).flat()
+  const hasRow = rows > taken
+  hiddenLines = fitted.hidden + (after.length > 0 && !hasRow ? 1 : 0)
 
   return {
     lit,
     tint,
     figures: drawFigures(rate, totalTokens(usage), costUsd),
+    after: hasRow ? after : [],
     fire: scene
       ? draw(scene, fire.burnt, fire.heat, height, tint)
       : undefined,

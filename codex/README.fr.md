@@ -56,7 +56,7 @@ Créez `~/.codex/zcar.json` (ou le même fichier dans votre dossier `CODEX_HOME`
 | `duration` | Temps écoulé depuis la création de la conversation |
 | `version` | Version de Codex |
 
-- `items` : un `/` commence une nouvelle ligne, jusqu'à trois lignes. Codex affiche au plus trois rangées de ligne d'état ; les éléments de la troisième ligne suivent donc le coût. `off` n'affiche que la lumière, les tokens et le coût.
+- `items` : un `/` commence une nouvelle ligne, jusqu'à quatre lignes. Codex affiche au plus trois rangées de ligne d'état ; les éléments des troisième et quatrième lignes suivent donc le coût. `off` n'affiche que la lumière, les tokens et le coût.
 - `colors` : deux couleurs différentes, ou `off`. `cyan teal amber blue purple pink`
 - `light` : `scanner` (par défaut), `fire` (feu de camp) ou `candle` (bougie). Le feu de camp et la bougie occupent les trois rangées de gauche, les éléments les rangées 1 et 2 à droite, et les tokens et le coût la rangée 3. `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat): ils occupent aussi les trois rangées de gauche.
 - `sign`: le texte du panneau, une ou deux lignes comme `"sign": ["ligne un", "ligne deux"]`, de 30 colonnes au plus chacune. Il s'affiche quand `light` vaut `sign`.

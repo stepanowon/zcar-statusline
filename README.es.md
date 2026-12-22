@@ -92,11 +92,11 @@ Escribe `/zcar` en Claude Code para abrir el panel de configuración. Los cambio
 | Tecla | Acción |
 | --- | --- |
 | ↑ ↓ o Tab | Moverse entre los elementos |
-| Espacio | Cambiar el elemento seleccionado: `apagado → línea 1 → línea 2 → línea 3` |
+| Espacio | Cambiar el elemento seleccionado: `apagado → línea 1 → línea 2 → línea 3 → línea 4` |
 | ← → | Adelantar o atrasar el elemento seleccionado en su línea (en los botones: moverse entre ellos) |
 | Esc | Cerrar el panel |
 
-`[1]`, `[2]` y `[3]` delante de un elemento indican su línea; `[ ]` significa que está apagado. A los botones de arriba también se llega con las flechas y se pulsan con Espacio. El panel muestra este orden en la parte superior y, debajo de los botones, un enlace para dar una estrella al repositorio en GitHub. Si has iniciado sesión en GitHub CLI (`gh`), al abrir el panel se comprueba si ya le diste una estrella y, si no, aparece el botón `★ Dar una estrella en GitHub` en lugar del enlace. La estrella solo se añade cuando pulsas ese botón.
+`[1]` a `[4]` delante de un elemento indican su línea; `[ ]` significa que está apagado. A los botones de arriba también se llega con las flechas y se pulsan con Espacio. El panel muestra este orden en la parte superior y, debajo de los botones, un enlace para dar una estrella al repositorio en GitHub. Si has iniciado sesión en GitHub CLI (`gh`), al abrir el panel se comprueba si ya le diste una estrella y, si no, aparece el botón `★ Dar una estrella en GitHub` en lugar del enlace. La estrella solo se añade cuando pulsas ese botón.
 
 | Botón | Acción |
 | --- | --- |
@@ -109,7 +109,7 @@ Escribe `/zcar` en Claude Code para abrir el panel de configuración. Los cambio
 
 ### Definir elementos con un comando
 
-Los elementos se muestran en el orden en que los escribes. Una `/` empieza una línea nueva, hasta un máximo de tres.
+Los elementos se muestran en el orden en que los escribes. Una `/` empieza una línea nueva, hasta un máximo de cuatro. Los elementos de la línea 4 van a continuación de `tok/s`, `total` y el coste, en la última fila. Para dejar líneas vacías, escribe solo las barras, como en `/zcar model / / / cwd duration`. Una terminal estrecha corta la fila por la derecha.
 
 ```
 /zcar model effort branch diff / context 5h 5h-reset week
@@ -138,7 +138,7 @@ El panel de configuración, la descripción y las respuestas de `/zcar` y el avi
 
 ### Elegir la luz
 
-`/zcar fire` enciende una hoguera en las cuatro filas de la izquierda, en lugar del escáner. Tus elementos van a su lado, en las filas 1 a 3, y `tok/s`, el total y el coste, en la fila 4. `/zcar candle` enciende una vela, de más o menos la mitad de ancho. `/zcar scanner` vuelve al escáner. El botón `Luz` del panel también lo cambia.
+`/zcar fire` enciende una hoguera en las cuatro filas de la izquierda, en lugar del escáner. Tus elementos van a su lado, en las filas 1 a 3, y `tok/s`, el total y el coste, en la fila 4, seguidos de los elementos de la línea 4. `/zcar candle` enciende una vela, de más o menos la mitad de ancho. `/zcar scanner` vuelve al escáner. El botón `Luz` del panel también lo cambia.
 
 | Luz | En reposo | Al trabajar | Con muchos tokens |
 | --- | --- | --- | --- |
@@ -315,7 +315,7 @@ Elige los elementos en `~/.codex/zcar.json`. Una `/` empieza una línea nueva, y
 
 ![Línea de estado de tres filas en Codex CLI con la vela encendida](images/codex-candle.png)
 
-Codex redibuja la línea de estado solo una vez por segundo, así que la luz del escáner avanza a saltos y a una única velocidad mientras se usan tokens, y la hoguera y la vela cambian de forma una vez por segundo. Solo se muestran tres filas, por lo que los elementos de la tercera línea van después del coste. No hay panel `/zcar`. Los detalles y la forma de desinstalarlo están en [codex/README.es.md](codex/README.es.md).
+Codex redibuja la línea de estado solo una vez por segundo, así que la luz del escáner avanza a saltos y a una única velocidad mientras se usan tokens, y la hoguera y la vela cambian de forma una vez por segundo. Solo se muestran tres filas, por lo que los elementos de la tercera y la cuarta línea van después del coste. No hay panel `/zcar`. Los detalles y la forma de desinstalarlo están en [codex/README.es.md](codex/README.es.md).
 
 ## Desinstalación
 

@@ -56,7 +56,7 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 | `duration` | 대화를 만든 뒤 지난 시간 |
 | `version` | Codex 버전 |
 
-- `items`: `/`로 줄을 나누며 최대 세 줄입니다. Codex가 상태 줄을 세 줄까지만 보여 주므로, 세 번째 줄의 항목은 비용 뒤에 이어집니다. `off`면 불빛과 토큰, 비용만 표시합니다.
+- `items`: `/`로 줄을 나누며 최대 네 줄입니다. Codex가 상태 줄을 세 줄까지만 보여 주므로, 세 번째와 네 번째 줄의 항목은 비용 뒤에 이어집니다. `off`면 불빛과 토큰, 비용만 표시합니다.
 - `colors`: 서로 다른 두 색 또는 `off`. `cyan teal amber blue purple pink`
 - `light`: `scanner`(기본값), `fire`(모닥불), `candle`(촛불). 모닥불과 촛불은 왼쪽 세 줄에, 항목은 오른쪽 1~2번째 줄에, 토큰과 비용은 3번째 줄에 나옵니다. `wave`(파도), `rocket`(로켓), `penguin`(펭귄), `cat`(고양이): 이 넷도 왼쪽 세 줄에 나옵니다.
 - `sign`: 전광판의 문구입니다. `"sign": ["첫 줄", "둘째 줄"]`처럼 한두 줄을 적으며, 한 줄은 최대 30칸(한글은 15자)입니다. `light`를 `sign`으로 해야 나옵니다.

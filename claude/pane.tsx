@@ -13,6 +13,7 @@ import {
   LIGHTS,
   type Layout,
   MAX_LINES,
+  OWN_LINES,
   SUGGESTED,
   cycle,
   isItem,
@@ -51,13 +52,15 @@ export const BEFORE_STAR = BUTTONS[BUTTONS.length - 1]!.id
 /** The pane's rows: its stops, two of help, two of warnings and one to spare. */
 export const PANE_ROWS = STOPS.length + 5
 
-/** `[ ] off → [1] 1st line → … → off`, the way Space moves an item. */
+/** `[ ] off → [1] 1st line → [2] → … → off`, the way Space moves an item. */
 const orderOf = (say: Messages) =>
   [
     `[ ] ${say.off}`,
     ...Array.from(
       { length: MAX_LINES },
-      (_, at) => `[${at + 1}] ${say.line(at + 1)}`,
+      // The first tells what the numbers are, the last that it is the tokens' row.
+      (_, at) =>
+        `[${at + 1}]${at === 0 ? ` ${say.line(1)}` : at === OWN_LINES ? ' tok/s' : ''}`,
     ),
     say.off,
   ].join(' → ')

@@ -9,8 +9,10 @@ import { ROCKET } from './rocket'
 import { type Sign, readSign } from './sign'
 import { WAVE } from './wave'
 
-/** The engine gives a status line five rows; the scanner and one more need room. */
-export const MAX_LINES = 3
+/** Lines with a row of their own, of the five the engine gives a status line. */
+export const OWN_LINES = 3
+/** The last line has none: its items go on after the tokens and the cost. */
+export const MAX_LINES = OWN_LINES + 1
 
 /** Makes it `MAX_LINES` lines, each what `line` gives for its place. */
 const fill = (line: (at: number) => ItemId[] | undefined): ItemId[][] =>
@@ -35,7 +37,7 @@ export const isLight = (value: unknown): value is Light =>
 export const DEFAULT_LIGHT: Light = 'scanner'
 
 export type Layout = {
-  /** Always `MAX_LINES` long; an empty line is not drawn. */
+  /** Always `MAX_LINES` long; an empty line is not drawn. The last one follows the figures. */
   lines: ItemId[][]
   /** Whether the person's own `statusLine` output is left out. */
   isOwnHidden: boolean

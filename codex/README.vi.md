@@ -56,7 +56,7 @@ Tạo `~/.codex/zcar.json` (hoặc cùng tệp đó trong thư mục `CODEX_HOME
 | `duration` | Thời gian kể từ khi tạo cuộc trò chuyện |
 | `version` | Phiên bản Codex |
 
-- `items`: dấu `/` bắt đầu một dòng mới, tối đa ba dòng. Codex chỉ hiện tối đa ba hàng của dòng trạng thái, vì vậy các mục ở dòng thứ ba nằm tiếp sau chi phí. `off` chỉ hiện ánh đèn, token và chi phí.
+- `items`: dấu `/` bắt đầu một dòng mới, tối đa bốn dòng. Codex chỉ hiện tối đa ba hàng của dòng trạng thái, vì vậy các mục ở dòng thứ ba và thứ tư nằm tiếp sau chi phí. `off` chỉ hiện ánh đèn, token và chi phí.
 - `colors`: hai màu khác nhau, hoặc `off`. `cyan teal amber blue purple pink`
 - `light`: `scanner` (mặc định), `fire` (lửa trại) hoặc `candle` (nến). Lửa trại và nến chiếm ba hàng bên trái, các mục ở hàng 1–2 bên phải, còn token và chi phí ở hàng 3. `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo): chúng cũng chiếm ba hàng bên trái.
 - `sign`: chữ trên bảng, một hoặc hai dòng như `"sign": ["dòng một", "dòng hai"]`, mỗi dòng tối đa 30 cột. Chữ hiện khi `light` là `sign`.

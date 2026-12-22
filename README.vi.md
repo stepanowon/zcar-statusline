@@ -92,11 +92,11 @@ Gõ `/zcar` trong Claude Code để mở bảng cài đặt. Thay đổi hiện 
 | Phím | Thao tác |
 | --- | --- |
 | ↑ ↓ hoặc Tab | Di chuyển giữa các mục |
-| Phím cách | Chuyển mục đang chọn theo thứ tự `tắt → dòng 1 → dòng 2 → dòng 3` |
+| Phím cách | Chuyển mục đang chọn theo thứ tự `tắt → dòng 1 → dòng 2 → dòng 3 → dòng 4` |
 | ← → | Đưa mục đang chọn lên trước hoặc ra sau trong dòng của nó (ở các nút: di chuyển giữa các nút) |
 | Esc | Đóng bảng |
 
-`[1]`, `[2]` và `[3]` trước mỗi mục cho biết mục đó nằm ở dòng nào; `[ ]` nghĩa là đang tắt. Các nút ở trên cũng được chọn bằng phím mũi tên và nhấn bằng phím cách. Thứ tự này được ghi ở đầu bảng, còn bên dưới các nút có liên kết để tặng sao cho kho mã trên GitHub. Nếu bạn đã đăng nhập GitHub CLI (`gh`), khi mở bảng, plugin sẽ kiểm tra xem bạn đã tặng sao chưa; nếu chưa, nút `★ Tặng sao trên GitHub` sẽ hiện thay cho liên kết. Sao chỉ được thêm khi bạn nhấn nút đó.
+`[1]` đến `[4]` trước mỗi mục cho biết mục đó nằm ở dòng nào; `[ ]` nghĩa là đang tắt. Các nút ở trên cũng được chọn bằng phím mũi tên và nhấn bằng phím cách. Thứ tự này được ghi ở đầu bảng, còn bên dưới các nút có liên kết để tặng sao cho kho mã trên GitHub. Nếu bạn đã đăng nhập GitHub CLI (`gh`), khi mở bảng, plugin sẽ kiểm tra xem bạn đã tặng sao chưa; nếu chưa, nút `★ Tặng sao trên GitHub` sẽ hiện thay cho liên kết. Sao chỉ được thêm khi bạn nhấn nút đó.
 
 | Nút | Thao tác |
 | --- | --- |
@@ -109,7 +109,7 @@ Gõ `/zcar` trong Claude Code để mở bảng cài đặt. Thay đổi hiện 
 
 ### Đặt mục bằng lệnh
 
-Các mục hiện theo đúng thứ tự bạn gõ. Dấu `/` bắt đầu một dòng mới, tối đa ba dòng.
+Các mục hiện theo đúng thứ tự bạn gõ. Dấu `/` bắt đầu một dòng mới, tối đa bốn dòng. Các mục ở dòng 4 nằm tiếp sau `tok/s`, `total` và chi phí ở hàng cuối. Để bỏ trống dòng, chỉ gõ dấu `/`, ví dụ `/zcar model / / / cwd duration`. Terminal hẹp sẽ cắt hàng này từ bên phải.
 
 ```
 /zcar model effort branch diff / context 5h 5h-reset week
@@ -138,7 +138,7 @@ Bảng cài đặt, phần mô tả và câu trả lời của `/zcar` cùng th�
 
 ### Chọn ánh sáng
 
-`/zcar fire` đốt lửa trại ở bốn hàng bên trái thay cho đèn quét. Các mục của bạn nằm bên cạnh ở hàng 1 đến 3, còn `tok/s`, tổng số token và chi phí nằm ở hàng 4. `/zcar candle` thì thắp một ngọn nến, rộng chừng một nửa. `/zcar scanner` chuyển về đèn quét. Nút `Ánh sáng` trong bảng cài đặt cũng đổi được.
+`/zcar fire` đốt lửa trại ở bốn hàng bên trái thay cho đèn quét. Các mục của bạn nằm bên cạnh ở hàng 1 đến 3, còn `tok/s`, tổng số token và chi phí nằm ở hàng 4, tiếp theo là các mục của dòng 4. `/zcar candle` thì thắp một ngọn nến, rộng chừng một nửa. `/zcar scanner` chuyển về đèn quét. Nút `Ánh sáng` trong bảng cài đặt cũng đổi được.
 
 | Ánh sáng | Khi nghỉ | Khi làm việc | Khi dùng nhiều token |
 | --- | --- | --- | --- |
@@ -315,7 +315,7 @@ Chọn các mục trong `~/.codex/zcar.json`. Dấu `/` bắt đầu một dòng
 
 ![Dòng trạng thái ba hàng trong Codex CLI với ngọn nến đang cháy](images/codex-candle.png)
 
-Codex chỉ vẽ lại dòng trạng thái mỗi giây một lần, nên trong lúc dùng token, ánh đèn quét di chuyển theo từng nấc với một tốc độ duy nhất, còn lửa trại và nến đổi hình mỗi giây một lần. Chỉ có ba hàng được hiện, vì vậy các mục ở dòng thứ ba nằm tiếp sau chi phí. Không có bảng cài đặt `/zcar`. Chi tiết và cách gỡ bỏ có trong [codex/README.vi.md](codex/README.vi.md).
+Codex chỉ vẽ lại dòng trạng thái mỗi giây một lần, nên trong lúc dùng token, ánh đèn quét di chuyển theo từng nấc với một tốc độ duy nhất, còn lửa trại và nến đổi hình mỗi giây một lần. Chỉ có ba hàng được hiện, vì vậy các mục ở dòng thứ ba và thứ tư nằm tiếp sau chi phí. Không có bảng cài đặt `/zcar`. Chi tiết và cách gỡ bỏ có trong [codex/README.vi.md](codex/README.vi.md).
 
 ## Gỡ cài đặt
 
