@@ -122,9 +122,9 @@ test('the penguin waddles to and fro at work and stands in the middle at rest', 
   }
   for (const rows of [FIRE_ROWS, FIRE_ROWS - 1]) {
     // Whenever the work ended, it stands on both feet and does not slide.
-    for (const time of TIMES) expect(feet(time, 0, rows)).toEqual([6, 8])
+    for (const time of TIMES) expect(feet(time, 0, rows)).toEqual([5, 6, 8, 9])
 
-    // Redrawn once a second, it still changes feet and gets to both sides.
+    // Redrawn once a second, it still changes feet and gets about.
     for (const heat of [heatFor(0), 1]) {
       let fire = { heat, burnt: 0 }
       const walked = Array.from({ length: 40 }, () => {
@@ -132,11 +132,11 @@ test('the penguin waddles to and fro at work and stands in the middle at rest', 
 
         return { step: Math.floor(fire.burnt * 2), feet: feet(fire.burnt, fire.heat, rows) }
       })
-      expect(walked.every(one => one.feet.length === 1)).toBe(true)
+      expect(walked.every(one => one.feet.length === 2)).toBe(true)
       const changes = walked.filter((one, i) => i > 0 && (one.step - walked[i - 1]!.step) % 2 === 1)
       expect(changes.length).toBeGreaterThan(20)
       const places = walked.map(one => one.feet[0]!)
-      expect(Math.min(...places) < 5 && Math.max(...places) > 9).toBe(true)
+      expect(Math.max(...places) - Math.min(...places)).toBeGreaterThan(4)
     }
   }
 })

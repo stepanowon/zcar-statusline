@@ -5,27 +5,35 @@ import { tintRgb } from './tint'
 /** What each letter of the pictures below is painted in. */
 const PAINTS: Record<string, Rgb> = {
   // Not black, which a dark terminal would swallow.
-  B: [0x3c, 0x50, 0x80],
-  W: [0xf4, 0xf6, 0xfc],
-  O: [0xff, 0x9c, 0x28],
-  S: [0xe8, 0x38, 0x38],
+  B: [0x34, 0x46, 0x78],
+  W: [0xfa, 0xfa, 0xff],
+  // The eyes.
+  K: [0x1c, 0x22, 0x38],
+  // The cheeks.
+  P: [0xff, 0xa0, 0xb4],
+  O: [0xff, 0xa6, 0x30],
 }
 const ICE: Rgb = [0x8c, 0xc8, 0xec]
 const SNOW: Rgb = [0xf0, 0xf6, 0xff]
 
 /**
- * The penguin from the front, a letter to a square dot, so that its colors
- * stay clear of each other: two dots make one character.
+ * The penguin from the front without its wings and feet, a letter to a square
+ * dot, so that its colors stay clear of each other: two dots, one above the
+ * other, make one character.
  */
-const HEAD = [' BBB ', 'BWBWB', 'BBOBB']
-const BODY = ['SSSSS', 'BWWWB', 'BWWWB']
-/** Seen from the crown down, without the crown and a row of the belly. */
-const LOW_HEAD = HEAD.slice(1)
-const LOW_BODY = BODY.slice(0, 2)
+const WHOLE = [
+  ' BBBBB ',
+  'BBWBWBB',
+  'BWKWKWB',
+  'BWPOPWB',
+  'BBWWWBB',
+  'BWWWWWB',
+]
+const LOW = [' BBBBB ', 'BWKWKWB', 'BWPOPWB', 'BWWWWWB']
 
 const COLUMNS = 15
 /** The columns to each side of its middle that the penguin needs, wings out. */
-const REACH = 3
+const REACH = 4
 const PATH = COLUMNS - 1 - 2 * REACH
 
 /**
@@ -34,7 +42,7 @@ const PATH = COLUMNS - 1 - 2 * REACH
  */
 const TEMPO = 2
 
-const scene = (rows: number, head: string[], body: string[]): Scene => ({
+const scene = (rows: number, picture: string[]): Scene => ({
   rows,
   columns: COLUMNS,
   width: COLUMNS,
@@ -43,15 +51,14 @@ const scene = (rows: number, head: string[], body: string[]): Scene => ({
     const step = Math.floor(time * TEMPO)
     // To and fro, a column a step.
     const along = step % (2 * PATH)
-    const isBound = along < PATH ? 1 : -1
     const place = (along < PATH ? along : 2 * PATH - along) - PATH / 2
     // It comes back to the middle as the work dies down, and stands there.
     const middle = REACH + PATH / 2 + Math.round(place * clamp(heat / 0.7))
-    // It leans over the foot it stands on, and lifts the other.
+    // It stands on one foot and lifts the wing on that side.
     const lean = isWalking ? (step % 2 === 0 ? -1 : 1) : 0
     // With many tokens it flaps as it goes.
     const isFlapping = heat > 0.88 && (time * TEMPO) % 1 < 0.5
-    const picture = [...head, ...body]
+    const last = picture.length - 1
 
     return (x, y) => {
       const column = Math.floor(x + COLUMNS / 2)
@@ -59,28 +66,23 @@ const scene = (rows: number, head: string[], body: string[]): Scene => ({
       if (up < 1) return tintRgb(ICE, tint)
 
       const across = column - middle
+      const side = Math.sign(across)
       if (up === 1) {
-        const isFoot = across === -1 ? lean <= 0 : across === 1 && lean >= 0
+        const isFoot = Math.abs(across) === 1 || Math.abs(across) === 2
 
-        return isFoot ? PAINTS.O : undefined
+        return isFoot && lean !== -side ? PAINTS.O : undefined
       }
-      const row = picture.length + 1 - up
-      if (row < 0) return undefined
-      // The head goes with the lean, and the beak points where it walks.
-      const isHead = row < head.length
-      const at = across - (isHead ? lean : 0)
-      if (isHead && row === head.length - 1 && isWalking && Math.abs(at) < 2) {
-        return at === isBound ? PAINTS.O : PAINTS.B
+      const row = last + 2 - up
+      if (Math.abs(across) === 4) {
+        const lift = isFlapping || lean === side ? 2 : lean === 0 ? 0 : 1
+
+        return row === last - lift ? tintRgb(PAINTS.B!, tint) : undefined
       }
-      // The wings stand out below the scarf, or beside it when they flap.
-      if (Math.abs(at) === 3) {
-        return row === head.length + (isFlapping ? 0 : 1) ? PAINTS.B : undefined
-      }
-      const letter = picture[row]?.[at + 2]
+      const letter = picture[row]?.[across + 3]
       const paint = letter && PAINTS[letter]
       if (!paint) return undefined
 
-      return letter === 'S' ? tintRgb(paint, tint) : paint
+      return letter === 'B' ? tintRgb(paint, tint) : paint
     }
   },
   // Snowfall, thicker once many tokens are used.
@@ -99,8 +101,8 @@ const scene = (rows: number, head: string[], body: string[]): Scene => ({
   sparkColor: SNOW,
 })
 
-/** A penguin with a scarf that waddles to and fro on the ice. */
+/** A plump penguin that waddles to and fro on the ice. */
 export const PENGUIN: Scene = {
-  ...scene(4, HEAD, BODY),
-  short: scene(3, LOW_HEAD, LOW_BODY),
+  ...scene(4, WHOLE),
+  short: scene(3, LOW),
 }
