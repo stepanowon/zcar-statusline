@@ -57,7 +57,7 @@ codex plugin add zcar-statusline@zcar-statusline
 
 - `items`：用 `/` 换行，最多三行。Codex 的状态栏最多显示三行，因此第三行的项目会接在费用之后。设为 `off` 时只显示光点、token 和费用。
 - `colors`：两种不同的颜色，或 `off`。`cyan teal amber blue purple pink`
-- `light`：`scanner`（默认）、`fire`（篝火）、`candle`（蜡烛）。篝火和蜡烛占据左侧三行，项目显示在右侧第 1～2 行，token 和费用显示在第 3 行。`wave`（海浪）、`rocket`（火箭）、`bestie`（BESTie）：这三种也占据左侧三行。
+- `light`：`scanner`（默认）、`fire`（篝火）、`candle`（蜡烛）。篝火和蜡烛占据左侧三行，项目显示在右侧第 1～2 行，token 和费用显示在第 3 行。`wave`（海浪）、`rocket`（火箭）：这两种也占据左侧三行。
 - 项目或颜色名称有误时，状态栏第二行项目的位置会显示 `zcar: Unknown item: …` 之类的提示。项目有误时会改为显示推荐配置。
 - Codex 未提供值的项目显示为 `0` 或 `--`。
 - Git 版本低于 2.26 时不显示 `diff`。读取 diff 之前要先读取 Git 配置，这需要 Git 2.26 或更高版本。

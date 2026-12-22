@@ -1,6 +1,5 @@
 import { expect, test } from 'claude-code/testing'
 
-import { BESTIE } from '../bestie'
 import { CAMPFIRE } from '../campfire'
 import { CANDLE } from '../candle'
 import { SCENES } from '../layout'
@@ -74,7 +73,7 @@ const glyphs = (scene: Scene, time: number, heat: number) =>
     .join('\n')
 
 test('every scene moves at work and shows a signal, at rest as well', () => {
-  for (const scene of [WAVE, ROCKET, BESTIE]) {
+  for (const scene of [WAVE, ROCKET]) {
     const frames = TIMES.map(time => JSON.stringify(drawCells(scene, time, 0.8, FIRE_ROWS)))
     expect(new Set(frames).size).toBeGreaterThan(5)
     for (const heat of [0, 1]) {
@@ -108,30 +107,4 @@ test('the rocket stands on its pad at rest and leaves it at work', () => {
   // At rest nothing changes: no flame, no stars.
   expect(glyphs(ROCKET, 1, 0)).toBe(glyphs(ROCKET, 2.3, 0))
   expect(rows(0).join('').includes('·')).toBe(false)
-})
-
-test('one dancer stands at rest and repeats eight beats at work', () => {
-  expect(glyphs(BESTIE, 1, 0)).toBe(glyphs(BESTIE, 2.3, 0))
-  // Alone, in the middle of the stage: the sides are empty above the floor.
-  const rows = glyphs(BESTIE, 1, 0).split('\n').slice(0, 3)
-  for (const row of rows) {
-    expect(row.length).toBe(13)
-    expect(row.slice(0, 3).trim() + row.slice(10).trim()).toBe('')
-    expect(row.slice(5, 8).trim()).not.toBe('')
-  }
-
-  const beat = 1 / 1.39
-  const at = (beats: number) => glyphs(BESTIE, (beats + 0.8) * beat, 0.8).split('\n').slice(0, 3)
-  const routine = Array.from({ length: 8 }, (_, i) => at(i).join('\n'))
-  // Two of the counts come twice; every other beat has a pose of its own.
-  expect(new Set(routine).size).toBe(6)
-  expect(Array.from({ length: 8 }, (_, i) => at(i + 8).join('\n'))).toEqual(routine)
-  // The seventh throws her arms wider than any other.
-  const width = (pose: string[]) => {
-    const inked = pose.flatMap(row => [...row].flatMap((glyph, x) => (glyph === ' ' ? [] : [x])))
-
-    return Math.max(...inked) - Math.min(...inked)
-  }
-  const widths = Array.from({ length: 8 }, (_, i) => width(at(i)))
-  expect(widths.indexOf(Math.max(...widths))).toBe(6)
 })
