@@ -98,7 +98,7 @@ claude plugin list
 | `关闭所有添加项` | 关闭所有已添加的项目（你自己的 `statusLine` 输出会保留） |
 | `隐藏原有状态栏` / `显示原有状态栏` | 隐藏 / 重新显示你自己的 `statusLine` 输出 |
 | `颜色: …` | 更换项目交替使用的两种颜色 |
-| `灯光: …` | 按 `scanner → fire → candle → wave → rocket → bestie` 的顺序切换 |
+| `灯光: …` | 按 `scanner → fire → candle → wave → rocket` 的顺序切换 |
 | `语言: …` | 在 `auto`（系统语言）和九种语言之间依次切换 |
 
 ### 用命令设置
@@ -116,7 +116,7 @@ claude plugin list
 | `/zcar default` | 使用推荐配置 |
 | `/zcar off` | 关闭所有已添加的项目（扫描灯、篝火或蜡烛会保留） |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | 切换为篝火 / 蜡烛 / 扫描灯 |
-| `/zcar wave` / `/zcar rocket` / `/zcar bestie` | 切换为海浪 / 火箭 / BESTie |
+| `/zcar wave` / `/zcar rocket` | 切换为海浪 / 火箭 |
 | `/zcar color <颜色> <颜色>` | 设置项目交替使用的两种颜色 |
 | `/zcar color off` | 关闭项目颜色 |
 | `/zcar lang <语言>` | 更改设置界面的语言 |
@@ -132,7 +132,7 @@ claude plugin list
 
 输入 `/zcar fire` 后，左侧四行会燃起篝火，取代扫描灯。所选项目显示在右侧第 1 至 3 行，`tok/s`、token 总数和费用显示在第 4 行。输入 `/zcar candle` 则会点亮宽度约为一半的蜡烛。用 `/zcar scanner` 可以切换回来。面板中的 `灯光` 按钮也能切换。
 
-`/zcar wave` 是一片海：空闲时平静，用的 token 越多，浪越高、越快并泛起浪花。`/zcar rocket` 是停在发射台上的火箭，工作时起飞，用的 token 越多，火焰越长。`/zcar bestie` 是向女子组合 BESTie 致敬的单人舞台，由一个像素舞者表演。她重复一段八拍动作，灵感来自《恋爱的条件》（Love Options）的编舞：举手细数条件、傲娇地转头、大幅伸展手脚。速度高时舞步加快，彩纸飘落。这是粉丝作品，与该组合没有官方关系。
+`/zcar wave` 是一片海：空闲时平静，用的 token 越多，浪越高、越快并泛起浪花。`/zcar rocket` 是停在发射台上的火箭，工作时起飞，用的 token 越多，火焰越长。
 
 ![篝火燃烧时的状态栏](images/campfire.gif)
 
@@ -282,7 +282,7 @@ codex plugin add zcar-statusline@zcar-statusline
 | `version` | Codex 版本 |
 
 - 颜色：从 `cyan teal amber blue purple pink` 中选两种不同的颜色，或 `off`
-- 灯光（`light`）：`scanner`（默认）、`fire` 或 `candle`、`wave`（海浪）、`rocket`（火箭）、`bestie`（BESTie）
+- 灯光（`light`）：`scanner`（默认）、`fire`、`candle`、`wave`（海浪）或 `rocket`（火箭）
 - 如果项目或颜色名称有误，第二行项目的位置会显示 `zcar: Unknown item: …` 之类的提示。项目名称有误时，会改为显示推荐配置。
 - Codex 没有提供值的项目会显示 `0` 或 `--`。
 

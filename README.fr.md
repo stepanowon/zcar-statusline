@@ -98,7 +98,7 @@ Saisissez `/zcar` dans Claude Code pour ouvrir le panneau de configuration. Les 
 | `Désactiver les ajouts` | Désactiver tous les éléments ajoutés (votre propre `statusLine` reste affiché) |
 | `Masquer votre ligne d'état` / `Afficher votre ligne d'état` | Masquer ou afficher la sortie de votre propre `statusLine` |
 | `Couleurs: …` | Changer les deux couleurs qui alternent sur les éléments |
-| `Lumière: …` | Parcourir `scanner → fire → candle → wave → rocket → bestie` |
+| `Lumière: …` | Parcourir `scanner → fire → candle → wave → rocket` |
 | `Langue : …` | Parcourir `auto` (la langue du système) et les neuf langues |
 
 ### Définir les éléments avec une commande
@@ -116,7 +116,7 @@ Les éléments s'affichent dans l'ordre où vous les saisissez. Un `/` commence 
 | `/zcar default` | Utiliser les éléments suggérés |
 | `/zcar off` | Désactiver tous les éléments ajoutés (le scanner, le feu de camp ou la bougie reste) |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Passer au feu de camp / à la bougie / au scanner |
-| `/zcar wave` / `/zcar rocket` / `/zcar bestie` | Passer aux vagues / à la fusée / à BESTie |
+| `/zcar wave` / `/zcar rocket` | Passer aux vagues / à la fusée |
 | `/zcar color <couleur> <couleur>` | Définir les deux couleurs qui alternent sur les éléments |
 | `/zcar color off` | Désactiver les couleurs des éléments |
 | `/zcar lang <langue>` | Changer la langue des réglages |
@@ -132,7 +132,7 @@ Le panneau de configuration, la description et les réponses de `/zcar` et l'ann
 
 `/zcar fire` allume un feu de camp sur les quatre rangées de gauche, à la place du scanner. Vos éléments se placent à côté, sur les rangées 1 à 3, et `tok/s`, le total et le coût sur la rangée 4. `/zcar candle` allume plutôt une bougie, environ deux fois moins large. `/zcar scanner` revient au scanner. Le bouton `Lumière` du panneau permet aussi d'en changer.
 
-`/zcar wave` affiche une mer calme au repos, aux vagues plus hautes, plus rapides et plus écumeuses à mesure que vous utilisez des tokens. `/zcar rocket` affiche une fusée qui attend sur son pas de tir, puis vole sur une flamme de plus en plus longue. `/zcar bestie` met en scène une danseuse en pixels, un hommage au girl group BESTie. Elle répète huit temps inspirés de la danse de « Love Options » : elle énumère des conditions la main levée, détourne la tête, puis ouvre grand les bras et les jambes. À grande vitesse, la danse s'accélère et des confettis tombent. C'est un hommage de fan, sans lien officiel avec le groupe.
+`/zcar wave` affiche une mer calme au repos, aux vagues plus hautes, plus rapides et plus écumeuses à mesure que vous utilisez des tokens. `/zcar rocket` affiche une fusée qui attend sur son pas de tir, puis vole sur une flamme de plus en plus longue.
 
 ![Une ligne d'état avec le feu de camp allumé](images/campfire.gif)
 
@@ -282,7 +282,7 @@ Choisissez les éléments dans `~/.codex/zcar.json`. Un `/` commence une nouvell
 | `version` | Version de Codex |
 
 - Couleurs : deux couleurs différentes parmi `cyan teal amber blue purple pink`, ou `off`
-- Lumière (`light`) : `scanner` (par défaut), `fire` (feu de camp), `candle` (bougie), `wave` (vagues), `rocket` (fusée) ou `bestie` (BESTie)
+- Lumière (`light`) : `scanner` (par défaut), `fire` (feu de camp), `candle` (bougie), `wave` (vagues) ou `rocket` (fusée)
 - Si un nom d'élément ou de couleur est erroné, un message comme `zcar: Unknown item: …` remplace la deuxième ligne d'éléments. Si c'est un élément qui est erroné, les éléments suggérés s'affichent à la place.
 - Les éléments pour lesquels Codex n'envoie pas de valeur affichent `0` ou `--`.
 

@@ -98,7 +98,7 @@ Gib in Claude Code `/zcar` ein, um das Einstellungsfenster zu öffnen. Änderung
 | `Hinzugefügte aus` | Alle hinzugefügten Elemente ausschalten (deine eigene `statusLine` bleibt) |
 | `Eigene Statuszeile ausblenden` / `Eigene Statuszeile einblenden` | Die Ausgabe deiner eigenen `statusLine`-Einstellung aus- oder einblenden |
 | `Farben: …` | Die beiden Farben ändern, die sich bei den Elementen abwechseln |
-| `Licht: …` | Der Reihe nach umschalten: `scanner → fire → candle → wave → rocket → bestie` |
+| `Licht: …` | Der Reihe nach umschalten: `scanner → fire → candle → wave → rocket` |
 | `Sprache: …` | Der Reihe nach umschalten: `auto` (die Systemsprache) und die neun Sprachen |
 
 ### Elemente per Befehl festlegen
@@ -116,7 +116,7 @@ Die Elemente erscheinen in der Reihenfolge, in der du sie eingibst. Ein `/` begi
 | `/zcar default` | Die vorgeschlagenen Elemente verwenden |
 | `/zcar off` | Alle hinzugefügten Elemente ausschalten (Scanner, Lagerfeuer oder Kerze bleiben) |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Zum Lagerfeuer / zur Kerze / zum Scanner wechseln |
-| `/zcar wave` / `/zcar rocket` / `/zcar bestie` | Zu den Wellen / zur Rakete / zu BESTie wechseln |
+| `/zcar wave` / `/zcar rocket` | Zu den Wellen / zur Rakete wechseln |
 | `/zcar color <Farbe> <Farbe>` | Die beiden Farben festlegen, die sich bei den Elementen abwechseln |
 | `/zcar color off` | Die Farben der Elemente ausschalten |
 | `/zcar lang <Sprache>` | Die Sprache der Einstellungen ändern |
@@ -132,7 +132,7 @@ Das Einstellungsfenster, die Beschreibung und die Antworten von `/zcar` und der 
 
 `/zcar fire` entzündet links über vier Zeilen ein Lagerfeuer anstelle des Scanners. Deine Elemente stehen daneben in den Zeilen 1 bis 3, `tok/s`, die Gesamtzahl und die Kosten in Zeile 4. `/zcar candle` zündet stattdessen eine Kerze an, die etwa halb so breit ist. `/zcar scanner` wechselt zurück. Auch mit der Schaltfläche `Licht` im Fenster lässt sich das umstellen.
 
-`/zcar wave` zeigt ein Meer, das in Ruhe still liegt und umso höhere, schnellere und schaumigere Wellen schlägt, je mehr Tokens du nutzt. `/zcar rocket` zeigt eine Rakete, die auf ihrer Rampe wartet und dann auf einer immer längeren Flamme fliegt. `/zcar bestie` bringt eine Pixel-Tänzerin auf die Bühne, eine Hommage an die Girlgroup BESTie. Sie wiederholt acht Schläge nach dem Tanz zu „Love Options“: Sie zählt mit erhobener Hand Bedingungen auf, wendet den Kopf ab und streckt Arme und Beine weit aus. Bei hohem Tempo wird der Tanz schneller und Konfetti fällt. Es ist eine Fan-Hommage ohne offizielle Verbindung zur Gruppe.
+`/zcar wave` zeigt ein Meer, das in Ruhe still liegt und umso höhere, schnellere und schaumigere Wellen schlägt, je mehr Tokens du nutzt. `/zcar rocket` zeigt eine Rakete, die auf ihrer Rampe wartet und dann auf einer immer längeren Flamme fliegt.
 
 ![Eine Statuszeile mit brennendem Lagerfeuer](images/campfire.gif)
 
@@ -282,7 +282,7 @@ Die Elemente legst du in `~/.codex/zcar.json` fest. Ein `/` beginnt eine neue Ze
 | `version` | Version von Codex |
 
 - Farben: zwei verschiedene aus `cyan teal amber blue purple pink` oder `off`
-- Licht (`light`): `scanner` (Standard), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete) oder `bestie` (BESTie)
+- Licht (`light`): `scanner` (Standard), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen) oder `rocket` (Rakete)
 - Ist der Name eines Elements oder einer Farbe falsch, erscheint anstelle der zweiten Elementzeile ein Hinweis wie `zcar: Unknown item: …`. Bei einem falschen Element werden stattdessen die vorgeschlagenen Elemente angezeigt.
 - Elemente, für die Codex keinen Wert sendet, zeigen `0` oder `--`.
 

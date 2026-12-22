@@ -1,4 +1,3 @@
-import { BESTIE } from './bestie'
 import { CAMPFIRE } from './campfire'
 import { CANDLE } from './candle'
 import { type ColorPair, isPair } from './colors'
@@ -20,7 +19,6 @@ export const LIGHTS = [
   'candle',
   'wave',
   'rocket',
-  'bestie',
 ] as const
 export type Light = (typeof LIGHTS)[number]
 
@@ -54,7 +52,6 @@ export const SCENES = {
   candle: CANDLE,
   wave: WAVE,
   rocket: ROCKET,
-  bestie: BESTIE,
 }
 
 const SUGGESTED_LINES: ItemId[][] = [
