@@ -55,7 +55,7 @@ import {
   setFocused,
   takeKey,
 } from './pane'
-import { changeLayout, currentLayout, loadLayout } from './settings'
+import { changeLayout, currentLayout } from './settings'
 import { beginTool, endTool, setStatus } from './signal'
 import { addStar, currentStar, lookUpStar } from './star'
 import { drawStatusLine } from './statusline'
@@ -103,7 +103,6 @@ async function changeByCommand(
   change: Partial<Layout>,
   done: string,
 ) {
-  await loadLayout($)
   const wrong = await tryChange($, layout => ({ ...layout, ...change }))
   await gather($)
 

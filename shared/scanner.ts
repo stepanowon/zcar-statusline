@@ -76,10 +76,6 @@ export function halo(lit: number[], tint?: Tint): string[] {
   )
 }
 
-/** Every lamp at one brightness: the scanner holding still to tell something. */
-export const steady = (level: number, cells = TRACK_CELLS) =>
-  Array<number>(cells).fill(level)
-
 /** A lamp drawn by density alone, for terminals that show no color. */
 export function shade(level: number): string {
   if (level < 0.12) return '·'

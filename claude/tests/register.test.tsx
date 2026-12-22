@@ -304,12 +304,14 @@ const lockedStore = (on: On) => {
   on('store.get', (_, e) => {
     if (e.key !== 'layout') return { value: undefined } as never
 
-    return (lock.isOn ? { deny: 'locked' } : { value: saved.layout }) as never
+    return (
+      lock.isOn ? { deny: 'locked' } : { value: saved.layout, version: 1 }
+    ) as never
   })
   on('store.set', (_, e) => {
     if (e.key === 'layout') saved.layout = e.value as never
 
-    return { value: undefined } as never
+    return { value: e.ifVersion && { isSet: true, version: 1 } } as never
   })
   on('ui.toast', (_, e) => {
     toasts.push(e.text)
@@ -337,10 +339,10 @@ test('a command keeps the saved layout when it cannot be read', async ($, on) =>
   expect((await $.command.run(run('fire'))).text).toMatch(/campfire is lit/)
   expect(saved.layout).toEqual({ ...before, light: 'fire' })
 
-  // Once known, a failure to read it does not stand in the way.
+  // Even once known: another session may have changed it since.
   lock.isOn = true
-  expect((await $.command.run(run('scanner'))).text).toMatch(/scanner is back/)
-  expect(saved.layout).toEqual({ ...before, light: 'scanner' })
+  expect((await $.command.run(run('scanner'))).text).toMatch(/could not be read/)
+  expect(saved.layout).toEqual({ ...before, light: 'fire' })
 })
 
 test('the pane keeps the saved layout when it cannot be read', async ($, on) => {
