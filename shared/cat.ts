@@ -131,8 +131,8 @@ const scene = (rows: number, { asleep, awake }: Pictures): Scene => ({
       ? []
       : Array.from(SNORE, (glyph, i) => ({
           x: 9.5 + i - COLUMNS / 2,
-          // The second row from the top.
-          y: rows * 2 - 3,
+          // The top row.
+          y: rows * 2 - 1,
           light: 1,
           glyph,
         })),
