@@ -17,13 +17,14 @@ import {
 import {
   type Facts,
   ITEM_IDS,
+  type ItemId,
   drawItem,
   formatDuration,
   modelName,
   plain,
   shortPath,
 } from '../items'
-import { EMPTY, cycle, parseLines, readLayout } from '../layout'
+import { EMPTY, cycle, parseLines, readLayout, reorder } from '../layout'
 
 const NONE: Facts = { now: 1, limits: [], tokens: {} }
 
@@ -119,6 +120,19 @@ test("the diff blanks the repository's filters, not the person's own", async () 
   const unread: string[][] = []
   expect(await readDiff(async args => (unread.push(args), undefined))).toBe(undefined)
   expect(unread.length).toBe(1)
+})
+
+test('an item moves within its line and stops at its ends', () => {
+  const lines = parseLines('model effort branch / context') as ItemId[][]
+  const moved = reorder(lines, 'model', 1)
+  expect(moved).toEqual([['effort', 'model', 'branch'], ['context'], []])
+  expect(reorder(moved, 'model', -1)).toEqual(lines)
+
+  // At an end, alone on its line or off, it stays where it is.
+  expect(reorder(lines, 'model', -1)).toBe(lines)
+  expect(reorder(lines, 'branch', 1)).toBe(lines)
+  expect(reorder(lines, 'context', 1)).toBe(lines)
+  expect(reorder(lines, 'cwd', 1)).toBe(lines)
 })
 
 test('an item cycles through the lines and off', () => {

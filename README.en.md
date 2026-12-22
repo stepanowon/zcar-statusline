@@ -87,6 +87,7 @@ Type `/zcar` in Claude Code to open the settings pane. Changes show in the statu
 | --- | --- |
 | ↑ ↓ or Tab | Move between items |
 | Space | Move the selected item on: `off → line 1 → line 2 → line 3` |
+| ← → | Move the selected item earlier or later in its line (on the buttons: move between them) |
 | Esc | Close the pane |
 
 `[1]`, `[2]` and `[3]` before an item give its line; `[ ]` means it is off. The buttons at the top are reached with the arrows and pressed with Space as well. The pane shows this order at the top, and a link to star the repository on GitHub below the buttons. If you are logged in to the GitHub CLI (`gh`), opening the pane checks whether you have starred it and, if not, shows a `★ Star on GitHub` button instead of the link. A star is added only when you press that button.
@@ -120,7 +121,7 @@ Items are shown in the order you type them. A `/` starts a new line, up to three
 | `/zcar lang <language>` | Change the language of the settings |
 | `/zcar lang auto` | Follow the system language |
 
-An item turned on in the pane joins the end of its line, so the command is easier when the order matters.
+An item turned on in the pane joins the end of its line, and ← → move it from there. The command is easier for setting the whole order at once.
 
 ### Language
 

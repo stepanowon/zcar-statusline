@@ -15,6 +15,7 @@ import {
   MAX_LINES,
   SUGGESTED,
   cycle,
+  isItem,
 } from '../shared/layout'
 import { type Messages, columnsOf } from '../shared/messages'
 import { languageName } from './language'
@@ -104,15 +105,21 @@ export function setFocused(element: string | undefined) {
 export const isFocused = (stop: Stop) => focused === stop
 
 /**
- * The button a key moves to, or the one it presses, if either. The star is
- * passed over while there is no button for it.
+ * The button a key moves to, the one it presses, or the item it reorders, if
+ * any. Left and right walk the buttons, which stand side by side, but move an
+ * item within its line. The star is passed over while there is no button for it.
  */
 export function takeKey(
   e: Key,
   star: Star,
-): { move: Stop } | { press: Stop } | undefined {
+): { move: Stop } | { press: Stop } | { reorder: ItemId; by: -1 | 1 } | undefined {
   const at = STOPS.findIndex(stop => stop === focused)
   const step = stepOf(e)
+  const stop = STOPS[at]
+
+  if (isItem(stop) && (e.key === 'left' || e.key === 'right')) {
+    return { reorder: stop, by: e.key === 'left' ? -1 : 1 }
+  }
 
   if (step !== 0) {
     let to = at < 0 ? 0 : (at + step + STOPS.length) % STOPS.length

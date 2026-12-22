@@ -46,7 +46,7 @@ const SUGGESTED_LINES: ItemId[][] = [
 ]
 export const SUGGESTED = fill(at => SUGGESTED_LINES[at])
 
-const isItem = (id: unknown): id is ItemId =>
+export const isItem = (id: unknown): id is ItemId =>
   (ITEM_IDS as unknown[]).includes(id)
 
 /** What the store holds, which another version may have written. */
@@ -74,6 +74,23 @@ export function cycle(lines: ItemId[][], id: ItemId): ItemId[][] {
 
     return i === next ? [...others, id] : others
   })
+}
+
+/**
+ * Moves an item one place within its line, towards the start or the end. The
+ * same `lines` come back if it is off or has no place to go.
+ */
+export function reorder(lines: ItemId[][], id: ItemId, by: -1 | 1): ItemId[][] {
+  const line = lines.find(one => one.includes(id)) ?? []
+  const at = line.indexOf(id)
+  const other = line[at + by]
+  if (at < 0 || other === undefined) return lines
+
+  return lines.map(one =>
+    one === line
+      ? one.map(each => (each === id ? other : each === other ? id : each))
+      : one,
+  )
 }
 
 /** Reads `model effort / context 5h`, a slash between lines; `say` words the error. */

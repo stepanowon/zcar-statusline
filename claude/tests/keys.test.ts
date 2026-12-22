@@ -12,9 +12,9 @@ const PANE = { component: 'Pane', requestId: 'zcar-items' }
 
 /**
  * The pane's own key and focus hooks, called directly: a test's engine raises
- * no `ui.key`.
+ * no `ui.key`. Each write to the store takes the next of `delays`, in ticks.
  */
-function openPane() {
+function openPane(delays: number[] = []) {
   const hooks = new Map<string, Hook>()
   void register(
     ((name: string, ...rest: unknown[]) => {
@@ -44,6 +44,7 @@ function openPane() {
     store: {
       get: async (key: string) => (key === 'layout' ? layout : undefined),
       set: async (key: string, value: Layout) => {
+        for (let left = delays.shift() ?? 0; left > 0; left--) await Promise.resolve()
         if (key === 'layout') layout = value
       },
     },
@@ -58,6 +59,7 @@ function openPane() {
     moved,
     lineOf: (id: string) =>
       (layout?.lines.findIndex(line => (line as string[]).includes(id)) ?? -1) + 1,
+    line: (at: number) => layout?.lines[at - 1]?.join(' '),
     press: async (key: string, held: Event = {}) => {
       await hooks.get('ui.key')!($, { ...PANE, key, ...held }, e => {
         passed.push(e.key)
@@ -111,6 +113,44 @@ test('keys walk the pane, choose with Space and otherwise stay in it', async () 
   await press('up', { meta: true })
   expect(passed.join()).toBe('escape,space,up')
   expect(moved.length).toBe(0)
+})
+
+test('left and right move an item within its line, not the keyboard', async () => {
+  const { press, focus, moved, passed, line } = openPane()
+  await focus('suggested')
+  await press('space')
+
+  await focus('effort')
+  await press('left')
+  expect(line(1)).toBe('effort model branch diff cwd')
+  await press('left')
+  expect(line(1)).toBe('effort model branch diff cwd')
+  for (const key of ['right', 'right']) await press(key)
+  expect(line(1)).toBe('model branch effort diff cwd')
+  expect(line(2)).toBe('context 5h 5h-reset week week-reset')
+
+  // One that is off has no place to change, and keeps the keyboard.
+  await focus('version')
+  await press('right')
+  expect(line(1)).toBe('model branch effort diff cwd')
+  expect(moved.length + passed.length).toBe(0)
+})
+
+test('keys that come at once all count, however slow the store is', async () => {
+  for (const delays of [[0, 40, 20, 0], [0, 0, 20, 40], [0, 20, 20, 20]]) {
+    const { press, focus, line } = openPane(delays)
+    await focus('suggested')
+    await press('space')
+    await focus('model')
+    await Promise.all(['right', 'right', 'right'].map(key => press(key)))
+    // Lets the writes still under way finish.
+    for (let i = 0; i < 4; i++) await press('x')
+    expect(line(1)).toBe('effort branch diff model cwd')
+
+    // What is kept in memory is no older than the store.
+    await press('right')
+    expect(line(1)).toBe('effort branch diff cwd model')
+  }
 })
 
 test('the arrows stop at the star only while it has a button', () => {

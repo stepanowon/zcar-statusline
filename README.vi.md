@@ -87,6 +87,7 @@ Gõ `/zcar` trong Claude Code để mở bảng cài đặt. Thay đổi hiện 
 | --- | --- |
 | ↑ ↓ hoặc Tab | Di chuyển giữa các mục |
 | Phím cách | Chuyển mục đang chọn theo thứ tự `tắt → dòng 1 → dòng 2 → dòng 3` |
+| ← → | Đưa mục đang chọn lên trước hoặc ra sau trong dòng của nó (ở các nút: di chuyển giữa các nút) |
 | Esc | Đóng bảng |
 
 `[1]`, `[2]` và `[3]` trước mỗi mục cho biết mục đó nằm ở dòng nào; `[ ]` nghĩa là đang tắt. Các nút ở trên cũng được chọn bằng phím mũi tên và nhấn bằng phím cách. Thứ tự này được ghi ở đầu bảng, còn bên dưới các nút có liên kết để tặng sao cho kho mã trên GitHub. Nếu bạn đã đăng nhập GitHub CLI (`gh`), khi mở bảng, plugin sẽ kiểm tra xem bạn đã tặng sao chưa; nếu chưa, nút `★ Tặng sao trên GitHub` sẽ hiện thay cho liên kết. Sao chỉ được thêm khi bạn nhấn nút đó.
@@ -120,7 +121,7 @@ Các mục hiện theo đúng thứ tự bạn gõ. Dấu `/` bắt đầu một
 | `/zcar lang <ngôn ngữ>` | Đổi ngôn ngữ của phần cài đặt |
 | `/zcar lang auto` | Theo ngôn ngữ hệ thống |
 
-Mục được bật trong bảng sẽ nằm ở cuối dòng của nó, nên khi thứ tự quan trọng thì dùng lệnh tiện hơn.
+Mục được bật trong bảng sẽ nằm ở cuối dòng của nó và có thể đổi chỗ bằng ← →. Để đặt toàn bộ thứ tự cùng lúc, dùng lệnh tiện hơn.
 
 ### Ngôn ngữ
 

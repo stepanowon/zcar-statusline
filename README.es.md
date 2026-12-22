@@ -87,6 +87,7 @@ Escribe `/zcar` en Claude Code para abrir el panel de configuración. Los cambio
 | --- | --- |
 | ↑ ↓ o Tab | Moverse entre los elementos |
 | Espacio | Cambiar el elemento seleccionado: `apagado → línea 1 → línea 2 → línea 3` |
+| ← → | Adelantar o atrasar el elemento seleccionado en su línea (en los botones: moverse entre ellos) |
 | Esc | Cerrar el panel |
 
 `[1]`, `[2]` y `[3]` delante de un elemento indican su línea; `[ ]` significa que está apagado. A los botones de arriba también se llega con las flechas y se pulsan con Espacio. El panel muestra este orden en la parte superior y, debajo de los botones, un enlace para dar una estrella al repositorio en GitHub. Si has iniciado sesión en GitHub CLI (`gh`), al abrir el panel se comprueba si ya le diste una estrella y, si no, aparece el botón `★ Dar una estrella en GitHub` en lugar del enlace. La estrella solo se añade cuando pulsas ese botón.
@@ -120,7 +121,7 @@ Los elementos se muestran en el orden en que los escribes. Una `/` empieza una l
 | `/zcar lang <idioma>` | Cambiar el idioma de la configuración |
 | `/zcar lang auto` | Seguir el idioma del sistema |
 
-Un elemento activado en el panel se añade al final de su línea, así que el comando es más cómodo cuando importa el orden.
+Un elemento activado en el panel se añade al final de su línea y se cambia de sitio con ← →. Para fijar todo el orden de una vez, el comando es más cómodo.
 
 ### Idioma
 

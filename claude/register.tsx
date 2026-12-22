@@ -11,6 +11,7 @@ import {
   SUGGESTED,
   isLight,
   parseLines,
+  reorder,
 } from '../shared/layout'
 import {
   FIRE_ROWS,
@@ -48,7 +49,7 @@ import {
   setFocused,
   takeKey,
 } from './pane'
-import { currentLayout, loadLayout, saveLayout } from './settings'
+import { changeLayout, currentLayout, loadLayout, saveLayout } from './settings'
 import { beginTool, endTool, setStatus } from './signal'
 import { addStar, currentStar, lookUpStar } from './star'
 import { drawStatusLine } from './statusline'
@@ -111,7 +112,17 @@ async function choose($: EngineInterface, stop: Stop) {
 
     return
   }
-  await save($, press(await currentLayout($), stop))
+  await changeLayout($, layout => press(layout, stop))
+  await gather($)
+}
+
+/** Moves an item within its line, if it is on one and has a place to go. */
+async function moveItem($: EngineInterface, id: ItemId, by: -1 | 1) {
+  await changeLayout($, layout => {
+    const lines = reorder(layout.lines, id, by)
+
+    return lines === layout.lines ? layout : { ...layout, lines }
+  })
 }
 
 /** By convention, any value but an empty one turns color off. */
@@ -393,6 +404,8 @@ export const register: Register = on => {
     const taken = takeKey(e, currentStar())
     if (taken && 'move' in taken) {
       void $.ui.focus({ requestId: PANE, key: taken.move })
+    } else if (taken && 'reorder' in taken) {
+      void moveItem($, taken.reorder, taken.by)
     } else if (taken) {
       void choose($, taken.press)
     }

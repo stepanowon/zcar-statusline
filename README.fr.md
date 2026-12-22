@@ -87,6 +87,7 @@ Saisissez `/zcar` dans Claude Code pour ouvrir le panneau de configuration. Les 
 | --- | --- |
 | ↑ ↓ ou Tab | Passer d'un élément à l'autre |
 | Espace | Faire avancer l'élément sélectionné : `désactivé → ligne 1 → ligne 2 → ligne 3` |
+| ← → | Avancer ou reculer l'élément sélectionné dans sa ligne (sur les boutons : passer de l'un à l'autre) |
 | Échap | Fermer le panneau |
 
 `[1]`, `[2]` et `[3]` devant un élément indiquent sa ligne ; `[ ]` signifie qu'il est désactivé. Les boutons du haut s'atteignent aussi avec les flèches et s'actionnent avec Espace. Le panneau rappelle cet ordre en haut et propose, sous les boutons, un lien pour ajouter une étoile au dépôt sur GitHub. Si vous êtes connecté à GitHub CLI (`gh`), l'ouverture du panneau vérifie si vous avez déjà ajouté une étoile et, sinon, affiche le bouton `★ Ajouter une étoile sur GitHub` à la place du lien. L'étoile n'est ajoutée que lorsque vous actionnez ce bouton.
@@ -120,7 +121,7 @@ Les éléments s'affichent dans l'ordre où vous les saisissez. Un `/` commence 
 | `/zcar lang <langue>` | Changer la langue des réglages |
 | `/zcar lang auto` | Suivre la langue du système |
 
-Un élément activé dans le panneau s'ajoute à la fin de sa ligne ; la commande est donc plus pratique quand l'ordre compte.
+Un élément activé dans le panneau s'ajoute à la fin de sa ligne, puis se déplace avec ← →. Pour fixer tout l'ordre d'un coup, la commande est plus pratique.
 
 ### Langue
 
