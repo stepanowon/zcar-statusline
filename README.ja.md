@@ -98,7 +98,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | `追加項目をすべてオフ` | 追加した項目をすべてオフにする（既存の `statusLine` の出力は残ります） |
 | `既存のステータスラインを隠す` / `既存のステータスラインを表示` | 既存の `statusLine` の出力を隠す / 再び表示する |
 | `色: …` | 項目に交互に付ける 2 色の組み合わせを変える |
-| `光: …` | `scanner → fire → candle` の順に切り替える |
+| `光: …` | `scanner → fire → candle → wave → rocket → bestie` の順に切り替える |
 | `言語: …` | `auto`（システムの言語）と 9 つの言語を順に切り替える |
 
 ### コマンドで指定する
@@ -116,6 +116,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | `/zcar default` | おすすめの項目にする |
 | `/zcar off` | 追加した項目をすべてオフにする（スキャナー、焚き火、ろうそくは残ります） |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | 焚き火 / ろうそく / スキャナーに切り替える |
+| `/zcar wave` / `/zcar rocket` / `/zcar bestie` | 波 / ロケット / BESTie に切り替える |
 | `/zcar color <色> <色>` | 項目に交互に付ける 2 色を決める |
 | `/zcar color off` | 項目の色をオフにする |
 | `/zcar lang <言語>` | 設定画面の言語を変える |
@@ -130,6 +131,8 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 ### 焚き火とろうそく
 
 `/zcar fire` と入力すると、スキャナーの代わりに左側の 4 行で焚き火が燃えます。選んだ項目は右側の 1〜3 行目に、`tok/s`、合計トークン数、コストは 4 行目に表示されます。`/zcar candle` と入力すると、幅が半分ほどのろうそくが灯ります。`/zcar scanner` で元に戻ります。パネルの `光` ボタンでも切り替えられます。
+
+`/zcar wave` は、休んでいる間は穏やかで、トークンを使うほど高く速く泡立つ波です。`/zcar rocket` は発射台で待ち、作業中に飛び立つロケットで、トークンを使うほど炎が長くなります。`/zcar bestie` は、ガールズグループ BESTie に捧げる 4 人のピクセルダンサーのステージで、速度が上がると紙吹雪の中で跳びます。ファンによるもので、グループとの公式な関係はありません。
 
 ![焚き火が燃えているステータスライン](images/campfire.gif)
 
@@ -279,7 +282,7 @@ Codex を再起動し、`/statusline` → **Choose a status line provider** → 
 | `version` | Codex のバージョン |
 
 - 色: `cyan teal amber blue purple pink` のうち異なる 2 色、または `off`
-- 明かり（`light`）: `scanner`（既定）、`fire`（焚き火）、`candle`（ろうそく）
+- 明かり（`light`）: `scanner`（既定）、`fire`（焚き火）、`candle`（ろうそく）、`wave`（波）、`rocket`（ロケット）、`bestie`（BESTie）
 - 項目名や色名が間違っていると、2 行目の項目の位置に `zcar: Unknown item: …` のような案内が出ます。項目名が間違っている場合は、おすすめの項目が代わりに表示されます。
 - Codex が値を送らない項目は `0` または `--` と表示されます。
 

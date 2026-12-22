@@ -1,8 +1,11 @@
+import { BESTIE } from './bestie'
 import { CAMPFIRE } from './campfire'
 import { CANDLE } from './candle'
 import { type ColorPair, isPair } from './colors'
 import { ITEM_IDS, type ItemId } from './items'
 import { ENGLISH, type Messages } from './messages'
+import { ROCKET } from './rocket'
+import { WAVE } from './wave'
 
 /** The engine gives a status line five rows; the scanner and one more need room. */
 export const MAX_LINES = 3
@@ -11,7 +14,14 @@ export const MAX_LINES = 3
 const fill = (line: (at: number) => ItemId[] | undefined): ItemId[][] =>
   Array.from({ length: MAX_LINES }, (_, at) => line(at) ?? [])
 
-export const LIGHTS = ['scanner', 'fire', 'candle'] as const
+export const LIGHTS = [
+  'scanner',
+  'fire',
+  'candle',
+  'wave',
+  'rocket',
+  'bestie',
+] as const
 export type Light = (typeof LIGHTS)[number]
 
 export const isLight = (value: unknown): value is Light =>
@@ -25,7 +35,7 @@ export type Layout = {
   lines: ItemId[][]
   /** Whether the person's own `statusLine` output is left out. */
   isOwnHidden: boolean
-  /** What burns beside the figures: the scanner, a campfire or a candle. */
+  /** What moves beside the figures: the scanner or one of the scenes. */
   light: Light
   /** The colors the items take in turn; absent, they are not colored. */
   colors?: ColorPair
@@ -38,7 +48,14 @@ export const EMPTY: Layout = {
 }
 
 /** What each light draws beside the lines; the scanner has a row instead. */
-export const SCENES = { scanner: undefined, fire: CAMPFIRE, candle: CANDLE }
+export const SCENES = {
+  scanner: undefined,
+  fire: CAMPFIRE,
+  candle: CANDLE,
+  wave: WAVE,
+  rocket: ROCKET,
+  bestie: BESTIE,
+}
 
 const SUGGESTED_LINES: ItemId[][] = [
   ['model', 'effort', 'branch', 'diff', 'cwd'],

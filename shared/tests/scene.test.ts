@@ -1,14 +1,20 @@
 import { expect, test } from 'claude-code/testing'
 
+import { BESTIE } from '../bestie'
 import { CAMPFIRE } from '../campfire'
 import { CANDLE } from '../candle'
+import { SCENES } from '../layout'
+import { ROCKET } from '../rocket'
 import {
   FIRE_ROWS,
+  type Scene,
   drawCells,
   drawShades,
   heatFor,
   sceneColumns,
 } from '../scene'
+import { tintFor } from '../tint'
+import { WAVE } from '../wave'
 
 const TIMES = Array.from({ length: 40 }, (_, i) => i * 0.37)
 const inked = (heat: number, time: number) =>
@@ -18,8 +24,9 @@ const inked = (heat: number, time: number) =>
 const average = (heat: number) =>
   TIMES.reduce((sum, time) => sum + inked(heat, time), 0) / TIMES.length
 
-test('a fire fills its rows and columns at every size', () => {
-  for (const scene of [CAMPFIRE, CANDLE]) {
+test('a scene fills its rows and columns at every size', () => {
+  for (const scene of Object.values(SCENES)) {
+    if (!scene) continue
     for (const rows of [1, 2, 3, FIRE_ROWS]) {
       const cells = drawCells(scene, 1, 1, rows)
       const columns = sceneColumns(scene, rows)
@@ -58,4 +65,55 @@ test('a candle without heat keeps its wax and a glowing wick', () => {
   expect(glyphs(0)[1]).toBe(' '.repeat(7))
   expect(glyphs(1)[1]).not.toBe(' '.repeat(7))
   expect(drawCells(CANDLE, 1, 0, FIRE_ROWS)[2]![3]!.back).toBeDefined()
+})
+
+/** The scene as text, a line to a row. */
+const glyphs = (scene: Scene, time: number, heat: number) =>
+  drawCells(scene, time, heat, FIRE_ROWS)
+    .map(row => row.map(({ glyph }) => glyph).join(''))
+    .join('\n')
+
+test('every scene moves at work and shows a signal, at rest as well', () => {
+  for (const scene of [WAVE, ROCKET, BESTIE]) {
+    const frames = TIMES.map(time => JSON.stringify(drawCells(scene, time, 0.8, FIRE_ROWS)))
+    expect(new Set(frames).size).toBeGreaterThan(5)
+    for (const heat of [0, 1]) {
+      for (const signal of ['waiting', 'context', 'tool', 'done'] as const) {
+        const told = drawCells(scene, 1, heat, FIRE_ROWS, tintFor(signal, 0))
+        expect(told).not.toEqual(drawCells(scene, 1, heat, FIRE_ROWS))
+      }
+    }
+  }
+})
+
+test('the sea is calm at rest and higher the more tokens are used', () => {
+  // The top half stays clear, whenever the work ended.
+  for (const time of TIMES) {
+    expect(glyphs(WAVE, time, 0).split('\n').slice(0, 2).join('').trim()).toBe('')
+  }
+  // Rows the highest wave reaches, spray aside.
+  const reach = (heat: number) =>
+    Math.max(
+      ...TIMES.map(
+        time => glyphs(WAVE, time, heat).split('\n').filter(row => /[^ ·]/.test(row)).length,
+      ),
+    )
+  expect(reach(heatFor(0)) < reach(1)).toBe(true)
+})
+
+test('the rocket stands on its pad at rest and leaves it at work', () => {
+  const rows = (heat: number) => glyphs(ROCKET, 1, heat).split('\n')
+  expect(rows(0)[0]!.trim()).toBe('')
+  expect(rows(1)[0]!.trim()).not.toBe('')
+  // At rest nothing changes: no flame, no stars.
+  expect(glyphs(ROCKET, 1, 0)).toBe(glyphs(ROCKET, 2.3, 0))
+  expect(rows(0).join('').includes('·')).toBe(false)
+})
+
+test('four dancers stand at rest and dance at work', () => {
+  expect(glyphs(BESTIE, 1, 0)).toBe(glyphs(BESTIE, 2.3, 0))
+  // Each stands in the middle of its own columns.
+  const heads = [...glyphs(BESTIE, 1, 0).split('\n')[0]!]
+  expect(heads.flatMap((glyph, at) => (glyph === ' ' ? [] : [at]))).toEqual([1, 5, 9, 13])
+  expect(new Set(TIMES.map(time => glyphs(BESTIE, time, 0.8))).size).toBeGreaterThan(3)
 })
