@@ -132,7 +132,7 @@ The settings pane, the description and answers of `/zcar`, and the new-version n
 
 `/zcar fire` burns a campfire in the left four rows in place of the scanner. Your items go in rows 1 to 3 beside it, and `tok/s`, the total and the cost in row 4. `/zcar candle` lights a candle instead, about half as wide. `/zcar scanner` switches back. The `Light` button in the pane changes it too.
 
-`/zcar wave` shows a sea that is calm at rest and rises into faster, foaming waves the more tokens you use. `/zcar rocket` shows a rocket that waits on its pad and flies on a longer flame. `/zcar bestie` puts four pixel dancers on a stage, a tribute to the girl group BESTie; at high speed they leap under confetti. It is a fan tribute with no official connection to the group.
+`/zcar wave` shows a sea that is calm at rest and rises into faster, foaming waves the more tokens you use. `/zcar rocket` shows a rocket that waits on its pad and flies on a longer flame. `/zcar bestie` puts one pixel dancer on a stage, a tribute to the girl group BESTie. She repeats eight beats inspired by the dance to “Love Options”: counting off conditions on a raised hand, turning her head away, throwing her arms and legs wide. At high speed the dance quickens and confetti falls. It is a fan tribute with no official connection to the group.
 
 ![A status line with the campfire burning](images/campfire.gif)
 

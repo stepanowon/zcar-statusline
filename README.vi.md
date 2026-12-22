@@ -132,7 +132,7 @@ Bảng cài đặt, phần mô tả và câu trả lời của `/zcar` cùng th�
 
 `/zcar fire` đốt lửa trại ở bốn hàng bên trái thay cho đèn quét. Các mục của bạn nằm bên cạnh ở hàng 1 đến 3, còn `tok/s`, tổng số token và chi phí nằm ở hàng 4. `/zcar candle` thì thắp một ngọn nến, rộng chừng một nửa. `/zcar scanner` chuyển về đèn quét. Nút `Ánh sáng` trong bảng cài đặt cũng đổi được.
 
-`/zcar wave` là mặt biển lặng khi nghỉ, sóng càng cao, càng nhanh và tung bọt khi bạn dùng càng nhiều token. `/zcar rocket` là tên lửa chờ trên bệ phóng rồi bay lên với ngọn lửa càng lúc càng dài. `/zcar bestie` đưa bốn vũ công pixel lên sân khấu để tri ân nhóm nhạc nữ BESTie; khi tốc độ cao, họ nhảy lên giữa hoa giấy. Đây là sản phẩm của người hâm mộ, không có liên hệ chính thức với nhóm.
+`/zcar wave` là mặt biển lặng khi nghỉ, sóng càng cao, càng nhanh và tung bọt khi bạn dùng càng nhiều token. `/zcar rocket` là tên lửa chờ trên bệ phóng rồi bay lên với ngọn lửa càng lúc càng dài. `/zcar bestie` đưa một vũ công pixel lên sân khấu để tri ân nhóm nhạc nữ BESTie. Cô lặp lại tám nhịp lấy cảm hứng từ vũ đạo “Love Options”: giơ tay đếm từng điều kiện, quay mặt đi, rồi dang rộng tay chân. Khi tốc độ cao, điệu nhảy nhanh hơn và hoa giấy rơi. Đây là sản phẩm của người hâm mộ, không có liên hệ chính thức với nhóm.
 
 ![Dòng trạng thái với lửa trại đang cháy](images/campfire.gif)
 
