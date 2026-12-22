@@ -5,7 +5,7 @@ export const DONE_MS = 2500
 /** How long a waiting prompt makes the light pulse; it stays lit after. */
 export const PULSE_MS = 60_000
 
-/** How long `tool` stays in words after a tool, so that short ones do not flicker. */
+/** How long `tool` stays after a tool, so that short ones do not flicker. */
 export const TOOL_MS = 1000
 
 type Status = 'busy' | 'waiting' | 'idle'
@@ -39,7 +39,7 @@ export function endTool(now: number) {
 }
 
 /** The most urgent signal at `now`, given whether the context is full. */
-export function signalAt(now: number, isContextFull: boolean): Signal | undefined {
+function signalAt(now: number, isContextFull: boolean): Signal | undefined {
   return topSignal({
     waiting: status === 'waiting',
     context: isContextFull,

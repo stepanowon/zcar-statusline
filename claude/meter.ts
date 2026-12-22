@@ -3,8 +3,8 @@ import type { EngineInterface, Timer } from 'claude-code'
 import { type Burning, burn } from '../shared/scene'
 import { createRate } from '../shared/rate'
 import { glow, speedFor } from '../shared/scanner'
-import { tintFor } from '../shared/tint'
-import { doneLeft, isPulsing, isSignalMoving, signalAt, stateAt } from './signal'
+import { type Signal, tintFor } from '../shared/tint'
+import { doneLeft, isPulsing, isSignalMoving, stateAt } from './signal'
 
 /** The engine redraws a status line ten times a second at most. */
 const FRAME_MS = 100
@@ -95,7 +95,10 @@ export const readState = (isContextFull: boolean) =>
  * a full context while nothing runs.
  */
 export function readMeter(isContextFull: boolean) {
-  const signal = signalAt(lastNow, isContextFull)
+  // Taken from the state in words, so that the color changes along with it.
+  const state = readState(isContextFull)
+  const signal: Signal | undefined =
+    state === 'working' || state === 'idle' ? undefined : state
   const hold =
     signal === 'waiting'
       ? 0.85
