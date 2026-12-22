@@ -177,10 +177,11 @@ const richSession = (
   const ran: string[] = []
   /** What each command was run under. */
   const envs: unknown[] = []
+  const session = { model: 'claude-opus-5-5' }
 
   const clock = mock.clock(on, { now: NOW })
   mock.env(on, { ...ENGLISH, HOME: '/home/me', ...env })
-  on('session.model', () => ({ value: 'claude-opus-5-5' }) as never)
+  on('session.model', () => ({ value: session.model }) as never)
   on('session.cwd', () => ({ value: '/home/me/app' }) as never)
   on('session.turns', () => ({ value: 3 }) as never)
   on('session.version', () => ({ value: { version: '2.1.348' } }) as never)
@@ -218,7 +219,7 @@ const richSession = (
   })
   on('ui.open', () => ({ value: { isPlaced: true } }) as never)
 
-  return { ran, envs, clock }
+  return { ran, envs, clock, session }
 }
 
 const run = (args: string) => ({
@@ -489,7 +490,7 @@ test('an own status line is not added to unasked', async ($, on) => {
 })
 
 test('the effort is the last one the model ran at, then what is set', async ($, on) => {
-  richSession(on, { effortLevel: undefined })
+  const { session } = richSession(on, { effortLevel: undefined })
   mock.store(on, {
     layout: { lines: [['effort']], isOwnHidden: true },
     efforts: { 'Opus 5.5': 'medium' },
@@ -534,6 +535,21 @@ test('the effort is the last one the model ran at, then what is set', async ($, 
 
   const step = { ...STEP, model: 'claude-opus-5-5', effort: 'low' } as const
   for await (const _ of $.turn.step(step));
+  await $.command.run(run('effort'))
+  expect(await shows(/^effort low$/)).toBe(true)
+
+  // A model whose request carries none has none, and a subagent's tells nothing.
+  const { effort: _, ...none } = { ...step, model: 'claude-haiku-4-5-20251001' }
+  for await (const _ of $.turn.step({ ...none, model: step.model, agentId: 'a' }));
+  await $.command.run(run('effort'))
+  expect(await shows(/^effort low$/)).toBe(true)
+  session.model = 'claude-haiku-4-5'
+  for await (const _ of $.turn.step(none));
+  await $.command.run(run('effort'))
+  expect(await shows(/^effort --$/)).toBe(true)
+
+  // Back at the first one, its own holds again.
+  session.model = step.model
   await $.command.run(run('effort'))
   expect(await shows(/^effort low$/)).toBe(true)
 })
@@ -1010,6 +1026,51 @@ test('a full context turns the lamps violet: where auto-compaction runs, else at
   context = { tokens: 170_000, window: 200_000, percent: 85 }
   await read()
   expect(await firstLamp($)).toBe(violet)
+})
+
+test('another model has its own point of auto-compaction at once', async ($, on) => {
+  const clock = mock.clock(on, { now: 1_000_000 })
+  mock.env(on, ENGLISH)
+  mock.store(on)
+  drawOwn(on)
+  let model = 'claude-opus-5-5[1m]'
+  on('session.model', () => ({ value: model }) as never)
+  on('command.register', () => ({ value: { command: 'zcar' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('session.info', () => ({ value: { transcriptPath: '' } }) as never)
+  on('session.usage', (_, e) => {
+    const window = model.endsWith('[1m]') ? 1_000_000 : 200_000
+    const breakdown = {
+      isAutoCompactEnabled: true,
+      autoCompactThreshold: window * 0.8,
+    }
+    const context = { tokens: 165_000, window, percent: 165_000 / (window / 100) }
+
+    return {
+      value: {
+        startedAt: 0,
+        context: { ...context, ...(e.breakdown && { breakdown }) },
+        rateLimits: [],
+        cost: { usd: 0 },
+      },
+    } as never
+  })
+  const violet = color(0.3, { hue: 285, gain: 1 })
+
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  await clock.settle()
+  expect(await firstLamp($)).toBe(color(0))
+
+  // At the next look, well within the minute the point is kept for.
+  model = 'claude-opus-5-5'
+  await clock.advance(10_000)
+  await clock.settle()
+  expect(await firstLamp($)).toBe(violet)
+
+  model = 'claude-opus-5-5[1m]'
+  await clock.advance(10_000)
+  await clock.settle()
+  expect(await firstLamp($)).toBe(color(0))
 })
 
 test('the lamps are blue while a tool runs', async ($, on) => {

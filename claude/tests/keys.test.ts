@@ -12,7 +12,8 @@ const PANE = { component: 'Pane', requestId: 'zcar-items' }
 
 /**
  * The pane's own key and focus hooks, called directly: a test's engine raises
- * no `ui.key`. Each write to the store takes the next of `delays`, in ticks.
+ * no `ui.key`. Each write to the store takes the next of `delays`, in ticks,
+ * and fails while `store.isFull`.
  */
 function openPane(delays: number[] = []) {
   const hooks = new Map<string, Hook>()
@@ -26,12 +27,14 @@ function openPane(delays: number[] = []) {
   )
 
   let layout: Layout | undefined
+  const store = { isFull: false }
+  const toasts: string[] = []
   const passed: unknown[] = []
   const moved: string[] = []
   const nothing = async () => undefined
   const $ = {
     clock: { now: async () => 0 },
-    env: { get: nothing },
+    env: { get: async (name: string) => (name === 'LANG' ? 'en_US' : undefined) },
     process: { run: async () => ({ exitCode: 1, stdout: '' }) },
     session: {
       usage: async () => ({}),
@@ -45,16 +48,20 @@ function openPane(delays: number[] = []) {
       get: async (key: string) => (key === 'layout' ? layout : undefined),
       set: async (key: string, value: Layout) => {
         for (let left = delays.shift() ?? 0; left > 0; left--) await Promise.resolve()
+        if (store.isFull) throw new Error('full')
         if (key === 'layout') layout = value
       },
     },
     ui: {
       invalidate: () => undefined,
+      toast: (text: string) => void toasts.push(text),
       focus: async ({ key }: { key: string }) => void moved.push(key),
     },
   }
 
   return {
+    store,
+    toasts,
     passed,
     moved,
     lineOf: (id: string) =>
@@ -134,6 +141,33 @@ test('left and right move an item within its line, not the keyboard', async () =
   await press('right')
   expect(line(1)).toBe('model branch effort diff cwd')
   expect(moved.length + passed.length).toBe(0)
+})
+
+test('a change by key that cannot be saved is told and taken back', async () => {
+  const { press, focus, line, store, toasts } = openPane()
+  await focus('suggested')
+  await press('space')
+  const before = line(1)
+  expect(toasts.length).toBe(0)
+
+  store.isFull = true
+  // A button, an item's order and the language.
+  await focus('clear')
+  await press('space')
+  await focus('model')
+  await press('right')
+  await focus('language')
+  await press('space')
+  expect(toasts.length).toBe(3)
+  for (const text of toasts) expect(text).toMatch(/could not be saved/)
+
+  // The next change starts from what the store still has.
+  store.isFull = false
+  await focus('effort')
+  await press('left')
+  expect(before).toBe('model effort branch diff cwd')
+  expect(line(1)).toBe('effort model branch diff cwd')
+  expect(toasts.length).toBe(3)
 })
 
 test('keys that come at once all count, however slow the store is', async () => {

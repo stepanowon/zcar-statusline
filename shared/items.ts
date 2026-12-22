@@ -284,7 +284,10 @@ export function formatDuration(ms: number): string {
   return `${minutes}m`
 }
 
-/** The home folder as `~`, and only the last folders of a long path. */
+/**
+ * The home folder as `~`, and only the last folders of a long path, unless it
+ * has so few that leaving any out makes it no shorter.
+ */
 export function shortPath(path: string, home: string | undefined): string {
   const isInHome =
     home &&
@@ -294,6 +297,7 @@ export function shortPath(path: string, home: string | undefined): string {
   if (short.length <= 40) return short
 
   const separator = short.includes('\\') ? '\\' : '/'
+  const last = ['…', ...short.split(separator).slice(-2)].join(separator)
 
-  return ['…', ...short.split(separator).slice(-2)].join(separator)
+  return last.length < short.length ? last : short
 }
