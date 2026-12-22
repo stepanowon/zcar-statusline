@@ -57,7 +57,7 @@ Lege `~/.codex/zcar.json` an (bzw. dieselbe Datei in deinem `CODEX_HOME`-Ordner)
 
 - `items`: Ein `/` beginnt eine neue Zeile, höchstens drei Zeilen. Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher folgen die Elemente der dritten Zeile auf die Kosten. `off` zeigt nur das Licht, die Tokens und die Kosten.
 - `colors`: zwei verschiedene Farben oder `off`. `cyan teal amber blue purple pink`
-- `light`: `scanner` (Standard), `fire` (Lagerfeuer) oder `candle` (Kerze). Lagerfeuer und Kerze belegen links drei Zeilen, die Elemente rechts die Zeilen 1 und 2, Tokens und Kosten die Zeile 3. `wave` (Wellen), `rocket` (Rakete): auch sie belegen links drei Zeilen.
+- `light`: `scanner` (Standard), `fire` (Lagerfeuer) oder `candle` (Kerze). Lagerfeuer und Kerze belegen links drei Zeilen, die Elemente rechts die Zeilen 1 und 2, Tokens und Kosten die Zeile 3. `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin): auch sie belegen links drei Zeilen.
 - Ist ein Element- oder Farbname falsch, erscheint an der Stelle der zweiten Elementzeile ein Hinweis wie `zcar: Unknown item: …`. Bei einem falschen Element werden stattdessen die empfohlenen Elemente angezeigt.
 - Elemente, für die Codex keinen Wert liefert, zeigen `0` oder `--`.
 - Ist dein Git älter als 2.26, wird `diff` nicht angezeigt: Bevor zcar den Diff liest, liest es die Git-Konfiguration, und dafür braucht es Git 2.26 oder neuer.

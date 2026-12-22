@@ -98,7 +98,7 @@ Escribe `/zcar` en Claude Code para abrir el panel de configuración. Los cambio
 | `Apagar los añadidos` | Apagar todos los elementos añadidos (tu propio `statusLine` se mantiene) |
 | `Ocultar tu línea de estado` / `Mostrar tu línea de estado` | Ocultar o mostrar la salida de tu propio `statusLine` |
 | `Colores: …` | Cambiar los dos colores que se alternan en los elementos |
-| `Luz: …` | Recorrer `scanner → fire → candle → wave → rocket` |
+| `Luz: …` | Recorrer `scanner → fire → candle → wave → rocket → penguin` |
 | `Idioma: …` | Recorrer `auto` (el idioma del sistema) y los nueve idiomas |
 
 ### Definir elementos con un comando
@@ -116,7 +116,7 @@ Los elementos se muestran en el orden en que los escribes. Una `/` empieza una l
 | `/zcar default` | Usar los elementos sugeridos |
 | `/zcar off` | Apagar todos los elementos añadidos (el escáner, la hoguera o la vela se mantienen) |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Cambiar a la hoguera / la vela / el escáner |
-| `/zcar wave` / `/zcar rocket` | Cambiar a las olas / el cohete |
+| `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Cambiar a las olas / el cohete / el pingüino |
 | `/zcar color <color> <color>` | Definir los dos colores que se alternan en los elementos |
 | `/zcar color off` | Desactivar los colores de los elementos |
 | `/zcar lang <idioma>` | Cambiar el idioma de la configuración |
@@ -132,7 +132,7 @@ El panel de configuración, la descripción y las respuestas de `/zcar` y el avi
 
 `/zcar fire` enciende una hoguera en las cuatro filas de la izquierda, en lugar del escáner. Tus elementos van a su lado, en las filas 1 a 3, y `tok/s`, el total y el coste, en la fila 4. `/zcar candle` enciende una vela, de más o menos la mitad de ancho. `/zcar scanner` vuelve al escáner. El botón `Luz` del panel también lo cambia.
 
-`/zcar wave` muestra un mar en calma en reposo, con olas más altas, rápidas y espumosas cuantos más tokens usas. `/zcar rocket` muestra un cohete que espera en su plataforma y vuela con una llama cada vez más larga.
+`/zcar wave` muestra un mar en calma en reposo, con olas más altas, rápidas y espumosas cuantos más tokens usas. `/zcar rocket` muestra un cohete que espera en su plataforma y vuela con una llama cada vez más larga. `/zcar penguin` muestra un pingüino sobre el hielo que en reposo se queda en el centro y al trabajar camina balanceándose de un lado a otro; con muchos tokens aletea y nieva más.
 
 ![Línea de estado con la hoguera encendida](images/campfire.gif)
 
@@ -282,7 +282,7 @@ Elige los elementos en `~/.codex/zcar.json`. Una `/` empieza una línea nueva, y
 | `version` | Versión de Codex |
 
 - Colores: dos distintos de `cyan teal amber blue purple pink`, u `off`
-- Luz (`light`): `scanner` (predeterminado), `fire`, `candle`, `wave` (olas) o `rocket` (cohete)
+- Luz (`light`): `scanner` (predeterminado), `fire`, `candle`, `wave` (olas), `rocket` (cohete) o `penguin` (pingüino)
 - Si el nombre de un elemento o de un color es incorrecto, un aviso como `zcar: Unknown item: …` ocupa el lugar de la segunda línea de elementos. Si lo incorrecto es un elemento, se muestran los sugeridos en su lugar.
 - Los elementos para los que Codex no envía ningún valor muestran `0` o `--`.
 

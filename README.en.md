@@ -98,7 +98,7 @@ Type `/zcar` in Claude Code to open the settings pane. Changes show in the statu
 | `Clear added items` | Turn all added items off; your own `statusLine` stays |
 | `Hide own status line` / `Show own status line` | Hide or show the output of your own `statusLine` setting |
 | `Colors: …` | Change the two colors the items take in turn |
-| `Light: …` | Step through `scanner → fire → candle → wave → rocket` |
+| `Light: …` | Step through `scanner → fire → candle → wave → rocket → penguin` |
 | `Language: …` | Step through `auto` (the system language) and the nine languages |
 
 ### Set items with a command
@@ -116,7 +116,7 @@ Items are shown in the order you type them. A `/` starts a new line, up to three
 | `/zcar default` | Use the suggested items |
 | `/zcar off` | Turn all added items off (the scanner, campfire or candle stays) |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Switch to the campfire / the candle / the scanner |
-| `/zcar wave` / `/zcar rocket` | Switch to the waves / the rocket |
+| `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Switch to the waves / the rocket / the penguin |
 | `/zcar color <color> <color>` | Set the two colors the items take in turn |
 | `/zcar color off` | Turn the item colors off |
 | `/zcar lang <language>` | Change the language of the settings |
@@ -132,7 +132,7 @@ The settings pane, the description and answers of `/zcar`, and the new-version n
 
 `/zcar fire` burns a campfire in the left four rows in place of the scanner. Your items go in rows 1 to 3 beside it, and `tok/s`, the total and the cost in row 4. `/zcar candle` lights a candle instead, about half as wide. `/zcar scanner` switches back. The `Light` button in the pane changes it too.
 
-`/zcar wave` shows a sea that is calm at rest and rises into faster, foaming waves the more tokens you use. `/zcar rocket` shows a rocket that waits on its pad and flies on a longer flame.
+`/zcar wave` shows a sea that is calm at rest and rises into faster, foaming waves the more tokens you use. `/zcar rocket` shows a rocket that waits on its pad and flies on a longer flame. `/zcar penguin` shows a penguin on the ice that stands in the middle at rest and waddles to and fro at work; with many tokens it flaps its wings and more snow falls.
 
 ![A status line with the campfire burning](images/campfire.gif)
 
@@ -282,7 +282,7 @@ Choose the items in `~/.codex/zcar.json`. A `/` starts a new line, and a saved c
 | `version` | Codex version |
 
 - Colors: two different ones of `cyan teal amber blue purple pink`, or `off`
-- Light (`light`): `scanner` (the default), `fire`, `candle`, `wave` (waves) or `rocket` (rocket)
+- Light (`light`): `scanner` (the default), `fire`, `candle`, `wave` (waves), `rocket` (rocket) or `penguin` (penguin)
 - If an item or color name is wrong, a note such as `zcar: Unknown item: …` takes the place of the second line of items. With a wrong item, the suggested items are shown instead.
 - Items Codex sends no value for show `0` or `--`.
 
