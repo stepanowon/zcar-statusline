@@ -91,6 +91,7 @@ export const ENGLISH: Messages = {
     wave: 'The sea is rolling. /zcar scanner brings the scanner back.',
     rocket: 'The rocket is ready to fly. /zcar scanner brings the scanner back.',
     penguin: 'The penguin is out for a walk. /zcar scanner brings the scanner back.',
+    cat: 'The cat is at the keyboard. /zcar scanner brings the scanner back.',
     sign: 'The sign is up. /zcar sign one / two changes its words, /zcar scanner brings the scanner back.',
   },
   signLimits: max =>
@@ -144,6 +145,7 @@ export const MESSAGES: Record<Language, Messages> = {
       wave: '파도를 띄웠습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
       rocket: '로켓을 준비했습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
       penguin: '펭귄이 산책을 나왔습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
+      cat: '고양이가 키보드 앞에 앉았습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
       sign: '전광판을 켰습니다. 문구는 /zcar sign 첫 줄 / 둘째 줄로 바꾸고, /zcar scanner로 스캐너로 돌아갑니다.',
     },
     signLimits: max =>
@@ -213,6 +215,7 @@ export const MESSAGES: Record<Language, Messages> = {
       wave: '波を立てました。/zcar scanner でスキャナーに戻ります。',
       rocket: 'ロケットを用意しました。/zcar scanner でスキャナーに戻ります。',
       penguin: 'ペンギンが散歩に出ました。/zcar scanner でスキャナーに戻ります。',
+      cat: '猫がキーボードの前に座りました。/zcar scanner でスキャナーに戻ります。',
       sign: '電光掲示板を点けました。文字は /zcar sign 1行目 / 2行目 で変更、/zcar scanner でスキャナーに戻ります。',
     },
     signLimits: max =>
@@ -282,6 +285,7 @@ export const MESSAGES: Record<Language, Messages> = {
       wave: '海浪已涌起。输入 /zcar scanner 可恢复扫描灯。',
       rocket: '火箭已就位。输入 /zcar scanner 可恢复扫描灯。',
       penguin: '企鹅出来散步了。输入 /zcar scanner 可恢复扫描灯。',
+      cat: '猫咪坐到键盘前了。输入 /zcar scanner 可恢复扫描灯。',
       sign: '电子屏已点亮。输入 /zcar sign 第一行 / 第二行 可更改文字，输入 /zcar scanner 可恢复扫描灯。',
     },
     signLimits: max =>
@@ -351,6 +355,7 @@ export const MESSAGES: Record<Language, Messages> = {
       wave: 'El mar está en marcha. /zcar scanner recupera el escáner.',
       rocket: 'El cohete está listo. /zcar scanner recupera el escáner.',
       penguin: 'El pingüino ha salido a pasear. /zcar scanner recupera el escáner.',
+      cat: 'El gato está ante el teclado. /zcar scanner recupera el escáner.',
       sign: 'El letrero está encendido. /zcar sign uno / dos cambia el texto y /zcar scanner recupera el escáner.',
     },
     signLimits: max =>
@@ -421,6 +426,7 @@ export const MESSAGES: Record<Language, Messages> = {
       wave: 'O mar está em movimento. /zcar scanner traz o scanner de volta.',
       rocket: 'O foguete está pronto. /zcar scanner traz o scanner de volta.',
       penguin: 'O pinguim saiu para passear. /zcar scanner traz o scanner de volta.',
+      cat: 'O gato está no teclado. /zcar scanner traz o scanner de volta.',
       sign: 'O letreiro está aceso. /zcar sign um / dois muda o texto e /zcar scanner traz o scanner de volta.',
     },
     signLimits: max =>
@@ -491,6 +497,7 @@ export const MESSAGES: Record<Language, Messages> = {
       wave: 'La mer est levée. /zcar scanner rétablit le scanner.',
       rocket: 'La fusée est prête. /zcar scanner rétablit le scanner.',
       penguin: 'Le manchot est parti se promener. /zcar scanner rétablit le scanner.',
+      cat: 'Le chat est au clavier. /zcar scanner rétablit le scanner.',
       sign: 'Le panneau est allumé. /zcar sign un / deux change le texte, /zcar scanner rétablit le scanner.',
     },
     signLimits: max =>
@@ -562,6 +569,7 @@ export const MESSAGES: Record<Language, Messages> = {
       wave: 'Das Meer wogt. /zcar scanner holt den Scanner zurück.',
       rocket: 'Die Rakete steht bereit. /zcar scanner holt den Scanner zurück.',
       penguin: 'Der Pinguin geht spazieren. /zcar scanner holt den Scanner zurück.',
+      cat: 'Die Katze sitzt an der Tastatur. /zcar scanner holt den Scanner zurück.',
       sign: 'Die Anzeigetafel leuchtet. /zcar sign eins / zwei ändert den Text, /zcar scanner holt den Scanner zurück.',
     },
     signLimits: max =>
@@ -631,6 +639,7 @@ export const MESSAGES: Record<Language, Messages> = {
       wave: 'Sóng đã nổi lên. Gõ /zcar scanner để quay lại đèn quét.',
       rocket: 'Tên lửa đã sẵn sàng. Gõ /zcar scanner để quay lại đèn quét.',
       penguin: 'Chim cánh cụt đã ra ngoài đi dạo. Gõ /zcar scanner để quay lại đèn quét.',
+      cat: 'Mèo đã ngồi vào bàn phím. Gõ /zcar scanner để quay lại đèn quét.',
       sign: 'Bảng chữ đã bật. Gõ /zcar sign một / hai để đổi chữ, /zcar scanner để quay lại đèn quét.',
     },
     signLimits: max =>

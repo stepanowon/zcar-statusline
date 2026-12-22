@@ -1,5 +1,6 @@
 import { CAMPFIRE } from './campfire'
 import { CANDLE } from './candle'
+import { CAT } from './cat'
 import { type ColorPair, isPair } from './colors'
 import { ITEM_IDS, type ItemId } from './items'
 import { ENGLISH, type Messages } from './messages'
@@ -22,6 +23,7 @@ export const LIGHTS = [
   'wave',
   'rocket',
   'penguin',
+  'cat',
   'sign',
 ] as const
 export type Light = (typeof LIGHTS)[number]
@@ -62,6 +64,7 @@ export const SCENES = {
   wave: WAVE,
   rocket: ROCKET,
   penguin: PENGUIN,
+  cat: CAT,
   sign: undefined,
 }
 

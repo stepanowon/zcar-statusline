@@ -2,6 +2,7 @@ import { expect, test } from 'claude-code/testing'
 
 import { CAMPFIRE } from '../campfire'
 import { CANDLE } from '../candle'
+import { CAT } from '../cat'
 import { SCENES } from '../layout'
 import { PENGUIN } from '../penguin'
 import { ROCKET } from '../rocket'
@@ -138,5 +139,40 @@ test('the penguin waddles to and fro at work and stands in the middle at rest', 
       const places = walked.map(one => one.feet[0]!)
       expect(Math.max(...places) - Math.min(...places)).toBeGreaterThan(4)
     }
+  }
+})
+
+test('the cat types with one paw after the other at work and sleeps at rest', () => {
+  for (const cat of [CAT, CAT.short!]) {
+    const frame = (time: number, heat: number) => {
+      const at = cat.at(time, heat)
+
+      return Array.from({ length: cat.rows * 2 }, (_, y) =>
+        Array.from({ length: cat.columns }, (_, x) =>
+          at(x - cat.columns / 2 + 0.5, y + 0.5)?.join() ?? '',
+        ),
+      )
+    }
+    // The key that is pressed is the one of another color.
+    const keyAt = (time: number, heat: number) => {
+      const keys = frame(time, heat)[0]!
+      const pressed = keys.flatMap((key, x) => (key !== '' && key !== keys[0] ? [x] : []))
+      expect(pressed.length).toBe(1)
+
+      return pressed[0]
+    }
+    for (const heat of [heatFor(0), 1]) {
+      expect(new Set(TIMES.map(time => keyAt(time, heat)))).toEqual(new Set([2, 6]))
+    }
+    const taps = (heat: number) =>
+      Array.from({ length: 200 }, (_, i) => keyAt(i / 20, heat)).filter(
+        (key, i, all) => i > 0 && key !== all[i - 1],
+      ).length
+    expect(taps(1)).toBeGreaterThan(taps(heatFor(0)))
+
+    // Asleep it lies still, whenever the work ended.
+    const asleep = JSON.stringify(frame(0, 0))
+    expect(TIMES.every(time => JSON.stringify(frame(time, 0)) === asleep)).toBe(true)
+    expect(asleep).not.toBe(JSON.stringify(frame(0, heatFor(0))))
   }
 })

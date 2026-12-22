@@ -98,7 +98,7 @@ Gõ `/zcar` trong Claude Code để mở bảng cài đặt. Thay đổi hiện 
 | `Tắt các mục đã thêm` | Tắt tất cả các mục đã thêm (`statusLine` của riêng bạn vẫn còn) |
 | `Ẩn dòng trạng thái của bạn` / `Hiện dòng trạng thái của bạn` | Ẩn hoặc hiện nội dung từ thiết lập `statusLine` của riêng bạn |
 | `Màu: …` | Đổi cặp màu tô xen kẽ cho các mục |
-| `Ánh sáng: …` | Chuyển lần lượt `scanner → fire → candle → wave → rocket → penguin → sign` |
+| `Ánh sáng: …` | Chuyển lần lượt `scanner → fire → candle → wave → rocket → penguin → cat → sign` |
 | `Ngôn ngữ: …` | Chuyển lần lượt giữa `auto` (ngôn ngữ hệ thống) và chín ngôn ngữ |
 
 ### Đặt mục bằng lệnh
@@ -117,6 +117,7 @@ Các mục hiện theo đúng thứ tự bạn gõ. Dấu `/` bắt đầu một
 | `/zcar off` | Tắt tất cả các mục đã thêm (đèn quét, lửa trại hoặc nến vẫn còn) |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Chuyển sang lửa trại / nến / đèn quét |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Chuyển sang sóng biển / tên lửa / chim cánh cụt |
+| `/zcar cat` | Chuyển sang mèo |
 | `/zcar sign một / hai` | Hiện dòng chữ của riêng bạn trên bảng chữ |
 | `/zcar color <màu> <màu>` | Đặt hai màu tô xen kẽ cho các mục |
 | `/zcar color off` | Tắt màu của các mục |
@@ -133,7 +134,7 @@ Bảng cài đặt, phần mô tả và câu trả lời của `/zcar` cùng th�
 
 `/zcar fire` đốt lửa trại ở bốn hàng bên trái thay cho đèn quét. Các mục của bạn nằm bên cạnh ở hàng 1 đến 3, còn `tok/s`, tổng số token và chi phí nằm ở hàng 4. `/zcar candle` thì thắp một ngọn nến, rộng chừng một nửa. `/zcar scanner` chuyển về đèn quét. Nút `Ánh sáng` trong bảng cài đặt cũng đổi được.
 
-`/zcar wave` là mặt biển lặng khi nghỉ, sóng càng cao, càng nhanh và tung bọt khi bạn dùng càng nhiều token. `/zcar rocket` là tên lửa chờ trên bệ phóng rồi bay lên với ngọn lửa càng lúc càng dài. `/zcar penguin` là chú chim cánh cụt trên băng: khi nghỉ thì đứng ở giữa, khi làm việc thì lạch bạch đi qua đi lại; khi dùng nhiều token, chú vỗ cánh và tuyết rơi dày hơn.
+`/zcar wave` là mặt biển lặng khi nghỉ, sóng càng cao, càng nhanh và tung bọt khi bạn dùng càng nhiều token. `/zcar rocket` là tên lửa chờ trên bệ phóng rồi bay lên với ngọn lửa càng lúc càng dài. `/zcar penguin` là chú chim cánh cụt trên băng: khi nghỉ thì đứng ở giữa, khi làm việc thì lạch bạch đi qua đi lại; khi dùng nhiều token, chú vỗ cánh và tuyết rơi dày hơn. `/zcar cat` là chú mèo ngủ khi nghỉ và gõ bàn phím khi làm việc; khi dùng nhiều token, mèo dựng đuôi và gõ nhanh hơn.
 
 `/zcar sign Hôm nay phát hành / không còn lỗi nào` đưa dòng chữ của riêng bạn lên bảng chữ. Khi làm việc, hai dòng cùng chạy lần lượt xuống, lên, sang trái, sang phải và dừng một chút ở giữa; khi nghỉ thì đứng yên ở giữa. Hai dòng dùng hai màu của các mục và, khác với các ánh sáng khác, không đổi màu theo trạng thái. Mỗi dòng tối đa 30 cột, chỉ viết một dòng cũng được. `/zcar sign` hiện lại chữ đã lưu.
 
@@ -285,7 +286,7 @@ Chọn các mục trong `~/.codex/zcar.json`. Dấu `/` bắt đầu một dòng
 | `version` | Phiên bản Codex |
 
 - Màu: hai màu khác nhau trong `cyan teal amber blue purple pink`, hoặc `off`
-- Ánh sáng (`light`): `scanner` (mặc định), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt) hoặc `sign` (bảng chữ)
+- Ánh sáng (`light`): `scanner` (mặc định), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo) hoặc `sign` (bảng chữ)
 - `sign`: chữ trên bảng, một hoặc hai dòng như `"sign": ["dòng một", "dòng hai"]`, mỗi dòng tối đa 30 cột. Chữ hiện khi `light` là `sign`.
 - Nếu tên mục hoặc tên màu bị sai, một thông báo như `zcar: Unknown item: …` sẽ hiện ở vị trí dòng mục thứ hai. Khi sai tên mục, các mục gợi ý được hiện thay thế.
 - Những mục mà Codex không gửi giá trị sẽ hiện `0` hoặc `--`.
