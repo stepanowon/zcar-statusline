@@ -41,6 +41,8 @@ export type Messages = {
   opened: string
   updated: string
   colorsUpdated: string
+  /** Said in place of a change, as it would have replaced what is saved. */
+  unread: string
   lit: Record<Light, string>
   language: (name: string) => string
   unknownLanguage: (typed: string) => string
@@ -77,6 +79,7 @@ export const ENGLISH: Messages = {
   opened: 'Choose the status line items in the pane.',
   updated: 'Status line updated.',
   colorsUpdated: 'Status line colors updated.',
+  unread: 'Your settings could not be read, so nothing was changed. Try again.',
   lit: {
     scanner: 'The scanner is back.',
     fire: 'The campfire is lit. /zcar scanner brings the scanner back.',
@@ -122,6 +125,7 @@ export const MESSAGES: Record<Language, Messages> = {
     opened: '패널에서 상태 줄에 표시할 항목을 고르세요.',
     updated: '상태 줄을 바꿨습니다.',
     colorsUpdated: '상태 줄 색을 바꿨습니다.',
+    unread: '설정을 읽지 못해 아무것도 바꾸지 않았습니다. 다시 시도해 주세요.',
     lit: {
       scanner: '스캐너로 돌아왔습니다.',
       fire: '모닥불을 피웠습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
@@ -183,6 +187,7 @@ export const MESSAGES: Record<Language, Messages> = {
     opened: 'パネルでステータスラインの項目を選んでください。',
     updated: 'ステータスラインを変更しました。',
     colorsUpdated: 'ステータスラインの色を変更しました。',
+    unread: '設定を読み込めなかったため、何も変更していません。もう一度お試しください。',
     lit: {
       scanner: 'スキャナーに戻しました。',
       fire: '焚き火をつけました。/zcar scanner でスキャナーに戻ります。',
@@ -244,6 +249,7 @@ export const MESSAGES: Record<Language, Messages> = {
     opened: '请在面板中选择状态栏项目。',
     updated: '状态栏已更新。',
     colorsUpdated: '状态栏颜色已更新。',
+    unread: '无法读取你的设置，因此未做任何更改。请重试。',
     lit: {
       scanner: '已恢复扫描灯。',
       fire: '篝火已点燃。输入 /zcar scanner 可恢复扫描灯。',
@@ -304,6 +310,8 @@ export const MESSAGES: Record<Language, Messages> = {
     opened: 'Elige en el panel los elementos de la línea de estado.',
     updated: 'Línea de estado actualizada.',
     colorsUpdated: 'Colores de la línea de estado actualizados.',
+    unread:
+      'No se pudo leer tu configuración, así que no se cambió nada. Inténtalo de nuevo.',
     lit: {
       scanner: 'El escáner ha vuelto.',
       fire: 'La hoguera está encendida. /zcar scanner recupera el escáner.',
@@ -365,6 +373,8 @@ export const MESSAGES: Record<Language, Messages> = {
     opened: 'Escolha no painel os itens da linha de status.',
     updated: 'Linha de status atualizada.',
     colorsUpdated: 'Cores da linha de status atualizadas.',
+    unread:
+      'Não foi possível ler suas configurações, então nada foi alterado. Tente de novo.',
     lit: {
       scanner: 'O scanner voltou.',
       fire: 'A fogueira está acesa. /zcar scanner traz o scanner de volta.',
@@ -426,6 +436,8 @@ export const MESSAGES: Record<Language, Messages> = {
     opened: "Choisissez les éléments de la ligne d'état dans le panneau.",
     updated: "Ligne d'état mise à jour.",
     colorsUpdated: "Couleurs de la ligne d'état mises à jour.",
+    unread:
+      "Vos réglages n'ont pas pu être lus, rien n'a donc été modifié. Réessayez.",
     lit: {
       scanner: 'Le scanner est de retour.',
       fire: 'Le feu de camp est allumé. /zcar scanner rétablit le scanner.',
@@ -487,6 +499,8 @@ export const MESSAGES: Record<Language, Messages> = {
     opened: 'Wähle die Elemente der Statuszeile im Fenster aus.',
     updated: 'Statuszeile aktualisiert.',
     colorsUpdated: 'Farben der Statuszeile aktualisiert.',
+    unread:
+      'Deine Einstellungen konnten nicht gelesen werden, daher wurde nichts geändert. Versuche es noch einmal.',
     lit: {
       scanner: 'Der Scanner ist zurück.',
       fire: 'Das Lagerfeuer brennt. /zcar scanner holt den Scanner zurück.',
@@ -548,6 +562,7 @@ export const MESSAGES: Record<Language, Messages> = {
     opened: 'Hãy chọn các mục của dòng trạng thái trong bảng.',
     updated: 'Đã cập nhật dòng trạng thái.',
     colorsUpdated: 'Đã cập nhật màu của dòng trạng thái.',
+    unread: 'Không đọc được cài đặt của bạn nên chưa thay đổi gì. Hãy thử lại.',
     lit: {
       scanner: 'Đèn quét đã trở lại.',
       fire: 'Lửa trại đã cháy. Gõ /zcar scanner để quay lại đèn quét.',
