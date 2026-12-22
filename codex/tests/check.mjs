@@ -370,6 +370,32 @@ for (const [light, columns, isLow] of [
   })
 }
 
+test('the sign moves at work, rests in the middle and fits the limits', () => {
+  const everything = 'model effort context branch diff 5h / 5h-reset week week-reset cwd tokens / cache-hit duration version'
+  configure({ items: everything, colors: 'amber blue', light: 'sign', sign: ['hello', 'my sign'] })
+  let now = Date.now()
+  const draw = createProvider(() => now)
+  const seen = new Set()
+  for (let i = 0; i < 60; i++) {
+    const tree = draw(state(1000 + i * 4000, 'sign'))
+    assert.ok(nodes(tree) <= 256, String(nodes(tree)))
+    const rows = tree.children[0].children.map(words)
+    assert.equal(rows.length, 3)
+    assert.ok(rows.every(row => row.length === 9), rows.join('|'))
+    seen.add(rows.join('|'))
+    now += 1000
+  }
+  assert.ok(seen.size > 4, [...seen].join('\n'))
+  for (let i = 0; i < 20; i++) {
+    draw(state(1000, 'sign', 'ready'))
+    now += 1000
+  }
+  const [board] = draw(state(1000, 'sign', 'ready')).children
+  assert.deepEqual(board.children.map(words), ['  hello  ', ' my sign ', '         '])
+  configure({ light: 'sign', sign: 'x'.repeat(31) })
+  assert.match(words(draw(state())), /zcar: The sign takes/)
+})
+
 test('reports settings it cannot use', async () => {
   configure({ items: 'model turns' })
   assert.match(words(await read(state())), /Not available in Codex: turns/)

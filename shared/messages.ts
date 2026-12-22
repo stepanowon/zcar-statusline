@@ -45,6 +45,8 @@ export type Messages = {
   unread: string
   unsaved: string
   lit: Record<Light, string>
+  /** Said of a sign with too many lines or too long a one. */
+  signLimits: (max: number) => string
   language: (name: string) => string
   unknownLanguage: (typed: string) => string
   unknownItem: (typed: string) => string
@@ -89,7 +91,10 @@ export const ENGLISH: Messages = {
     wave: 'The sea is rolling. /zcar scanner brings the scanner back.',
     rocket: 'The rocket is ready to fly. /zcar scanner brings the scanner back.',
     penguin: 'The penguin is out for a walk. /zcar scanner brings the scanner back.',
+    sign: 'The sign is up. /zcar sign one / two changes its words, /zcar scanner brings the scanner back.',
   },
+  signLimits: max =>
+    `Write one or two lines with a / between them, each up to ${max} columns (East Asian letters take two).`,
   language: name => `Language: ${name}`,
   unknownLanguage: typed => `Unknown language: ${typed}`,
   unknownItem: typed => `Unknown item: ${typed}`,
@@ -139,7 +144,10 @@ export const MESSAGES: Record<Language, Messages> = {
       wave: '파도를 띄웠습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
       rocket: '로켓을 준비했습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
       penguin: '펭귄이 산책을 나왔습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
+      sign: '전광판을 켰습니다. 문구는 /zcar sign 첫 줄 / 둘째 줄로 바꾸고, /zcar scanner로 스캐너로 돌아갑니다.',
     },
+    signLimits: max =>
+      `문구를 한 줄이나 두 줄로 적고 줄 사이에 /를 넣어 주세요. 한 줄은 최대 ${max}칸이고 한글은 두 칸입니다.`,
     language: name => `언어: ${name}`,
     unknownLanguage: typed => `지원하지 않는 언어: ${typed}`,
     unknownItem: typed => `알 수 없는 항목: ${typed}`,
@@ -205,7 +213,10 @@ export const MESSAGES: Record<Language, Messages> = {
       wave: '波を立てました。/zcar scanner でスキャナーに戻ります。',
       rocket: 'ロケットを用意しました。/zcar scanner でスキャナーに戻ります。',
       penguin: 'ペンギンが散歩に出ました。/zcar scanner でスキャナーに戻ります。',
+      sign: '電光掲示板を点けました。文字は /zcar sign 1行目 / 2行目 で変更、/zcar scanner でスキャナーに戻ります。',
     },
+    signLimits: max =>
+      `1 行か 2 行を / で区切って入力してください。1 行は最大 ${max} 桁で、全角文字は 2 桁です。`,
     language: name => `言語: ${name}`,
     unknownLanguage: typed => `対応していない言語: ${typed}`,
     unknownItem: typed => `不明な項目: ${typed}`,
@@ -271,7 +282,10 @@ export const MESSAGES: Record<Language, Messages> = {
       wave: '海浪已涌起。输入 /zcar scanner 可恢复扫描灯。',
       rocket: '火箭已就位。输入 /zcar scanner 可恢复扫描灯。',
       penguin: '企鹅出来散步了。输入 /zcar scanner 可恢复扫描灯。',
+      sign: '电子屏已点亮。输入 /zcar sign 第一行 / 第二行 可更改文字，输入 /zcar scanner 可恢复扫描灯。',
     },
+    signLimits: max =>
+      `请输入一行或两行文字，用 / 分隔，每行最多 ${max} 列（汉字占两列）。`,
     language: name => `语言: ${name}`,
     unknownLanguage: typed => `不支持的语言: ${typed}`,
     unknownItem: typed => `未知项目: ${typed}`,
@@ -337,7 +351,10 @@ export const MESSAGES: Record<Language, Messages> = {
       wave: 'El mar está en marcha. /zcar scanner recupera el escáner.',
       rocket: 'El cohete está listo. /zcar scanner recupera el escáner.',
       penguin: 'El pingüino ha salido a pasear. /zcar scanner recupera el escáner.',
+      sign: 'El letrero está encendido. /zcar sign uno / dos cambia el texto y /zcar scanner recupera el escáner.',
     },
+    signLimits: max =>
+      `Escribe una o dos líneas separadas por /, de hasta ${max} columnas cada una.`,
     language: name => `Idioma: ${name}`,
     unknownLanguage: typed => `Idioma no disponible: ${typed}`,
     unknownItem: typed => `Elemento desconocido: ${typed}`,
@@ -404,7 +421,10 @@ export const MESSAGES: Record<Language, Messages> = {
       wave: 'O mar está em movimento. /zcar scanner traz o scanner de volta.',
       rocket: 'O foguete está pronto. /zcar scanner traz o scanner de volta.',
       penguin: 'O pinguim saiu para passear. /zcar scanner traz o scanner de volta.',
+      sign: 'O letreiro está aceso. /zcar sign um / dois muda o texto e /zcar scanner traz o scanner de volta.',
     },
+    signLimits: max =>
+      `Escreva uma ou duas linhas separadas por /, de até ${max} colunas cada.`,
     language: name => `Idioma: ${name}`,
     unknownLanguage: typed => `Idioma não disponível: ${typed}`,
     unknownItem: typed => `Item desconhecido: ${typed}`,
@@ -471,7 +491,10 @@ export const MESSAGES: Record<Language, Messages> = {
       wave: 'La mer est levée. /zcar scanner rétablit le scanner.',
       rocket: 'La fusée est prête. /zcar scanner rétablit le scanner.',
       penguin: 'Le manchot est parti se promener. /zcar scanner rétablit le scanner.',
+      sign: 'Le panneau est allumé. /zcar sign un / deux change le texte, /zcar scanner rétablit le scanner.',
     },
+    signLimits: max =>
+      `Écrivez une ou deux lignes séparées par /, de ${max} colonnes au plus chacune.`,
     language: name => `Langue : ${name}`,
     unknownLanguage: typed => `Langue non disponible : ${typed}`,
     unknownItem: typed => `Élément inconnu : ${typed}`,
@@ -539,7 +562,10 @@ export const MESSAGES: Record<Language, Messages> = {
       wave: 'Das Meer wogt. /zcar scanner holt den Scanner zurück.',
       rocket: 'Die Rakete steht bereit. /zcar scanner holt den Scanner zurück.',
       penguin: 'Der Pinguin geht spazieren. /zcar scanner holt den Scanner zurück.',
+      sign: 'Die Anzeigetafel leuchtet. /zcar sign eins / zwei ändert den Text, /zcar scanner holt den Scanner zurück.',
     },
+    signLimits: max =>
+      `Schreib eine oder zwei Zeilen, getrennt durch /, mit je höchstens ${max} Spalten.`,
     language: name => `Sprache: ${name}`,
     unknownLanguage: typed => `Nicht verfügbare Sprache: ${typed}`,
     unknownItem: typed => `Unbekanntes Element: ${typed}`,
@@ -605,7 +631,10 @@ export const MESSAGES: Record<Language, Messages> = {
       wave: 'Sóng đã nổi lên. Gõ /zcar scanner để quay lại đèn quét.',
       rocket: 'Tên lửa đã sẵn sàng. Gõ /zcar scanner để quay lại đèn quét.',
       penguin: 'Chim cánh cụt đã ra ngoài đi dạo. Gõ /zcar scanner để quay lại đèn quét.',
+      sign: 'Bảng chữ đã bật. Gõ /zcar sign một / hai để đổi chữ, /zcar scanner để quay lại đèn quét.',
     },
+    signLimits: max =>
+      `Hãy viết một hoặc hai dòng, cách nhau bằng /, mỗi dòng tối đa ${max} cột.`,
     language: name => `Ngôn ngữ: ${name}`,
     unknownLanguage: typed => `Ngôn ngữ không được hỗ trợ: ${typed}`,
     unknownItem: typed => `Mục không xác định: ${typed}`,

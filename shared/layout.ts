@@ -5,6 +5,7 @@ import { ITEM_IDS, type ItemId } from './items'
 import { ENGLISH, type Messages } from './messages'
 import { PENGUIN } from './penguin'
 import { ROCKET } from './rocket'
+import { type Sign, readSign } from './sign'
 import { WAVE } from './wave'
 
 /** The engine gives a status line five rows; the scanner and one more need room. */
@@ -21,6 +22,7 @@ export const LIGHTS = [
   'wave',
   'rocket',
   'penguin',
+  'sign',
 ] as const
 export type Light = (typeof LIGHTS)[number]
 
@@ -35,8 +37,10 @@ export type Layout = {
   lines: ItemId[][]
   /** Whether the person's own `statusLine` output is left out. */
   isOwnHidden: boolean
-  /** What moves beside the figures: the scanner or one of the scenes. */
+  /** What moves beside the figures: the scanner, one of the scenes or the sign. */
   light: Light
+  /** The words on the sign, once the person wrote some. */
+  sign?: Sign
   /** The colors the items take in turn; absent, they are not colored. */
   colors?: ColorPair
 }
@@ -47,7 +51,10 @@ export const EMPTY: Layout = {
   light: DEFAULT_LIGHT,
 }
 
-/** What each light draws beside the lines; the scanner has a row instead. */
+/**
+ * What each light draws beside the lines. The scanner has a row instead, and
+ * the sign is made of letters, which `drawSign` sets.
+ */
 export const SCENES = {
   scanner: undefined,
   fire: CAMPFIRE,
@@ -55,6 +62,7 @@ export const SCENES = {
   wave: WAVE,
   rocket: ROCKET,
   penguin: PENGUIN,
+  sign: undefined,
 }
 
 const SUGGESTED_LINES: ItemId[][] = [
@@ -68,7 +76,7 @@ export const isItem = (id: unknown): id is ItemId =>
 
 /** What the store holds, which another version may have written. */
 export function readLayout(stored: unknown): Layout {
-  const { lines, isOwnHidden, light, colors } = (stored ?? {}) as Partial<Layout>
+  const { lines, isOwnHidden, light, sign, colors } = (stored ?? {}) as Partial<Layout>
 
   return {
     lines: fill(i => {
@@ -78,6 +86,7 @@ export function readLayout(stored: unknown): Layout {
     }),
     isOwnHidden: isOwnHidden === true,
     light: isLight(light) ? light : DEFAULT_LIGHT,
+    sign: readSign(sign),
     colors: isPair(colors) ? colors : undefined,
   }
 }

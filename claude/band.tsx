@@ -4,6 +4,7 @@ import { type ColorPair, type Paint, paint } from '../shared/colors'
 import { type Figure, figureValue, toneColor } from '../shared/display'
 import type { Part } from '../shared/items'
 import { color, halo } from '../shared/scanner'
+import type { Cell } from '../shared/scene'
 import type { Tint } from '../shared/tint'
 import { THEME_TONES } from './theme'
 
@@ -14,6 +15,8 @@ export type Band = {
   tint: Tint
   /** The scene's dots, two rows to a line, in place of the scanner. */
   fire: (string | undefined)[][] | undefined
+  /** The sign's rows, in the scanner's place as well. */
+  sign: Cell[][] | undefined
   colors: ColorPair | undefined
   lines: Part[][][]
   figures: Figure[]
@@ -28,7 +31,7 @@ const FILL = ' '.repeat(8)
  */
 export function drawBand(
   { Box, Text }: Pick<Elements['desktop'], 'Box' | 'Text'>,
-  { surface, lit, tint, fire, colors, lines, figures }: Band,
+  { surface, lit, tint, fire, sign, colors, lines, figures }: Band,
 ) {
   // VS Code rounds the corners of every Box with a background, which turns a
   // dot this small into an oval. It leaves a Text's square, so that is painted.
@@ -43,6 +46,7 @@ export function drawBand(
       <Box width={1} height={height} flexShrink={0} backgroundColor={back} />
     )
 
+  const isBeside = fire !== undefined || sign !== undefined
   const behind = halo(lit, tint)
   const lamps = (
     <Box flexShrink={0}>
@@ -71,7 +75,7 @@ export function drawBand(
   const body = (
     <Box flexDirection="column">
       {lines.map((line, at) => (
-        <Box flexWrap="wrap" minHeight={fire && 1}>
+        <Box flexWrap="wrap" minHeight={isBeside ? 1 : undefined}>
           {line.map((parts, place) => {
             const painted = paint(colors, at, place)
 
@@ -94,7 +98,7 @@ export function drawBand(
         </Box>
       ))}
       <Box flexWrap="wrap" alignItems="center">
-        {!fire && lamps}
+        {!isBeside && lamps}
         {figures.map((figure, i) =>
           frame(
             // The figures take their turn as the line below the items.
@@ -105,7 +109,7 @@ export function drawBand(
       </Box>
     </Box>
   )
-  if (!fire) return body
+  if (!isBeside) return body
 
   // VS Code wraps a row unless told not to, which put the items below the fire.
   // The outer Box still wraps: by that it knows to leave room for its close button.
@@ -113,8 +117,24 @@ export function drawBand(
     <Box>
       <Box flexWrap="nowrap" gap={1} alignItems="flex-end">
         <Box flexDirection="column" flexShrink={0}>
-          {fire.map(row => (
+          {fire?.map(row => (
             <Box>{row.map(back => dot(0.5, back))}</Box>
+          ))}
+          {sign?.map(row => (
+            <Box height={1} flexShrink={0} overflow="hidden">
+              {row.map(({ glyph, color, back }) =>
+                // Empty board is as wide as its columns in any font.
+                glyph.trim() === '' && !back ? (
+                  <Box width={glyph.length} height={1} flexShrink={0} />
+                ) : (
+                  <Box flexShrink={0} backgroundColor={back}>
+                    <Text wrap="clip" color={color}>
+                      {glyph}
+                    </Text>
+                  </Box>
+                ),
+              )}
+            </Box>
           ))}
         </Box>
         {body}

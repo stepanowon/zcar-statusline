@@ -58,6 +58,7 @@ Create `~/.codex/zcar.json` (or the same file in your `CODEX_HOME` folder) and i
 - `items`: a `/` starts a new line, up to three lines. Codex shows three rows of a status line at most, so items on the third line follow the cost. `off` shows only the light, the tokens and the cost.
 - `colors`: two different colors, or `off`. `cyan teal amber blue purple pink`
 - `light`: `scanner` (the default), `fire` (campfire) or `candle`. The campfire and the candle take the left three rows, the items rows 1 and 2 on the right, and the tokens and cost row 3. `wave` (waves), `rocket` (rocket), `penguin` (penguin): they take the left three rows too.
+- `sign`: the words on the sign, one or two lines such as `"sign": ["line one", "line two"]`, each up to 30 columns (East Asian letters take two). They show when `light` is `sign`.
 - If an item or color name is wrong, a note such as `zcar: Unknown item: …` takes the place of the second line of items. With a wrong item, the suggested items are shown instead.
 - Items Codex sends no value for show `0` or `--`.
 - `diff` is not shown if Git is older than 2.26: before reading it, zcar reads the Git config, which needs Git 2.26 or later.

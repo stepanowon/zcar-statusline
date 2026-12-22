@@ -1,7 +1,7 @@
 {
   "name": "zcar-statusline",
   "version": "0.13.1",
-  "description": "A KITT-style scanner, a campfire, a candle, waves, a rocket or a penguin in the status line, livelier the more tokens the last 5 seconds used",
+  "description": "A KITT-style scanner, a campfire, a candle, waves, a rocket, a penguin or a sign with your own words in the status line, livelier the more tokens the last 5 seconds used",
   "author": {
     "name": "stepanowon"
   },

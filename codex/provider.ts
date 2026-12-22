@@ -43,9 +43,10 @@ import {
 import { createRate } from '../shared/rate'
 import { TRACK_CELLS, color, glow, shade } from '../shared/scanner'
 import { type Burning, burn } from '../shared/scene'
+import { SIGN_COLUMNS, type Sign, drawSign, readSign } from '../shared/sign'
 import { type Tint, tintFor } from '../shared/tint'
 import { type Usage, freshTokens, totalTokens } from '../shared/usage'
-import { countNodes, drawFire } from './fire'
+import { countNodes, drawFire, drawRows } from './fire'
 
 /** The parts read here of the snapshot Codex sends; any may be absent. */
 type Window = {
@@ -116,6 +117,8 @@ export type Config = {
   lines: ItemId[][]
   colors: ColorPair | undefined
   light: Light
+  /** The words on the sign, if the file has some. */
+  sign?: Sign
   /** What could not be used, in place of which the suggested is. */
   error?: string
 }
@@ -127,21 +130,24 @@ const SUGGESTED_CONFIG: Config = {
   light: DEFAULT_LIGHT,
 }
 
+/** Shown until the person writes a sign: how to. */
+const SAMPLE_SIGN = ['Your words here', '"sign" in zcar.json']
+
 /** An error's first line: the status line has room for no more. */
 const firstLine = (error: string) => error.split('\n')[0]!
 
-/** Reads the settings file's `items`, `colors` and `light`, as `/zcar` takes them. */
+/** Reads the settings file's `items`, `colors`, `light` and `sign`, as `/zcar` takes them. */
 export function readConfig(json: string | undefined): Config {
   if (json === undefined) return SUGGESTED_CONFIG
 
-  let saved: { items?: unknown; colors?: unknown; light?: unknown } | null
+  let saved: Partial<Record<'items' | 'colors' | 'light' | 'sign', unknown>> | null
   try {
     // Some Windows editors open a file with a byte order mark.
     saved = JSON.parse(json.replace(/^\uFEFF/, ''))
   } catch {
     return { ...SUGGESTED_CONFIG, error: 'zcar.json is not valid JSON' }
   }
-  const { items, colors, light = DEFAULT_LIGHT } = saved ?? {}
+  const { items, colors, light = DEFAULT_LIGHT, sign: written } = saved ?? {}
   if (!isLight(light)) {
     return {
       ...SUGGESTED_CONFIG,
@@ -149,7 +155,7 @@ export function readConfig(json: string | undefined): Config {
     }
   }
   // From here on the light is kept, whatever else cannot be used.
-  const fallback: Config = { ...SUGGESTED_CONFIG, light }
+  const fallback: Config = { ...SUGGESTED_CONFIG, light, sign: readSign(written) }
   const lines =
     items === undefined ? SUGGESTED : items === 'off' ? [] : parseLines(String(items))
   if ('error' in lines) return { ...fallback, error: firstLine(lines.error) }
@@ -161,7 +167,16 @@ export function readConfig(json: string | undefined): Config {
     colors === undefined ? { colors: DEFAULT_COLORS } : parseColors(String(colors))
   if ('error' in pair) return { ...fallback, lines, error: firstLine(pair.error) }
 
-  return { lines, colors: pair.colors, light }
+  if (written !== undefined && !fallback.sign) {
+    return {
+      ...fallback,
+      lines,
+      colors: pair.colors,
+      error: `The sign takes 1 or 2 lines of up to ${SIGN_COLUMNS} columns`,
+    }
+  }
+
+  return { ...fallback, lines, colors: pair.colors }
 }
 
 /** Moves the light along the track at one speed for as long as tokens are used. */
@@ -292,11 +307,12 @@ export function render(
     /** The light's colors, while the context is full. */
     tint?: Tint
   },
-  { lines, colors, light, error }: Config,
+  { lines, colors, light, sign = SAMPLE_SIGN, error }: Config,
 ): Node {
   const scene = SCENES[light]
+  const isBeside = light !== 'scanner'
   // Beside a fire each line stands in its own row, and the figures in the last.
-  const drawn = scene
+  const drawn = isBeside
     ? placeLines(
         Array.from({ length: MAX_ROWS }, (_, at) => lines[at] ?? []),
         facts,
@@ -325,18 +341,23 @@ export function render(
           : line(
               row.map((parts, i) => block(parts, paint(colors, at, i), i)),
               // A second row of it would push the figures out of sight.
-              scene && 'nowrap',
+              isBeside ? 'nowrap' : undefined,
             ),
       ),
       // Takes the second line's row, as there is none below the figures.
       ...(error ? [text({ color: ALERT_COLOR, maxLines: 1 }, `zcar: ${error}`)] : []),
       line([
-        ...(scene ? [] : [lamps]),
+        ...(isBeside ? [] : [lamps]),
         ...[...figures.map((figure, i) => [asPart(figure, i)]), ...rest].map(
           (parts, i) => block(parts, paint(colors, rows.length, i), i),
         ),
       ]),
     ],
+  }
+  if (light === 'sign') {
+    const board = drawSign(sign, colors, fire.burnt, fire.heat, MAX_ROWS)
+
+    return { type: 'row', props: { gap: 1 }, children: [drawRows(board), body] }
   }
   if (!scene) return body
 

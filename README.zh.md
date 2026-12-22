@@ -98,7 +98,7 @@ claude plugin list
 | `关闭所有添加项` | 关闭所有已添加的项目（你自己的 `statusLine` 输出会保留） |
 | `隐藏原有状态栏` / `显示原有状态栏` | 隐藏 / 重新显示你自己的 `statusLine` 输出 |
 | `颜色: …` | 更换项目交替使用的两种颜色 |
-| `灯光: …` | 按 `scanner → fire → candle → wave → rocket → penguin` 的顺序切换 |
+| `灯光: …` | 按 `scanner → fire → candle → wave → rocket → penguin → sign` 的顺序切换 |
 | `语言: …` | 在 `auto`（系统语言）和九种语言之间依次切换 |
 
 ### 用命令设置
@@ -117,6 +117,7 @@ claude plugin list
 | `/zcar off` | 关闭所有已添加的项目（扫描灯、篝火或蜡烛会保留） |
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | 切换为篝火 / 蜡烛 / 扫描灯 |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | 切换为海浪 / 火箭 / 企鹅 |
+| `/zcar sign 第一行 / 第二行` | 在电子屏上显示自己的文字 |
 | `/zcar color <颜色> <颜色>` | 设置项目交替使用的两种颜色 |
 | `/zcar color off` | 关闭项目颜色 |
 | `/zcar lang <语言>` | 更改设置界面的语言 |
@@ -133,6 +134,8 @@ claude plugin list
 输入 `/zcar fire` 后，左侧四行会燃起篝火，取代扫描灯。所选项目显示在右侧第 1 至 3 行，`tok/s`、token 总数和费用显示在第 4 行。输入 `/zcar candle` 则会点亮宽度约为一半的蜡烛。用 `/zcar scanner` 可以切换回来。面板中的 `灯光` 按钮也能切换。
 
 `/zcar wave` 是一片海：空闲时平静，用的 token 越多，浪越高、越快并泛起浪花。`/zcar rocket` 是停在发射台上的火箭，工作时起飞，用的 token 越多，火焰越长。`/zcar penguin` 是冰面上的企鹅：空闲时站在中间，工作时左右摇摆地走来走去，用的 token 多时会拍打翅膀，雪也下得更大。
+
+输入 `/zcar sign 今天也加油 / 没有 bug 的一天`，电子屏上就会显示你自己的文字。工作时两行一起依次向下、上、左、右移动，并在中间短暂停留；空闲时停在中间。两行使用项目的两种颜色，与其他灯光不同，不随状态变色。每行最多 30 列（15 个汉字），只写一行也可以。`/zcar sign` 会重新显示已保存的文字。
 
 ![篝火燃烧时的状态栏](images/campfire.gif)
 
@@ -282,7 +285,8 @@ codex plugin add zcar-statusline@zcar-statusline
 | `version` | Codex 版本 |
 
 - 颜色：从 `cyan teal amber blue purple pink` 中选两种不同的颜色，或 `off`
-- 灯光（`light`）：`scanner`（默认）、`fire`、`candle`、`wave`（海浪）、`rocket`（火箭）或 `penguin`（企鹅）
+- 灯光（`light`）：`scanner`（默认）、`fire`、`candle`、`wave`（海浪）、`rocket`（火箭）或 `penguin`（企鹅）、`sign`（电子屏）
+- `sign`: 电子屏上的文字，一行或两行，如 `"sign": ["第一行", "第二行"]`，每行最多 30 列（15 个汉字）。`light` 为 `sign` 时显示。
 - 如果项目或颜色名称有误，第二行项目的位置会显示 `zcar: Unknown item: …` 之类的提示。项目名称有误时，会改为显示推荐配置。
 - Codex 没有提供值的项目会显示 `0` 或 `--`。
 

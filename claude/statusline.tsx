@@ -21,6 +21,8 @@ export type StatusLine = {
   tint: Tint
   /** The scene's rows, drawn in place of the scanner; shades if colorless. */
   fire: Cell[][] | undefined
+  /** The sign's rows, in the scanner's place as well. */
+  sign: Cell[][] | undefined
   /** NO_COLOR: the lamps are told apart by shape alone. */
   isColorless: boolean
   colors: ColorPair | undefined
@@ -35,8 +37,9 @@ export type StatusLine = {
 /** The status line for the terminal. */
 export function drawStatusLine(
   { Box, Text }: Pick<Elements['terminal'], 'Box' | 'Text'>,
-  { lit, tint, fire, isColorless, colors, lines, figures, own, isStacked }: StatusLine,
+  { lit, tint, fire: scene, sign, isColorless, colors, lines, figures, own, isStacked }: StatusLine,
 ) {
+  const fire = scene ?? sign
   const pair = isColorless ? undefined : colors
   const isPlain = pair === undefined
   const behind = halo(lit, tint)

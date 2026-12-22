@@ -6,7 +6,6 @@ import { type Facts, type ItemId, isContextFull } from '../shared/items'
 import {
   EMPTY,
   type Layout,
-  type Light,
   SCENES,
   SUGGESTED,
   isLight,
@@ -20,6 +19,7 @@ import {
   drawDots,
   drawShades,
 } from '../shared/scene'
+import { SIGN_COLUMNS, drawSign, readSign } from '../shared/sign'
 import type { Tint } from '../shared/tint'
 import { estimateTokens, inputTokens, totalTokens } from '../shared/usage'
 import { drawBand } from './band'
@@ -65,6 +65,8 @@ import { currentVersion, lookUpLatest, newerVersion } from './version'
 /** How often the items are read again while nothing happens. */
 const POLL_MS = 10_000
 const PANE = 'zcar-items'
+/** Shown until the person writes a sign: how to. */
+const SAMPLE_SIGN = ['Your words here', '/zcar sign one / two']
 
 let poll: Timer | undefined
 let isColorless: boolean | undefined
@@ -126,7 +128,7 @@ async function registerCommand($: EngineInterface) {
   await $.command.register({
     name: 'zcar',
     description: (await currentMessages($)).description,
-    argumentHint: '[model effort / context 5h | default | off | scanner | fire | candle | wave | rocket | penguin | color amber blue | lang en]',
+    argumentHint: '[model effort / context 5h | default | off | scanner | fire | candle | wave | rocket | penguin | sign one / two | color amber blue | lang en]',
   })
 }
 
@@ -205,12 +207,13 @@ function fitBeside(lines: ItemId[][], facts: Facts, rows: number, taken: number)
 
 /**
  * The light, the figures and the chosen lines as they stand now, in `rows`
- * of which `taken` hold the person's own status line. A scene is drawn by
- * `draw` in place of the scanner, the lines beside it.
+ * of which `taken` hold the person's own status line. A scene, drawn by `draw`,
+ * or the sign takes the place of the scanner, the lines beside it.
  */
 function drawLight<T>(
-  light: Light,
-  lines: ItemId[][],
+  { light, lines, sign = SAMPLE_SIGN }: Layout,
+  /** The items' colors, which the sign has too, if any are shown. */
+  colors: Layout['colors'],
   rows: number,
   taken: number,
   draw: (scene: Scene, time: number, heat: number, rows: number, tint: Tint) => T,
@@ -219,7 +222,8 @@ function drawLight<T>(
   const facts = currentFacts()
   const { lit, fire, rate, tint } = readMeter(isContextFull(facts))
   const { usage, costUsd } = readTotals()
-  const fitted = scene
+  const height = Math.min(FIRE_ROWS, rows)
+  const fitted = light !== 'scanner'
     ? fitBeside(lines, facts, rows, taken)
     : fitLines(lines, facts, rows - taken - 1)
   hiddenLines = fitted.hidden
@@ -229,8 +233,12 @@ function drawLight<T>(
     tint,
     figures: drawFigures(rate, totalTokens(usage), costUsd),
     fire: scene
-      ? draw(scene, fire.burnt, fire.heat, Math.min(FIRE_ROWS, rows), tint)
+      ? draw(scene, fire.burnt, fire.heat, height, tint)
       : undefined,
+    sign:
+      light === 'sign'
+        ? drawSign(sign, colors, fire.burnt, fire.heat, height)
+        : undefined,
     lines: fitted.shown,
   }
 }
@@ -322,7 +330,8 @@ export const register: Register = on => {
     setWorking($, e.props.isWorking)
 
     const { text, maxRows } = e.props
-    const { lines, isOwnHidden, light, colors } = await currentLayout($)
+    const layout = await currentLayout($)
+    const { isOwnHidden, colors } = layout
     const rows =
       text && !isOwnHidden ? text.trimEnd().split('\n').length : 0
 
@@ -339,8 +348,8 @@ export const register: Register = on => {
 
     return drawStatusLine($.ui.resolve(e), {
       ...drawLight(
-        light,
-        lines,
+        layout,
+        isColorless ? undefined : colors,
         maxRows,
         rows,
         isColorless ? drawShades : drawCells,
@@ -359,10 +368,11 @@ export const register: Register = on => {
     setWorking($, e.props.isWorking)
     if (e.props.hasSurvey || e.props.maxRows < 1) return next(e)
 
-    const { lines, light, colors } = await currentLayout($)
+    const layout = await currentLayout($)
+    const { colors } = layout
 
     return drawBand($.ui.resolve(e), {
-      ...drawLight(light, lines, e.props.maxRows, 0, drawDots),
+      ...drawLight(layout, colors, e.props.maxRows, 0, drawDots),
       surface: e.surface,
       colors,
     })
@@ -416,6 +426,14 @@ export const register: Register = on => {
       if ('error' in read) return { text: read.error }
 
       return changeByCommand($, read, say.colorsUpdated)
+    }
+
+    const written = /^sign\s+(.*)$/s.exec(args)
+    if (written) {
+      const sign = readSign(written[1])
+      if (!sign) return { text: say.signLimits(SIGN_COLUMNS) }
+
+      return changeByCommand($, { light: 'sign', sign }, say.lit.sign)
     }
 
     if (isLight(args)) {

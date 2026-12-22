@@ -47,6 +47,9 @@ function drawRow(cells: Cell[]): Node {
   }
 }
 
+/** The sign, its rows as they are. */
+export const drawRows = (rows: Cell[][]): Node => column(rows.map(drawRow))
+
 /** The fire, in shades alone if its colors would take more than `room` nodes. */
 export function drawFire(
   scene: Scene,
@@ -56,7 +59,7 @@ export function drawFire(
   isColorless: boolean,
   tint?: Tint,
 ): Node {
-  const drawn = column(drawCells(scene, burnt, heat, rows, tint).map(drawRow))
+  const drawn = drawRows(drawCells(scene, burnt, heat, rows, tint))
   if (!isColorless && countNodes(drawn) <= room) return drawn
 
   // Shades have no color, so each row is one run of text.

@@ -674,7 +674,7 @@ test('a campfire takes four rows, with the items and figures beside it', async (
   await pane.press({ key: 'light' })
   expect(await pane.find({ type: 'Button', text: /Light: candle/ })).toBeDefined()
   expect((await texts({})).filter(text => /^[ ▁-█▌▐▖-▟]{7}$/.test(text)).length).toBe(4)
-  for (const light of ['wave', 'rocket', 'penguin', 'scanner']) {
+  for (const light of ['wave', 'rocket', 'penguin', 'sign', 'scanner']) {
     await pane.press({ key: 'light' })
     expect(
       await pane.find({ type: 'Button', text: new RegExp(`Light: ${light}`) }),
@@ -684,6 +684,50 @@ test('a campfire takes four rows, with the items and figures beside it', async (
   expect((await texts({})).filter(isFireRow).length).toBe(0)
   expect((await texts({})).some(text => /\[▄+\]/.test(text))).toBe(true)
 })
+
+test('the sign shows two lines in the item colors, and keeps them', async ($, on) => {
+  richSession(on)
+  mock.store(on)
+  drawOwn(on)
+  await $.command.run(run('color amber blue'))
+  expect((await $.command.run(run('sign 오늘도 화이팅 / no bugs'))).text).toMatch(/sign is up/)
+  const backOf = async (text: RegExp) => {
+    const ui = await $.ui.mount({ ...SITE, props: { ...PROPS, text: null } })
+    const found = await ui.findAll({ type: 'Text', text })
+    await ui.unmount()
+
+    return found
+      .map(one => (one.props as { backgroundColor?: string }).backgroundColor)
+      .filter(back => back !== undefined)
+  }
+  expect(await backOf(/^ 오늘도 화이팅 $/)).toEqual([COLORS.amber.back])
+  expect(await backOf(/^ no bugs $/)).toEqual([COLORS.blue.back])
+
+  // Too much is refused, and the words outlast another light.
+  expect((await $.command.run(run('sign a / b / c'))).text).toMatch(/one or two lines/)
+  await $.command.run(run('scanner'))
+  expect(await backOf(/^ no bugs $/)).toEqual([])
+  await $.command.run(run('sign'))
+  expect(await backOf(/^ no bugs $/)).toEqual([COLORS.blue.back])
+})
+
+for (const surface of ['desktop', 'vscode'] as const) {
+  test(`${surface} shows the sign in letters beside the items`, async ($, on) => {
+    richSession(on)
+    mock.store(on, { layout: { lines: [['model']], colors: ['amber', 'blue'] } })
+    emptyBand(on)
+    await $.command.run(run('sign hello / 안녕'))
+    const ui = await $.ui.mount({ ...BAND, surface, props: BAND_PROPS })
+    for (const text of [/^ hello $/, /^ 안녕 $/, /^Opus 5\.5$/]) {
+      expect(await ui.find({ type: 'Text', text })).toBeDefined()
+    }
+    const lamps = (await ui.findAll({ type: 'Box' })).filter(
+      one => (one.props as { height?: number }).height === 0.4,
+    )
+    expect(lamps.length).toBe(0)
+    await ui.unmount()
+  })
+}
 
 test('the desktop app draws the campfire in boxes', async ($, on) => {
   richSession(on)
