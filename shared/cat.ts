@@ -7,17 +7,23 @@ const PAINTS: Record<string, Rgb> = {
   // The fur and its stripes, which take the tint.
   O: [0xf2, 0x9a, 0x3e],
   D: [0xb8, 0x5e, 0x1c],
+  // Its back as it sleeps, so that the head stands out before it.
+  S: [0xd9, 0x80, 0x2c],
   W: [0xff, 0xf4, 0xe4],
   // The eyes.
   K: [0x2a, 0x1c, 0x18],
+  // The eyes shut in sleep.
+  E: [0x5a, 0x28, 0x0c],
   // The nose.
   P: [0xff, 0x7c, 0x96],
   // The keyboard, and a key that is pressed.
   G: [0x6c, 0x78, 0x90],
   L: [0x7c, 0xf0, 0xd0],
-  Z: [0x9c, 0xc4, 0xf4],
 }
-const FUR = 'OD'
+const FUR = 'ODS'
+/** What it says in its sleep, above its back. */
+const SNORE = 'ZZZ'
+const SNORE_COLOR: Rgb = [0x9c, 0xc4, 0xf4]
 
 const COLUMNS = 14
 
@@ -30,14 +36,14 @@ type Pictures = {
 
 const WHOLE: Pictures = {
   asleep: [
-    '         ZZZZ ',
-    '           Z  ',
-    '          Z   ',
-    ' O     O ZZZZ ',
-    ' OOODOOO      ',
-    ' ODDODDOODOD  ',
-    ' OWWPWWOODODO ',
-    '  OOODDDDDDDO ',
+    '              ',
+    '              ',
+    '              ',
+    ' O     O      ',
+    ' OOOOOOOSSSS  ',
+    ' OEEOEEOSDSDS ',
+    ' OWWPWWOSDSDSS',
+    '  WWWWWOOOOOO ',
   ],
   awake: [
     ' O     O      ',
@@ -50,12 +56,12 @@ const WHOLE: Pictures = {
 }
 const LOW: Pictures = {
   asleep: [
-    '         ZZZZ ',
-    '           Z  ',
-    ' O     O  Z   ',
-    ' OOODOOO ZZZZ ',
-    ' ODDODDOODOD  ',
-    ' OWWPWWODDDDO ',
+    '              ',
+    ' O     O      ',
+    ' OOOOOOO      ',
+    ' OEEOEEO      ',
+    ' OWWPWWOSDSDS ',
+    '  WWWWWOOOOOO ',
   ],
   awake: [
     ' O     O      ',
@@ -111,13 +117,26 @@ const scene = (rows: number, { asleep, awake }: Pictures): Scene => ({
     }
 
     return (x, y) => {
-      const letter = letterAt(last - Math.floor(y), Math.floor(x + COLUMNS / 2))
+      const seen = letterAt(last - Math.floor(y), Math.floor(x + COLUMNS / 2))
+      // A shut eye is a thin line: the lower half of its dot, fur above it.
+      const letter = seen === 'E' && y % 1 > 0.5 ? 'O' : seen
       const paint = letter && PAINTS[letter]
       if (!paint) return undefined
 
       return FUR.includes(letter) ? tintRgb(paint, tint) : paint
     }
   },
+  sparks: (_, heat) =>
+    heat > 0.1
+      ? []
+      : Array.from(SNORE, (glyph, i) => ({
+          x: 9.5 + i - COLUMNS / 2,
+          // The second row from the top.
+          y: rows * 2 - 3,
+          light: 1,
+          glyph,
+        })),
+  sparkColor: SNORE_COLOR,
 })
 
 /** A cat that types away at work, and sleeps curled up at rest. */

@@ -170,6 +170,15 @@ test('the cat types with one paw after the other at work and sleeps at rest', ()
       ).length
     expect(taps(1)).toBeGreaterThan(taps(heatFor(0)))
 
+    const lettersAt = (heat: number) =>
+      [drawCells, drawShades].map(draw =>
+        draw(CAT, 0, heat, cat.rows)
+          .map(row => row.map(({ glyph }) => glyph).join(''))
+          .filter(row => row.includes('ZZZ')).length,
+      )
+    expect(lettersAt(0)).toEqual([1, 1])
+    expect(lettersAt(heatFor(0))).toEqual([0, 0])
+
     // Asleep it lies still, whenever the work ended.
     const asleep = JSON.stringify(frame(0, 0))
     expect(TIMES.every(time => JSON.stringify(frame(time, 0)) === asleep)).toBe(true)

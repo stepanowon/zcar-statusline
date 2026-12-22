@@ -41,6 +41,8 @@ export function burn(
   }
 }
 
+type Spark = { x: number; y: number; light: number; glyph?: string }
+
 /** Something that burns, drawn from what is seen at each point of it. */
 export type Scene = {
   /** The rows and columns it takes whole. */
@@ -58,8 +60,11 @@ export type Scene = {
     heat: number,
     tint?: Tint,
   ) => (x: number, y: number) => Rgb | undefined
-  /** The sparks in the air, where they are and how bright from 0 to 1. */
-  sparks?: (time: number, heat: number) => { x: number; y: number; light: number }[]
+  /**
+   * The sparks in the air, where they are and how bright from 0 to 1, each a
+   * dot or a letter of its own. Only a terminal shows them.
+   */
+  sparks?: (time: number, heat: number) => Spark[]
   /** The sparks' color at their brightest; without one, the flames'. */
   sparkColor?: Rgb
   /** Drawn instead where its rows are enough, rather than shrinking this. */
@@ -219,16 +224,17 @@ function survey(
   )
 }
 
-/** The cells sparks fly through, as `row,column`, and their brightness. */
+/** The sparks by the cells they fly through, as `row,column`. */
 function sparkCells(scene: Scene, time: number, heat: number, rows: number) {
   const columns = sceneColumns(scene, rows)
 
   return new Map(
-    (scene.sparks?.(time, heat) ?? []).map(({ x, y, light }) => {
+    (scene.sparks?.(time, heat) ?? []).map(spark => {
+      const { x, y } = spark
       const row = rows - 1 - Math.floor((y / (scene.rows * 2)) * rows)
       const column = Math.floor((x / scene.width + 0.5) * columns)
 
-      return [`${row},${column}`, light] as const
+      return [`${row},${column}`, spark] as const
     }),
   )
 }
@@ -266,7 +272,11 @@ export function drawShades(
           .slice(row * 4, row * 4 + 4)
           .flatMap(line => line.slice(column * 2, column * 2 + 2))
           .reduce((sum, rgb) => sum + (rgb ? 0.25 + rgb[1] / 340 : 0), 0) / 8
-      if (light < 0.06) return { glyph: sparks.has(`${row},${column}`) ? '·' : ' ' }
+      if (light < 0.06) {
+        const spark = sparks.get(`${row},${column}`)
+
+        return { glyph: spark ? (spark.glyph ?? '·') : ' ' }
+      }
 
       return {
         glyph: light < 0.35 ? '░' : light < 0.6 ? '▒' : light < 0.8 ? '▓' : '█',
@@ -307,7 +317,7 @@ export function drawCells(
       const spark = sparks.get(`${row},${column}`)
 
       return cell.glyph === ' ' && spark !== undefined
-        ? { glyph: '·', color: hex(sparkColor(whole, spark, tint)) }
+        ? { glyph: spark.glyph ?? '·', color: hex(sparkColor(whole, spark.light, tint)) }
         : cell
     }),
   )
