@@ -94,7 +94,7 @@ Escribe `/zcar` en Claude Code para abrir el panel de configuración. Los cambio
 | Botón | Acción |
 | --- | --- |
 | `Sugeridos` | Usar los elementos sugeridos |
-| `Apagar todo` | Apagar todos los elementos añadidos |
+| `Apagar los añadidos` | Apagar todos los elementos añadidos (tu propio `statusLine` se mantiene) |
 | `Ocultar tu línea de estado` / `Mostrar tu línea de estado` | Ocultar o mostrar la salida de tu propio `statusLine` |
 | `Colores: …` | Cambiar los dos colores que se alternan en los elementos |
 | `Luz: …` | Recorrer `scanner → fire → candle` |

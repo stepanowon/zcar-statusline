@@ -94,7 +94,7 @@ Digite `/zcar` no Claude Code para abrir o painel de configuração. As mudança
 | Botão | Ação |
 | --- | --- |
 | `Sugeridos` | Usar os itens sugeridos |
-| `Desligar tudo` | Desligar todos os itens adicionados |
+| `Desligar os adicionados` | Desligar todos os itens adicionados (seu próprio `statusLine` continua) |
 | `Ocultar sua linha de status` / `Mostrar sua linha de status` | Ocultar ou mostrar a saída do seu próprio `statusLine` |
 | `Cores: …` | Mudar as duas cores que se alternam nos itens |
 | `Luz: …` | Percorrer `scanner → fire → candle` |

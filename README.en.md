@@ -94,7 +94,7 @@ Type `/zcar` in Claude Code to open the settings pane. Changes show in the statu
 | Button | Action |
 | --- | --- |
 | `Suggested` | Use the suggested items |
-| `Clear` | Turn all added items off |
+| `Clear added items` | Turn all added items off; your own `statusLine` stays |
 | `Hide own status line` / `Show own status line` | Hide or show the output of your own `statusLine` setting |
 | `Colors: …` | Change the two colors the items take in turn |
 | `Light: …` | Step through `scanner → fire → candle` |

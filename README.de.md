@@ -94,7 +94,7 @@ Gib in Claude Code `/zcar` ein, um das Einstellungsfenster zu öffnen. Änderung
 | Schaltfläche | Aktion |
 | --- | --- |
 | `Vorschlag` | Die vorgeschlagenen Elemente verwenden |
-| `Alle aus` | Alle hinzugefügten Elemente ausschalten |
+| `Hinzugefügte aus` | Alle hinzugefügten Elemente ausschalten (deine eigene `statusLine` bleibt) |
 | `Eigene Statuszeile ausblenden` / `Eigene Statuszeile einblenden` | Die Ausgabe deiner eigenen `statusLine`-Einstellung aus- oder einblenden |
 | `Farben: …` | Die beiden Farben ändern, die sich bei den Elementen abwechseln |
 | `Licht: …` | Der Reihe nach umschalten: `scanner → fire → candle` |

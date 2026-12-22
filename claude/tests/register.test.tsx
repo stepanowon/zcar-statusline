@@ -1129,7 +1129,7 @@ test("the pane's button steps through the languages and back to the system's", a
     seen.push(await label())
     if (i === 1) {
       // The rest of the pane and the command's description change with it.
-      expect((await pane.find({ type: 'Button', key: 'clear' }))?.text).toBe('모두 끄기')
+      expect((await pane.find({ type: 'Button', key: 'clear' }))?.text).toBe('추가 항목 모두 끄기')
       expect(described.at(-1)).toBe('상태 줄에 표시할 항목을 고릅니다')
     }
   }

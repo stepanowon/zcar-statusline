@@ -94,7 +94,7 @@ Gõ `/zcar` trong Claude Code để mở bảng cài đặt. Thay đổi hiện 
 | Nút | Thao tác |
 | --- | --- |
 | `Gợi ý` | Dùng các mục gợi ý |
-| `Tắt tất cả` | Tắt tất cả các mục đã thêm |
+| `Tắt các mục đã thêm` | Tắt tất cả các mục đã thêm (`statusLine` của riêng bạn vẫn còn) |
 | `Ẩn dòng trạng thái của bạn` / `Hiện dòng trạng thái của bạn` | Ẩn hoặc hiện nội dung từ thiết lập `statusLine` của riêng bạn |
 | `Màu: …` | Đổi cặp màu tô xen kẽ cho các mục |
 | `Ánh sáng: …` | Chuyển lần lượt `scanner → fire → candle` |

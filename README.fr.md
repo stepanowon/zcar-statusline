@@ -94,7 +94,7 @@ Saisissez `/zcar` dans Claude Code pour ouvrir le panneau de configuration. Les 
 | Bouton | Action |
 | --- | --- |
 | `Suggérés` | Utiliser les éléments suggérés |
-| `Tout désactiver` | Désactiver tous les éléments ajoutés |
+| `Désactiver les ajouts` | Désactiver tous les éléments ajoutés (votre propre `statusLine` reste affiché) |
 | `Masquer votre ligne d'état` / `Afficher votre ligne d'état` | Masquer ou afficher la sortie de votre propre `statusLine` |
 | `Couleurs: …` | Changer les deux couleurs qui alternent sur les éléments |
 | `Lumière: …` | Parcourir `scanner → fire → candle` |
