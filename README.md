@@ -133,6 +133,8 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | 커피잔 / 어항 / 기차로 바꾸기 |
 | `/zcar emoji-fish` | 이모지 어항으로 바꾸기 |
 | `/zcar sign 첫 줄 / 둘째 줄` | 직접 쓴 문구를 전광판으로 띄우기 |
+| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | 불빛에 어울리는 효과 켜기 / 끄기 |
+| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | 효과의 양 정하기 |
 | `/zcar color <색> <색>` | 항목에 번갈아 칠할 두 색 정하기 |
 | `/zcar color off` | 항목 색 끄기 |
 | `/zcar lang <언어>` | 설정 화면의 언어 바꾸기 |
@@ -179,6 +181,8 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 - 기존 `statusLine` 출력이 함께 나오면 그림 오른쪽 맨 위에 놓이고, 남은 줄에 항목이 들어갑니다.
 - 쓸 수 있는 줄이 4줄보다 적으면 그림도 작아집니다.
 - Codex CLI에서는 `~/.codex/zcar.json`의 `light`로 고릅니다. Codex가 상태 줄을 세 줄까지만 보여 주어 세 줄 크기로 나옵니다.
+
+`/zcar effect`를 입력하면 불빛에 어울리는 효과가 프롬프트 위 세 줄에 나옵니다. 고양이는 🐾🧶🐟, 강아지는 🎾🦴🐾, 펭귄은 눈, 자동차는 스쳐 가는 불빛, 모닥불은 불티입니다. 토큰을 많이 쓸수록 빨라지고, 불빛을 바꾸면 효과도 함께 바뀝니다. 전체 화면 모드(`/tui fullscreen`)에서는 화면 전체의 빈 곳에 나옵니다. 처음에는 꺼져 있고 패널에는 버튼이 없으며, 터미널에서만 나옵니다.
 
 ### 항목 색
 

@@ -133,6 +133,8 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | コーヒー / 水槽 / 汽車に切り替える |
 | `/zcar emoji-fish` | 絵文字の水槽に切り替える |
 | `/zcar sign 1行目 / 2行目` | 自分の言葉を電光掲示板に表示する |
+| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | 光に合ったエフェクトをオン / オフにする |
+| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | エフェクトの量を決める |
 | `/zcar color <色> <色>` | 項目に交互に付ける 2 色を決める |
 | `/zcar color off` | 項目の色をオフにする |
 | `/zcar lang <言語>` | 設定画面の言語を変える |
@@ -179,6 +181,8 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 - 自分の `statusLine` の出力は絵の右側の一番上に表示され、残りの行に項目が入ります。
 - 使える行が 4 行より少ないと、絵も小さくなります。
 - Codex CLI では `~/.codex/zcar.json` の `light` で選びます。Codex はステータスラインを 3 行までしか表示しないため、3 行の大きさになります。
+
+`/zcar effect` と入力すると、光に合ったエフェクトがプロンプトの上の 3 行に出ます。猫は 🐾🧶🐟、子犬は 🎾🦴🐾、ペンギンは雪、車は流れる光、たき火は火の粉です。トークンを多く使うほど速くなり、光を変えるとエフェクトも変わります。全画面モード（`/tui fullscreen`）では画面全体の空いた場所に出ます。初期設定はオフで、パネルにボタンはなく、端末でのみ表示されます。
 
 ### 項目の色
 

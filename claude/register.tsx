@@ -3,6 +3,7 @@ import type { EngineInterface, Register, Timer } from 'claude-code'
 import { drawFigures, drawLines, placeLines } from '../shared/display'
 import { type Facts, type ItemId, drawState, isAlarming } from '../shared/items'
 import {
+  DEFAULT_EFFECT,
   type Layout,
   OWN_LINES,
   SCENES,
@@ -23,6 +24,7 @@ import { drawSign } from '../shared/sign'
 import { estimateTokens, inputTokens, totalTokens } from '../shared/usage'
 import { drawBand } from './band'
 import { COMMAND_HINT, parseCommand, readLanguageCommand } from './command'
+import { EFFECT_ROWS, effectProps } from './effects'
 import { forgetEffort, namedEffort, rememberEffort } from './effort'
 import {
   currentFacts,
@@ -68,6 +70,7 @@ import { currentVersion, lookUpLatest, newerVersion } from './version'
 
 /** How often the items are read again while nothing happens. */
 const POLL_MS = 10_000
+const PLUGIN = 'zcar-statusline'
 const PANE = 'zcar-items'
 /** Shown until the person writes a sign: how to. */
 const SAMPLE_SIGN = ['Your words here', '/zcar sign one / two']
@@ -275,6 +278,15 @@ function drawLight<T>(
   }
 }
 
+/** What the light's effect is drawn from now, or undefined while it is off. */
+async function readEffect($: EngineInterface, isBand: boolean) {
+  const { hasEffect, effect = DEFAULT_EFFECT, light } = await currentLayout($)
+  if (!hasEffect) return undefined
+  const { heat } = readMeter(currentWarnings()).fire
+
+  return effectProps(light, effect, heat, await readColorless($), isBand)
+}
+
 export const register: Register = on => {
   on('session.start', async ($, e, next) => {
     const result = await next(e)
@@ -396,6 +408,28 @@ export const register: Register = on => {
 
   // The desktop app and VS Code raise no StatusLine, so it goes above the prompt.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    if (e.surface === 'terminal') {
+      const rows = Math.min(EFFECT_ROWS, e.props.maxRows)
+      // In fullscreen the effect lies behind everything instead.
+      const isShown = !e.props.hasSurvey && rows > 0 && !e.viewport?.isFullscreen
+      const effect = isShown ? await readEffect($, true) : undefined
+      const beneath = await next(e)
+      if (!effect) return beneath
+      const { Box, Client } = $.ui.resolve(e)
+
+      return (
+        <Box flexDirection="column">
+          <Client
+            key="effect"
+            module="./air.tsx"
+            props={effect}
+            width={e.props.bodyColumns}
+            height={rows}
+          />
+          {beneath}
+        </Box>
+      )
+    }
     if (e.surface !== 'desktop' && e.surface !== 'vscode') return next(e)
 
     setWorking($, e.props.isWorking)
@@ -412,6 +446,20 @@ export const register: Register = on => {
       surface: e.surface,
       colors,
     })
+  })
+
+  // Raised in the terminal's fullscreen alone, for each plugin's own layer.
+  on('ui.render', { component: 'Underlay' }, async ($, e, next) => {
+    if (e.surface !== 'terminal' || e.plugin !== PLUGIN) return next(e)
+    const effect = await readEffect($, false)
+    if (!effect) return next(e)
+    const { Box, Client } = $.ui.resolve(e)
+
+    return (
+      <Box width={e.props.columns} height={e.props.rows}>
+        <Client key="effect" module="./air.tsx" props={effect} width="100%" height="100%" />
+      </Box>
+    )
   })
 
   on('command.run', { command: 'effort' }, async ($, e, next) => {
@@ -449,6 +497,12 @@ export const register: Register = on => {
         const { isNotifying } = await currentLayout($)
 
         return { text: `${say.notify}: ${isNotifying ? 'on' : 'off'}\n${NOTIFY_USAGE}` }
+      }
+      case 'switchEffect': {
+        const { hasEffect, effect = DEFAULT_EFFECT } = await currentLayout($)
+        const isOn = command.isOn ?? !hasEffect
+
+        return changeByCommand($, { hasEffect: isOn }, `${say.effect}: ${isOn ? effect : 'off'}`)
       }
       case 'change':
         return changeByCommand($, command.change, command.done)

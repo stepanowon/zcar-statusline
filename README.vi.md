@@ -133,6 +133,8 @@ Các mục hiện theo đúng thứ tự bạn gõ. Dấu `/` bắt đầu một
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Chuyển sang cà phê / bể cá / tàu hỏa |
 | `/zcar emoji-fish` | Chuyển sang bể cá emoji |
 | `/zcar sign một / hai` | Hiện dòng chữ của riêng bạn trên bảng chữ |
+| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Bật / tắt hiệu ứng của ánh sáng |
+| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | Đặt mức độ của hiệu ứng |
 | `/zcar color <màu> <màu>` | Đặt hai màu tô xen kẽ cho các mục |
 | `/zcar color off` | Tắt màu của các mục |
 | `/zcar lang <ngôn ngữ>` | Đổi ngôn ngữ của phần cài đặt |
@@ -179,6 +181,8 @@ Dấu phẩy không tách dòng mà hiện nguyên trong chữ, và không cần
 - Nếu bạn có `statusLine` riêng, nội dung của nó nằm trên cùng, bên phải hình vẽ, và các mục chiếm những hàng còn lại.
 - Nếu còn chưa đến bốn hàng trống, hình được vẽ nhỏ hơn.
 - Trong Codex CLI, hãy chọn bằng `light` trong `~/.codex/zcar.json`. Codex chỉ hiện tối đa ba hàng của dòng trạng thái nên ở đó hình cao ba hàng.
+
+Với `/zcar effect`, hiệu ứng hợp với ánh sáng sẽ bay qua ở ba dòng phía trên ô nhập: 🐾🧶🐟 với mèo, 🎾🦴🐾 với cún con, tuyết với chim cánh cụt, vệt sáng với ô tô, tàn lửa với lửa trại. Càng dùng nhiều token thì càng nhanh, và hiệu ứng đổi theo ánh sáng. Ở chế độ toàn màn hình (`/tui fullscreen`), nó hiện ở những chỗ trống của cả cửa sổ. Ban đầu hiệu ứng tắt, không có nút trong bảng cài đặt và chỉ hiện trong terminal.
 
 ### Màu của các mục
 

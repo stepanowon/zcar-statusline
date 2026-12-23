@@ -2,7 +2,7 @@ import { expect, test } from 'claude-code/testing'
 
 import { EMPTY, LIGHTS, SUGGESTED } from '../../shared/layout'
 import { ENGLISH } from '../../shared/messages'
-import { COMMAND_HINT, parseCommand, readLanguageCommand } from '../command'
+import { COMMAND_HINT, EFFECT_USAGE, parseCommand, readLanguageCommand } from '../command'
 
 const read = (typed: string) => parseCommand(typed, ENGLISH)
 
@@ -67,6 +67,18 @@ test('notify is turned on and off, and otherwise told', () => {
   expect(read('notify  OFF')).toEqual(change(false, 'off'))
   expect(read('notify')).toEqual({ kind: 'tellNotify' })
   expect(read('notify maybe')).toEqual({ kind: 'tellNotify' })
+})
+
+test('the effect is switched, set to a level, or refused', () => {
+  expect(read('effect')).toEqual({ kind: 'switchEffect' })
+  expect(read('effect on')).toEqual({ kind: 'switchEffect', isOn: true })
+  expect(read('effect  OFF')).toEqual({ kind: 'switchEffect', isOn: false })
+  expect(read('effect storm')).toEqual({
+    kind: 'change',
+    change: { hasEffect: true, effect: 'storm' },
+    done: `${ENGLISH.effect}: storm`,
+  })
+  expect(read('effect snow')).toEqual({ kind: 'refuse', text: EFFECT_USAGE })
 })
 
 test('anything else is read as items', () => {

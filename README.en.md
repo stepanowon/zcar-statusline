@@ -133,6 +133,8 @@ Items are shown in the order you type them. A `/` starts a new line, up to four 
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Switch to the coffee / the fish tank / the train |
 | `/zcar emoji-fish` | Switch to the emoji fish tank |
 | `/zcar sign one / two` | Show your own words on a sign |
+| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Turn the light's effect on / off |
+| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | Set how much of it there is |
 | `/zcar color <color> <color>` | Set the two colors the items take in turn |
 | `/zcar color off` | Turn the item colors off |
 | `/zcar lang <language>` | Change the language of the settings |
@@ -179,6 +181,8 @@ A comma does not break the line but shows as part of the words, and no quotes ar
 - The output of a `statusLine` of your own goes at the top, right of the picture, and the items take the rows that are left.
 - With fewer than four rows to spare, the picture is drawn smaller.
 - In Codex CLI, choose it with `light` in `~/.codex/zcar.json`. Codex shows three rows of a status line at most, so the picture is three rows tall there.
+
+`/zcar effect` lets something that suits the light fly by in three rows above the prompt: 🐾🧶🐟 for the cat, 🎾🦴🐾 for the puppy, snow for the penguin, streaks of light for the car, embers for the campfire. It goes faster the more tokens are used, and changes along with the light. In fullscreen mode (`/tui fullscreen`) it fills the blank parts of the whole window. It is off at first, has no button in the pane, and shows in a terminal only.
 
 ### Item colors
 

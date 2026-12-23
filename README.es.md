@@ -133,6 +133,8 @@ Los elementos se muestran en el orden en que los escribes. Una `/` empieza una l
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Cambiar al café / el acuario / el tren |
 | `/zcar emoji-fish` | Cambiar al acuario de emojis |
 | `/zcar sign uno / dos` | Mostrar tu propio texto en un letrero |
+| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Activar / desactivar el efecto de la luz |
+| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | Definir la cantidad del efecto |
 | `/zcar color <color> <color>` | Definir los dos colores que se alternan en los elementos |
 | `/zcar color off` | Desactivar los colores de los elementos |
 | `/zcar lang <idioma>` | Cambiar el idioma de la configuración |
@@ -179,6 +181,8 @@ La coma no separa las líneas, sino que aparece en el texto, y no hacen falta co
 - La salida de tu propio `statusLine` va arriba, a la derecha del dibujo, y los elementos ocupan las filas que quedan.
 - Si hay menos de cuatro filas libres, el dibujo se hace más pequeño.
 - En Codex CLI se elige con `light` en `~/.codex/zcar.json`. Codex muestra como máximo tres filas de la línea de estado, así que allí el dibujo mide tres filas de alto.
+
+Con `/zcar effect`, en tres filas encima del prompt pasa volando algo que va con la luz: 🐾🧶🐟 con el gato, 🎾🦴🐾 con el cachorro, nieve con el pingüino, destellos con el coche y chispas con la hoguera. Va más rápido cuantos más tokens se usan y cambia junto con la luz. En pantalla completa (`/tui fullscreen`) ocupa los espacios vacíos de toda la ventana. Al principio está desactivado, no tiene botón en el panel y solo aparece en una terminal.
 
 ### Colores de los elementos
 

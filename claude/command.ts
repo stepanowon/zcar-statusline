@@ -1,9 +1,11 @@
 import { parseColors } from '../shared/colors'
 import {
+  EFFECT_LEVELS,
   EMPTY,
   LIGHTS,
   type Layout,
   SUGGESTED,
+  isEffectLevel,
   parseLines,
   readLight,
 } from '../shared/layout'
@@ -16,13 +18,18 @@ const LIGHT_HINTS = LIGHTS.map(light =>
 ).join(' | ')
 
 /** What can be typed after `/zcar`, as the menu shows it. */
-export const COMMAND_HINT = `[model effort / context 5h | default | off | ${LIGHT_HINTS} | color amber blue | notify on | lang en]`
+export const COMMAND_HINT = `[model effort / context 5h | default | off | ${LIGHT_HINTS} | color amber blue | effect on | notify on | lang en]`
+
+/** What the person can type after `/zcar effect`; nothing turns it on or off in turn. */
+export const EFFECT_USAGE = `/zcar effect ${['on', 'off', ...EFFECT_LEVELS].join(' | ')}`
 
 /** What `/zcar` is asked to do. */
 export type Command =
   | { kind: 'open' }
   /** Tells whether the end of a long turn is notified of. */
   | { kind: 'tellNotify' }
+  /** Turns the light's effect on or off: to `isOn`, or to the other. */
+  | { kind: 'switchEffect'; isOn?: boolean }
   /** Changes the layout, and answers with `done`. */
   | { kind: 'change'; change: Partial<Layout>; done: string }
   /** Nothing to do but to answer: what was typed cannot be used. */
@@ -64,6 +71,21 @@ export function parseCommand(typed: string, say: Messages): Command {
           done: `${say.notify}: ${value}`,
         }
       : { kind: 'tellNotify' }
+  }
+
+  const effect = /^effects?(?:\s+(.*))?$/s.exec(args)
+  if (effect) {
+    const value = (effect[1] ?? '').trim().toLowerCase()
+    if (value === '') return { kind: 'switchEffect' }
+    if (value === 'on' || value === 'off') return { kind: 'switchEffect', isOn: value === 'on' }
+
+    return isEffectLevel(value)
+      ? {
+          kind: 'change',
+          change: { hasEffect: true, effect: value },
+          done: `${say.effect}: ${value}`,
+        }
+      : { kind: 'refuse', text: EFFECT_USAGE }
   }
 
   const written = /^sign\s+(.*)$/s.exec(args)

@@ -133,6 +133,8 @@ Les éléments s'affichent dans l'ordre où vous les saisissez. Un `/` commence 
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Passer au café / à l'aquarium / au train |
 | `/zcar emoji-fish` | Passer à l'aquarium d'emojis |
 | `/zcar sign un / deux` | Afficher votre propre texte sur un panneau |
+| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Activer / désactiver l'effet de la lumière |
+| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | Régler la quantité de l'effet |
 | `/zcar color <couleur> <couleur>` | Définir les deux couleurs qui alternent sur les éléments |
 | `/zcar color off` | Désactiver les couleurs des éléments |
 | `/zcar lang <langue>` | Changer la langue des réglages |
@@ -179,6 +181,8 @@ Une virgule ne sépare pas les lignes, elle s'affiche dans le texte, et les guil
 - Si vous avez votre propre `statusLine`, sa sortie se place en haut, à droite de l'image, et les éléments occupent les rangées restantes.
 - S'il y a moins de quatre rangées disponibles, l'image est dessinée plus petite.
 - Dans Codex CLI, choisissez-le avec `light` dans `~/.codex/zcar.json`. Codex affiche au plus trois rangées de ligne d'état ; l'image y fait donc trois rangées de haut.
+
+Avec `/zcar effect`, un effet assorti à la lumière passe sur trois lignes au-dessus du prompt : 🐾🧶🐟 pour le chat, 🎾🦴🐾 pour le chiot, de la neige pour le pingouin, des traits de lumière pour la voiture, des étincelles pour le feu de camp. Il accélère avec le nombre de tokens utilisés et change avec la lumière. En plein écran (`/tui fullscreen`), il occupe les espaces vides de toute la fenêtre. Il est désactivé au départ, n'a pas de bouton dans le panneau et ne s'affiche que dans un terminal.
 
 ### Couleurs des éléments
 

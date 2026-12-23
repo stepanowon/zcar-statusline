@@ -133,6 +133,8 @@ Die Elemente erscheinen in der Reihenfolge, in der du sie eingibst. Ein `/` begi
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Zum Kaffee / zum Aquarium / zum Zug wechseln |
 | `/zcar emoji-fish` | Zum Emoji-Aquarium wechseln |
 | `/zcar sign eins / zwei` | Eigenen Text auf einer Anzeigetafel zeigen |
+| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Den Effekt des Lichts ein- / ausschalten |
+| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | Festlegen, wie viel davon zu sehen ist |
 | `/zcar color <Farbe> <Farbe>` | Die beiden Farben festlegen, die sich bei den Elementen abwechseln |
 | `/zcar color off` | Die Farben der Elemente ausschalten |
 | `/zcar lang <Sprache>` | Die Sprache der Einstellungen ändern |
@@ -179,6 +181,8 @@ Ein Komma trennt die Zeilen nicht, sondern erscheint im Text; Anführungszeichen
 - Die Ausgabe einer eigenen `statusLine` steht ganz oben rechts neben dem Bild, und die Elemente nutzen die übrigen Zeilen.
 - Sind weniger als vier Zeilen frei, wird das Bild kleiner gezeichnet.
 - In Codex CLI wählst du es mit `light` in `~/.codex/zcar.json`. Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher ist das Bild dort drei Zeilen hoch.
+
+Mit `/zcar effect` fliegt in drei Zeilen über dem Prompt etwas vorbei, das zum Licht passt: 🐾🧶🐟 bei der Katze, 🎾🦴🐾 beim Welpen, Schnee beim Pinguin, Lichtstreifen beim Auto, Funken beim Lagerfeuer. Je mehr Tokens verbraucht werden, desto schneller wird es, und mit dem Licht wechselt auch der Effekt. Im Vollbildmodus (`/tui fullscreen`) füllt er die leeren Stellen des ganzen Fensters. Er ist anfangs aus, hat keinen Knopf im Fenster der Einstellungen und erscheint nur in einem Terminal.
 
 ### Farben der Elemente
 
