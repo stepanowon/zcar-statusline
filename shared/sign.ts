@@ -24,7 +24,7 @@ const WAYS = [
 const graphemes = new Intl.Segmenter(undefined, { granularity: 'grapheme' })
 
 /** What is read as one letter, with the columns it takes. */
-const lettersOf = (text: string) =>
+export const lettersOf = (text: string) =>
   Array.from(graphemes.segment(text), ({ segment }) => ({
     segment,
     columns:

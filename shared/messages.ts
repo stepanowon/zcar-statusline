@@ -66,7 +66,7 @@ export type Messages = {
   hideOwn: string
   /** Stands before `on` or `off`. */
   notify: string
-  /** Stands before how much of the light's effect flies by, or `off`. */
+  /** Stands before how many of the light's figures play above the prompt, or `off`. */
   effect: string
   finished: (time: string) => string
   light: string

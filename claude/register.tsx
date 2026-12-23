@@ -24,7 +24,6 @@ import { drawSign } from '../shared/sign'
 import { estimateTokens, inputTokens, totalTokens } from '../shared/usage'
 import { drawBand } from './band'
 import { COMMAND_HINT, parseCommand, readLanguageCommand } from './command'
-import { EFFECT_ROWS, effectProps } from './effects'
 import { forgetEffort, namedEffort, rememberEffort } from './effort'
 import {
   currentFacts,
@@ -63,6 +62,7 @@ import {
 } from './pane'
 import { changeLayout, currentLayout } from './settings'
 import { beginTool, endTool, setStatus } from './signal'
+import { MIN_STAGE_ROWS, STAGE_ROWS, stageProps } from './stage'
 import { addStar, currentStar, lookUpStar } from './star'
 import { drawStatusLine } from './statusline'
 import { addResponse, countSession, readTotals } from './totals'
@@ -70,7 +70,6 @@ import { currentVersion, lookUpLatest, newerVersion } from './version'
 
 /** How often the items are read again while nothing happens. */
 const POLL_MS = 10_000
-const PLUGIN = 'zcar-statusline'
 const PANE = 'zcar-items'
 /** Shown until the person writes a sign: how to. */
 const SAMPLE_SIGN = ['Your words here', '/zcar sign one / two']
@@ -278,13 +277,13 @@ function drawLight<T>(
   }
 }
 
-/** What the light's effect is drawn from now, or undefined while it is off. */
-async function readEffect($: EngineInterface, isBand: boolean) {
-  const { hasEffect, effect = DEFAULT_EFFECT, light } = await currentLayout($)
+/** What the light's figures are drawn from now, or undefined while they are off. */
+async function readStage($: EngineInterface) {
+  const { hasEffect, effect = DEFAULT_EFFECT, light, sign = SAMPLE_SIGN } = await currentLayout($)
   if (!hasEffect) return undefined
   const { heat } = readMeter(currentWarnings()).fire
 
-  return effectProps(light, effect, heat, await readColorless($), isBand)
+  return stageProps(light, effect, heat, sign.join('  '), await readColorless($))
 }
 
 export const register: Register = on => {
@@ -409,20 +408,19 @@ export const register: Register = on => {
   // The desktop app and VS Code raise no StatusLine, so it goes above the prompt.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.surface === 'terminal') {
-      const rows = Math.min(EFFECT_ROWS, e.props.maxRows)
-      // In fullscreen the effect lies behind everything instead.
-      const isShown = !e.props.hasSurvey && rows > 0 && !e.viewport?.isFullscreen
-      const effect = isShown ? await readEffect($, true) : undefined
+      const rows = Math.min(STAGE_ROWS, e.props.maxRows)
+      const isShown = !e.props.hasSurvey && rows >= MIN_STAGE_ROWS
+      const stage = isShown ? await readStage($) : undefined
       const beneath = await next(e)
-      if (!effect) return beneath
+      if (!stage) return beneath
       const { Box, Client } = $.ui.resolve(e)
 
       return (
         <Box flexDirection="column">
           <Client
             key="effect"
-            module="./air.tsx"
-            props={effect}
+            module="./stage-view.tsx"
+            props={stage}
             width={e.props.bodyColumns}
             height={rows}
           />
@@ -446,20 +444,6 @@ export const register: Register = on => {
       surface: e.surface,
       colors,
     })
-  })
-
-  // Raised in the terminal's fullscreen alone, for each plugin's own layer.
-  on('ui.render', { component: 'Underlay' }, async ($, e, next) => {
-    if (e.surface !== 'terminal' || e.plugin !== PLUGIN) return next(e)
-    const effect = await readEffect($, false)
-    if (!effect) return next(e)
-    const { Box, Client } = $.ui.resolve(e)
-
-    return (
-      <Box width={e.props.columns} height={e.props.rows}>
-        <Client key="effect" module="./air.tsx" props={effect} width="100%" height="100%" />
-      </Box>
-    )
   })
 
   on('command.run', { command: 'effort' }, async ($, e, next) => {

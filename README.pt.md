@@ -133,8 +133,8 @@ Os itens aparecem na ordem em que você os digita. Uma `/` começa uma nova linh
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Mudar para o café / o aquário / o trem |
 | `/zcar emoji-fish` | Mudar para o aquário de emojis |
 | `/zcar sign um / dois` | Mostrar seu próprio texto em um letreiro |
-| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Ativar / desativar o efeito da luz |
-| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | Definir a quantidade do efeito |
+| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Chamar a figura da luz para cima do prompt / recolhê-la |
+| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | Definir quantas figuras aparecem (1, 2, 3, 5) |
 | `/zcar color <cor> <cor>` | Definir as duas cores que se alternam nos itens |
 | `/zcar color off` | Desativar as cores dos itens |
 | `/zcar lang <idioma>` | Mudar o idioma da configuração |
@@ -182,7 +182,7 @@ A vírgula não separa as linhas, ela aparece no texto, e não é preciso usar a
 - Com menos de quatro linhas livres, o desenho fica menor.
 - No Codex CLI, escolha com `light` em `~/.codex/zcar.json`. O Codex mostra no máximo três linhas na linha de status, então lá o desenho tem três linhas de altura.
 
-Com `/zcar effect`, algo que combina com a luz passa voando em três linhas acima do prompt: 🐾🧶🐟 com o gato, 🎾🦴🐾 com o cachorrinho, neve com o pinguim, riscos de luz com o carro e fagulhas com a fogueira. Fica mais rápido quanto mais tokens são usados e muda junto com a luz. Em tela cheia (`/tui fullscreen`), ocupa os espaços vazios da janela inteira. Começa desativado, não tem botão no painel e só aparece em um terminal.
+Com `/zcar effect`, a figura da sua luz sai para quatro linhas acima do prompt, e cada uma se move do seu jeito. O carro passa correndo e salta, o gato persegue um novelo, o cachorrinho corre atrás de uma bola que quica e o pinguim entra gingando e desliza de barriga. O foguete voa entre as estrelas, o trem passa soltando fumaça, golfinhos saltam das ondas e uma chama acende as velas uma a uma. Ficam mais rápidos quanto mais tokens são usados e mudam junto com a luz. Começa desativado, não tem botão no painel e só aparece em um terminal com pelo menos três linhas livres acima do prompt.
 
 ### Cores dos itens
 

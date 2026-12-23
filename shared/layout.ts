@@ -42,10 +42,10 @@ export const LIGHTS = [
 ] as const
 export type Light = (typeof LIGHTS)[number]
 
-/** How much flies by in a light's effect, from a little to a lot. */
+/** How many of the light's figures play above the prompt, from one to many. */
 export const EFFECT_LEVELS = ['light', 'normal', 'heavy', 'storm'] as const
 export type EffectLevel = (typeof EFFECT_LEVELS)[number]
-export const DEFAULT_EFFECT: EffectLevel = 'normal'
+export const DEFAULT_EFFECT: EffectLevel = 'light'
 
 export const isEffectLevel = (value: unknown): value is EffectLevel =>
   (EFFECT_LEVELS as readonly unknown[]).includes(value)
@@ -77,9 +77,9 @@ export type Layout = {
   light: Light
   /** The words on the sign, once the person wrote some. */
   sign?: Sign
-  /** Whether the light's effect flies by; absent, it does not. */
+  /** Whether the light's figures play above the prompt; absent, they do not. */
   hasEffect?: boolean
-  /** How much of it, kept while it is off, once the person chose. */
+  /** How many of them, kept while it is off, once the person chose. */
   effect?: EffectLevel
   /** The colors the items take in turn; absent, they are not colored. */
   colors?: ColorPair

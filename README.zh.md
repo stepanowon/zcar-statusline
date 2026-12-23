@@ -133,8 +133,8 @@ claude plugin list
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | 切换为咖啡 / 鱼缸 / 火车 |
 | `/zcar emoji-fish` | 切换为表情鱼缸 |
 | `/zcar sign 第一行 / 第二行` | 在电子屏上显示自己的文字 |
-| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | 打开 / 关闭与灯光相配的特效 |
-| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | 设置特效的多少 |
+| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | 让灯光的形象出现在提示符上方 / 收回 |
+| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | 设置出现的数量（1、2、3、5） |
 | `/zcar color <颜色> <颜色>` | 设置项目交替使用的两种颜色 |
 | `/zcar color off` | 关闭项目颜色 |
 | `/zcar lang <语言>` | 更改设置界面的语言 |
@@ -182,7 +182,7 @@ claude plugin list
 - 可用的行不足四行时，图案也会画得更小。
 - 在 Codex CLI 中，通过 `~/.codex/zcar.json` 的 `light` 选择。Codex 的状态栏最多显示三行，因此图案的高度为三行。
 
-输入 `/zcar effect` 后，提示符上方三行会出现与灯光相配的特效：猫是 🐾🧶🐟，小狗是 🎾🦴🐾，企鹅是雪花，汽车是掠过的光线，篝火是火星。使用的令牌越多，速度越快；更换灯光时特效也随之改变。在全屏模式（`/tui fullscreen`）下，特效出现在整个窗口的空白处。默认关闭，面板中没有按钮，仅在终端中显示。
+输入 `/zcar effect` 后，所选灯光的形象会来到提示符上方的四行中，各有各的动作：汽车飞驰并腾空跃起，猫走走停停地追毛线球，小狗追着弹跳的球跑，企鹅摇摇摆摆走几步后趴下滑行。火箭在星星间穿行，火车冒着烟驶过，海豚跃出波浪，火苗依次点亮蜡烛。使用的令牌越多，动作越快；更换灯光时形象也随之改变。默认关闭，面板中没有按钮，仅在提示符上方至少有三行空位的终端中显示。
 
 ### 项目颜色
 

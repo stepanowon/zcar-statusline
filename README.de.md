@@ -133,8 +133,8 @@ Die Elemente erscheinen in der Reihenfolge, in der du sie eingibst. Ein `/` begi
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Zum Kaffee / zum Aquarium / zum Zug wechseln |
 | `/zcar emoji-fish` | Zum Emoji-Aquarium wechseln |
 | `/zcar sign eins / zwei` | Eigenen Text auf einer Anzeigetafel zeigen |
-| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Den Effekt des Lichts ein- / ausschalten |
-| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | Festlegen, wie viel davon zu sehen ist |
+| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Die Figur des Lichts über den Prompt holen / zurückschicken |
+| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | Festlegen, wie viele Figuren herauskommen (1, 2, 3, 5) |
 | `/zcar color <Farbe> <Farbe>` | Die beiden Farben festlegen, die sich bei den Elementen abwechseln |
 | `/zcar color off` | Die Farben der Elemente ausschalten |
 | `/zcar lang <Sprache>` | Die Sprache der Einstellungen ändern |
@@ -182,7 +182,7 @@ Ein Komma trennt die Zeilen nicht, sondern erscheint im Text; Anführungszeichen
 - Sind weniger als vier Zeilen frei, wird das Bild kleiner gezeichnet.
 - In Codex CLI wählst du es mit `light` in `~/.codex/zcar.json`. Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher ist das Bild dort drei Zeilen hoch.
 
-Mit `/zcar effect` fliegt in drei Zeilen über dem Prompt etwas vorbei, das zum Licht passt: 🐾🧶🐟 bei der Katze, 🎾🦴🐾 beim Welpen, Schnee beim Pinguin, Lichtstreifen beim Auto, Funken beim Lagerfeuer. Je mehr Tokens verbraucht werden, desto schneller wird es, und mit dem Licht wechselt auch der Effekt. Im Vollbildmodus (`/tui fullscreen`) füllt er die leeren Stellen des ganzen Fensters. Er ist anfangs aus, hat keinen Knopf im Fenster der Einstellungen und erscheint nur in einem Terminal.
+Mit `/zcar effect` kommt die Figur deines Lichts in vier Zeilen über dem Prompt heraus, und jede bewegt sich auf ihre Art. Das Auto rast vorbei und springt, die Katze belauert ein Wollknäuel, der Welpe rennt einem hüpfenden Ball nach, und der Pinguin watschelt herein und rutscht auf dem Bauch davon. Die Rakete fliegt zwischen den Sternen, der Zug fährt unter seinem Rauch vorbei, Delfine springen aus den Wellen, und eine Flamme zündet die Kerzen der Reihe nach an. Je mehr Tokens verbraucht werden, desto schneller sind sie, und mit dem Licht wechselt auch die Figur. Das ist anfangs aus, hat keinen Knopf im Fenster der Einstellungen und erscheint nur in einem Terminal mit mindestens drei freien Zeilen über dem Prompt.
 
 ### Farben der Elemente
 
