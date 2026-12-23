@@ -390,6 +390,7 @@ for (const [light, columns, isLow] of [
   ['rocket', 9, false],
   ['penguin', 15, false],
   ['cat', 14, false],
+  ['puppy', 16, false],
   ['coffee', 13, true],
   ['fish', 16, false],
   ['emoji-fish', 16, false],

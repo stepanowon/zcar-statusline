@@ -24,6 +24,8 @@ Auf Wunsch zeigt es auch Modell, Kontext, Git, Nutzungslimits und mehr an, sodas
 | ![Animation: Ein Dampfzug fährt rauchend los und hält an, wenn die Arbeit endet](images/train.gif) | ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) |
 | **Scanner `/zcar scanner`** | **Emoji-Aquarium `/zcar emoji-fish`** |
 | ![Animation: Das rote Licht wandert hin und her, wird bei steigendem Tokenverbrauch schneller und erlischt, wenn die Arbeit endet](images/scanner.gif) | ![Animation: Drei Emoji-Fische schwimmen vom Sand los, ziehen nach links vorbei und sinken zurück, wenn die Arbeit endet](images/emoji-fish.gif) |
+| **Welpe `/zcar puppy`** | |
+| ![Animation: Ein Welpe schläft neben seinem Ball, läuft ihm dann nach und schläft wieder ein, wenn die Arbeit endet](images/puppy.gif) | |
 
 [![David Hasselhoff sitzt mit erhobenem Daumen auf der Motorhaube von K.I.T.T. (Link zu Namuwiki, auf Koreanisch)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -110,7 +112,7 @@ Gib in Claude Code `/zcar` ein, um das Einstellungsfenster zu öffnen. Änderung
 | `Hinzugefügte aus` | Alle hinzugefügten Elemente ausschalten (deine eigene `statusLine` bleibt) |
 | `Eigene Statuszeile ausblenden` / `Eigene Statuszeile einblenden` | Die Ausgabe deiner eigenen `statusLine`-Einstellung aus- oder einblenden |
 | `Farben: …` | Die beiden Farben ändern, die sich bei den Elementen abwechseln |
-| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → coffee → fish → emoji-fish → train → sign → scanner` |
+| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → puppy → coffee → fish → emoji-fish → train → sign → scanner` |
 | `Bei Abschluss melden (ab 1 min): …` | Die Meldung am Ende langer Arbeiten ein- / ausschalten |
 | `Sprache: …` | Der Reihe nach umschalten: `auto` (die Systemsprache) und die neun Sprachen |
 
@@ -132,6 +134,7 @@ Die Elemente erscheinen in der Reihenfolge, in der du sie eingibst. Ein `/` begi
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Zum Lagerfeuer / zur Kerze / zum Scanner wechseln |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Zu den Wellen / zur Rakete / zum Pinguin wechseln |
 | `/zcar cat` | Zur Katze wechseln |
+| `/zcar puppy` | Zum Welpen wechseln |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Zum Kaffee / zum Aquarium / zum Zug wechseln |
 | `/zcar emoji-fish` | Zum Emoji-Aquarium wechseln |
 | `/zcar sign eins / zwei` | Eigenen Text auf einer Anzeigetafel zeigen |
@@ -162,6 +165,7 @@ Nach der Installation erscheint zunächst das Auto links über vier Zeilen. `/zc
 | Rakete `/zcar rocket` | Wartet auf ihrer Rampe | Fliegt | Eine längere Flamme |
 | Pinguin `/zcar penguin` | Steht in der Mitte des Eises | Watschelt hin und her | Schlägt mit den Flügeln, und es schneit stärker |
 | Katze `/zcar cat` | Schläft | Tippt auf der Tastatur | Tippt schneller und stellt den Schwanz auf |
+| Welpe `/zcar puppy` | Schläft neben seinem Ball | Läuft dem hüpfenden Ball nach | Streckt die Zunge heraus, und der Ball hüpft höher |
 | Kaffee `/zcar coffee` | Kalter Kaffee im Glas | Dampft | Kocht über |
 | Aquarium `/zcar fish` | Der Fisch ruht auf dem Sand | Schwimmt hin und her | Schwimmt schneller, mit mehr Blasen |
 | Emoji-Aquarium `/zcar emoji-fish` | 🐠🐟🐡 ruhen auf dem Sand | Schwimmen nach links vorbei | Schwimmen schneller, mit mehr Blasen |
@@ -244,7 +248,7 @@ In einem Terminal, in dem die Umgebungsvariable `NO_COLOR` die Farben abschaltet
 
 ![Eine Statuszeile ohne Farbe, das Auto mit Linien und sein Licht mit schattierten Zeichen gezeichnet](images/no-color-snapshot.png)
 
-![Animation von Auto, Scanner, Lagerfeuer, Kerze, Welle, Rakete, Pinguin, Katze, Kaffee, Aquarium und Zug ohne Farbe, die sich während der Arbeit bewegen und danach zur Ruhe kommen](images/no-color-lights.gif)
+![Animation von Auto, Scanner, Lagerfeuer, Kerze, Welle, Rakete, Pinguin, Katze, Welpe, Kaffee, Aquarium, Emoji-Aquarium und Zug ohne Farbe, die sich während der Arbeit bewegen und danach zur Ruhe kommen](images/no-color-lights.gif)
 
 ### Geschwindigkeit des Scanners und Stärke des Feuers
 
@@ -328,7 +332,7 @@ Die Elemente legst du in `~/.codex/zcar.json` fest. Ein `/` beginnt eine neue Ze
 | `version` | Version von Codex |
 
 - Farben: zwei verschiedene aus `cyan teal amber blue purple pink` oder `off`
-- Licht (`light`): `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `coffee` (Kaffee), `fish` (Aquarium), `emoji-fish` (Emoji-Aquarium), `train` (Zug) oder `sign` (Anzeigetafel)
+- Licht (`light`): `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `puppy` (Welpe), `coffee` (Kaffee), `fish` (Aquarium), `emoji-fish` (Emoji-Aquarium), `train` (Zug) oder `sign` (Anzeigetafel)
 - `sign`: der Text der Anzeigetafel, eine oder zwei Zeilen wie `"sign": ["Zeile eins", "Zeile zwei"]` mit je höchstens 30 Spalten. Er erscheint, wenn `light` auf `sign` steht.
 - Ist der Name eines Elements oder einer Farbe falsch, erscheint anstelle der zweiten Elementzeile ein Hinweis wie `zcar: Unknown item: …`. Bei einem falschen Element werden stattdessen die vorgeschlagenen Elemente angezeigt.
 - Elemente, für die Codex keinen Wert sendet, zeigen `0` oder `--`.

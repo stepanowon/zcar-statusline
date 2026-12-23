@@ -24,6 +24,8 @@ Bạn cũng có thể chọn hiển thị mô hình, ngữ cảnh, Git, giới h
 | ![Ảnh động: tàu hơi nước nhả khói chạy đi rồi dừng lại khi công việc kết thúc](images/train.gif) | ![Ảnh động: hai dòng chữ của riêng bạn chạy trên bảng chữ xuống, lên, sang trái và sang phải](images/sign.gif) |
 | **Đèn quét `/zcar scanner`** | **Bể cá emoji `/zcar emoji-fish`** |
 | ![Ảnh động: ánh đèn đỏ quét qua lại, nhanh dần khi dùng nhiều token và tắt khi công việc kết thúc](images/scanner.gif) | ![Ảnh động: ba chú cá emoji rời đáy bể để bơi sang trái rồi chìm xuống lại khi công việc kết thúc](images/emoji-fish.gif) |
+| **Cún con `/zcar puppy`** | |
+| ![Ảnh động: chú cún con ngủ bên quả bóng thức dậy đuổi theo bóng rồi ngủ lại khi công việc kết thúc](images/puppy.gif) | |
 
 [![David Hasselhoff ngồi trên nắp ca-pô của KITT và giơ ngón tay cái (liên kết đến Namuwiki, tiếng Hàn)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -110,7 +112,7 @@ Gõ `/zcar` trong Claude Code để mở bảng cài đặt. Thay đổi hiện 
 | `Tắt các mục đã thêm` | Tắt tất cả các mục đã thêm (`statusLine` của riêng bạn vẫn còn) |
 | `Ẩn dòng trạng thái của bạn` / `Hiện dòng trạng thái của bạn` | Ẩn hoặc hiện nội dung từ thiết lập `statusLine` của riêng bạn |
 | `Màu: …` | Đổi cặp màu tô xen kẽ cho các mục |
-| `Ánh sáng: …` | Chuyển lần lượt `kitt → fire → candle → wave → rocket → penguin → cat → coffee → fish → emoji-fish → train → sign → scanner` |
+| `Ánh sáng: …` | Chuyển lần lượt `kitt → fire → candle → wave → rocket → penguin → cat → puppy → coffee → fish → emoji-fish → train → sign → scanner` |
 | `Báo khi xong (từ 1 phút): …` | Bật / tắt thông báo khi công việc dài kết thúc |
 | `Ngôn ngữ: …` | Chuyển lần lượt giữa `auto` (ngôn ngữ hệ thống) và chín ngôn ngữ |
 
@@ -132,6 +134,7 @@ Các mục hiện theo đúng thứ tự bạn gõ. Dấu `/` bắt đầu một
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Chuyển sang lửa trại / nến / đèn quét |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Chuyển sang sóng biển / tên lửa / chim cánh cụt |
 | `/zcar cat` | Chuyển sang mèo |
+| `/zcar puppy` | Chuyển sang cún con |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Chuyển sang cà phê / bể cá / tàu hỏa |
 | `/zcar emoji-fish` | Chuyển sang bể cá emoji |
 | `/zcar sign một / hai` | Hiện dòng chữ của riêng bạn trên bảng chữ |
@@ -162,6 +165,7 @@ Khi mới cài đặt, chiếc ô tô hiện ở bốn hàng bên trái. `/zcar 
 | Tên lửa `/zcar rocket` | Chờ trên bệ phóng | Bay lên | Ngọn lửa dài hơn |
 | Chim cánh cụt `/zcar penguin` | Đứng giữa mặt băng | Lạch bạch đi qua đi lại | Vỗ cánh và tuyết rơi dày hơn |
 | Mèo `/zcar cat` | Ngủ | Gõ bàn phím | Dựng đuôi và gõ nhanh hơn |
+| Cún con `/zcar puppy` | Ngủ bên quả bóng | Chạy theo quả bóng nảy | Thè lưỡi, bóng nảy cao hơn |
 | Cà phê `/zcar coffee` | Ly cà phê đã nguội | Bốc hơi | Sôi trào |
 | Bể cá `/zcar fish` | Cá nằm nghỉ dưới đáy | Bơi qua bơi lại | Bơi nhanh hơn, nhiều bọt khí hơn |
 | Bể cá emoji `/zcar emoji-fish` | 🐠🐟🐡 nằm nghỉ dưới đáy | Bơi ngang qua về bên trái | Bơi nhanh hơn, nhiều bọt khí hơn |
@@ -244,7 +248,7 @@ Trong terminal bị tắt màu bằng biến môi trường `NO_COLOR`, độ s�
 
 ![Dòng trạng thái không màu, ô tô vẽ bằng các nét và ánh đèn bằng ký tự đậm nhạt](images/no-color-snapshot.png)
 
-![Hoạt ảnh ô tô, đèn quét, lửa trại, nến, sóng, tên lửa, chim cánh cụt, mèo, cà phê, bể cá và tàu hỏa được vẽ không màu, chuyển động khi đang làm việc và dừng lại khi xong](images/no-color-lights.gif)
+![Hoạt ảnh ô tô, đèn quét, lửa trại, nến, sóng, tên lửa, chim cánh cụt, mèo, cún con, cà phê, bể cá, bể cá emoji và tàu hỏa được vẽ không màu, chuyển động khi đang làm việc và dừng lại khi xong](images/no-color-lights.gif)
 
 ### Tốc độ đèn quét và độ mạnh của lửa
 
@@ -328,7 +332,7 @@ Chọn các mục trong `~/.codex/zcar.json`. Dấu `/` bắt đầu một dòng
 | `version` | Phiên bản Codex |
 
 - Màu: hai màu khác nhau trong `cyan teal amber blue purple pink`, hoặc `off`
-- Ánh sáng (`light`): `scanner` (mặc định), `kitt` / `car` (ô tô), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo), `coffee` (cà phê), `fish` (bể cá), `emoji-fish` (bể cá emoji), `train` (tàu hỏa) hoặc `sign` (bảng chữ)
+- Ánh sáng (`light`): `scanner` (mặc định), `kitt` / `car` (ô tô), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo), `puppy` (cún con), `coffee` (cà phê), `fish` (bể cá), `emoji-fish` (bể cá emoji), `train` (tàu hỏa) hoặc `sign` (bảng chữ)
 - `sign`: chữ trên bảng, một hoặc hai dòng như `"sign": ["dòng một", "dòng hai"]`, mỗi dòng tối đa 30 cột. Chữ hiện khi `light` là `sign`.
 - Nếu tên mục hoặc tên màu bị sai, một thông báo như `zcar: Unknown item: …` sẽ hiện ở vị trí dòng mục thứ hai. Khi sai tên mục, các mục gợi ý được hiện thay thế.
 - Những mục mà Codex không gửi giá trị sẽ hiện `0` hoặc `--`.

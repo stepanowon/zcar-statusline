@@ -24,6 +24,8 @@
 | ![停まっていた汽車が煙を吐いて走り、作業が終わると止まるアニメーション](images/train.gif) | ![自分で書いた 2 行の言葉が下、上、左、右へ流れる電光掲示板のアニメーション](images/sign.gif) |
 | **スキャナー `/zcar scanner`** | **絵文字の水槽 `/zcar emoji-fish`** |
 | ![赤い光が左右に動き、トークンが増えると速くなり、作業が終わると消えるアニメーション](images/scanner.gif) | ![底で休んでいた 3 匹の絵文字の魚が左へ泳ぎ、作業が終わるとまた底に下りるアニメーション](images/emoji-fish.gif) |
+| **子犬 `/zcar puppy`** | |
+| ![ボールの横で眠っていた子犬が弾むボールを追いかけ、作業が終わるとまた眠るアニメーション](images/puppy.gif) | |
 
 [![キットのボンネットに腰かけて親指を立てるデビッド・ハッセルホフ (クリックすると韓国語のナムウィキへ移動)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -110,7 +112,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | `追加項目をすべてオフ` | 追加した項目をすべてオフにする（既存の `statusLine` の出力は残ります） |
 | `既存のステータスラインを隠す` / `既存のステータスラインを表示` | 既存の `statusLine` の出力を隠す / 再び表示する |
 | `色: …` | 項目に交互に付ける 2 色の組み合わせを変える |
-| `光: …` | `kitt → fire → candle → wave → rocket → penguin → cat → coffee → fish → emoji-fish → train → sign → scanner` の順に切り替える |
+| `光: …` | `kitt → fire → candle → wave → rocket → penguin → cat → puppy → coffee → fish → emoji-fish → train → sign → scanner` の順に切り替える |
 | `完了通知（1分以上）: …` | 長い作業の完了通知をオン / オフにする |
 | `言語: …` | `auto`（システムの言語）と 9 つの言語を順に切り替える |
 
@@ -132,6 +134,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | 焚き火 / ろうそく / スキャナーに切り替える |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | 波 / ロケット / ペンギン に切り替える |
 | `/zcar cat` | 猫に切り替える |
+| `/zcar puppy` | 子犬に切り替える |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | コーヒー / 水槽 / 汽車に切り替える |
 | `/zcar emoji-fish` | 絵文字の水槽に切り替える |
 | `/zcar sign 1行目 / 2行目` | 自分の言葉を電光掲示板に表示する |
@@ -162,6 +165,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | ロケット `/zcar rocket` | 発射台で待つ | 飛び立つ | 炎が長くなる |
 | ペンギン `/zcar penguin` | 氷の真ん中に立つ | よちよちと左右に歩き回る | 羽をぱたつかせ、雪が強くなる |
 | 猫 `/zcar cat` | 眠る | キーボードを打つ | しっぽを立ててもっと速く打つ |
+| 子犬 `/zcar puppy` | ボールの横で眠る | 弾むボールを追いかける | 舌を出して走り、ボールがもっと高く弾む |
 | コーヒー `/zcar coffee` | 冷めたコーヒー | 湯気が立つ | 泡が吹きこぼれる |
 | 水槽 `/zcar fish` | 魚が底で休む | 左右に泳ぐ | 速く泳ぎ、泡が増える |
 | 絵文字の水槽 `/zcar emoji-fish` | 🐠🐟🐡 が底で休む | 左へ泳いでいく | 速く泳ぎ、泡が増える |
@@ -244,7 +248,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 
 ![色を使わず、車を線で、光を文字の濃淡で描いたステータスライン](images/no-color-snapshot.png)
 
-![色を使わずに描いた車、スキャナー、焚き火、ろうそく、波、ロケット、ペンギン、猫、コーヒー、水槽、汽車が作業中に動き、作業が終わると止まるアニメーション](images/no-color-lights.gif)
+![色を使わずに描いた車、スキャナー、焚き火、ろうそく、波、ロケット、ペンギン、猫、子犬、コーヒー、水槽、絵文字の水槽、汽車が作業中に動き、作業が終わると止まるアニメーション](images/no-color-lights.gif)
 
 ### スキャナーの速度と火の強さ
 
@@ -328,7 +332,7 @@ Codex を再起動し、`/statusline` → **Choose a status line provider** → 
 | `version` | Codex のバージョン |
 
 - 色: `cyan teal amber blue purple pink` のうち異なる 2 色、または `off`
-- 明かり（`light`）: `scanner`（既定）、`kitt` / `car`（車）、`fire`（焚き火）、`candle`（ろうそく）、`wave`（波）、`rocket`（ロケット）、`penguin`（ペンギン）、`cat`（猫）、`coffee`（コーヒー）、`fish`（水槽）、`emoji-fish`（絵文字の水槽）、`train`（汽車）、`sign`（電光掲示板）
+- 明かり（`light`）: `scanner`（既定）、`kitt` / `car`（車）、`fire`（焚き火）、`candle`（ろうそく）、`wave`（波）、`rocket`（ロケット）、`penguin`（ペンギン）、`cat`（猫）、`puppy`（子犬）、`coffee`（コーヒー）、`fish`（水槽）、`emoji-fish`（絵文字の水槽）、`train`（汽車）、`sign`（電光掲示板）
 - `sign`: 電光掲示板の言葉です。`"sign": ["1行目", "2行目"]` のように 1〜2 行を書きます。1 行は最大 30 桁（全角 15 文字）で、`light` が `sign` のときに表示されます。
 - 項目名や色名が間違っていると、2 行目の項目の位置に `zcar: Unknown item: …` のような案内が出ます。項目名が間違っている場合は、おすすめの項目が代わりに表示されます。
 - Codex が値を送らない項目は `0` または `--` と表示されます。

@@ -8,6 +8,7 @@ import { EMOJI_FISH_TANK } from '../emojiFish'
 import { FISH_TANK } from '../fish'
 import { SCENES } from '../layout'
 import { PENGUIN } from '../penguin'
+import { PUPPY } from '../puppy'
 import { ROCKET } from '../rocket'
 import { KITT } from '../kitt'
 import {
@@ -97,8 +98,19 @@ const glyphs = (scene: Scene, time: number, heat: number) =>
     .map(row => row.map(({ glyph }) => glyph).join(''))
     .join('\n')
 
-test('every scene moves at work and shows a signal, at rest as well', () => {
-  for (const scene of [WAVE, ROCKET, PENGUIN, KITT, COFFEE_MUG, FISH_TANK, EMOJI_FISH_TANK, TRAIN]) {
+// A test for each, as drawing them all takes longer than one test may.
+for (const [name, scene] of Object.entries({
+  WAVE,
+  ROCKET,
+  PENGUIN,
+  PUPPY,
+  KITT,
+  COFFEE_MUG,
+  FISH_TANK,
+  EMOJI_FISH_TANK,
+  TRAIN,
+})) {
+  test(`${name} moves at work and shows a signal, at rest as well`, () => {
     const frames = TIMES.map(time => JSON.stringify(drawCells(scene, FIRE_ROWS, { time, heat: 0.8 })))
     expect(new Set(frames).size).toBeGreaterThan(5)
     for (const heat of [0, 1]) {
@@ -107,8 +119,8 @@ test('every scene moves at work and shows a signal, at rest as well', () => {
         expect(told).not.toEqual(drawCells(scene, FIRE_ROWS, { time: 1, heat }))
       }
     }
-  }
-})
+  })
+}
 
 test('the sea is calm at rest and higher the more tokens are used', () => {
   // The top half stays clear, whenever the work ended.
@@ -291,8 +303,8 @@ test('some scenes warn in their pictures, at rest as well', () => {
   }
 })
 
-test('the coffee, the fish and the train stand still at rest', () => {
-  for (const scene of [COFFEE_MUG, FISH_TANK, EMOJI_FISH_TANK, TRAIN]) {
+test('the puppy, the coffee, the fish and the train stand still at rest', () => {
+  for (const scene of [PUPPY, COFFEE_MUG, FISH_TANK, EMOJI_FISH_TANK, TRAIN]) {
     for (const draw of [drawCells, drawShades]) {
       for (const rows of [3, FIRE_ROWS]) {
         const asleep = JSON.stringify(draw(scene, rows, { time: 0, heat: 0 }))
@@ -346,6 +358,33 @@ test('the emoji fish stay whole, apart and in the water, two columns each', () =
     }
   }
 })
+
+test('the puppy sleeps at rest, and its tongue is out with many tokens alone', () => {
+  for (const rows of [3, FIRE_ROWS]) {
+    const text = (heat: number) => glyphLines(rows, 0.1, heat).join('')
+    expect(text(0)).toContain('-')
+    expect(text(0)).toContain('Z')
+    expect(text(0.8)).not.toContain('Z')
+    expect(text(0.8)).not.toContain('u')
+    expect(text(1)).toContain('u')
+  }
+})
+
+test('the puppy keeps its ball in sight, however high it bounces', () => {
+  for (const rows of [3, FIRE_ROWS]) {
+    for (const heat of [0, 0.4, 0.8, 1]) {
+      for (const time of TIMES) {
+        const lines = glyphLines(rows, time, heat)
+        expect(lines.every(line => line.length === PUPPY.columns)).toBe(true)
+        expect(lines.filter(line => line[14] === 'o').length).toBe(1)
+      }
+    }
+  }
+})
+
+/** The puppy as a terminal without color shows it. */
+const glyphLines = (rows: number, time: number, heat: number) =>
+  drawShades(PUPPY, rows, { time, heat }).map(row => row.map(({ glyph }) => glyph).join(''))
 
 test('the emoji fish swim to the left, the way they look', () => {
   const at = (time: number) =>

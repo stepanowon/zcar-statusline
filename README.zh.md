@@ -24,6 +24,8 @@
 | ![动画：停着的蒸汽火车冒着烟行驶，工作结束后停下](images/train.gif) | ![动画：电子屏上你自己写的两行文字依次向下、上、左、右移动](images/sign.gif) |
 | **扫描灯 `/zcar scanner`** | **表情鱼缸 `/zcar emoji-fish`** |
 | ![动画：红光左右扫动，token 用量增加时加快，工作结束后熄灭](images/scanner.gif) | ![动画：在缸底休息的三条表情鱼向左游过，工作结束后又沉到缸底](images/emoji-fish.gif) |
+| **小狗 `/zcar puppy`** | |
+| ![动画：在球旁睡觉的小狗醒来追着弹跳的球跑，工作结束后又睡着](images/puppy.gif) | |
 
 [![大卫·哈塞尔霍夫坐在 KITT 的引擎盖上竖起大拇指（点击前往韩语的 Namuwiki）](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -110,7 +112,7 @@ claude plugin list
 | `关闭所有添加项` | 关闭所有已添加的项目（你自己的 `statusLine` 输出会保留） |
 | `隐藏原有状态栏` / `显示原有状态栏` | 隐藏 / 重新显示你自己的 `statusLine` 输出 |
 | `颜色: …` | 更换项目交替使用的两种颜色 |
-| `灯光: …` | 按 `kitt → fire → candle → wave → rocket → penguin → cat → coffee → fish → emoji-fish → train → sign → scanner` 的顺序切换 |
+| `灯光: …` | 按 `kitt → fire → candle → wave → rocket → penguin → cat → puppy → coffee → fish → emoji-fish → train → sign → scanner` 的顺序切换 |
 | `完成通知（1 分钟以上）: …` | 开启 / 关闭长时间任务的完成通知 |
 | `语言: …` | 在 `auto`（系统语言）和九种语言之间依次切换 |
 
@@ -132,6 +134,7 @@ claude plugin list
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | 切换为篝火 / 蜡烛 / 扫描灯 |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | 切换为海浪 / 火箭 / 企鹅 |
 | `/zcar cat` | 切换为猫 |
+| `/zcar puppy` | 切换为小狗 |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | 切换为咖啡 / 鱼缸 / 火车 |
 | `/zcar emoji-fish` | 切换为表情鱼缸 |
 | `/zcar sign 第一行 / 第二行` | 在电子屏上显示自己的文字 |
@@ -162,6 +165,7 @@ claude plugin list
 | 火箭 `/zcar rocket` | 停在发射台上 | 起飞 | 火焰更长 |
 | 企鹅 `/zcar penguin` | 站在冰面中间 | 左右摇摆地走来走去 | 拍打翅膀，雪也下得更大 |
 | 猫 `/zcar cat` | 睡觉 | 敲键盘 | 竖起尾巴，敲得更快 |
+| 小狗 `/zcar puppy` | 在球旁睡觉 | 追着弹跳的球跑 | 吐出舌头，球弹得更高 |
 | 咖啡 `/zcar coffee` | 凉掉的咖啡 | 冒出热气 | 沸腾溢出 |
 | 鱼缸 `/zcar fish` | 鱼在缸底休息 | 左右游动 | 游得更快，气泡更多 |
 | 表情鱼缸 `/zcar emoji-fish` | 🐠🐟🐡 在缸底休息 | 向左游过 | 游得更快，气泡更多 |
@@ -244,7 +248,7 @@ claude plugin list
 
 ![无彩色状态栏：汽车用线条绘制，灯光用深浅不同的字符表示](images/no-color-snapshot.png)
 
-![不使用颜色绘制的汽车、扫描灯、篝火、蜡烛、波浪、火箭、企鹅、猫、咖啡、鱼缸和火车在工作时活动、工作结束后静止的动画](images/no-color-lights.gif)
+![不使用颜色绘制的汽车、扫描灯、篝火、蜡烛、波浪、火箭、企鹅、猫、小狗、咖啡、鱼缸、表情鱼缸和火车在工作时活动、工作结束后静止的动画](images/no-color-lights.gif)
 
 ### 扫描灯速度与火势
 
@@ -328,7 +332,7 @@ codex plugin add zcar-statusline@zcar-statusline
 | `version` | Codex 版本 |
 
 - 颜色：从 `cyan teal amber blue purple pink` 中选两种不同的颜色，或 `off`
-- 灯光（`light`）：`scanner`（默认）、`kitt` / `car`（汽车）、`fire`、`candle`、`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）、`coffee`（咖啡）、`fish`（鱼缸）、`emoji-fish`（表情鱼缸）、`train`（火车）或 `sign`（电子屏）
+- 灯光（`light`）：`scanner`（默认）、`kitt` / `car`（汽车）、`fire`、`candle`、`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）、`puppy`（小狗）、`coffee`（咖啡）、`fish`（鱼缸）、`emoji-fish`（表情鱼缸）、`train`（火车）或 `sign`（电子屏）
 - `sign`: 电子屏上的文字，一行或两行，如 `"sign": ["第一行", "第二行"]`，每行最多 30 列（15 个汉字）。`light` 为 `sign` 时显示。
 - 如果项目或颜色名称有误，第二行项目的位置会显示 `zcar: Unknown item: …` 之类的提示。项目名称有误时，会改为显示推荐配置。
 - Codex 没有提供值的项目会显示 `0` 或 `--`。
