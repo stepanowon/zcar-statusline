@@ -36,6 +36,10 @@ const BUTTONS = [
       `${say.colors}: ${layout.colors?.join(' + ') ?? 'off'}`,
   },
   { id: 'light', label: (layout, say) => `${say.light}: ${layout.light}` },
+  {
+    id: 'notify',
+    label: (layout, say) => `${say.notify}: ${layout.isNotifying ? 'on' : 'off'}`,
+  },
   { id: 'language', label: (_, say) => say.language(languageName()) },
 ] as const satisfies readonly {
   id: string
@@ -77,6 +81,8 @@ export function press(
       return { ...layout, lines: EMPTY.lines }
     case 'own':
       return { ...layout, isOwnHidden: !layout.isOwnHidden }
+    case 'notify':
+      return { ...layout, isNotifying: !layout.isNotifying }
     case 'light':
       return {
         ...layout,

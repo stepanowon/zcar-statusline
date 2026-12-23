@@ -1,13 +1,15 @@
 import type { EngineInterface, Timer } from 'claude-code'
 
-import { type Burning, burn } from '../shared/scene'
+import { type Alarm, type Burning, burn } from '../shared/scene'
 import { createRate } from '../shared/rate'
 import { glow, speedFor } from '../shared/scanner'
 import { type Signal, tintFor } from '../shared/tint'
-import { doneLeft, isPulsing, isSignalMoving, stateAt } from './signal'
+import { type Warnings, doneLeft, isPulsing, isSignalMoving, stateAt } from './signal'
 
 /** The engine redraws a status line ten times a second at most. */
 const FRAME_MS = 100
+/** How long a warning light is lit, and then dark. */
+const BLINK_MS = 500
 
 const recent = createRate()
 let timer: Timer | undefined
@@ -85,18 +87,18 @@ export function wake($: EngineInterface) {
 export const lastFrameAt = () => lastNow
 
 /** What the session is doing, in words. Tokens just used do not make it busy. */
-export const readState = (isContextFull: boolean) =>
-  stateAt(lastNow, isContextFull, isWorking || openSteps > 0)
+export const readState = (warnings: Warnings) =>
+  stateAt(lastNow, warnings, isWorking || openSteps > 0)
 
 /**
  * Each lamp's brightness, the fire's state, the tokens a second or undefined
  * while idle, and the light's tint. The scanner holds still and lit to show a
  * signal it could not show by moving: a waiting prompt, the end of a turn, or
- * a full context while nothing runs.
+ * a full context or a low limit while nothing runs.
  */
-export function readMeter(isContextFull: boolean) {
+export function readMeter(warnings: Warnings) {
   // Taken from the state in words, so that the color changes along with it.
-  const state = readState(isContextFull)
+  const state = readState(warnings)
   const signal: Signal | undefined =
     state === 'working' || state === 'idle' ? undefined : state
   const hold =
@@ -104,7 +106,7 @@ export function readMeter(isContextFull: boolean) {
       ? 0.85
       : signal === 'done'
         ? 0.85 * doneLeft(lastNow)
-        : signal === 'context'
+        : signal === 'context' || signal === 'limit'
           ? 0.3
           : 0
 
@@ -115,3 +117,12 @@ export function readMeter(isContextFull: boolean) {
     tint: tintFor(signal, lastNow, isPulsing(lastNow)),
   }
 }
+
+/**
+ * A scene's warning, if there is one. It blinks along with the frames of the
+ * light, and stays lit at rest, where it is not worth drawing any for.
+ */
+export const readAlarm = (isAlarming: boolean): Alarm =>
+  isAlarming
+    ? { isOn: !timer || Math.floor(lastNow / BLINK_MS) % 2 === 0 }
+    : undefined

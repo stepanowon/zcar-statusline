@@ -40,6 +40,7 @@ const STATES: Record<State, Part> = {
   context: { value: 'ctx full', tone: 'error' },
   tool: { value: 'tool' },
   done: { value: 'done', tone: 'success' },
+  limit: { value: '5h low', tone: 'error' },
   working: { value: 'working' },
   idle: { value: 'idle' },
 }
@@ -92,6 +93,29 @@ const WINDOW_MS: Record<string, number> = {
 const PACE_AFTER = 0.05
 
 /**
+ * How a limit's window goes on at the pace kept since it began: the time left
+ * of it, the time until the limit runs out, and the share used by the reset.
+ * Undefined while too little is known.
+ */
+function forecast(facts: Facts, kind: string) {
+  const one = limit(facts, kind)
+  const resetsAt = Date.parse(one?.resetsAt ?? '')
+  const length = WINDOW_MS[kind]
+  if (!one || !length || !(resetsAt > facts.now)) return undefined
+
+  const elapsed = Math.min(length, facts.now - (resetsAt - length))
+  if (elapsed < length * PACE_AFTER) return undefined
+  const perMs = one.percentUsed / elapsed
+  const left = resetsAt - facts.now
+
+  return {
+    left,
+    outIn: perMs > 0 ? (100 - one.percentUsed) / perMs : Infinity,
+    atReset: Math.round(one.percentUsed + perMs * left),
+  }
+}
+
+/**
  * Where the usage is headed at the pace kept since the window began: the
  * time until it runs out, if that comes before the reset, else the share it
  * will have reached by then.
@@ -99,19 +123,15 @@ const PACE_AFTER = 0.05
 export function pace(label: string, facts: Facts, kind: string): Part[] {
   const one = limit(facts, kind)
   const resetsAt = Date.parse(one?.resetsAt ?? '')
-  const length = WINDOW_MS[kind]
-  if (!one || !length || !(resetsAt > facts.now)) return [{ label, value: UNKNOWN }]
+  if (!one || !(resetsAt > facts.now)) return [{ label, value: UNKNOWN }]
   if (one.percentUsed >= 100) return [{ label, value: 'out', tone: 'error' }]
 
-  const elapsed = Math.min(length, facts.now - (resetsAt - length))
-  if (elapsed < length * PACE_AFTER) return [{ label, value: UNKNOWN }]
-  const perMs = one.percentUsed / elapsed
-  const left = resetsAt - facts.now
-  const outIn = perMs > 0 ? (100 - one.percentUsed) / perMs : Infinity
+  const ahead = forecast(facts, kind)
+  if (!ahead) return [{ label, value: UNKNOWN }]
+  const { left, outIn, atReset } = ahead
   if (outIn < left) {
     return [{ label, value: `out in ${formatDuration(outIn)}`, tone: 'error' }]
   }
-  const atReset = Math.round(one.percentUsed + perMs * left)
 
   return [
     { label, value: `~${atReset}%`, tone: atReset >= 85 ? 'warning' : 'success' },
@@ -128,14 +148,41 @@ export const CONTEXT_FULL_PERCENT = 85
 export function isContextFull({ context, compactAt }: Facts): boolean {
   const tokens = context?.tokens
   if (compactAt !== undefined) return tokens !== undefined && tokens >= compactAt
-  const percent =
-    context?.percent ??
-    (context?.window && tokens !== undefined
-      ? (tokens / context.window) * 100
-      : undefined)
 
-  return percent !== undefined && percent >= CONTEXT_FULL_PERCENT
+  return contextPercent(context) >= CONTEXT_FULL_PERCENT
 }
+
+/** The share of the window in use; 0 until it is known. */
+function contextPercent(context: Facts['context']): number {
+  const { percent, tokens = 0, window } = context ?? {}
+
+  return percent ?? (window ? (tokens / window) * 100 : 0)
+}
+
+/** The share of the 5h limit from which it counts as nearly used up. */
+const LIMIT_LOW_PERCENT = 90
+/** It does as well if it will run out sooner than this, at the pace kept so far. */
+const LIMIT_LOW_MS = 30 * 60_000
+
+/** Whether the 5h limit is nearly used up, or will be within half an hour. */
+export function isLimitLow(facts: Facts): boolean {
+  const one = limit(facts, 'five_hour')
+  // Figures of a window that has run out say nothing of the next one.
+  if (!one || Date.parse(one.resetsAt ?? '') <= facts.now) return false
+  if (one.percentUsed >= LIMIT_LOW_PERCENT) return true
+  const ahead = forecast(facts, 'five_hour')
+
+  return ahead !== undefined && ahead.outIn < Math.min(LIMIT_LOW_MS, ahead.left)
+}
+
+/** The share of the window from which a scene warns, compacted there or not. */
+const CONTEXT_ALARM_PERCENT = 90
+
+/** Whether a scene's picture warns: of the context, or of the 5h limit. */
+export const isAlarming = (facts: Facts): boolean =>
+  isContextFull(facts) ||
+  contextPercent(facts.context) >= CONTEXT_ALARM_PERCENT ||
+  isLimitLow(facts)
 
 /** The weekly limit of a single model, which the engine does not report. */
 const modelWeek = (model: string): Item => {

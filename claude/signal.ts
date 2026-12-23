@@ -8,11 +8,16 @@ export const PULSE_MS = 60_000
 /** How long `tool` stays after a tool, so that short ones do not flicker. */
 export const TOOL_MS = 1000
 
+/** Which figures run low, as the items tell them. */
+export type Warnings = { isContextFull: boolean; isLimitLow: boolean }
+
 type Status = 'busy' | 'waiting' | 'idle'
 
 let status: Status = 'idle'
 /** When the session began to wait on the person. */
 let waitingSince: number | undefined
+/** When the turn under way began. */
+let busySince: number | undefined
 /** When the last turn ended, until the light has shown it. */
 let doneAt: number | undefined
 /** Tool calls under way, the subagents' among them. */
@@ -20,13 +25,24 @@ let openTools = 0
 /** When the last tool call ended. */
 let toolEndedAt = -Infinity
 
-/** What the session is doing now, as `session.state` tells it. */
-export function setStatus(next: Status, now: number) {
+/**
+ * What the session is doing now, as `session.state` tells it. Answers how long
+ * a turn took, the waits on the person included, if this is its end.
+ */
+export function setStatus(next: Status, now: number): number | undefined {
+  const took =
+    next === 'idle' && status === 'busy' && busySince !== undefined
+      ? now - busySince
+      : undefined
+  if (next === 'idle') busySince = undefined
+  if (next === 'busy') busySince ??= now
   if (next === 'waiting' && status !== 'waiting') waitingSince = now
   if (next !== 'waiting') waitingSince = undefined
   // Only a turn that ran ends; waiting on the person and then idle is no end.
   doneAt = next === 'idle' && status === 'busy' ? now : next === 'busy' ? undefined : doneAt
   status = next
+
+  return took
 }
 
 export function beginTool() {
@@ -38,23 +54,24 @@ export function endTool(now: number) {
   openTools = Math.max(0, openTools - 1)
 }
 
-/** The most urgent signal at `now`, given whether the context is full. */
-function signalAt(now: number, isContextFull: boolean): Signal | undefined {
+/** The most urgent signal at `now`, given what runs low. */
+function signalAt(
+  now: number,
+  { isContextFull, isLimitLow }: Warnings,
+  isBusy: boolean,
+): Signal | undefined {
   return topSignal({
     waiting: status === 'waiting',
     context: isContextFull,
-    tool: openTools > 0,
+    tool: openTools > 0 || (isBusy && now - toolEndedAt < TOOL_MS),
     done: doneAt !== undefined && now - doneAt < DONE_MS,
+    limit: isLimitLow,
   })
 }
 
 /** The signal at `now` as a state, or whether the session works or rests. */
-export function stateAt(now: number, isContextFull: boolean, isBusy: boolean): State {
-  const signal = signalAt(now, isContextFull)
-  if (signal) return signal
-  if (!isBusy) return 'idle'
-
-  return now - toolEndedAt < TOOL_MS ? 'tool' : 'working'
+export function stateAt(now: number, warnings: Warnings, isBusy: boolean): State {
+  return signalAt(now, warnings, isBusy) ?? (isBusy ? 'working' : 'idle')
 }
 
 /** Whether the light still changes by itself: a pulse, or a turn's end fading. */

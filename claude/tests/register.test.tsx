@@ -232,7 +232,7 @@ const richSession = (
       startedAt: NOW - 5 * 60_000,
       context: { tokens: 46_000, window: 200_000, percent: 23 },
       rateLimits: [
-        { kind: 'five_hour', percentUsed: 90, resetsAt: iso(88 * 60_000) },
+        { kind: 'five_hour', percentUsed: 86, resetsAt: iso(88 * 60_000) },
         { kind: 'seven_day', percentUsed: 5, resetsAt: iso(76 * 3_600_000) },
       ],
     },
@@ -299,7 +299,7 @@ test('chosen items are drawn on their lines', async ($, on) => {
   expect(
     await has(/^Opus 5\.5 \| effort high \| git main \| \+81 -45 \| ~\/app$/),
   ).toBe(true)
-  expect(await has(/^5h 90% \| 5h reset 1h 28m \| week opus 12%$/)).toBe(true)
+  expect(await has(/^5h 86% \| 5h reset 1h 28m \| week opus 12%$/)).toBe(true)
   expect(await has(/my own status/)).toBe(true)
   // Three git commands and one request, whose answer is kept.
   expect(ran.length).toBe(4)
@@ -734,7 +734,7 @@ test('a campfire takes four rows, with the items and figures beside it', async (
   const alone = await texts({ text: null })
   expect(alone.filter(isFireRow).length).toBe(4)
   expect(alone.some(text => /\[▄+\]/.test(text))).toBe(false)
-  const rows = alone.filter(text => /^(Opus 5\.5| |5h 90%|idle {5}\| +0 tok\/s \| total.*)$/.test(text))
+  const rows = alone.filter(text => /^(Opus 5\.5| |5h 86%|idle {5}\| +0 tok\/s \| total.*)$/.test(text))
   const at = (pattern: RegExp) => rows.findIndex(text => pattern.test(text))
   expect(at(/^5h/) > at(/^Opus/)).toBe(true)
   expect(at(/idle/) > at(/^5h/)).toBe(true)
@@ -882,7 +882,7 @@ for (const surface of ['desktop', 'vscode'] as const) {
     const has = async (text: RegExp) =>
       (await ui.find({ type: 'Text', text })) !== undefined
     expect(await has(/^Opus 5\.5$/)).toBe(true)
-    expect(await has(/^5h 90%$/)).toBe(true)
+    expect(await has(/^5h 86%$/)).toBe(true)
     expect(await has(/^idle {4}$/)).toBe(true)
     expect(await has(/^0 tok\/s$/)).toBe(true)
     expect(await has(/^total 0 tok$/)).toBe(true)
@@ -1284,7 +1284,7 @@ const stateWord = async ($: Engine, props: object = {}) => {
   // As wide whatever it says.
   const found = await ui.findAll({
     type: 'Text',
-    text: /^(waiting |ctx full|tool    |done    |working |idle    )$/,
+    text: /^(waiting |ctx full|5h low  |tool    |done    |working |idle    )$/,
   })
   await ui.unmount()
   expect(found.length > 0).toBe(true)
@@ -1544,4 +1544,89 @@ test("the pane's button steps through the languages and back to the system's", a
     'Ngôn ngữ: Tiếng Việt',
     'Language: English (auto)',
   ])
+})
+
+test('a low 5h limit is told in pink, and a running tool comes before it', async ($, on) => {
+  const clock = mock.clock(on, { now: 1_000_000 })
+  mock.env(on, ENGLISH)
+  mock.store(on, SCANNER)
+  drawOwn(on)
+  on('command.register', () => ({ value: { command: 'zcar' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('session.info', () => ({ value: { transcriptPath: '' } }) as never)
+  on('session.usage', () => ({
+    value: {
+      startedAt: 0,
+      context: {},
+      rateLimits: [{ kind: 'five_hour', percentUsed: 95 }],
+      cost: { usd: 0 },
+    },
+  }) as never)
+  let finish = () => {}
+  on('tool.call', { tool: 'Bash' }, async () => {
+    await new Promise<void>(resolve => {
+      finish = resolve
+    })
+
+    return { result: 'done' } as never
+  })
+
+  await $.session.start({ cwd: '/', surface: 'terminal', isInteractive: true })
+  await clock.settle()
+  expect(await stateWord($)).toBe('5h low')
+  expect(await firstLamp($)).toBe(color(0.3, { hue: 330, gain: 1 }))
+
+  const call = $.tool.call({ tool: 'Bash', command: 'ls' })
+  await clock.advance(100)
+  expect(await stateWord($)).toBe('tool')
+  finish()
+  await call
+})
+
+test('the end of a long turn is notified of once it is turned on', async ($, on) => {
+  const clock = mock.clock(on, { now: 1_000_000 })
+  mock.env(on, ENGLISH)
+  mock.store(on, SCANNER)
+  const toasts: string[] = []
+  const sent: string[] = []
+  on('ui.toast', (_, e) => {
+    toasts.push(String(e.text))
+
+    return { value: undefined } as never
+  })
+  on('ui.notify', (_, e) => {
+    sent.push(e.text)
+
+    return { value: { isSent: true, channel: 'terminal_bell' } } as never
+  })
+  on('session.state', (_, e) => ({ status: e.status }))
+  const turn = async (ms: number, end: 'busy' | 'waiting' = 'busy') => {
+    await $.session.state({ status: 'busy' })
+    await clock.advance(ms)
+    if (end === 'waiting') {
+      await $.session.state({ status: 'waiting', waitingFor: 'permission prompt' })
+    }
+    await $.session.state({ status: 'idle' })
+    await clock.settle()
+  }
+  const answer = async (args: string) =>
+    (await $.command.run(run(args))).text
+
+  expect(await answer('notify')).toMatch(/: off\n/)
+  await turn(90_000)
+  expect(sent.length).toBe(0)
+
+  expect(await answer('notify on')).toMatch(/: on$/)
+  await turn(59_000)
+  // Leaving a prompt that waits is no end of the work.
+  await turn(90_000, 'waiting')
+  expect(sent.length).toBe(0)
+  await turn(5 * 60_000)
+  expect(sent).toEqual(['Finished after 5m.'])
+  expect(toasts).toEqual(sent)
+
+  expect(await answer('notify maybe')).toMatch(/: on\n.*on \| off/)
+  await answer('notify off')
+  await turn(90_000)
+  expect(sent.length).toBe(1)
 })

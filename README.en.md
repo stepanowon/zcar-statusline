@@ -107,6 +107,7 @@ Type `/zcar` in Claude Code to open the settings pane. Changes show in the statu
 | `Hide own status line` / `Show own status line` | Hide or show the output of your own `statusLine` setting |
 | `Colors: …` | Change the two colors the items take in turn |
 | `Light: …` | Step through `kitt → fire → candle → wave → rocket → penguin → cat → sign → scanner` |
+| `Notify when done (1m+): …` | Turn the notification at the end of long work on / off |
 | `Language: …` | Step through `auto` (the system language) and the nine languages |
 
 ### Set items with a command
@@ -132,6 +133,9 @@ Items are shown in the order you type them. A `/` starts a new line, up to four 
 | `/zcar color off` | Turn the item colors off |
 | `/zcar lang <language>` | Change the language of the settings |
 | `/zcar lang auto` | Follow the system language |
+| `/zcar notify on` / `/zcar notify off` | Notify, or not, when work that took a minute or longer ends (off by default) |
+
+With `/zcar notify on`, work that took a minute or longer ends with a toast and a notification through the channel set in Claude Code (`preferredNotifChannel`). Depending on your terminal and settings that is a desktop notification or a bell; a terminal that supports neither shows the toast alone. The time includes any waiting for your answer.
 
 An item turned on in the pane joins the end of its line, and ← → move it from there. The command is easier for setting the whole order at once.
 
@@ -251,11 +255,14 @@ The scanner, the campfire and the candle change color to tell what Claude is doi
 | Violet | The context has reached the point where auto-compaction runs, or 85% of the window if auto-compaction is off. |
 | Cyan | A tool is running. |
 | Green | A turn has just ended (for 2.5 seconds). |
+| Pink | 90% of the 5-hour limit is used, or it will run out within 30 minutes at the average pace so far. |
 | The light's own colors | Anything else. |
 
 While nothing runs, the scanner stays lit to show the color, and a campfire's embers or a candle's wick take it. With `NO_COLOR` set, the scanner shows these by holding still, without the color.
 
-The session state before `tok/s` says the same in words: from the top of the table `waiting`, `ctx full`, `tool` and `done`, and otherwise `working` while Claude works or `idle` at rest. It also tells you the state beside the sign, whose colors do not change, and in a `NO_COLOR` terminal. `tool` and its color stay for a second after a tool ends, so that short tools in a row do not flicker.
+The session state before `tok/s` says the same in words: from the top of the table `waiting`, `ctx full`, `tool`, `done` and `5h low`, and otherwise `working` while Claude works or `idle` at rest. It also tells you the state beside the sign, whose colors do not change, and in a `NO_COLOR` terminal. `tool` and its color stay for a second after a tool ends, so that short tools in a row do not flicker.
+
+When the context is full or past 90% of the window, or the 5-hour limit is low, the picture changes too: the car blinks its hazard lights, the candle is burnt short, and the rocket lights its fuel lamp while its flame sputters. At rest the lamps stay lit instead of blinking. The other lights tell it by color and words alone.
 
 ### What is counted
 

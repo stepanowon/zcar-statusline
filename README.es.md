@@ -107,6 +107,7 @@ Escribe `/zcar` en Claude Code para abrir el panel de configuración. Los cambio
 | `Ocultar tu línea de estado` / `Mostrar tu línea de estado` | Ocultar o mostrar la salida de tu propio `statusLine` |
 | `Colores: …` | Cambiar los dos colores que se alternan en los elementos |
 | `Luz: …` | Recorrer `kitt → fire → candle → wave → rocket → penguin → cat → sign → scanner` |
+| `Avisar al terminar (1 min+): …` | Activar / desactivar el aviso al terminar un trabajo largo |
 | `Idioma: …` | Recorrer `auto` (el idioma del sistema) y los nueve idiomas |
 
 ### Definir elementos con un comando
@@ -132,6 +133,9 @@ Los elementos se muestran en el orden en que los escribes. Una `/` empieza una l
 | `/zcar color off` | Desactivar los colores de los elementos |
 | `/zcar lang <idioma>` | Cambiar el idioma de la configuración |
 | `/zcar lang auto` | Seguir el idioma del sistema |
+| `/zcar notify on` / `/zcar notify off` | Avisar, o no, cuando termina un trabajo de un minuto o más (desactivado por defecto) |
+
+Con `/zcar notify on`, al terminar un trabajo de un minuto o más aparece un aviso emergente y se envía una notificación por el canal configurado en Claude Code (`preferredNotifChannel`). Según la terminal y la configuración, será una notificación de escritorio o un timbre; si la terminal no admite ninguno, solo aparece el aviso emergente. El tiempo incluye la espera de tu respuesta.
 
 Un elemento activado en el panel se añade al final de su línea y se cambia de sitio con ← →. Para fijar todo el orden de una vez, el comando es más cómodo.
 
@@ -251,11 +255,14 @@ El escáner, la hoguera y la vela cambian de color para indicar qué está hacie
 | Violeta | El contexto ha llegado al punto en que se ejecuta la compactación automática (auto-compact), o al 85% de la ventana si está desactivada. |
 | Cian | Se está ejecutando una herramienta. |
 | Verde | Acaba de terminar un turno (durante 2,5 segundos). |
+| Rosa | Se ha usado el 90% del límite de 5 horas, o se agotará en menos de 30 minutos al ritmo medio actual. |
 | Los colores propios de la luz | En cualquier otro caso. |
 
 Aunque no se esté ejecutando nada, el escáner se queda encendido para mostrar el color, y las brasas de la hoguera o la mecha de la vela lo toman. Con `NO_COLOR` definido, el escáner lo indica quedándose quieto, sin el color.
 
-El estado de la sesión, antes de `tok/s`, dice lo mismo con palabras: en el orden de la tabla, `waiting`, `ctx full`, `tool` y `done`; en los demás casos, `working` mientras trabaja o `idle` en reposo. Así también ves el estado junto al letrero, cuyos colores no cambian, y en una terminal con `NO_COLOR`. `tool` y su color permanecen un segundo después de terminar una herramienta, para que no parpadeen con herramientas breves seguidas.
+El estado de la sesión, antes de `tok/s`, dice lo mismo con palabras: en el orden de la tabla, `waiting`, `ctx full`, `tool`, `done` y `5h low`; en los demás casos, `working` mientras trabaja o `idle` en reposo. Así también ves el estado junto al letrero, cuyos colores no cambian, y en una terminal con `NO_COLOR`. `tool` y su color permanecen un segundo después de terminar una herramienta, para que no parpadeen con herramientas breves seguidas.
+
+Cuando el contexto está lleno o supera el 90% de la ventana, o queda poco del límite de 5 horas, también cambia el dibujo: el coche enciende las luces de emergencia intermitentes, la vela se acorta y el cohete enciende el testigo de combustible con la llama débil. En reposo las luces quedan fijas. Las demás luces solo avisan con el color y las palabras.
 
 ### Qué se cuenta
 

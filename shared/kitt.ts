@@ -15,6 +15,9 @@ const PAINTS: Record<string, Rgb> = {
   F: [0xe8, 0xb4, 0x58],
   T: [0x50, 0x50, 0x56],
 }
+/** The fog lamps as hazard lights, lit and between two blinks. */
+const HAZARD: Rgb = [0xff, 0x5a, 0x00]
+const HAZARD_OFF: Rgb = [0x4c, 0x2c, 0x1c]
 /** A lamp of the scanner, in the car's nose. */
 const LAMP_LETTER = '='
 
@@ -66,7 +69,7 @@ const scene = (picture: string[], letters: string[]): Scene => ({
   columns: COLUMNS,
   width: COLUMNS,
   isSweeping: true,
-  at: (swept, heat, tint) => {
+  at: (swept, heat, tint, alarm) => {
     // Dark lamps are lit again if there is a signal to show.
     const power = powerAt(heat)
     const hold = tint ? HOLD * (1 - power) : 0
@@ -75,24 +78,32 @@ const scene = (picture: string[], letters: string[]): Scene => ({
       ramp(colors, Math.max(level * power, hold)),
     )
 
+    const fog = alarm ? (alarm.isOn ? HAZARD : HAZARD_OFF) : PAINTS.F
+
     return (x, y) => {
       const column = Math.floor(x + COLUMNS / 2)
       const letter = picture[picture.length - 1 - Math.floor(y)]?.[column]
 
       return letter === LAMP_LETTER
         ? lamps[column - FIRST_LAMP]
-        : letter && PAINTS[letter]
-          ? PAINTS[letter]
-          : undefined
+        : letter === 'F'
+          ? fog
+          : letter
+            ? PAINTS[letter]
+            : undefined
     }
   },
-  letters: (swept, heat, rows) => {
+  letters: (swept, heat, rows, alarm) => {
     if (rows !== letters.length) return undefined
     const lamps = glow(swept, GLOW, LAMPS)
       .map(level => shade(level * powerAt(heat)))
       .join('')
 
-    return letters.map(row => row.replace(LAMP_LETTER.repeat(LAMPS), lamps))
+    const headlight = alarm ? (alarm.isOn ? '!' : ' ') : 'O'
+
+    return letters.map(row =>
+      row.replaceAll('O', headlight).replace(LAMP_LETTER.repeat(LAMPS), lamps),
+    )
   },
 })
 

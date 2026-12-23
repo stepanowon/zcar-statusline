@@ -1,5 +1,5 @@
 import { type Rgb, mix } from './rgb'
-import { type Scene, clamp, flameColor, noise } from './scene'
+import { type Alarm, type Scene, clamp, flameColor, noise } from './scene'
 import { type Tint, tintRgb } from './tint'
 
 const WAX: Rgb = [0xd8, 0xc8, 0xa8]
@@ -52,7 +52,7 @@ function look(
 }
 
 /** The candle in lines: its flame leans and leaps, or its wick glows. */
-function lettersAt(time: number, heat: number, rows: number): string[] | undefined {
+function lettersAt(time: number, heat: number, rows: number, alarm?: Alarm): string[] | undefined {
   if (rows < 3) return undefined
   const wax = ['  | |  ', ' _|_|_ ']
   const none = ' '.repeat(7)
@@ -65,8 +65,14 @@ function lettersAt(time: number, heat: number, rows: number): string[] | undefin
   const tip =
     heat < 0.5 ? none : isHot ? '  /^\\  ' : lean < -0.15 ? '  \\    ' : lean > 0.15 ? '    /  ' : '   ^   '
 
+  // Burnt down to its dish, which leaves the flame a row lower.
+  if (alarm) return [...(rows === 3 ? [] : [none]), tip, flame, wax[1]!]
+
   return rows === 3 ? [flame, ...wax] : [tip, flame, ...wax]
 }
+
+/** Where the wax ends once it has burnt down, to warn. */
+const STUB = 1
 
 /**
  * A candle whose wax ends at `top`: one quiet flame, taller up to its `reach`
@@ -76,14 +82,14 @@ const candle = (rows: number, top: number, reach: number): Scene => ({
   rows,
   columns: 7,
   width: 7,
-  at: (time, heat, tint) => {
+  at: (time, heat, tint, alarm) => {
     const flicker = 0.05 + 0.12 * heat ** 4
     const height =
       reach * heat * (1 - flicker + flicker * noise(time * 3.2, 3))
     const sway =
       (0.5 + 0.6 * heat ** 4) * noise(time * 1.3, 9) + 0.25 * noise(time * 4, 5)
 
-    return (x, y) => look(x, y, heat, top, height, sway, tint)
+    return (x, y) => look(x, y, heat, alarm ? STUB : top, height, sway, tint)
   },
   letters: lettersAt,
 })

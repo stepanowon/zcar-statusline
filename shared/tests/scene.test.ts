@@ -262,3 +262,24 @@ test('without color the car is drawn in lines, its light in shades', () => {
     expect(text(rows, 5, 1).every(row => row.length === sceneColumns(KITT, rows))).toBe(true)
   }
 })
+
+test('the car, the candle and the rocket warn in their pictures, at rest as well', () => {
+  for (const scene of [KITT, CANDLE, ROCKET]) {
+    for (const rows of [3, FIRE_ROWS]) {
+      for (const heat of [0, 1]) {
+        for (const draw of [drawCells, drawShades]) {
+          const frame = (alarm?: { isOn: boolean }) => {
+            const drawn = draw(scene, 1, heat, rows, undefined, alarm)
+            expect(drawn.length).toBe(rows)
+            expect(drawn.every(row => row.length === sceneColumns(scene, rows))).toBe(true)
+
+            return JSON.stringify(drawn)
+          }
+          expect(frame({ isOn: true })).not.toBe(frame())
+          // The candle is short, and does not blink.
+          expect(frame({ isOn: true }) === frame({ isOn: false })).toBe(scene === CANDLE)
+        }
+      }
+    }
+  }
+})

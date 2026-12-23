@@ -1,5 +1,5 @@
 import { type Rgb, mix } from './rgb'
-import { type Scene, clamp, flameColor, hash, noise } from './scene'
+import { type Alarm, type Scene, clamp, flameColor, hash, noise } from './scene'
 import { type Tint, tintRgb } from './tint'
 
 const HULL: Rgb = [0xe4, 0xe8, 0xf0]
@@ -9,6 +9,9 @@ const PORTHOLE: Rgb = [0x3c, 0x9c, 0xe8]
 const PAD: Rgb = [0x60, 0x66, 0x74]
 const STAR: Rgb = [0xe0, 0xe6, 0xff]
 
+/** The fuel lamp above the engine, lit once the tank is nearly empty. */
+const FUEL_LAMP: Rgb = [0xff, 0x5a, 0x00]
+
 /** Half the hull's width, and how far the fins stand out of it. */
 const RADIUS = 1.5
 const FINS = 2.5
@@ -16,7 +19,7 @@ const FINS = 2.5
 const GROUND = 0.5
 
 /** The rocket at a point, `up` from its engine. */
-function rocket(x: number, up: number, tall: number, tint: Tint): Rgb | undefined {
+function rocket(x: number, up: number, tall: number, tint: Tint, isLampOn: boolean): Rgb | undefined {
   const off = Math.abs(x)
   const nose = tall - 1.6
   if (up < 0 || up >= tall) return undefined
@@ -27,6 +30,7 @@ function rocket(x: number, up: number, tall: number, tint: Tint): Rgb | undefine
   if (off >= RADIUS) return up < 1.5 && off < FINS - up * 0.5 ? RED : undefined
   // Its light tells the signals, so that a rocket at rest still shows them.
   if (off < 0.5 && up >= nose - 1.1 && up < nose - 0.1) return tintRgb(PORTHOLE, tint)
+  if (isLampOn && off < 0.5 && up < 1) return FUEL_LAMP
 
   return mix(HULL, SHADED_HULL, clamp((x + RADIUS) / (2 * RADIUS)))
 }
@@ -47,18 +51,20 @@ const starsAt = (rows: number) => (time: number, heat: number) =>
   }).filter(({ y }) => heat > 0.3 && y >= 0)
 
 /** The rocket in lines: on its pad, or above its flame. */
-function lettersAt(time: number, heat: number, rows: number): string[] | undefined {
+function lettersAt(time: number, heat: number, rows: number, alarm?: Alarm): string[] | undefined {
   if (rows < 3) return undefined
   const none = ' '.repeat(9)
   const hull = rows === 3 ? ['   /o\\   '] : ['    ^    ', '   |o|   ']
-  if (heat < 0.3) return [none, ...hull, ' _/|_|\\_ ']
+  const lamp = alarm?.isOn ? '!' : '_'
+  if (heat < 0.3) return [none, ...hull, ` _/|${lamp}|\\_ `]
   const isOdd = Math.floor(time * 6) % 2 === 1
-  const flame =
-    heat > 0.88
+  const flame = alarm
+    ? alarm.isOn ? '    |    ' : '    .    '
+    : heat > 0.88
       ? isOdd ? '  ((|))  ' : '  )\\|/(  '
       : isOdd ? '   (|)   ' : '   \\|/   '
 
-  return [...hull, '  /|_|\\  ', flame]
+  return [...hull, `  /|${lamp}|\\  `, flame]
 }
 
 /**
@@ -69,15 +75,17 @@ const scene = (rows: number, tall: number, lift: number): Scene => ({
   rows,
   columns: 9,
   width: 9,
-  at: (time, heat, tint) => {
+  at: (time, heat, tint, alarm) => {
     const flight = clamp(heat / 0.75)
     const base = GROUND + lift * flight + 0.12 * flight * noise(time * 5, 2)
+    // On its last fuel the flame only sputters.
+    const fuel = alarm ? (alarm.isOn ? 0.55 : 0.25) : 1
     const flame =
-      base * clamp(0.6 * flight + 1.6 * (heat - 0.75)) * (0.9 + 0.25 * noise(time * 7, 4))
+      fuel * base * clamp(0.6 * flight + 1.6 * (heat - 0.75)) * (0.9 + 0.25 * noise(time * 7, 4))
     const width = 0.8 + 0.6 * heat ** 4
 
     return (x, y) => {
-      const hull = rocket(x, y - base, tall, tint)
+      const hull = rocket(x, y - base, tall, tint, alarm?.isOn === true)
       if (hull) return hull
       const down = (base - y) / Math.max(0.01, flame)
       if (down >= 0 && down < 1 && heat > 0) {

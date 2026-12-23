@@ -7,6 +7,7 @@ import {
   type ItemId,
   MODEL_LIMIT_IDS,
   isContextFull,
+  isLimitLow,
   modelName,
   shortPath,
 } from '../shared/items'
@@ -14,6 +15,7 @@ import { configuredEffort } from './effort'
 import { readModelLimits } from './limits'
 import { readState } from './meter'
 import { loadLayout } from './settings'
+import type { Warnings } from './signal'
 import { readTotals, setCost } from './totals'
 
 let facts: Facts = { now: 0, limits: [], tokens: {} }
@@ -199,10 +201,16 @@ export function setPreviewing(isNowPreviewing: boolean) {
   isPreviewing = isNowPreviewing
 }
 
+/** Which of the figures run low. */
+export const currentWarnings = (): Warnings => ({
+  isContextFull: isContextFull(facts),
+  isLimitLow: isLimitLow(facts),
+})
+
 /** The items' facts, with the state and the token counts as they stand now. */
 export const currentFacts = (): Facts => ({
   ...facts,
-  state: readState(isContextFull(facts)),
+  state: readState(currentWarnings()),
   // The engine's own figures come first, should it report these one day.
   limits: [...facts.limits, ...modelLimits],
   tokens: readTotals().usage,

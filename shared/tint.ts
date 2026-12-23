@@ -3,9 +3,10 @@ import type { Ramp, Rgb } from './rgb'
 /**
  * What the light tells beyond its speed, from the most to the least urgent:
  * a prompt waits on the person, the context has reached where it is
- * compacted, a tool runs, a turn has just ended.
+ * compacted, a tool runs, a turn has just ended, the 5h limit is nearly used
+ * up. That one may hold for hours, so it hides none of the others.
  */
-export const SIGNALS = ['waiting', 'context', 'tool', 'done'] as const
+export const SIGNALS = ['waiting', 'context', 'tool', 'done', 'limit'] as const
 export type Signal = (typeof SIGNALS)[number]
 
 /** What the session is doing, in words: a signal, or whether anything runs. */
@@ -17,6 +18,7 @@ const HUES: Record<Signal, number> = {
   context: 285,
   tool: 195,
   done: 130,
+  limit: 330,
 }
 
 /**

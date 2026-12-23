@@ -58,6 +58,12 @@ export function burn(
 
 type Spark = { x: number; y: number; light: number; glyph?: string }
 
+/**
+ * Set while the context or the 5h limit runs low, for a scene to show in its
+ * picture; what blinks is lit while `isOn`.
+ */
+export type Alarm = { isOn: boolean } | undefined
+
 /** Something that burns, drawn from what is seen at each point of it. */
 export type Scene = {
   /** The rows and columns it takes whole. */
@@ -74,6 +80,7 @@ export type Scene = {
     time: number,
     heat: number,
     tint?: Tint,
+    alarm?: Alarm,
   ) => (x: number, y: number) => Rgb | undefined
   /**
    * The sparks in the air, where they are and how bright from 0 to 1, each a
@@ -87,7 +94,12 @@ export type Scene = {
    * would run together in shades; undefined for rows too few to draw it in.
    * Sparks show at its spaces, but not at what is `SOLID`.
    */
-  letters?: (time: number, heat: number, rows: number) => string[] | undefined
+  letters?: (
+    time: number,
+    heat: number,
+    rows: number,
+    alarm?: Alarm,
+  ) => string[] | undefined
   /** Whether its time is the lamps passed, not the seconds burnt. */
   isSweeping?: boolean
   /** Drawn instead where its rows are enough, rather than shrinking this. */
@@ -241,8 +253,9 @@ function survey(
   across: number,
   down: number,
   tint?: Tint,
+  alarm?: Alarm,
 ): (Rgb | undefined)[][] {
-  const look = scene.at(time, heat, tint)
+  const look = scene.at(time, heat, tint, alarm)
 
   return Array.from({ length: down }, (_, row) =>
     Array.from({ length: across }, (_, column) =>
@@ -276,8 +289,9 @@ export function drawDots(
   heat: number,
   rows: number,
   tint?: Tint,
+  alarm?: Alarm,
 ) {
-  return survey(fitting(scene, rows), time, heat, sceneColumns(scene, rows), rows * 2, tint).map(line =>
+  return survey(fitting(scene, rows), time, heat, sceneColumns(scene, rows), rows * 2, tint, alarm).map(line =>
     line.map(rgb => rgb && hex(rgb)),
   )
 }
@@ -288,10 +302,13 @@ export function drawShades(
   time: number,
   heat: number,
   rows: number,
+  /** Not shown, as there is no color; here to be called as the others are. */
+  _tint?: Tint,
+  alarm?: Alarm,
 ): Cell[][] {
   const whole = fitting(scene, rows)
   const sparks = sparkCells(whole, time, heat, rows)
-  const letters = whole.letters?.(time, heat, rows)
+  const letters = whole.letters?.(time, heat, rows, alarm)
   if (letters) {
     return letters.map((line, row) =>
       Array.from(line, (glyph, column) => {
@@ -302,7 +319,7 @@ export function drawShades(
     )
   }
   const columns = sceneColumns(scene, rows)
-  const seen = survey(whole, time, heat, columns * 2, rows * 4)
+  const seen = survey(whole, time, heat, columns * 2, rows * 4, undefined, alarm)
 
   return Array.from({ length: rows }, (_, row) =>
     Array.from({ length: columns }, (_, column) => {
@@ -337,10 +354,11 @@ export function drawCells(
   heat: number,
   rows: number,
   tint?: Tint,
+  alarm?: Alarm,
 ): Cell[][] {
   const whole = fitting(scene, rows)
   const columns = sceneColumns(scene, rows)
-  const seen = survey(whole, time, heat, columns * ACROSS, rows * DOWN, tint)
+  const seen = survey(whole, time, heat, columns * ACROSS, rows * DOWN, tint, alarm)
   const sparks = sparkCells(whole, time, heat, rows)
 
   return Array.from({ length: rows }, (_, row) =>

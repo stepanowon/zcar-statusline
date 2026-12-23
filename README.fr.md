@@ -107,6 +107,7 @@ Saisissez `/zcar` dans Claude Code pour ouvrir le panneau de configuration. Les 
 | `Masquer votre ligne d'état` / `Afficher votre ligne d'état` | Masquer ou afficher la sortie de votre propre `statusLine` |
 | `Couleurs: …` | Changer les deux couleurs qui alternent sur les éléments |
 | `Lumière: …` | Parcourir `kitt → fire → candle → wave → rocket → penguin → cat → sign → scanner` |
+| `Notifier à la fin (1 min+): …` | Activer / désactiver la notification à la fin d'un long travail |
 | `Langue : …` | Parcourir `auto` (la langue du système) et les neuf langues |
 
 ### Définir les éléments avec une commande
@@ -132,6 +133,9 @@ Les éléments s'affichent dans l'ordre où vous les saisissez. Un `/` commence 
 | `/zcar color off` | Désactiver les couleurs des éléments |
 | `/zcar lang <langue>` | Changer la langue des réglages |
 | `/zcar lang auto` | Suivre la langue du système |
+| `/zcar notify on` / `/zcar notify off` | Notifier, ou non, la fin d'un travail d'une minute ou plus (désactivé par défaut) |
+
+Avec `/zcar notify on`, la fin d'un travail d'une minute ou plus affiche un message et envoie une notification par le canal configuré dans Claude Code (`preferredNotifChannel`). Selon le terminal et les réglages, c'est une notification de bureau ou une sonnerie ; un terminal qui ne gère ni l'une ni l'autre n'affiche que le message. La durée comprend l'attente de votre réponse.
 
 Un élément activé dans le panneau s'ajoute à la fin de sa ligne, puis se déplace avec ← →. Pour fixer tout l'ordre d'un coup, la commande est plus pratique.
 
@@ -251,11 +255,14 @@ Le scanner, le feu de camp et la bougie changent de couleur pour indiquer ce que
 | Violet | Le contexte a atteint le point où la compaction automatique (auto-compact) se déclenche, ou 85 % de la fenêtre si elle est désactivée. |
 | Cyan | Un outil est en cours d'exécution. |
 | Vert | Un tour vient de se terminer (pendant 2,5 secondes). |
+| Rose | 90 % de la limite de 5 heures est utilisée, ou elle sera épuisée en moins de 30 minutes au rythme moyen actuel. |
 | Les couleurs propres de la lumière | Tous les autres cas. |
 
 Même quand rien ne tourne, le scanner reste allumé pour montrer la couleur, et les braises du feu de camp ou la mèche de la bougie la prennent. Avec `NO_COLOR` défini, le scanner l'indique en restant immobile, sans la couleur.
 
-L'état de la session, avant `tok/s`, dit la même chose en mots : dans l'ordre du tableau, `waiting`, `ctx full`, `tool` et `done` ; sinon `working` pendant le travail ou `idle` au repos. L'état reste ainsi visible à côté du panneau, dont les couleurs ne changent pas, et dans un terminal avec `NO_COLOR`. `tool` et sa couleur restent affichés une seconde après la fin d'un outil, pour ne pas clignoter quand de courts outils s'enchaînent.
+L'état de la session, avant `tok/s`, dit la même chose en mots : dans l'ordre du tableau, `waiting`, `ctx full`, `tool`, `done` et `5h low` ; sinon `working` pendant le travail ou `idle` au repos. L'état reste ainsi visible à côté du panneau, dont les couleurs ne changent pas, et dans un terminal avec `NO_COLOR`. `tool` et sa couleur restent affichés une seconde après la fin d'un outil, pour ne pas clignoter quand de courts outils s'enchaînent.
+
+Quand le contexte est plein ou dépasse 90 % de la fenêtre, ou que la limite de 5 heures est presque atteinte, le dessin change aussi : la voiture fait clignoter ses feux de détresse, la bougie raccourcit et la fusée allume son voyant de carburant tandis que sa flamme faiblit. Au repos, les voyants restent allumés sans clignoter. Les autres lumières ne le signalent que par la couleur et les mots.
 
 ### Ce qui est compté
 

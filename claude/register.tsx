@@ -2,7 +2,7 @@ import type { EngineInterface, Register, Timer } from 'claude-code'
 
 import { parseColors } from '../shared/colors'
 import { drawFigures, drawLines, placeLines } from '../shared/display'
-import { type Facts, type ItemId, drawState, isContextFull } from '../shared/items'
+import { type Facts, type ItemId, drawState, isAlarming } from '../shared/items'
 import {
   EMPTY,
   type Layout,
@@ -14,6 +14,7 @@ import {
   reorder,
 } from '../shared/layout'
 import {
+  type Alarm,
   FIRE_ROWS,
   type Scene,
   drawCells,
@@ -28,6 +29,7 @@ import { drawBand } from './band'
 import { forgetEffort, namedEffort, rememberEffort } from './effort'
 import {
   currentFacts,
+  currentWarnings,
   gatherFacts,
   setEffort,
   setEffortless,
@@ -44,10 +46,12 @@ import {
   beginStep,
   endStep,
   lastFrameAt,
+  readAlarm,
   readMeter,
   setWorking,
   wake,
 } from './meter'
+import { NOTIFY_USAGE, notifyDone } from './notify'
 import {
   BEFORE_STAR,
   PANE_ROWS,
@@ -131,7 +135,7 @@ async function registerCommand($: EngineInterface) {
   await $.command.register({
     name: 'zcar',
     description: (await currentMessages($)).description,
-    argumentHint: '[model effort / context 5h | default | off | scanner | kitt (car) | fire | candle | wave | rocket | penguin | cat | sign one / two | color amber blue | lang en]',
+    argumentHint: '[model effort / context 5h | default | off | scanner | kitt (car) | fire | candle | wave | rocket | penguin | cat | sign one / two | color amber blue | notify on | lang en]',
   })
 }
 
@@ -219,11 +223,18 @@ function drawLight<T>(
   colors: Layout['colors'],
   rows: number,
   taken: number,
-  draw: (scene: Scene, time: number, heat: number, rows: number, tint: Tint) => T,
+  draw: (
+    scene: Scene,
+    time: number,
+    heat: number,
+    rows: number,
+    tint: Tint,
+    alarm: Alarm,
+  ) => T,
 ) {
   const scene = SCENES[light]
   const facts = currentFacts()
-  const { lit, fire, rate, tint } = readMeter(isContextFull(facts))
+  const { lit, fire, rate, tint } = readMeter(currentWarnings())
   const { usage, costUsd } = readTotals()
   const height = Math.min(FIRE_ROWS, rows)
   const own = lines.slice(0, OWN_LINES)
@@ -242,7 +253,7 @@ function drawLight<T>(
     figures: drawFigures(rate, totalTokens(usage), costUsd),
     after: hasRow ? after : [],
     fire: scene
-      ? draw(scene, timeOf(scene, fire), fire.heat, height, tint)
+      ? draw(scene, timeOf(scene, fire), fire.heat, height, tint, readAlarm(isAlarming(facts)))
       : undefined,
     sign:
       light === 'sign'
@@ -270,7 +281,8 @@ export const register: Register = on => {
 
   // A prompt that waits on the person, a turn that ends: the light shows them.
   on('session.state', async ($, e, next) => {
-    setStatus(e.status, await $.clock.now())
+    const took = setStatus(e.status, await $.clock.now())
+    if (took !== undefined) void notifyDone($, took).catch(() => undefined)
     wake($)
 
     return next(e)
@@ -438,6 +450,21 @@ export const register: Register = on => {
       if ('error' in read) return { text: read.error }
 
       return changeByCommand($, read, say.colorsUpdated)
+    }
+
+    const notify = /^notify(?:\s+(.*))?$/s.exec(args)
+    if (notify) {
+      const typed = (notify[1] ?? '').trim().toLowerCase()
+      if (typed === 'on' || typed === 'off') {
+        return changeByCommand(
+          $,
+          { isNotifying: typed === 'on' },
+          `${say.notify}: ${typed}`,
+        )
+      }
+      const { isNotifying } = await currentLayout($)
+
+      return { text: `${say.notify}: ${isNotifying ? 'on' : 'off'}\n${NOTIFY_USAGE}` }
     }
 
     const written = /^sign\s+(.*)$/s.exec(args)

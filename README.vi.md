@@ -107,6 +107,7 @@ Gõ `/zcar` trong Claude Code để mở bảng cài đặt. Thay đổi hiện 
 | `Ẩn dòng trạng thái của bạn` / `Hiện dòng trạng thái của bạn` | Ẩn hoặc hiện nội dung từ thiết lập `statusLine` của riêng bạn |
 | `Màu: …` | Đổi cặp màu tô xen kẽ cho các mục |
 | `Ánh sáng: …` | Chuyển lần lượt `kitt → fire → candle → wave → rocket → penguin → cat → sign → scanner` |
+| `Báo khi xong (từ 1 phút): …` | Bật / tắt thông báo khi công việc dài kết thúc |
 | `Ngôn ngữ: …` | Chuyển lần lượt giữa `auto` (ngôn ngữ hệ thống) và chín ngôn ngữ |
 
 ### Đặt mục bằng lệnh
@@ -132,6 +133,9 @@ Các mục hiện theo đúng thứ tự bạn gõ. Dấu `/` bắt đầu một
 | `/zcar color off` | Tắt màu của các mục |
 | `/zcar lang <ngôn ngữ>` | Đổi ngôn ngữ của phần cài đặt |
 | `/zcar lang auto` | Theo ngôn ngữ hệ thống |
+| `/zcar notify on` / `/zcar notify off` | Báo hoặc không báo khi công việc kéo dài từ một phút trở lên kết thúc (mặc định tắt) |
+
+Với `/zcar notify on`, khi công việc kéo dài từ một phút trở lên kết thúc, một thông báo nhanh sẽ hiện ra và một thông báo được gửi qua kênh đã đặt trong Claude Code (`preferredNotifChannel`). Tùy terminal và cài đặt, đó là thông báo trên màn hình hoặc tiếng chuông; terminal không hỗ trợ cả hai chỉ hiện thông báo nhanh. Thời gian tính cả lúc chờ bạn trả lời.
 
 Mục được bật trong bảng sẽ nằm ở cuối dòng của nó và có thể đổi chỗ bằng ← →. Để đặt toàn bộ thứ tự cùng lúc, dùng lệnh tiện hơn.
 
@@ -251,11 +255,14 @@ Trong terminal bị tắt màu bằng biến môi trường `NO_COLOR`, độ s�
 | Tím | Ngữ cảnh đã đến điểm mà tự động nén (auto-compact) chạy, hoặc 85% cửa sổ nếu tự động nén đang tắt. |
 | Xanh lơ | Một công cụ đang chạy. |
 | Xanh lá | Một lượt vừa kết thúc (trong 2,5 giây). |
+| Hồng | Đã dùng từ 90% giới hạn 5 giờ, hoặc sẽ dùng hết trong vòng 30 phút theo tốc độ trung bình đến lúc này. |
 | Màu vốn có của đèn | Các trường hợp khác. |
 
 Ngay cả khi không có gì đang chạy, đèn quét vẫn sáng để hiện màu, và than hồng của lửa trại hay bấc nến cũng mang màu đó. Khi đặt `NO_COLOR`, đèn quét báo hiệu bằng cách đứng yên và sáng, không có màu.
 
-Trạng thái phiên đứng trước `tok/s` cho biết cùng trạng thái đó bằng chữ: theo thứ tự trong bảng là `waiting`, `ctx full`, `tool` và `done`; các trường hợp khác là `working` khi đang làm việc hoặc `idle` khi nghỉ. Nhờ vậy bạn vẫn biết trạng thái khi dùng bảng chữ, vốn không đổi màu, và trong terminal có `NO_COLOR`. `tool` và màu của nó còn hiện thêm một giây sau khi công cụ kết thúc để không nhấp nháy khi nhiều công cụ ngắn chạy liên tiếp.
+Trạng thái phiên đứng trước `tok/s` cho biết cùng trạng thái đó bằng chữ: theo thứ tự trong bảng là `waiting`, `ctx full`, `tool`, `done` và `5h low`; các trường hợp khác là `working` khi đang làm việc hoặc `idle` khi nghỉ. Nhờ vậy bạn vẫn biết trạng thái khi dùng bảng chữ, vốn không đổi màu, và trong terminal có `NO_COLOR`. `tool` và màu của nó còn hiện thêm một giây sau khi công cụ kết thúc để không nhấp nháy khi nhiều công cụ ngắn chạy liên tiếp.
+
+Khi ngữ cảnh đã đầy hoặc vượt 90% cửa sổ, hoặc giới hạn 5 giờ sắp hết, hình vẽ cũng thay đổi: ô tô nháy đèn khẩn cấp, nến ngắn lại, còn tên lửa sáng đèn báo nhiên liệu và ngọn lửa yếu đi. Khi nghỉ, đèn sáng liên tục thay vì nháy. Các loại đèn khác chỉ báo bằng màu và chữ.
 
 ### Những gì được tính
 

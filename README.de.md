@@ -107,6 +107,7 @@ Gib in Claude Code `/zcar` ein, um das Einstellungsfenster zu öffnen. Änderung
 | `Eigene Statuszeile ausblenden` / `Eigene Statuszeile einblenden` | Die Ausgabe deiner eigenen `statusLine`-Einstellung aus- oder einblenden |
 | `Farben: …` | Die beiden Farben ändern, die sich bei den Elementen abwechseln |
 | `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → sign → scanner` |
+| `Bei Abschluss melden (ab 1 min): …` | Die Meldung am Ende langer Arbeiten ein- / ausschalten |
 | `Sprache: …` | Der Reihe nach umschalten: `auto` (die Systemsprache) und die neun Sprachen |
 
 ### Elemente per Befehl festlegen
@@ -132,6 +133,9 @@ Die Elemente erscheinen in der Reihenfolge, in der du sie eingibst. Ein `/` begi
 | `/zcar color off` | Die Farben der Elemente ausschalten |
 | `/zcar lang <Sprache>` | Die Sprache der Einstellungen ändern |
 | `/zcar lang auto` | Der Systemsprache folgen |
+| `/zcar notify on` / `/zcar notify off` | Melden oder nicht, wenn eine Arbeit von mindestens einer Minute endet (standardmäßig aus) |
+
+Mit `/zcar notify on` endet eine Arbeit von mindestens einer Minute mit einer Einblendung und einer Benachrichtigung über den in Claude Code eingestellten Kanal (`preferredNotifChannel`). Je nach Terminal und Einstellung ist das eine Desktop-Benachrichtigung oder ein Signalton; ein Terminal, das beides nicht unterstützt, zeigt nur die Einblendung. Die Zeit schließt das Warten auf deine Antwort ein.
 
 Ein im Fenster eingeschaltetes Element wird ans Ende seiner Zeile gesetzt und lässt sich mit ← → verschieben. Um die ganze Reihenfolge auf einmal festzulegen, ist der Befehl einfacher.
 
@@ -251,11 +255,14 @@ Scanner, Lagerfeuer und Kerze wechseln die Farbe, um zu zeigen, was Claude gerad
 | Violett | Der Kontext hat den Punkt erreicht, an dem die automatische Komprimierung (auto-compact) läuft, oder 85% des Fensters, wenn sie aus ist. |
 | Cyan | Ein Werkzeug läuft. |
 | Grün | Ein Durchgang ist gerade zu Ende (für 2,5 Sekunden). |
+| Rosa | 90% des 5-Stunden-Limits sind verbraucht, oder es ist beim bisherigen Durchschnittstempo in weniger als 30 Minuten aufgebraucht. |
 | Die eigenen Farben des Lichts | Alles andere. |
 
 Auch wenn nichts läuft, bleibt der Scanner an, um die Farbe zu zeigen, und die Glut des Lagerfeuers oder der Docht der Kerze nehmen sie an. Mit gesetztem `NO_COLOR` zeigt der Scanner das, indem er stillsteht, ohne die Farbe.
 
-Der Sitzungsstatus vor `tok/s` sagt dasselbe in Worten: in der Reihenfolge der Tabelle `waiting`, `ctx full`, `tool` und `done`, sonst `working` bei der Arbeit oder `idle` in Ruhe. So erkennst du den Zustand auch neben der Anzeigetafel, deren Farben sich nicht ändern, und in einem Terminal mit `NO_COLOR`. `tool` und seine Farbe bleiben nach dem Ende eines Werkzeugs noch eine Sekunde stehen, damit es bei kurzen Werkzeugen nicht flackert.
+Der Sitzungsstatus vor `tok/s` sagt dasselbe in Worten: in der Reihenfolge der Tabelle `waiting`, `ctx full`, `tool`, `done` und `5h low`, sonst `working` bei der Arbeit oder `idle` in Ruhe. So erkennst du den Zustand auch neben der Anzeigetafel, deren Farben sich nicht ändern, und in einem Terminal mit `NO_COLOR`. `tool` und seine Farbe bleiben nach dem Ende eines Werkzeugs noch eine Sekunde stehen, damit es bei kurzen Werkzeugen nicht flackert.
+
+Wenn der Kontext voll ist oder 90% des Fensters überschreitet oder das 5-Stunden-Limit knapp wird, ändert sich auch das Bild: Das Auto blinkt mit der Warnblinkanlage, die Kerze ist heruntergebrannt, und an der Rakete leuchtet die Tankanzeige, während ihre Flamme schwächer wird. In Ruhe leuchten die Lampen dauerhaft, statt zu blinken. Die anderen Lichter zeigen es nur mit Farbe und Worten.
 
 ### Was gezählt wird
 

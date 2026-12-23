@@ -64,6 +64,9 @@ export type Messages = {
   clear: string
   showOwn: string
   hideOwn: string
+  /** Stands before `on` or `off`. */
+  notify: string
+  finished: (time: string) => string
   light: string
   newer: (version: string) => string
   toast: (newer: string, version: string) => string
@@ -112,6 +115,8 @@ export const ENGLISH: Messages = {
   clear: 'Clear added items',
   showOwn: 'Show own status line',
   hideOwn: 'Hide own status line',
+  notify: 'Notify when done (1m+)',
+  finished: time => `Finished after ${time}.`,
   light: 'Light',
   newer: version =>
     `v${version} is out: /plugin → Marketplaces → zcar-statusline → Update marketplace, then /reload-plugins`,
@@ -167,6 +172,8 @@ export const MESSAGES: Record<Language, Messages> = {
     clear: '추가 항목 모두 끄기',
     showOwn: '기존 상태 줄 보이기',
     hideOwn: '기존 상태 줄 숨기기',
+    notify: '완료 알림(1분 이상)',
+    finished: time => `작업이 끝났습니다(${time}).`,
     light: '불빛',
     newer: version =>
       `새 버전 v${version}: /plugin → Marketplaces → zcar-statusline → Update marketplace 실행 후 /reload-plugins`,
@@ -238,6 +245,8 @@ export const MESSAGES: Record<Language, Messages> = {
     clear: '追加項目をすべてオフ',
     showOwn: '既存のステータスラインを表示',
     hideOwn: '既存のステータスラインを隠す',
+    notify: '完了通知（1分以上）',
+    finished: time => `作業が終わりました（${time}）。`,
     light: '光',
     newer: version =>
       `新バージョン v${version}: /plugin → Marketplaces → zcar-statusline → Update marketplace の後に /reload-plugins`,
@@ -309,6 +318,8 @@ export const MESSAGES: Record<Language, Messages> = {
     clear: '关闭所有添加项',
     showOwn: '显示原有状态栏',
     hideOwn: '隐藏原有状态栏',
+    notify: '完成通知（1 分钟以上）',
+    finished: time => `任务已完成（${time}）。`,
     light: '灯光',
     newer: version =>
       `新版本 v${version}: /plugin → Marketplaces → zcar-statusline → Update marketplace，然后 /reload-plugins`,
@@ -380,6 +391,8 @@ export const MESSAGES: Record<Language, Messages> = {
     clear: 'Apagar los añadidos',
     showOwn: 'Mostrar tu línea de estado',
     hideOwn: 'Ocultar tu línea de estado',
+    notify: 'Avisar al terminar (1 min+)',
+    finished: time => `Trabajo terminado en ${time}.`,
     light: 'Luz',
     newer: version =>
       `Ya está la v${version}: /plugin → Marketplaces → zcar-statusline → Update marketplace y luego /reload-plugins`,
@@ -452,6 +465,8 @@ export const MESSAGES: Record<Language, Messages> = {
     clear: 'Desligar os adicionados',
     showOwn: 'Mostrar sua linha de status',
     hideOwn: 'Ocultar sua linha de status',
+    notify: 'Avisar ao terminar (1 min+)',
+    finished: time => `Trabalho concluído em ${time}.`,
     light: 'Luz',
     newer: version =>
       `A v${version} saiu: /plugin → Marketplaces → zcar-statusline → Update marketplace e depois /reload-plugins`,
@@ -524,6 +539,8 @@ export const MESSAGES: Record<Language, Messages> = {
     clear: 'Désactiver les ajouts',
     showOwn: "Afficher votre ligne d'état",
     hideOwn: "Masquer votre ligne d'état",
+    notify: 'Notifier à la fin (1 min+)',
+    finished: time => `Travail terminé en ${time}.`,
     light: 'Lumière',
     newer: version =>
       `v${version} disponible : /plugin → Marketplaces → zcar-statusline → Update marketplace, puis /reload-plugins`,
@@ -597,6 +614,8 @@ export const MESSAGES: Record<Language, Messages> = {
     clear: 'Hinzugefügte aus',
     showOwn: 'Eigene Statuszeile einblenden',
     hideOwn: 'Eigene Statuszeile ausblenden',
+    notify: 'Bei Abschluss melden (ab 1 min)',
+    finished: time => `Fertig nach ${time}.`,
     light: 'Licht',
     newer: version =>
       `v${version} ist da: /plugin → Marketplaces → zcar-statusline → Update marketplace, dann /reload-plugins`,
@@ -668,6 +687,8 @@ export const MESSAGES: Record<Language, Messages> = {
     clear: 'Tắt các mục đã thêm',
     showOwn: 'Hiện dòng trạng thái của bạn',
     hideOwn: 'Ẩn dòng trạng thái của bạn',
+    notify: 'Báo khi xong (từ 1 phút)',
+    finished: time => `Đã xong sau ${time}.`,
     light: 'Ánh sáng',
     newer: version =>
       `Đã có v${version}: /plugin → Marketplaces → zcar-statusline → Update marketplace, rồi /reload-plugins`,

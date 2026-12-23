@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 import { CAMPFIRE } from '../campfire'
-import { type Facts, drawItem, isContextFull, plain } from '../items'
+import { type Facts, drawItem, isAlarming, isContextFull, isLimitLow, plain } from '../items'
 import { hex } from '../rgb'
 import { color, halo } from '../scanner'
 import { FIRE_ROWS, drawCells } from '../scene'
@@ -24,6 +24,7 @@ test('a tint takes the hue and keeps the lightness', () => {
 
 test('the most urgent signal wins', () => {
   expect(topSignal({})).toBe(undefined)
+  expect(topSignal({ limit: true, done: true })).toBe('done')
   expect(topSignal({ done: true, tool: true })).toBe('tool')
   expect(topSignal({ tool: true, context: true })).toBe('context')
   expect(topSignal({ context: true, waiting: true })).toBe('waiting')
@@ -116,4 +117,41 @@ test('the context is full where auto-compaction runs, else at 85%', () => {
   expect(isContextFull(facts({ tokens: 168_000, window, percent: 84 }))).toBe(false)
   expect(isContextFull(facts({ tokens: 170_000, window, percent: 85 }))).toBe(true)
   expect(isContextFull(facts({ tokens: 170_000, window }))).toBe(true)
+})
+
+test('the 5h limit is low from 90%, or half an hour before it runs out', () => {
+  const HOUR = 3_600_000
+  /** `used` percent after `hours` of the window. */
+  const after = (hours: number, used: number): Facts => ({
+    now: hours * HOUR,
+    limits: [
+      { kind: 'five_hour', percentUsed: used, resetsAt: new Date(5 * HOUR).toISOString() },
+    ],
+    tokens: {},
+  })
+  expect(isLimitLow({ now: 0, limits: [], tokens: {} })).toBe(false)
+  expect(isLimitLow(after(4.9, 89))).toBe(false)
+  expect(isLimitLow(after(4.9, 90))).toBe(true)
+  // At 80% an hour the rest lasts 15 minutes; at 40% an hour, 90.
+  expect(isLimitLow(after(1, 80))).toBe(true)
+  expect(isLimitLow(after(1, 40))).toBe(false)
+  // Too early to tell a pace, and a window that is over.
+  expect(isLimitLow(after(0.1, 50))).toBe(false)
+  expect(isLimitLow(after(5.1, 100))).toBe(false)
+  // Another limit is not the 5h one.
+  expect(isLimitLow({ now: 0, limits: [{ kind: 'seven_day', percentUsed: 99 }], tokens: {} })).toBe(false)
+  expect(isAlarming(after(4.9, 90))).toBe(true)
+})
+
+test('the picture warns from 90% of the context, before it is compacted later', () => {
+  const facts = (percent: number): Facts => ({
+    now: 0,
+    context: { tokens: percent * 10_000, window: 1_000_000, percent },
+    compactAt: 967_000,
+    limits: [],
+    tokens: {},
+  })
+  expect(isAlarming(facts(89))).toBe(false)
+  expect(isAlarming(facts(90))).toBe(true)
+  expect(isContextFull(facts(90))).toBe(false)
 })

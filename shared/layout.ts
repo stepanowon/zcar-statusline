@@ -53,6 +53,8 @@ export type Layout = {
   lines: ItemId[][]
   /** Whether the person's own `statusLine` output is left out. */
   isOwnHidden: boolean
+  /** Whether the end of a long turn is notified of; absent, it is not. */
+  isNotifying?: boolean
   /** What moves beside the figures: the scanner, one of the scenes or the sign. */
   light: Light
   /** The words on the sign, once the person wrote some. */
@@ -94,7 +96,7 @@ export const isItem = (id: unknown): id is ItemId =>
 
 /** What the store holds, which another version may have written. */
 export function readLayout(stored: unknown): Layout {
-  const { lines, isOwnHidden, light, sign, colors } = (stored ?? {}) as Partial<Layout>
+  const { lines, isOwnHidden, isNotifying, light, sign, colors } = (stored ?? {}) as Partial<Layout>
 
   return {
     lines: fill(i => {
@@ -103,6 +105,7 @@ export function readLayout(stored: unknown): Layout {
       return Array.isArray(line) ? line.filter(isItem) : undefined
     }),
     isOwnHidden: isOwnHidden === true,
+    isNotifying: isNotifying === true || undefined,
     light: readLight(light) ?? DEFAULT_LIGHT,
     sign: readSign(sign),
     colors: isPair(colors) ? colors : undefined,
