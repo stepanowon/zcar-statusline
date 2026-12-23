@@ -1,6 +1,6 @@
 import type { Rgb } from './rgb'
 import { type Alarm, BUSY_HEAT, MOVING_HEAT, type Scene, hash, roamFor } from './scene'
-import { type Tint, tintRgb } from './tint'
+import { tintRgb } from './tint'
 
 /** What each letter of the fish below is painted in. */
 const PAINTS: Record<string, Rgb> = {
