@@ -52,13 +52,14 @@ export function parseShortstat(text: string): { added: number; removed: number }
 /** The configs a stranger may have written: the repository's own. */
 const REPOSITORY_SCOPES = ['local', 'worktree']
 /** The keys that name a command a filter runs over a file it reads. */
-const FILTER_COMMAND = /^filter\..+\.(?:clean|process)$/i
+const FILTER_COMMAND = /^(filter\..+\.)(?:clean|process)$/i
 
 /**
  * Settings that blank each filter command the repository's own config names,
  * from `git config --list --show-scope --name-only`: `git diff` would run one
  * over a file its attributes give that filter, and those attributes may be
- * the repository's too. The person's own filters, such as Git LFS's, stay.
+ * the repository's too. Nor is such a filter required any more, or git would
+ * give up on the diff. The person's own filters, such as Git LFS's, stay.
  * Undefined for a key that cannot be blanked, as one holding `=` could not.
  */
 export function blankFilters(listed: string): string[] | undefined {
@@ -68,9 +69,10 @@ export function blankFilters(listed: string): string[] | undefined {
     const scope = line.slice(0, tab)
     const key = line.slice(tab + 1)
     if (tab < 0 || !REPOSITORY_SCOPES.includes(scope)) continue
-    if (!FILTER_COMMAND.test(key)) continue
+    const filter = FILTER_COMMAND.exec(key)?.[1]
+    if (filter === undefined) continue
     if (key.includes('=')) return undefined
-    settings.push('-c', `${key}=`)
+    settings.push('-c', `${key}=`, '-c', `${filter}required=false`)
   }
 
   return settings

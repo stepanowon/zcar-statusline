@@ -1,5 +1,6 @@
 import type { EngineInterface } from 'claude-code'
 
+import { isRecent } from '../shared/clock'
 import { currentMessages } from './language'
 
 /** The released manifest: the default branch, which marketplace updates fetch. */
@@ -82,7 +83,7 @@ export async function lookUpLatest($: EngineInterface) {
     let known = readLatest(await $.store.get('latest').catch(() => undefined))
 
     if (
-      (known === undefined || now - known.checkedAt >= CHECK_MS) &&
+      (known === undefined || !isRecent(known.checkedAt, now, CHECK_MS)) &&
       !(await $.env.get('CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC'))
     ) {
       const answer = await $.http

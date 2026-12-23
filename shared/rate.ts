@@ -1,3 +1,5 @@
+import { isRecent } from './clock'
+
 /** The stretch of recent usage that sets the speed. */
 export const WINDOW_MS = 5000
 
@@ -26,8 +28,7 @@ export function createRate() {
     },
     /** Tokens a second as of `now`, or undefined once none are recent. */
     read(now: number): number | undefined {
-      // Either way: a clock set back leaves samples in the future, which would stay.
-      samples = samples.filter(sample => Math.abs(now - sample.at) < WINDOW_MS)
+      samples = samples.filter(sample => isRecent(sample.at, now, WINDOW_MS))
       if (samples.length === 0) return undefined
       const used = samples.reduce((sum, sample) => sum + sample.tokens, 0)
 

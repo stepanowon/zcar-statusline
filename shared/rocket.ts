@@ -37,10 +37,15 @@ function rocket(x: number, up: number, tall: number, tint: Tint, isLampOn: boole
 
 /** The stars that go by, and how many at once. */
 const STARS = 6
+/**
+ * How often each goes by in a second of burning, whatever the heat: a pace
+ * that changed with it would throw them about.
+ */
+const STAR_PACE = 0.8
 
 const starsAt = (rows: number) => (time: number, heat: number) =>
   Array.from({ length: STARS }, (_, i) => {
-    const beat = time * (0.5 + 0.8 * heat ** 4) + i / STARS
+    const beat = time * STAR_PACE + i / STARS
     const age = beat - Math.floor(beat)
 
     return {

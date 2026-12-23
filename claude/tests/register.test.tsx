@@ -1049,6 +1049,25 @@ test('saved model limits stand when the account cannot be reached', async ($, on
   await ui.unmount()
 })
 
+test('model limits from before the clock was set back are asked for again', async ($, on) => {
+  const { ran } = richSession(on)
+  const ahead = 1_800_000_000_000 + 3_600_000
+  mock.store(on, {
+    modelLimits: {
+      triedAt: ahead,
+      readAt: ahead,
+      limits: [{ kind: 'seven_day_opus', percentUsed: 34 }],
+    },
+  })
+  drawOwn(on)
+  await $.command.run(run('week-opus'))
+
+  expect(ran.filter(one => one.startsWith('https:')).length).toBe(1)
+  const ui = await $.ui.mount({ ...SITE, props: PROPS })
+  expect(await ui.find({ type: 'Text', text: /week opus 12%/ })).toBeDefined()
+  await ui.unmount()
+})
+
 test('a file that cannot be read loses only its own tokens', async ($, on) => {
   const clock = mock.clock(on)
   let broken = /agent-1/
@@ -1201,6 +1220,39 @@ test('another model has its own point of auto-compaction at once', async ($, on)
   await clock.advance(10_000)
   await clock.settle()
   expect(await firstLamp($)).toBe(color(0))
+})
+
+test('the point of auto-compaction is read again once the clock is set back', async ($, on) => {
+  // Set by hand, as the mock's own clock only goes on.
+  let now = 1_000_000_000
+  on('clock.now', () => ({ value: now }))
+  mock.env(on, ENGLISH)
+  mock.store(on, SCANNER)
+  drawOwn(on)
+  let threshold = 180_000
+  on('session.model', () => ({ value: 'claude-opus-5-5' }) as never)
+  on('session.usage', (_, e) => {
+    const breakdown = { isAutoCompactEnabled: true, autoCompactThreshold: threshold }
+    const context = { tokens: 165_000, window: 200_000, percent: 82.5 }
+
+    return {
+      value: {
+        startedAt: 0,
+        context: { ...context, ...(e.breakdown && { breakdown }) },
+        rateLimits: [],
+        cost: { usd: 0 },
+      },
+    } as never
+  })
+
+  // A chosen item has the figures read at once.
+  await $.command.run(run('model'))
+  expect(await firstLamp($)).toBe(color(0))
+
+  threshold = 160_000
+  now -= 3_600_000
+  await $.command.run(run('model'))
+  expect(await firstLamp($)).toBe(color(0.3, { hue: 285, gain: 1 }))
 })
 
 test('the lamps are blue while a tool runs', async ($, on) => {
@@ -1401,6 +1453,15 @@ test('the same release, or a day-old look, asks GitHub as needed', async ($, on)
   const pane = await $.ui.mount(PANE)
   expect(await pane.find({ type: 'Text', text: / is out: / })).toBeUndefined()
   await pane.unmount()
+})
+
+test('a look from well before the clock was set back asks GitHub again', async ($, on) => {
+  const { fetched, clock } = release(on, '0.9.0', {
+    latest: { version: '0.9.0', checkedAt: 1_800_000_000_000 + 25 * 3_600_000 },
+  })
+  await $.session.start(START)
+  await clock.settle()
+  expect(fetched.length).toBe(1)
 })
 
 test('a release already toasted in another session is not toasted again', async ($, on) => {

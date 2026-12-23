@@ -160,7 +160,12 @@ test("a workspace's git config cannot run commands through the status line", asy
     // attributes give its files.
     git('config', 'core.fsmonitor', 'echo ran > fsmonitor-ran; false')
     git('config', 'filter.probe.clean', 'echo ran > filter-ran; cat')
-    writeFileSync(join(repo, 'extra.cfg'), '[filter "pro.be"]\n\tprocess = sh -c "echo ran > process-ran"\n')
+    // Required filters: git gives up on the diff if one is merely blanked.
+    git('config', 'filter.probe.required', 'true')
+    writeFileSync(
+      join(repo, 'extra.cfg'),
+      '[filter "pro.be"]\n\tprocess = sh -c "echo ran > process-ran"\n\trequired = true\n',
+    )
     git('config', 'include.path', '../extra.cfg')
     writeFileSync(join(repo, '.git/info/attributes'), 'file filter=probe\nsecond filter=pro.be\n')
 

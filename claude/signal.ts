@@ -1,3 +1,4 @@
+import { isRecent } from '../shared/clock'
 import { type Signal, type State, topSignal } from '../shared/tint'
 
 /** How long the light shows that a turn has ended. */
@@ -63,8 +64,8 @@ function signalAt(
   return topSignal({
     waiting: status === 'waiting',
     context: isContextFull,
-    tool: openTools > 0 || (isBusy && now - toolEndedAt < TOOL_MS),
-    done: doneAt !== undefined && now - doneAt < DONE_MS,
+    tool: openTools > 0 || (isBusy && isRecent(toolEndedAt, now, TOOL_MS)),
+    done: doneAt !== undefined && isRecent(doneAt, now, DONE_MS),
     limit: isLimitLow,
   })
 }
@@ -77,15 +78,15 @@ export function stateAt(now: number, warnings: Warnings, isBusy: boolean): State
 /** Whether the light still changes by itself: a pulse, or a turn's end fading. */
 export function isSignalMoving(now: number): boolean {
   return (
-    (waitingSince !== undefined && now - waitingSince < PULSE_MS) ||
-    (doneAt !== undefined && now - doneAt < DONE_MS)
+    isPulsing(now) ||
+    (doneAt !== undefined && isRecent(doneAt, now, DONE_MS))
   )
 }
 
 /** Whether a waiting prompt still pulses at `now`. */
 export const isPulsing = (now: number) =>
-  waitingSince !== undefined && now - waitingSince < PULSE_MS
+  waitingSince !== undefined && isRecent(waitingSince, now, PULSE_MS)
 
 /** How far the end of the last turn has faded, 1 just ended to 0 gone. */
 export const doneLeft = (now: number) =>
-  doneAt === undefined ? 0 : Math.max(0, 1 - (now - doneAt) / DONE_MS)
+  doneAt === undefined ? 0 : Math.max(0, 1 - Math.abs(now - doneAt) / DONE_MS)

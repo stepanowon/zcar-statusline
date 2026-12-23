@@ -1,5 +1,6 @@
 import type { EngineInterface } from 'claude-code'
 
+import { isRecent } from '../shared/clock'
 import type { Facts } from '../shared/items'
 
 type Limits = Facts['limits']
@@ -64,8 +65,8 @@ export function modelLimits(text: string): Limits {
 export async function readModelLimits($: EngineInterface, now: number) {
   const saved = (await $.store.get('modelLimits')) as SavedLimits | undefined
   const standing =
-    saved && now - saved.readAt < STALE_MS ? saved.limits : undefined
-  if (saved && now - saved.triedAt < ASK_MS) return standing
+    saved && isRecent(saved.readAt, now, STALE_MS) ? saved.limits : undefined
+  if (saved && isRecent(saved.triedAt, now, ASK_MS)) return standing
 
   // Noted before asking, so that other sessions do not ask as well.
   const tried = { limits: [], readAt: 0, ...saved, triedAt: now }

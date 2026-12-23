@@ -26,16 +26,18 @@ const LENGTH = 6
 const COLUMNS = 16
 /** The columns the fish can start in, between the panes. */
 const PATH = COLUMNS - 2 - LENGTH
-/** Dots swum in a second of burning, and with many tokens. */
+/**
+ * Dots swum in a second of burning, whatever the heat: more tokens burn faster,
+ * and a tempo of their own would make the fish jump whenever it changed.
+ */
 const TEMPO = 3
-const FAST = 5
 const BUSY = 0.88
 const WEEDS = [2, 13]
 
 /** Where the fish is, in a tank whose water ends at `level`. */
 function poseAt(time: number, heat: number, level: number) {
   const isSwimming = heat > 0.1
-  const step = Math.floor(time * (heat > BUSY ? FAST : TEMPO))
+  const step = Math.floor(time * TEMPO)
   const along = step % (2 * PATH)
   const isBack = along >= PATH
   const place = (isBack ? 2 * PATH - along : along) - PATH / 2

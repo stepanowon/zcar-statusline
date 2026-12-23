@@ -325,3 +325,24 @@ test('the train passes more sleepers with more tokens, under a dot a frame', () 
   expect(sweep(5000) > sweep(0)).toBe(true)
   expect(sweep(1e9, { heat: 1, burnt: 0, swept: 100 }) * 0.4).toBeLessThan(1)
 })
+
+test('the fish and the stars do not jump when the speed changes', () => {
+  // Long into the work, where a speed that rescaled the time would tell most.
+  for (const time of TIMES.map(one => 600 + one)) {
+    for (const tank of [FISH_TANK, FISH_TANK.short!]) {
+      const fish = (heat: number) => {
+        const at = tank.at(time, heat)
+
+        return Array.from({ length: tank.rows * 2 }, (_, y) =>
+          Array.from({ length: tank.columns }, (_, x) =>
+            String(at(x - tank.columns / 2 + 0.5, y + 0.5)) === '255,244,230',
+          ),
+        )
+      }
+      expect(fish(0.89)).toEqual(fish(0.87))
+    }
+    for (const rocket of [ROCKET, ROCKET.short!]) {
+      expect(rocket.sparks!(time, 0.91)).toEqual(rocket.sparks!(time, 0.9))
+    }
+  }
+})

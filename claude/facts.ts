@@ -1,5 +1,6 @@
 import type { EngineInterface } from 'claude-code'
 
+import { isRecent } from '../shared/clock'
 import { GIT_ENV, GIT_MS, type RunGit, readBranch, readDiff } from '../shared/git'
 import {
   type Facts,
@@ -78,7 +79,7 @@ async function readCompactAt(
     compactAt = undefined
     compactReadAt = -Infinity
   }
-  if (now - compactReadAt < COMPACT_EVERY_MS) return compactAt
+  if (isRecent(compactReadAt, now, COMPACT_EVERY_MS)) return compactAt
   compactReadAt = now
   const askedFor = compactModel
   const { breakdown } = (await $.session.usage({ breakdown: 'summary' })).context

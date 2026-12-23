@@ -104,9 +104,15 @@ test("the diff blanks the repository's filters, not the person's own", async () 
     '-c',
     'filter.probe.clean=',
     '-c',
+    'filter.probe.required=false',
+    '-c',
     'filter.pro.be.process=',
     '-c',
+    'filter.pro.be.required=false',
+    '-c',
     'filter.Odd.CLEAN=',
+    '-c',
+    'filter.Odd.required=false',
   ])
   expect(blankFilters('')).toEqual([])
   // Such a key would be read as another setting, so nothing is run.
