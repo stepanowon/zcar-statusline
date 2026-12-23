@@ -69,7 +69,7 @@ const scene = (picture: string[], letters: string[]): Scene => ({
   columns: COLUMNS,
   width: COLUMNS,
   isSweeping: true,
-  at: (swept, heat, tint, alarm) => {
+  at: ({ time: swept, heat, tint, alarm }) => {
     // Dark lamps are lit again if there is a signal to show.
     const power = powerAt(heat)
     const hold = tint ? HOLD * (1 - power) : 0
@@ -93,7 +93,7 @@ const scene = (picture: string[], letters: string[]): Scene => ({
             : undefined
     }
   },
-  letters: (swept, heat, rows, alarm) => {
+  letters: ({ time: swept, heat, alarm }, rows) => {
     if (rows !== letters.length) return undefined
     const lamps = glow(swept, GLOW, LAMPS)
       .map(level => shade(level * powerAt(heat)))

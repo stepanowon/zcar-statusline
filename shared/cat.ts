@@ -1,5 +1,5 @@
 import type { Rgb } from './rgb'
-import { BUSY_HEAT, MOVING_HEAT, type Scene } from './scene'
+import { BUSY_HEAT, MOVING_HEAT, type Moment, type Scene } from './scene'
 import { tintRgb } from './tint'
 
 /** What each letter of the pictures below is painted in. */
@@ -97,7 +97,7 @@ function poseAt(time: number, heat: number) {
 }
 
 /** The cat in lines. */
-function lettersAt(time: number, heat: number, rows: number): string[] | undefined {
+function lettersAt({ time, heat }: Moment, rows: number): string[] | undefined {
   if (rows < 3) return undefined
   const { isAwake, isFast, tap, isBlinking, sway } = poseAt(time, heat)
   const ears = '  /\\_/\\  '
@@ -129,7 +129,7 @@ const scene = (rows: number, { asleep, awake }: Pictures): Scene => ({
   rows,
   columns: COLUMNS,
   width: COLUMNS,
-  at: (time, heat, tint) => {
+  at: ({ time, heat, tint }) => {
     const { isAwake, isFast, tap, isBlinking, sway } = poseAt(time, heat)
     const last = rows * 2 - 1
     const tip = isFast ? 1 : last - 4
@@ -166,7 +166,7 @@ const scene = (rows: number, { asleep, awake }: Pictures): Scene => ({
     }
   },
   letters: lettersAt,
-  sparks: (_, heat) =>
+  sparks: ({ heat }) =>
     heat > MOVING_HEAT
       ? []
       : Array.from(SNORE, (glyph, i) => ({

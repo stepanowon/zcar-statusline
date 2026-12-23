@@ -25,7 +25,7 @@ import { WAVE } from '../wave'
 
 const TIMES = Array.from({ length: 40 }, (_, i) => i * 0.37)
 const inked = (heat: number, time: number) =>
-  drawCells(CAMPFIRE, time, heat, FIRE_ROWS)
+  drawCells(CAMPFIRE, FIRE_ROWS, { time, heat })
     .flat()
     .filter(({ glyph }) => glyph !== ' ' && glyph !== '·').length
 const average = (heat: number) =>
@@ -35,7 +35,7 @@ test('a scene fills its rows and columns at every size', () => {
   for (const scene of Object.values(SCENES)) {
     if (!scene) continue
     for (const rows of [1, 2, 3, FIRE_ROWS]) {
-      const cells = drawCells(scene, 1, 1, rows)
+      const cells = drawCells(scene, rows, { time: 1, heat: 1 })
       const columns = sceneColumns(scene, rows)
       expect(cells.length).toBe(rows)
       expect(cells.every(row => row.length === columns)).toBe(true)
@@ -50,9 +50,9 @@ test('more tokens make a taller fire, up to a limit', () => {
 })
 
 test('the flames move, and only logs and embers are left without heat', () => {
-  const frame = (time: number) => JSON.stringify(drawCells(CAMPFIRE, time, 1, FIRE_ROWS))
+  const frame = (time: number) => JSON.stringify(drawCells(CAMPFIRE, FIRE_ROWS, { time, heat: 1 }))
   expect(frame(1)).not.toBe(frame(1.1))
-  const cold = drawCells(CAMPFIRE, 1, 0, FIRE_ROWS)
+  const cold = drawCells(CAMPFIRE, FIRE_ROWS, { time: 1, heat: 0 })
   expect(cold.slice(0, 3).flat().every(({ glyph }) => glyph === ' ')).toBe(true)
   expect(cold[3]!.every(({ glyph }) => glyph !== ' ')).toBe(true)
 })
@@ -62,7 +62,7 @@ test('without color every scene is drawn in lines, in its place, and moves at wo
     if (!scene) continue
     for (const rows of [3, FIRE_ROWS]) {
       const text = (time: number, heat: number) =>
-        drawShades(scene, time, heat, rows).map(row => row.map(({ glyph }) => glyph).join(''))
+        drawShades(scene, rows, { time, heat }).map(row => row.map(({ glyph }) => glyph).join(''))
       const columns = sceneColumns(scene, rows)
       for (const heat of [0, 0.15, 0.4, heatFor(0), 1]) {
         for (const time of TIMES) {
@@ -81,28 +81,28 @@ test('without color every scene is drawn in lines, in its place, and moves at wo
 
 test('a candle without heat keeps its wax and a glowing wick', () => {
   const glyphs = (heat: number) =>
-    drawCells(CANDLE, 1, heat, FIRE_ROWS).map(row =>
+    drawCells(CANDLE, FIRE_ROWS, { time: 1, heat }).map(row =>
       row.map(({ glyph }) => glyph).join(''),
     )
   expect(glyphs(0)[1]).toBe(' '.repeat(7))
   expect(glyphs(1)[1]).not.toBe(' '.repeat(7))
-  expect(drawCells(CANDLE, 1, 0, FIRE_ROWS)[2]![3]!.back).toBeDefined()
+  expect(drawCells(CANDLE, FIRE_ROWS, { time: 1, heat: 0 })[2]![3]!.back).toBeDefined()
 })
 
 /** The scene as text, a line to a row. */
 const glyphs = (scene: Scene, time: number, heat: number) =>
-  drawCells(scene, time, heat, FIRE_ROWS)
+  drawCells(scene, FIRE_ROWS, { time, heat })
     .map(row => row.map(({ glyph }) => glyph).join(''))
     .join('\n')
 
 test('every scene moves at work and shows a signal, at rest as well', () => {
   for (const scene of [WAVE, ROCKET, PENGUIN, KITT, COFFEE_MUG, FISH_TANK, TRAIN]) {
-    const frames = TIMES.map(time => JSON.stringify(drawCells(scene, time, 0.8, FIRE_ROWS)))
+    const frames = TIMES.map(time => JSON.stringify(drawCells(scene, FIRE_ROWS, { time, heat: 0.8 })))
     expect(new Set(frames).size).toBeGreaterThan(5)
     for (const heat of [0, 1]) {
       for (const signal of ['waiting', 'context', 'tool', 'done'] as const) {
-        const told = drawCells(scene, 1, heat, FIRE_ROWS, tintFor(signal, 0))
-        expect(told).not.toEqual(drawCells(scene, 1, heat, FIRE_ROWS))
+        const told = drawCells(scene, FIRE_ROWS, { time: 1, heat, tint: tintFor(signal, 0) })
+        expect(told).not.toEqual(drawCells(scene, FIRE_ROWS, { time: 1, heat }))
       }
     }
   }
@@ -135,7 +135,7 @@ test('the rocket stands on its pad at rest and leaves it at work', () => {
 test('the penguin waddles to and fro at work and stands in the middle at rest', () => {
   // The columns of its feet: orange dots just above the ice.
   const feet = (time: number, heat: number, rows: number) => {
-    const at = (rows === FIRE_ROWS ? PENGUIN : PENGUIN.short!).at(time, heat)
+    const at = (rows === FIRE_ROWS ? PENGUIN : PENGUIN.short!).at({ time, heat })
 
     return Array.from({ length: PENGUIN.columns }, (_, x) => x).filter(
       x => at(x - PENGUIN.columns / 2 + 0.5, 1.5) !== undefined,
@@ -165,7 +165,7 @@ test('the penguin waddles to and fro at work and stands in the middle at rest', 
 test('the cat types with one paw after the other at work and sleeps at rest', () => {
   for (const cat of [CAT, CAT.short!]) {
     const frame = (time: number, heat: number) => {
-      const at = cat.at(time, heat)
+      const at = cat.at({ time, heat })
 
       return Array.from({ length: cat.rows * 2 }, (_, y) =>
         Array.from({ length: cat.columns }, (_, x) =>
@@ -192,7 +192,7 @@ test('the cat types with one paw after the other at work and sleeps at rest', ()
 
     const lettersAt = (heat: number) =>
       [drawCells, drawShades].map(draw =>
-        draw(CAT, 0, heat, cat.rows)
+        draw(CAT, cat.rows, { time: 0, heat })
           .map(row => row.map(({ glyph }) => glyph).join(''))
           .filter(row => row.includes('ZZZ')).length,
       )
@@ -209,7 +209,7 @@ test('the cat types with one paw after the other at work and sleeps at rest', ()
 test('the light runs to and fro in the nose of the car, which stands still', () => {
   for (const car of [KITT, KITT.short!]) {
     const dots = (time: number, heat: number) => {
-      const at = car.at(time, heat)
+      const at = car.at({ time, heat })
 
       return Array.from({ length: car.rows * 2 }, (_, y) =>
         Array.from({ length: car.columns }, (_, x) => at(x - car.columns / 2 + 0.5, y + 0.5)),
@@ -229,7 +229,7 @@ test('the light runs to and fro in the nose of the car, which stands still', () 
     expect(new Set(dots(3, 0)[lampRow!]!.slice(4, 15).map(String)).size).toBe(1)
   }
   // Without color the light still shows.
-  const shades = (time: number) => JSON.stringify(drawShades(KITT, time, 1, FIRE_ROWS))
+  const shades = (time: number) => JSON.stringify(drawShades(KITT, FIRE_ROWS, { time, heat: 1 }))
   expect(shades(0)).not.toBe(shades(5))
 })
 
@@ -247,7 +247,7 @@ test('the light in the car runs faster with more tokens, and does not jump', () 
 
 test('without color the car is drawn in lines, its light in shades', () => {
   const text = (rows: number, time: number, heat: number) =>
-    drawShades(KITT, time, heat, rows).map(row => row.map(({ glyph }) => glyph).join(''))
+    drawShades(KITT, rows, { time, heat }).map(row => row.map(({ glyph }) => glyph).join(''))
   expect(text(4, 5, 1)).toEqual([
     '    ___________    ',
     '  _/           \\_  ',
@@ -272,7 +272,7 @@ test('some scenes warn in their pictures, at rest as well', () => {
       for (const heat of [0, 1]) {
         for (const draw of [drawCells, drawShades]) {
           const frame = (alarm?: { isOn: boolean }) => {
-            const drawn = draw(scene, 1, heat, rows, undefined, alarm)
+            const drawn = draw(scene, rows, { time: 1, heat, alarm })
             expect(drawn.length).toBe(rows)
             expect(drawn.every(row => row.length === sceneColumns(scene, rows))).toBe(true)
 
@@ -293,8 +293,8 @@ test('the coffee, the fish and the train stand still at rest', () => {
   for (const scene of [COFFEE_MUG, FISH_TANK, TRAIN]) {
     for (const draw of [drawCells, drawShades]) {
       for (const rows of [3, FIRE_ROWS]) {
-        const asleep = JSON.stringify(draw(scene, 0, 0, rows))
-        expect(TIMES.every(time => JSON.stringify(draw(scene, time, 0, rows)) === asleep)).toBe(true)
+        const asleep = JSON.stringify(draw(scene, rows, { time: 0, heat: 0 }))
+        expect(TIMES.every(time => JSON.stringify(draw(scene, rows, { time, heat: 0 })) === asleep)).toBe(true)
       }
     }
   }
@@ -305,7 +305,7 @@ test('the fish stays whole in the water, however little there is', () => {
     for (const alarm of [undefined, { isOn: true }]) {
       for (const heat of [0, 0.4, 0.75, 1]) {
         for (const time of TIMES) {
-          const at = tank.at(time, heat, undefined, alarm)
+          const at = tank.at({ time, heat, alarm })
           let white = 0
           for (let x = 0; x < tank.columns; x++) {
             for (let y = 0; y < tank.rows * 2; y++) {
@@ -331,7 +331,7 @@ test('the fish and the stars do not jump when the speed changes', () => {
   for (const time of TIMES.map(one => 600 + one)) {
     for (const tank of [FISH_TANK, FISH_TANK.short!]) {
       const fish = (heat: number) => {
-        const at = tank.at(time, heat)
+        const at = tank.at({ time, heat })
 
         return Array.from({ length: tank.rows * 2 }, (_, y) =>
           Array.from({ length: tank.columns }, (_, x) =>
@@ -342,7 +342,7 @@ test('the fish and the stars do not jump when the speed changes', () => {
       expect(fish(0.89)).toEqual(fish(0.87))
     }
     for (const rocket of [ROCKET, ROCKET.short!]) {
-      expect(rocket.sparks!(time, 0.91)).toEqual(rocket.sparks!(time, 0.9))
+      expect(rocket.sparks!({ time, heat: 0.91 })).toEqual(rocket.sparks!({ time, heat: 0.9 }))
     }
   }
 })

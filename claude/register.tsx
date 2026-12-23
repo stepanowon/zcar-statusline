@@ -10,8 +10,8 @@ import {
 } from '../shared/layout'
 import type { Messages } from '../shared/messages'
 import {
-  type Alarm,
   FIRE_ROWS,
+  type Moment,
   type Scene,
   drawCells,
   drawDots,
@@ -19,7 +19,6 @@ import {
   timeOf,
 } from '../shared/scene'
 import { drawSign } from '../shared/sign'
-import type { Tint } from '../shared/tint'
 import { estimateTokens, inputTokens, totalTokens } from '../shared/usage'
 import { drawBand } from './band'
 import { COMMAND_HINT, parseCommand, readLanguageCommand } from './command'
@@ -237,14 +236,7 @@ function drawLight<T>(
   colors: Layout['colors'],
   rows: number,
   taken: number,
-  draw: (
-    scene: Scene,
-    time: number,
-    heat: number,
-    rows: number,
-    tint: Tint,
-    alarm: Alarm,
-  ) => T,
+  draw: (scene: Scene, rows: number, moment: Moment) => T,
 ) {
   const scene = SCENES[light]
   const facts = currentFacts()
@@ -267,7 +259,12 @@ function drawLight<T>(
     figures: drawFigures(rate, totalTokens(usage), costUsd),
     after: hasRow ? after : [],
     fire: scene
-      ? draw(scene, timeOf(scene, fire), fire.heat, height, tint, readAlarm(isAlarming(facts)))
+      ? draw(scene, height, {
+          time: timeOf(scene, fire),
+          heat: fire.heat,
+          tint,
+          alarm: readAlarm(isAlarming(facts)),
+        })
       : undefined,
     sign:
       light === 'sign'

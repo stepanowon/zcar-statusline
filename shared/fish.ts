@@ -1,5 +1,5 @@
 import type { Rgb } from './rgb'
-import { type Alarm, BUSY_HEAT, MOVING_HEAT, type Scene, hash, roamFor } from './scene'
+import { BUSY_HEAT, MOVING_HEAT, type Moment, type Scene, hash, roamFor } from './scene'
 import { tintRgb } from './tint'
 
 /** What each letter of the fish below is painted in. */
@@ -69,7 +69,7 @@ const scene = (rows: number, full: number): Scene => ({
   rows,
   columns: COLUMNS,
   width: COLUMNS,
-  at: (time, heat, tint, alarm) => {
+  at: ({ time, heat, tint, alarm }) => {
     // The tank runs dry, to warn.
     const level = alarm ? 3 : full
     const { left, low, isBack, isTailOpen } = poseAt(time, heat, level)
@@ -97,16 +97,14 @@ const scene = (rows: number, full: number): Scene => ({
       return tintRgb(up === level ? SURFACE : WATER, tint)
     }
   },
-  letters: (time, heat, count, alarm) => lettersAt(time, heat, count, full, alarm),
+  letters: (moment, count) => lettersAt(moment, count, full),
 })
 
 /** The tank in lines: the surface, the fish and its bubbles. */
 function lettersAt(
-  time: number,
-  heat: number,
+  { time, heat, alarm }: Moment,
   rows: number,
   full: number,
-  alarm?: Alarm,
 ): string[] | undefined {
   if (rows < 3) return undefined
   const { left, low, isBack } = poseAt(time, heat, full)

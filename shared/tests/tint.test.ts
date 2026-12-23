@@ -47,8 +47,8 @@ test('the lamps and their housing take the tint', () => {
 })
 
 test('a tinted fire keeps its shape and its wood', () => {
-  const plain = drawCells(CAMPFIRE, 1, 1, FIRE_ROWS)
-  const violet = drawCells(CAMPFIRE, 1, 1, FIRE_ROWS, tintFor('context', 0))
+  const plain = drawCells(CAMPFIRE, FIRE_ROWS, { time: 1, heat: 1 })
+  const violet = drawCells(CAMPFIRE, FIRE_ROWS, { time: 1, heat: 1, tint: tintFor('context', 0) })
   const colors = (cells: typeof plain) =>
     cells.flat().flatMap(({ color }) => (color ? [color] : []))
 
@@ -59,8 +59,8 @@ test('a tinted fire keeps its shape and its wood', () => {
   // Embers left by a cold fire take the tint as well.
   const blue = (cells: typeof plain) =>
     colors(cells).some(one => strongest(one) === 'blue')
-  expect(blue(drawCells(CAMPFIRE, 1, 0, FIRE_ROWS))).toBe(false)
-  expect(blue(drawCells(CAMPFIRE, 1, 0, FIRE_ROWS, tintFor('context', 0)))).toBe(true)
+  expect(blue(drawCells(CAMPFIRE, FIRE_ROWS, { time: 1, heat: 0 }))).toBe(false)
+  expect(blue(drawCells(CAMPFIRE, FIRE_ROWS, { time: 1, heat: 0, tint: tintFor('context', 0) }))).toBe(true)
 })
 
 const NOW = 1_800_000_000_000

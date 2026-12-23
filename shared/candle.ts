@@ -1,5 +1,5 @@
 import { type Rgb, mix } from './rgb'
-import { type Alarm, BUSY_HEAT, type Scene, clamp, flameColor, noise } from './scene'
+import { BUSY_HEAT, type Moment, type Scene, clamp, flameColor, noise } from './scene'
 import { type Tint, tintRgb } from './tint'
 
 const WAX: Rgb = [0xd8, 0xc8, 0xa8]
@@ -52,7 +52,7 @@ function look(
 }
 
 /** The candle in lines: its flame leans and leaps, or its wick glows. */
-function lettersAt(time: number, heat: number, rows: number, alarm?: Alarm): string[] | undefined {
+function lettersAt({ time, heat, alarm }: Moment, rows: number): string[] | undefined {
   if (rows < 3) return undefined
   const wax = ['  | |  ', ' _|_|_ ']
   const none = ' '.repeat(7)
@@ -82,7 +82,7 @@ const candle = (rows: number, top: number, reach: number): Scene => ({
   rows,
   columns: 7,
   width: 7,
-  at: (time, heat, tint, alarm) => {
+  at: ({ time, heat, tint, alarm }) => {
     const flicker = 0.05 + 0.12 * heat ** 4
     const height =
       reach * heat * (1 - flicker + flicker * noise(time * 3.2, 3))

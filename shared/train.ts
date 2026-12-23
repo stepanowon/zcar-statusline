@@ -1,5 +1,5 @@
 import type { Rgb } from './rgb'
-import { type Alarm, MOVING_HEAT, type Scene, clamp } from './scene'
+import { MOVING_HEAT, type Moment, type Scene, clamp } from './scene'
 import { tintRgb } from './tint'
 
 /** What each letter of the pictures below is painted in. */
@@ -73,7 +73,7 @@ const scene = (rows: number, picture: string[]): Scene => ({
   columns: COLUMNS,
   width: COLUMNS,
   isSweeping: true,
-  at: (swept, heat, tint, alarm) => {
+  at: ({ time: swept, heat, tint, alarm }) => {
     const step = stepAt(swept, heat)
     const puffs = puffsAt(swept, heat)
     const roof = picture.length
@@ -115,7 +115,7 @@ const scene = (rows: number, picture: string[]): Scene => ({
 })
 
 /** The train in lines, on its track. */
-function lettersAt(swept: number, heat: number, rows: number, alarm?: Alarm): string[] | undefined {
+function lettersAt({ time: swept, heat, alarm }: Moment, rows: number): string[] | undefined {
   if (rows < 3) return undefined
   const step = stepAt(swept, heat)
   const sky = Array<string>(COLUMNS).fill(' ')

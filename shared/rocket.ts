@@ -1,5 +1,5 @@
 import { type Rgb, mix } from './rgb'
-import { type Alarm, BUSY_HEAT, type Scene, clamp, flameColor, hash, noise } from './scene'
+import { BUSY_HEAT, type Moment, type Scene, clamp, flameColor, hash, noise } from './scene'
 import { type Tint, tintRgb } from './tint'
 
 const HULL: Rgb = [0xe4, 0xe8, 0xf0]
@@ -43,7 +43,7 @@ const STARS = 6
  */
 const STAR_PACE = 0.8
 
-const starsAt = (rows: number) => (time: number, heat: number) =>
+const starsAt = (rows: number) => ({ time, heat }: Moment) =>
   Array.from({ length: STARS }, (_, i) => {
     const beat = time * STAR_PACE + i / STARS
     const age = beat - Math.floor(beat)
@@ -56,7 +56,7 @@ const starsAt = (rows: number) => (time: number, heat: number) =>
   }).filter(({ y }) => heat > 0.3 && y >= 0)
 
 /** The rocket in lines: on its pad, or above its flame. */
-function lettersAt(time: number, heat: number, rows: number, alarm?: Alarm): string[] | undefined {
+function lettersAt({ time, heat, alarm }: Moment, rows: number): string[] | undefined {
   if (rows < 3) return undefined
   const none = ' '.repeat(9)
   const hull = rows === 3 ? ['   /o\\   '] : ['    ^    ', '   |o|   ']
@@ -80,7 +80,7 @@ const scene = (rows: number, tall: number, lift: number): Scene => ({
   rows,
   columns: 9,
   width: 9,
-  at: (time, heat, tint, alarm) => {
+  at: ({ time, heat, tint, alarm }) => {
     const flight = clamp(heat / 0.75)
     const base = GROUND + lift * flight + 0.12 * flight * noise(time * 5, 2)
     // On its last fuel the flame only sputters.

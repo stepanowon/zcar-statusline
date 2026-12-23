@@ -1,6 +1,6 @@
 import type { Rgb } from './rgb'
-import { type Alarm, BUSY_HEAT, type Scene, clamp } from './scene'
-import { type Tint, tintRgb } from './tint'
+import { BUSY_HEAT, type Moment, type Scene, clamp } from './scene'
+import { tintRgb } from './tint'
 
 const COFFEE: Rgb = [0x86, 0x4a, 0x20]
 const CREMA: Rgb = [0xd8, 0x9c, 0x50]
@@ -37,11 +37,8 @@ const isDrip = (up: number, time: number, side: number, depth: number) =>
 function look(
   column: number,
   up: number,
-  time: number,
-  heat: number,
   depth: number,
-  tint: Tint,
-  alarm: Alarm,
+  { time, heat, tint, alarm }: Moment,
 ): Rgb | undefined {
   // Nearly drunk up, to warn.
   const level = alarm ? 1 : depth
@@ -73,7 +70,7 @@ function look(
 }
 
 /** The mug in lines: its coffee, and the steam that curls above it. */
-function lettersAt(time: number, heat: number, rows: number, alarm?: Alarm): string[] | undefined {
+function lettersAt({ time, heat, alarm }: Moment, rows: number): string[] | undefined {
   if (rows < 3) return undefined
   const isOdd = Math.floor(time * 3) % 2 === 1
   const isBoiling = heat > BUSY_HEAT && !alarm
@@ -105,8 +102,8 @@ const scene = (rows: number, depth: number): Scene => ({
   rows,
   columns: COLUMNS,
   width: COLUMNS,
-  at: (time, heat, tint, alarm) => (x, y) =>
-    look(Math.floor(x + COLUMNS / 2), Math.floor(y), time, heat, depth, tint, alarm),
+  at: moment => (x, y) =>
+    look(Math.floor(x + COLUMNS / 2), Math.floor(y), depth, moment),
   letters: lettersAt,
 })
 

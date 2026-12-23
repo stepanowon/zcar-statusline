@@ -1,6 +1,6 @@
 import { type Ramp, type Rgb, mix, ramp } from './rgb'
-import { type Scene, SOLID, clamp, hash, noise } from './scene'
-import { type Tint, tintRamp } from './tint'
+import { type Moment, type Scene, SOLID, clamp, hash, noise } from './scene'
+import { tintRamp } from './tint'
 
 /** The water from the deep up to its surface: navy, clear of a tool's cyan. */
 const WATER: Ramp = [
@@ -27,7 +27,7 @@ function surface(x: number, time: number, heat: number): number {
   return Math.max(0.9, LEVEL + swell(heat) * (long + short))
 }
 
-function look(x: number, y: number, time: number, heat: number, tint: Tint): Rgb | undefined {
+function look(x: number, y: number, { time, heat, tint }: Moment): Rgb | undefined {
   const top = surface(x, time, heat)
   const under = top - y
   if (under < 0) return undefined
@@ -44,7 +44,7 @@ function look(x: number, y: number, time: number, heat: number, tint: Tint): Rgb
 const DROPS = 5
 
 /** Spray thrown up from the crests, which falls back. */
-function sprayAt(time: number, heat: number) {
+function sprayAt({ time, heat }: Moment) {
   return Array.from({ length: DROPS }, (_, i) => {
     const beat = time * (0.9 + 0.13 * i) + i * 0.41
     const age = beat - Math.floor(beat)
@@ -60,7 +60,7 @@ function sprayAt(time: number, heat: number) {
 }
 
 /** The sea in lines: its surface, and ripples in the water below. */
-function lettersAt(time: number, heat: number, rows: number): string[] | undefined {
+function lettersAt({ time, heat }: Moment, rows: number): string[] | undefined {
   if (rows < 3) return undefined
   const columns = Math.round((WAVE.columns * rows) / WAVE.rows)
   // The surface over each column, in rows from the bottom.
@@ -91,7 +91,7 @@ export const WAVE: Scene = {
   rows: 4,
   columns: 14,
   width: 14,
-  at: (time, heat, tint) => (x, y) => look(x, y, time, heat, tint),
+  at: moment => (x, y) => look(x, y, moment),
   sparks: sprayAt,
   letters: lettersAt,
   sparkColor: FOAM,

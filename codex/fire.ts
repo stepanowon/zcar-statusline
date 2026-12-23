@@ -54,13 +54,13 @@ export function drawFire(
   isColorless: boolean,
   tint?: Tint,
 ): Node {
-  const time = timeOf(scene, fire)
-  const drawn = drawRows(drawCells(scene, time, fire.heat, rows, tint))
+  const moment = { time: timeOf(scene, fire), heat: fire.heat, tint }
+  const drawn = drawRows(drawCells(scene, rows, moment))
   if (!isColorless && countNodes(drawn) <= room) return drawn
 
   // Shades have no color, so each row is one run of text.
   return column(
-    drawShades(scene, time, fire.heat, rows).map(row =>
+    drawShades(scene, rows, moment).map(row =>
       words(row.map(({ glyph }) => glyph).join('')),
     ),
   )

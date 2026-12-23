@@ -1,5 +1,5 @@
 import type { Rgb } from './rgb'
-import { BUSY_HEAT, MOVING_HEAT, type Scene, SOLID, hash, roamFor } from './scene'
+import { BUSY_HEAT, MOVING_HEAT, type Moment, type Scene, SOLID, hash, roamFor } from './scene'
 import { tintRgb } from './tint'
 
 /** What each letter of the pictures below is painted in. */
@@ -61,7 +61,7 @@ function poseAt(time: number, heat: number) {
 }
 
 /** The penguin in lines, on its ice. */
-function lettersAt(time: number, heat: number, rows: number): string[] | undefined {
+function lettersAt({ time, heat }: Moment, rows: number): string[] | undefined {
   if (rows < 3) return undefined
   const { middle, lean, isFlapping } = poseAt(time, heat)
   const left = isFlapping || lean < 0 ? '\\' : '/'
@@ -85,7 +85,7 @@ const scene = (rows: number, picture: string[]): Scene => ({
   rows,
   columns: COLUMNS,
   width: COLUMNS,
-  at: (time, heat, tint) => {
+  at: ({ time, heat, tint }) => {
     const { middle, lean, isFlapping } = poseAt(time, heat)
     const last = picture.length - 1
 
@@ -116,7 +116,7 @@ const scene = (rows: number, picture: string[]): Scene => ({
   },
   letters: lettersAt,
   // Snowfall, thicker once many tokens are used.
-  sparks: (time, heat) =>
+  sparks: ({ time, heat }) =>
     Array.from({ length: 6 }, (_, i) => {
       const fall = time * (0.4 + 0.06 * i) + i * 0.29
       const age = fall - Math.floor(fall)

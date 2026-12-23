@@ -1,5 +1,5 @@
 import { type Rgb, mix } from './rgb'
-import { type Scene, SOLID, clamp, flameColor, hash, noise } from './scene'
+import { type Moment, type Scene, SOLID, clamp, flameColor, hash, noise } from './scene'
 import { type Tint, tintRgb } from './tint'
 
 const BARK: Rgb = [0x5a, 0x32, 0x1c]
@@ -119,7 +119,7 @@ function look(
 const SPARKS = 4
 
 /** They rise from the flames, drift apart and fade. */
-function sparksAt(time: number, heat: number) {
+function sparksAt({ time, heat }: Moment) {
   return Array.from({ length: SPARKS }, (_, i) => {
     const beat = time * (0.55 + 0.12 * i) + i * 0.37
     const age = beat - Math.floor(beat)
@@ -138,7 +138,7 @@ function sparksAt(time: number, heat: number) {
  * The fire in lines: the outline of the flames as they stand, over the logs
  * and the embers between them.
  */
-function lettersAt(time: number, heat: number, rows: number): string[] | undefined {
+function lettersAt({ time, heat }: Moment, rows: number): string[] | undefined {
   if (rows < 3) return undefined
   const { columns: whole, width } = CAMPFIRE
   const columns = Math.round((whole * rows) / CAMPFIRE.rows)
@@ -185,7 +185,7 @@ export const CAMPFIRE: Scene = {
   rows: 4,
   columns: 13,
   width: 16,
-  at: (time, heat, tint) => {
+  at: ({ time, heat, tint }) => {
     const tongues = tonguesAt(time, heat)
 
     return (x, y) => look(x, y, time, heat, tongues, tint)
