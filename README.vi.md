@@ -242,7 +242,7 @@ Trong terminal bị tắt màu bằng biến môi trường `NO_COLOR`, độ s�
 
 ![Dòng trạng thái không màu, ô tô vẽ bằng các nét và ánh đèn bằng ký tự đậm nhạt](images/no-color-snapshot.png)
 
-![Hoạt ảnh ô tô, đèn quét, lửa trại, nến, sóng, tên lửa, chim cánh cụt và mèo được vẽ không màu, chuyển động khi đang làm việc và dừng lại khi xong](images/no-color-lights.gif)
+![Hoạt ảnh ô tô, đèn quét, lửa trại, nến, sóng, tên lửa, chim cánh cụt, mèo, cà phê, bể cá và tàu hỏa được vẽ không màu, chuyển động khi đang làm việc và dừng lại khi xong](images/no-color-lights.gif)
 
 ### Tốc độ đèn quét và độ mạnh của lửa
 

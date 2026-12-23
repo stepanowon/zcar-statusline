@@ -242,7 +242,7 @@ Em um terminal onde a variável de ambiente `NO_COLOR` desativa as cores, o bril
 
 ![Linha de status sem cor, com o carro desenhado com linhas e a luz com caracteres sombreados](images/no-color-snapshot.png)
 
-![Animação do carro, do scanner, da fogueira, da vela, da onda, do foguete, do pinguim e do gato desenhados sem cor, que se movem durante o trabalho e param quando ele termina](images/no-color-lights.gif)
+![Animação do carro, do scanner, da fogueira, da vela, da onda, do foguete, do pinguim, do gato, do café, do aquário e do trem desenhados sem cor, que se movem durante o trabalho e param quando ele termina](images/no-color-lights.gif)
 
 ### Velocidade do scanner e intensidade do fogo
 

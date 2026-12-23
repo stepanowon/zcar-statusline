@@ -242,7 +242,7 @@ In einem Terminal, in dem die Umgebungsvariable `NO_COLOR` die Farben abschaltet
 
 ![Eine Statuszeile ohne Farbe, das Auto mit Linien und sein Licht mit schattierten Zeichen gezeichnet](images/no-color-snapshot.png)
 
-![Animation von Auto, Scanner, Lagerfeuer, Kerze, Welle, Rakete, Pinguin und Katze ohne Farbe, die sich während der Arbeit bewegen und danach zur Ruhe kommen](images/no-color-lights.gif)
+![Animation von Auto, Scanner, Lagerfeuer, Kerze, Welle, Rakete, Pinguin, Katze, Kaffee, Aquarium und Zug ohne Farbe, die sich während der Arbeit bewegen und danach zur Ruhe kommen](images/no-color-lights.gif)
 
 ### Geschwindigkeit des Scanners und Stärke des Feuers
 

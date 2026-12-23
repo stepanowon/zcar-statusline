@@ -242,7 +242,7 @@ Dans un terminal où la variable d'environnement `NO_COLOR` désactive la couleu
 
 ![Une ligne d'état sans couleur, la voiture dessinée au trait et sa lumière en caractères ombrés](images/no-color-snapshot.png)
 
-![Animation de la voiture, du scanner, du feu de camp, de la bougie, de la vague, de la fusée, du pingouin et du chat dessinés sans couleur, qui bougent pendant le travail et s'arrêtent à la fin](images/no-color-lights.gif)
+![Animation de la voiture, du scanner, du feu de camp, de la bougie, de la vague, de la fusée, du pingouin, du chat, du café, de l'aquarium et du train dessinés sans couleur, qui bougent pendant le travail et s'arrêtent à la fin](images/no-color-lights.gif)
 
 ### Vitesse du scanner et intensité du feu
 

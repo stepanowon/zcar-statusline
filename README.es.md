@@ -242,7 +242,7 @@ En una terminal donde la variable de entorno `NO_COLOR` desactiva el color, el b
 
 ![Línea de estado sin color, con el coche dibujado con líneas y su luz con caracteres sombreados](images/no-color-snapshot.png)
 
-![Animación del coche, el escáner, la hoguera, la vela, la ola, el cohete, el pingüino y el gato dibujados sin color, que se mueven durante el trabajo y se detienen al terminar](images/no-color-lights.gif)
+![Animación del coche, el escáner, la hoguera, la vela, la ola, el cohete, el pingüino, el gato, el café, el acuario y el tren dibujados sin color, que se mueven durante el trabajo y se detienen al terminar](images/no-color-lights.gif)
 
 ### Velocidad del escáner e intensidad del fuego
 

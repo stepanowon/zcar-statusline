@@ -242,7 +242,7 @@ In a terminal where the `NO_COLOR` environment variable turns color off, the sca
 
 ![A status line without color, the car drawn in lines and its light in shaded characters](images/no-color-snapshot.png)
 
-![An animation of the car, scanner, campfire, candle, wave, rocket, penguin and cat drawn without color, moving at work and coming to rest when it ends](images/no-color-lights.gif)
+![An animation of the car, scanner, campfire, candle, wave, rocket, penguin, cat, coffee, fish tank and train drawn without color, moving at work and coming to rest when it ends](images/no-color-lights.gif)
 
 ### Scanner speed and heat of the fire
 

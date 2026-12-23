@@ -242,7 +242,7 @@ claude plugin list
 
 ![无彩色状态栏：汽车用线条绘制，灯光用深浅不同的字符表示](images/no-color-snapshot.png)
 
-![不使用颜色绘制的汽车、扫描灯、篝火、蜡烛、波浪、火箭、企鹅和猫在工作时活动、工作结束后静止的动画](images/no-color-lights.gif)
+![不使用颜色绘制的汽车、扫描灯、篝火、蜡烛、波浪、火箭、企鹅、猫、咖啡、鱼缸和火车在工作时活动、工作结束后静止的动画](images/no-color-lights.gif)
 
 ### 扫描灯速度与火势
 
