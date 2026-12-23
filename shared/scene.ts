@@ -14,6 +14,19 @@ const MAX_PACE = 1.7
 const MIN_SWEEP = 3
 const MAX_SWEEP = 22
 
+/** The heat above which a scene moves; at rest it stands still. */
+export const MOVING_HEAT = 0.1
+/** The heat above which a scene shows that many tokens are used. */
+export const BUSY_HEAT = 0.88
+/** The heat from which what moves about goes its whole way. */
+const ROAMING_HEAT = 0.7
+
+/**
+ * How much of its way from its place of rest something goes, 0 to 1: it comes
+ * back there as the work dies down.
+ */
+export const roamFor = (heat: number) => clamp(heat / ROAMING_HEAT)
+
 /** How high the fire burns, 0 to 1. On a log scale, as the scanner's speed. */
 export function heatFor(tokensPerSecond: number): number {
   return BASE_HEAT + (1 - BASE_HEAT) * rateLevel(tokensPerSecond)

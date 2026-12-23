@@ -1,5 +1,5 @@
 import type { Rgb } from './rgb'
-import { type Alarm, type Scene, clamp } from './scene'
+import { type Alarm, MOVING_HEAT, type Scene, clamp } from './scene'
 import { tintRgb } from './tint'
 
 /** What each letter of the pictures below is painted in. */
@@ -52,7 +52,7 @@ const SLEEPERS = 4
 const TREES = 23
 
 /** How far the train has come, in dots; it stands still at rest. */
-const stepAt = (swept: number, heat: number) => (heat > 0.1 ? Math.floor(swept * PACE) : 0)
+const stepAt = (swept: number, heat: number) => (heat > MOVING_HEAT ? Math.floor(swept * PACE) : 0)
 
 /** The puffs of smoke behind the chimney: how far back, and how old from 0 to 1. */
 function puffsAt(swept: number, heat: number) {

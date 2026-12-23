@@ -218,7 +218,7 @@ export const ITEMS = {
 
       return [
         { label: 'ctx', value: used },
-        ...percent('', context?.percent ?? (window ? (tokens / window) * 100 : 0)),
+        ...percent('', contextPercent(context)),
       ]
     },
   },

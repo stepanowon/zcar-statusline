@@ -1489,6 +1489,24 @@ for (const [name, env, text] of [
   })
 }
 
+test('the command names every light in its hint', async ($, on) => {
+  const hints: (string | undefined)[] = []
+  const clock = mock.clock(on)
+  mock.env(on, ENGLISH)
+  mock.store(on, SCANNER)
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  on('command.register', (_, e) => {
+    hints.push(e.argumentHint)
+
+    return { value: { command: 'zcar' } }
+  })
+  await $.session.start(START)
+  await clock.settle()
+  expect(hints).toEqual([
+    '[model effort / context 5h | default | off | scanner | kitt (car) | fire | candle | wave | rocket | penguin | cat | coffee | fish | train | sign one / two | color amber blue | notify on | lang en]',
+  ])
+})
+
 test('a chosen language is kept, renames the command and leaves the labels', async ($, on) => {
   richSession(on)
   mock.store(on)

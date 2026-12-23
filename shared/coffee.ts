@@ -1,5 +1,5 @@
 import type { Rgb } from './rgb'
-import { type Alarm, type Scene, clamp } from './scene'
+import { type Alarm, BUSY_HEAT, type Scene, clamp } from './scene'
 import { type Tint, tintRgb } from './tint'
 
 const COFFEE: Rgb = [0x86, 0x4a, 0x20]
@@ -15,8 +15,6 @@ const RIGHT = 9
 /** The saucer and the mug's bottom are below the coffee. */
 const FLOOR = 2
 
-/** The heat above which it boils over. */
-const BOILING = 0.88
 /** The heat above which it steams. */
 const STEAMING = 0.3
 
@@ -27,7 +25,7 @@ const WISPS = [4, 7, 5.5]
 function isSteam(column: number, above: number, time: number, heat: number, rise: number) {
   if (heat < STEAMING || above >= rise * clamp(heat / 0.75)) return false
 
-  return WISPS.slice(0, heat > BOILING ? 3 : 2).some(
+  return WISPS.slice(0, heat > BUSY_HEAT ? 3 : 2).some(
     (from, i) => Math.round(from + 1.2 * Math.sin(above * 1.1 - time * 3 + i * 2.2)) === column,
   )
 }
@@ -48,7 +46,7 @@ function look(
   // Nearly drunk up, to warn.
   const level = alarm ? 1 : depth
   const brim = FLOOR + depth
-  const isBoiling = heat > BOILING && !alarm
+  const isBoiling = heat > BUSY_HEAT && !alarm
   const isInside = column > LEFT && column < RIGHT
 
   if (up === 0) return column >= LEFT - 1 && column <= RIGHT + 1 ? SAUCER : undefined
@@ -78,7 +76,7 @@ function look(
 function lettersAt(time: number, heat: number, rows: number, alarm?: Alarm): string[] | undefined {
   if (rows < 3) return undefined
   const isOdd = Math.floor(time * 3) % 2 === 1
-  const isBoiling = heat > BOILING && !alarm
+  const isBoiling = heat > BUSY_HEAT && !alarm
   const steam =
     heat < STEAMING
       ? ''

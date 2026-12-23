@@ -5,6 +5,7 @@ import { drawFigures, drawLines, placeLines } from '../shared/display'
 import { type Facts, type ItemId, drawState, isAlarming } from '../shared/items'
 import {
   EMPTY,
+  LIGHTS,
   type Layout,
   OWN_LINES,
   SCENES,
@@ -130,12 +131,17 @@ async function changeInPane(
   await gather($)
 }
 
+/** The lights as the command takes them, those with more to say spelt out. */
+const LIGHT_HINTS = LIGHTS.map(light =>
+  light === 'kitt' ? 'kitt (car)' : light === 'sign' ? 'sign one / two' : light,
+).join(' | ')
+
 /** Puts the command in the menu, or puts it there anew in another language. */
 async function registerCommand($: EngineInterface) {
   await $.command.register({
     name: 'zcar',
     description: (await currentMessages($)).description,
-    argumentHint: '[model effort / context 5h | default | off | scanner | kitt (car) | fire | candle | wave | rocket | penguin | cat | coffee | fish | train | sign one / two | color amber blue | notify on | lang en]',
+    argumentHint: `[model effort / context 5h | default | off | ${LIGHT_HINTS} | color amber blue | notify on | lang en]`,
   })
 }
 

@@ -1,5 +1,5 @@
 import type { Rgb } from './rgb'
-import { type Scene, SOLID, clamp, hash } from './scene'
+import { BUSY_HEAT, MOVING_HEAT, type Scene, SOLID, hash, roamFor } from './scene'
 import { tintRgb } from './tint'
 
 /** What each letter of the pictures below is painted in. */
@@ -44,7 +44,7 @@ const TEMPO = 2
 
 /** Where it is at a moment, and how it stands. */
 function poseAt(time: number, heat: number) {
-  const isWalking = heat > 0.1
+  const isWalking = heat > MOVING_HEAT
   const step = Math.floor(time * TEMPO)
   // To and fro, a column a step.
   const along = step % (2 * PATH)
@@ -52,11 +52,11 @@ function poseAt(time: number, heat: number) {
 
   return {
     // It comes back to the middle as the work dies down, and stands there.
-    middle: REACH + PATH / 2 + Math.round(place * clamp(heat / 0.7)),
+    middle: REACH + PATH / 2 + Math.round(place * roamFor(heat)),
     // It stands on one foot and lifts the wing on that side.
     lean: isWalking ? (step % 2 === 0 ? -1 : 1) : 0,
     // With many tokens it flaps as it goes.
-    isFlapping: heat > 0.88 && (time * TEMPO) % 1 < 0.5,
+    isFlapping: heat > BUSY_HEAT && (time * TEMPO) % 1 < 0.5,
   }
 }
 
@@ -125,7 +125,7 @@ const scene = (rows: number, picture: string[]): Scene => ({
         x: (hash(Math.floor(fall), i + 60) - 0.5) * (COLUMNS - 0.1),
         y: rows * 2 * (1 - age) - 0.01,
         light: 0.5 + 0.5 * hash(i, 3),
-        isFalling: heat > (i < 3 ? 0.5 : 0.88),
+        isFalling: heat > (i < 3 ? 0.5 : BUSY_HEAT),
       }
     }).filter(({ isFalling, y }) => isFalling && y >= 0),
   sparkColor: SNOW,

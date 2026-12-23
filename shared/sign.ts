@@ -1,6 +1,6 @@
 import { type ColorPair, paint } from './colors'
 import { columnsOf } from './messages'
-import { type Cell, clamp } from './scene'
+import { type Cell, clamp, roamFor } from './scene'
 
 /** The person's own words: one line or two. */
 export type Sign = string[]
@@ -124,8 +124,7 @@ export function drawSign(
 ): Cell[][] {
   const lines = sign.map(line => ` ${line} `)
   const columns = Math.max(...lines.map(widthOf))
-  // They come back to the middle as the work dies down.
-  const reach = clamp(heat / 0.7)
+  const reach = roamFor(heat)
   const [across, down] = offsetAt(time)
   const top =
     Math.max(0, Math.floor((rows - lines.length) / 2)) +

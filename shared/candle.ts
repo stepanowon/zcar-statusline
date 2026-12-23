@@ -1,5 +1,5 @@
 import { type Rgb, mix } from './rgb'
-import { type Alarm, type Scene, clamp, flameColor, noise } from './scene'
+import { type Alarm, BUSY_HEAT, type Scene, clamp, flameColor, noise } from './scene'
 import { type Tint, tintRgb } from './tint'
 
 const WAX: Rgb = [0xd8, 0xc8, 0xa8]
@@ -56,7 +56,7 @@ function lettersAt(time: number, heat: number, rows: number, alarm?: Alarm): str
   if (rows < 3) return undefined
   const wax = ['  | |  ', ' _|_|_ ']
   const none = ' '.repeat(7)
-  const isHot = heat > 0.88
+  const isHot = heat > BUSY_HEAT
   const lean = noise(time * 1.3, 9) + 0.5 * noise(time * 4, 5)
   const heart =
     lean < -0.15 ? '\\' : lean > 0.15 ? '/' : noise(time * 3.2, 3) > 0 ? '*' : '^'

@@ -1,5 +1,5 @@
 import type { Rgb } from './rgb'
-import { type Alarm, type Scene, clamp, hash } from './scene'
+import { type Alarm, BUSY_HEAT, MOVING_HEAT, type Scene, hash, roamFor } from './scene'
 import { type Tint, tintRgb } from './tint'
 
 /** What each letter of the fish below is painted in. */
@@ -31,12 +31,11 @@ const PATH = COLUMNS - 2 - LENGTH
  * and a tempo of their own would make the fish jump whenever it changed.
  */
 const TEMPO = 3
-const BUSY = 0.88
 const WEEDS = [2, 13]
 
 /** Where the fish is, in a tank whose water ends at `level`. */
 function poseAt(time: number, heat: number, level: number) {
-  const isSwimming = heat > 0.1
+  const isSwimming = heat > MOVING_HEAT
   const step = Math.floor(time * TEMPO)
   const along = step % (2 * PATH)
   const isBack = along >= PATH
@@ -46,8 +45,8 @@ function poseAt(time: number, heat: number, level: number) {
   const height = room * (0.5 + 0.5 * Math.sin(time * 1.3))
 
   return {
-    left: 1 + PATH / 2 + Math.round(place * clamp(heat / 0.7)),
-    low: 1 + Math.round(height * clamp(heat / 0.7)),
+    left: 1 + PATH / 2 + Math.round(place * roamFor(heat)),
+    low: 1 + Math.round(height * roamFor(heat)),
     isBack: isSwimming && isBack,
     isTailOpen: !isSwimming || step % 2 === 0,
   }
@@ -55,7 +54,7 @@ function poseAt(time: number, heat: number, level: number) {
 
 /** The bubbles on their way up: a few at work, many with many tokens. */
 function bubblesAt(time: number, heat: number, level: number) {
-  return Array.from({ length: heat < 0.3 ? 0 : heat > BUSY ? 7 : 2 }, (_, i) => {
+  return Array.from({ length: heat < 0.3 ? 0 : heat > BUSY_HEAT ? 7 : 2 }, (_, i) => {
     const beat = time * (0.5 + 0.07 * i) + i * 0.37
     const age = beat - Math.floor(beat)
 
@@ -75,7 +74,7 @@ const scene = (rows: number, full: number): Scene => ({
     const level = alarm ? 3 : full
     const { left, low, isBack, isTailOpen } = poseAt(time, heat, level)
     const bubbles = bubblesAt(time, heat, level)
-    const sway = heat > 0.1 ? Math.floor(time * 1.5) % 2 : 0
+    const sway = heat > MOVING_HEAT ? Math.floor(time * 1.5) % 2 : 0
 
     return (x, y) => {
       const column = Math.floor(x + COLUMNS / 2)

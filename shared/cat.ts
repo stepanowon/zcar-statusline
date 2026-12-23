@@ -1,5 +1,5 @@
 import type { Rgb } from './rgb'
-import type { Scene } from './scene'
+import { BUSY_HEAT, MOVING_HEAT, type Scene } from './scene'
 import { tintRgb } from './tint'
 
 /** What each letter of the pictures below is painted in. */
@@ -83,10 +83,10 @@ const FAST = 5
 
 /** What it does at a moment. */
 function poseAt(time: number, heat: number) {
-  const isFast = heat > 0.88
+  const isFast = heat > BUSY_HEAT
 
   return {
-    isAwake: heat > 0.1,
+    isAwake: heat > MOVING_HEAT,
     isFast,
     /** Which paw is on its key. */
     tap: Math.floor(time * (isFast ? FAST : TEMPO)) % 2,
@@ -167,7 +167,7 @@ const scene = (rows: number, { asleep, awake }: Pictures): Scene => ({
   },
   letters: lettersAt,
   sparks: (_, heat) =>
-    heat > 0.1
+    heat > MOVING_HEAT
       ? []
       : Array.from(SNORE, (glyph, i) => ({
           x: 9.5 + i - COLUMNS / 2,

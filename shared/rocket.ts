@@ -1,5 +1,5 @@
 import { type Rgb, mix } from './rgb'
-import { type Alarm, type Scene, clamp, flameColor, hash, noise } from './scene'
+import { type Alarm, BUSY_HEAT, type Scene, clamp, flameColor, hash, noise } from './scene'
 import { type Tint, tintRgb } from './tint'
 
 const HULL: Rgb = [0xe4, 0xe8, 0xf0]
@@ -65,7 +65,7 @@ function lettersAt(time: number, heat: number, rows: number, alarm?: Alarm): str
   const isOdd = Math.floor(time * 6) % 2 === 1
   const flame = alarm
     ? alarm.isOn ? '    |    ' : '    .    '
-    : heat > 0.88
+    : heat > BUSY_HEAT
       ? isOdd ? '  ((|))  ' : '  )\\|/(  '
       : isOdd ? '   (|)   ' : '   \\|/   '
 
