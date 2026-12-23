@@ -110,7 +110,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | `追加項目をすべてオフ` | 追加した項目をすべてオフにする（既存の `statusLine` の出力は残ります） |
 | `既存のステータスラインを隠す` / `既存のステータスラインを表示` | 既存の `statusLine` の出力を隠す / 再び表示する |
 | `色: …` | 項目に交互に付ける 2 色の組み合わせを変える |
-| `光: …` | `kitt → fire → candle → wave → rocket → penguin → cat → coffee → fish → train → sign → scanner` の順に切り替える |
+| `光: …` | `kitt → fire → candle → wave → rocket → penguin → cat → coffee → fish → emoji-fish → train → sign → scanner` の順に切り替える |
 | `完了通知（1分以上）: …` | 長い作業の完了通知をオン / オフにする |
 | `言語: …` | `auto`（システムの言語）と 9 つの言語を順に切り替える |
 
@@ -133,6 +133,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | 波 / ロケット / ペンギン に切り替える |
 | `/zcar cat` | 猫に切り替える |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | コーヒー / 水槽 / 汽車に切り替える |
+| `/zcar emoji-fish` | 絵文字の水槽に切り替える |
 | `/zcar sign 1行目 / 2行目` | 自分の言葉を電光掲示板に表示する |
 | `/zcar color <色> <色>` | 項目に交互に付ける 2 色を決める |
 | `/zcar color off` | 項目の色をオフにする |
@@ -163,6 +164,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 | 猫 `/zcar cat` | 眠る | キーボードを打つ | しっぽを立ててもっと速く打つ |
 | コーヒー `/zcar coffee` | 冷めたコーヒー | 湯気が立つ | 泡が吹きこぼれる |
 | 水槽 `/zcar fish` | 魚が底で休む | 左右に泳ぐ | 速く泳ぎ、泡が増える |
+| 絵文字の水槽 `/zcar emoji-fish` | 🐠🐟🐡 が底で休む | 左へ泳いでいく | 速く泳ぎ、泡が増える |
 | 汽車 `/zcar train` | 駅で停車 | 煙を吐いて走る | 速くなり、煙が長くなる |
 
 `/zcar sign 今日も頑張ろう / バグのない一日` のように入力すると、自分の言葉が電光掲示板に出ます。作業中は 2 行が一緒に下、上、左、右へ順に流れ、中央で少し止まります。休んでいる間は中央に止まっています。2 行は項目の 2 色で塗られ、ほかの光と違って状態によって色は変わりません。1 行は最大 30 桁（全角 15 文字）で、1 行だけでもかまいません。`/zcar sign` で保存した言葉をもう一度表示します。
@@ -326,7 +328,7 @@ Codex を再起動し、`/statusline` → **Choose a status line provider** → 
 | `version` | Codex のバージョン |
 
 - 色: `cyan teal amber blue purple pink` のうち異なる 2 色、または `off`
-- 明かり（`light`）: `scanner`（既定）、`kitt` / `car`（車）、`fire`（焚き火）、`candle`（ろうそく）、`wave`（波）、`rocket`（ロケット）、`penguin`（ペンギン）、`cat`（猫）、`coffee`（コーヒー）、`fish`（水槽）、`train`（汽車）、`sign`（電光掲示板）
+- 明かり（`light`）: `scanner`（既定）、`kitt` / `car`（車）、`fire`（焚き火）、`candle`（ろうそく）、`wave`（波）、`rocket`（ロケット）、`penguin`（ペンギン）、`cat`（猫）、`coffee`（コーヒー）、`fish`（水槽）、`emoji-fish`（絵文字の水槽）、`train`（汽車）、`sign`（電光掲示板）
 - `sign`: 電光掲示板の言葉です。`"sign": ["1行目", "2行目"]` のように 1〜2 行を書きます。1 行は最大 30 桁（全角 15 文字）で、`light` が `sign` のときに表示されます。
 - 項目名や色名が間違っていると、2 行目の項目の位置に `zcar: Unknown item: …` のような案内が出ます。項目名が間違っている場合は、おすすめの項目が代わりに表示されます。
 - Codex が値を送らない項目は `0` または `--` と表示されます。

@@ -110,7 +110,7 @@ Type `/zcar` in Claude Code to open the settings pane. Changes show in the statu
 | `Clear added items` | Turn all added items off; your own `statusLine` stays |
 | `Hide own status line` / `Show own status line` | Hide or show the output of your own `statusLine` setting |
 | `Colors: …` | Change the two colors the items take in turn |
-| `Light: …` | Step through `kitt → fire → candle → wave → rocket → penguin → cat → coffee → fish → train → sign → scanner` |
+| `Light: …` | Step through `kitt → fire → candle → wave → rocket → penguin → cat → coffee → fish → emoji-fish → train → sign → scanner` |
 | `Notify when done (1m+): …` | Turn the notification at the end of long work on / off |
 | `Language: …` | Step through `auto` (the system language) and the nine languages |
 
@@ -133,6 +133,7 @@ Items are shown in the order you type them. A `/` starts a new line, up to four 
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Switch to the waves / the rocket / the penguin |
 | `/zcar cat` | Switch to the cat |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Switch to the coffee / the fish tank / the train |
+| `/zcar emoji-fish` | Switch to the emoji fish tank |
 | `/zcar sign one / two` | Show your own words on a sign |
 | `/zcar color <color> <color>` | Set the two colors the items take in turn |
 | `/zcar color off` | Turn the item colors off |
@@ -163,6 +164,7 @@ A new installation starts with the car, in the left four rows. `/zcar fire` burn
 | Cat `/zcar cat` | Sleeps | Types on a keyboard | Types faster, its tail up |
 | Coffee `/zcar coffee` | Cold coffee in its glass | Steams | Boils over |
 | Fish tank `/zcar fish` | The fish rests on the sand | Swims to and fro | Swims faster, with more bubbles |
+| Emoji fish tank `/zcar emoji-fish` | 🐠🐟🐡 rest on the sand | Swim by to the left | Swim faster, with more bubbles |
 | Train `/zcar train` | Waits at the platform | Runs, puffing smoke | Runs faster, with a longer trail of smoke |
 
 `/zcar sign Ship it today / no bugs allowed` puts your own words on a sign. At work the two lines pass by together, down, up, left and right in turn, pausing in the middle; at rest they stay there. They take the two item colors, and unlike the other lights do not change color with what Claude is doing. A line holds up to 30 columns (East Asian letters take two), and one line alone will do. `/zcar sign` brings back the saved words.
@@ -326,7 +328,7 @@ Choose the items in `~/.codex/zcar.json`. A `/` starts a new line, and a saved c
 | `version` | Codex version |
 
 - Colors: two different ones of `cyan teal amber blue purple pink`, or `off`
-- Light (`light`): `scanner` (the default), `kitt` / `car` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `coffee` (coffee), `fish` (fish tank), `train` (train) or `sign`
+- Light (`light`): `scanner` (the default), `kitt` / `car` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `coffee` (coffee), `fish` (fish tank), `emoji-fish` (emoji-emoji fish tank), `train` (train) or `sign`
 - `sign`: the words on the sign, one or two lines such as `"sign": ["line one", "line two"]`, each up to 30 columns (East Asian letters take two). They show when `light` is `sign`.
 - If an item or color name is wrong, a note such as `zcar: Unknown item: …` takes the place of the second line of items. With a wrong item, the suggested items are shown instead.
 - Items Codex sends no value for show `0` or `--`.

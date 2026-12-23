@@ -110,7 +110,7 @@ Saisissez `/zcar` dans Claude Code pour ouvrir le panneau de configuration. Les 
 | `Désactiver les ajouts` | Désactiver tous les éléments ajoutés (votre propre `statusLine` reste affiché) |
 | `Masquer votre ligne d'état` / `Afficher votre ligne d'état` | Masquer ou afficher la sortie de votre propre `statusLine` |
 | `Couleurs: …` | Changer les deux couleurs qui alternent sur les éléments |
-| `Lumière: …` | Parcourir `kitt → fire → candle → wave → rocket → penguin → cat → coffee → fish → train → sign → scanner` |
+| `Lumière: …` | Parcourir `kitt → fire → candle → wave → rocket → penguin → cat → coffee → fish → emoji-fish → train → sign → scanner` |
 | `Notifier à la fin (1 min+): …` | Activer / désactiver la notification à la fin d'un long travail |
 | `Langue : …` | Parcourir `auto` (la langue du système) et les neuf langues |
 
@@ -133,6 +133,7 @@ Les éléments s'affichent dans l'ordre où vous les saisissez. Un `/` commence 
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Passer aux vagues / à la fusée / au manchot |
 | `/zcar cat` | Passer au chat |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Passer au café / à l'aquarium / au train |
+| `/zcar emoji-fish` | Passer à l'aquarium d'emojis |
 | `/zcar sign un / deux` | Afficher votre propre texte sur un panneau |
 | `/zcar color <couleur> <couleur>` | Définir les deux couleurs qui alternent sur les éléments |
 | `/zcar color off` | Désactiver les couleurs des éléments |
@@ -163,6 +164,7 @@ Juste après l'installation, la voiture s'affiche sur les quatre rangées de gau
 | Chat `/zcar cat` | Dort | Tape au clavier | Tape plus vite, la queue dressée |
 | Café `/zcar coffee` | Un café froid dans son verre | Fume | Bout et déborde |
 | Aquarium `/zcar fish` | Le poisson se repose sur le sable | Nage de long en large | Nage plus vite, avec plus de bulles |
+| Aquarium d'emojis `/zcar emoji-fish` | 🐠🐟🐡 se reposent sur le sable | Passent en nageant vers la gauche | Nagent plus vite, avec plus de bulles |
 | Train `/zcar train` | Attend à quai | Roule en crachant de la fumée | Roule plus vite, avec une plus longue traînée de fumée |
 
 `/zcar sign On livre ce soir / sans aucun bug` affiche votre propre texte sur un panneau. Pendant le travail, les deux lignes défilent ensemble vers le bas, le haut, la gauche puis la droite, avec une pause au centre ; au repos, elles y restent. Elles prennent les deux couleurs des éléments et, contrairement aux autres lumières, ne changent pas de couleur selon l'état. Une ligne compte 30 colonnes au plus, et une seule suffit. `/zcar sign` réaffiche le texte enregistré.
@@ -326,7 +328,7 @@ Choisissez les éléments dans `~/.codex/zcar.json`. Un `/` commence une nouvell
 | `version` | Version de Codex |
 
 - Couleurs : deux couleurs différentes parmi `cyan teal amber blue purple pink`, ou `off`
-- Lumière (`light`) : `scanner` (par défaut), `kitt` / `car` (voiture), `fire` (feu de camp), `candle` (bougie), `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat), `coffee` (café), `fish` (aquarium), `train` (train) ou `sign` (panneau)
+- Lumière (`light`) : `scanner` (par défaut), `kitt` / `car` (voiture), `fire` (feu de camp), `candle` (bougie), `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat), `coffee` (café), `fish` (aquarium), `emoji-fish` (aquarium d'emojis), `train` (train) ou `sign` (panneau)
 - `sign`: le texte du panneau, une ou deux lignes comme `"sign": ["ligne un", "ligne deux"]`, de 30 colonnes au plus chacune. Il s'affiche quand `light` vaut `sign`.
 - Si un nom d'élément ou de couleur est erroné, un message comme `zcar: Unknown item: …` remplace la deuxième ligne d'éléments. Si c'est un élément qui est erroné, les éléments suggérés s'affichent à la place.
 - Les éléments pour lesquels Codex n'envoie pas de valeur affichent `0` ou `--`.

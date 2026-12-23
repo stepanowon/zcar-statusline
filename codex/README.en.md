@@ -57,7 +57,7 @@ Create `~/.codex/zcar.json` (or the same file in your `CODEX_HOME` folder) and i
 
 - `items`: a `/` starts a new line, up to four lines. Codex shows three rows of a status line at most, so items on the third and fourth lines follow the cost. `off` shows only the light, the tokens and the cost.
 - `colors`: two different colors, or `off`. `cyan teal amber blue purple pink`
-- `light`: `scanner` (the default), `fire` (campfire) or `candle`. The campfire and the candle take the left three rows, the items rows 1 and 2 on the right, and the tokens and cost row 3. `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `coffee` (coffee), `fish` (fish tank), `train` (train): they take the left three rows too. `kitt` / `car` (a car with the scanner in its nose) takes the left three rows too.
+- `light`: `scanner` (the default), `fire` (campfire) or `candle`. The campfire and the candle take the left three rows, the items rows 1 and 2 on the right, and the tokens and cost row 3. `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `coffee` (coffee), `fish` (fish tank), `emoji-fish` (emoji-emoji fish tank), `train` (train): they take the left three rows too. `kitt` / `car` (a car with the scanner in its nose) takes the left three rows too.
 - `sign`: the words on the sign, one or two lines such as `"sign": ["line one", "line two"]`, each up to 30 columns (East Asian letters take two). They show when `light` is `sign`.
 - If an item or color name is wrong, a note such as `zcar: Unknown item: …` takes the place of the second line of items. With a wrong item, the suggested items are shown instead.
 - Items Codex sends no value for show `0` or `--`.

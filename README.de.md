@@ -110,7 +110,7 @@ Gib in Claude Code `/zcar` ein, um das Einstellungsfenster zu öffnen. Änderung
 | `Hinzugefügte aus` | Alle hinzugefügten Elemente ausschalten (deine eigene `statusLine` bleibt) |
 | `Eigene Statuszeile ausblenden` / `Eigene Statuszeile einblenden` | Die Ausgabe deiner eigenen `statusLine`-Einstellung aus- oder einblenden |
 | `Farben: …` | Die beiden Farben ändern, die sich bei den Elementen abwechseln |
-| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → coffee → fish → train → sign → scanner` |
+| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → coffee → fish → emoji-fish → train → sign → scanner` |
 | `Bei Abschluss melden (ab 1 min): …` | Die Meldung am Ende langer Arbeiten ein- / ausschalten |
 | `Sprache: …` | Der Reihe nach umschalten: `auto` (die Systemsprache) und die neun Sprachen |
 
@@ -133,6 +133,7 @@ Die Elemente erscheinen in der Reihenfolge, in der du sie eingibst. Ein `/` begi
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Zu den Wellen / zur Rakete / zum Pinguin wechseln |
 | `/zcar cat` | Zur Katze wechseln |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Zum Kaffee / zum Aquarium / zum Zug wechseln |
+| `/zcar emoji-fish` | Zum Emoji-Aquarium wechseln |
 | `/zcar sign eins / zwei` | Eigenen Text auf einer Anzeigetafel zeigen |
 | `/zcar color <Farbe> <Farbe>` | Die beiden Farben festlegen, die sich bei den Elementen abwechseln |
 | `/zcar color off` | Die Farben der Elemente ausschalten |
@@ -163,6 +164,7 @@ Nach der Installation erscheint zunächst das Auto links über vier Zeilen. `/zc
 | Katze `/zcar cat` | Schläft | Tippt auf der Tastatur | Tippt schneller und stellt den Schwanz auf |
 | Kaffee `/zcar coffee` | Kalter Kaffee im Glas | Dampft | Kocht über |
 | Aquarium `/zcar fish` | Der Fisch ruht auf dem Sand | Schwimmt hin und her | Schwimmt schneller, mit mehr Blasen |
+| Emoji-Aquarium `/zcar emoji-fish` | 🐠🐟🐡 ruhen auf dem Sand | Schwimmen nach links vorbei | Schwimmen schneller, mit mehr Blasen |
 | Zug `/zcar train` | Wartet am Bahnsteig | Fährt und stößt Rauch aus | Fährt schneller, mit einer längeren Rauchfahne |
 
 `/zcar sign Heute wird geliefert / ganz ohne Bugs` zeigt deinen eigenen Text auf einer Anzeigetafel. Bei der Arbeit ziehen beide Zeilen gemeinsam nacheinander nach unten, oben, links und rechts durch und halten in der Mitte kurz an; in Ruhe bleiben sie dort stehen. Sie nehmen die beiden Farben der Elemente an und wechseln, anders als die übrigen Lichter, die Farbe nicht je nach Zustand. Eine Zeile fasst bis zu 30 Spalten, und eine einzige genügt. `/zcar sign` zeigt den gespeicherten Text wieder an.
@@ -326,7 +328,7 @@ Die Elemente legst du in `~/.codex/zcar.json` fest. Ein `/` beginnt eine neue Ze
 | `version` | Version von Codex |
 
 - Farben: zwei verschiedene aus `cyan teal amber blue purple pink` oder `off`
-- Licht (`light`): `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `coffee` (Kaffee), `fish` (Aquarium), `train` (Zug) oder `sign` (Anzeigetafel)
+- Licht (`light`): `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `coffee` (Kaffee), `fish` (Aquarium), `emoji-fish` (Emoji-Aquarium), `train` (Zug) oder `sign` (Anzeigetafel)
 - `sign`: der Text der Anzeigetafel, eine oder zwei Zeilen wie `"sign": ["Zeile eins", "Zeile zwei"]` mit je höchstens 30 Spalten. Er erscheint, wenn `light` auf `sign` steht.
 - Ist der Name eines Elements oder einer Farbe falsch, erscheint anstelle der zweiten Elementzeile ein Hinweis wie `zcar: Unknown item: …`. Bei einem falschen Element werden stattdessen die vorgeschlagenen Elemente angezeigt.
 - Elemente, für die Codex keinen Wert sendet, zeigen `0` oder `--`.

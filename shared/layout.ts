@@ -3,6 +3,7 @@ import { CANDLE } from './candle'
 import { CAT } from './cat'
 import { COFFEE_MUG } from './coffee'
 import { type ColorPair, isPair } from './colors'
+import { EMOJI_FISH_TANK } from './emojiFish'
 import { FISH_TANK } from './fish'
 import { ITEM_IDS, type ItemId } from './items'
 import { KITT } from './kitt'
@@ -33,6 +34,7 @@ export const LIGHTS = [
   'cat',
   'coffee',
   'fish',
+  'emoji-fish',
   'train',
   'sign',
 ] as const
@@ -90,6 +92,7 @@ export const SCENES = {
   cat: CAT,
   coffee: COFFEE_MUG,
   fish: FISH_TANK,
+  'emoji-fish': EMOJI_FISH_TANK,
   train: TRAIN,
   sign: undefined,
 }

@@ -9,12 +9,12 @@ const PAINTS: Record<string, Rgb> = {
   // The eye.
   K: [0x1c, 0x1c, 0x2c],
 }
-const WATER: Rgb = [0x24, 0x54, 0xa8]
-const SURFACE: Rgb = [0x5c, 0x94, 0xe0]
-const BUBBLE: Rgb = [0xcc, 0xe8, 0xff]
-const GLASS: Rgb = [0x9c, 0xac, 0xbc]
-const SAND: Rgb = [0xd0, 0xb0, 0x78]
-const WEED: Rgb = [0x3c, 0xa8, 0x58]
+export const WATER: Rgb = [0x24, 0x54, 0xa8]
+export const SURFACE: Rgb = [0x5c, 0x94, 0xe0]
+export const BUBBLE: Rgb = [0xcc, 0xe8, 0xff]
+export const GLASS: Rgb = [0x9c, 0xac, 0xbc]
+export const SAND: Rgb = [0xd0, 0xb0, 0x78]
+export const WEED: Rgb = [0x3c, 0xa8, 0x58]
 
 /**
  * The fish on its way to the right, a letter to a square dot, from the top. Its
@@ -23,7 +23,7 @@ const WEED: Rgb = [0x3c, 0xa8, 0x58]
 const FISH = ['  OWO ', ' OOWKO', '  OWO ']
 const LENGTH = 6
 
-const COLUMNS = 16
+export const COLUMNS = 16
 /** The columns the fish can start in, between the panes. */
 const PATH = COLUMNS - 2 - LENGTH
 /**
@@ -31,7 +31,7 @@ const PATH = COLUMNS - 2 - LENGTH
  * and a tempo of their own would make the fish jump whenever it changed.
  */
 const TEMPO = 3
-const WEEDS = [2, 13]
+export const WEEDS = [2, 13]
 
 /** Where the fish is, in a tank whose water ends at `level`. */
 function poseAt(time: number, heat: number, level: number) {
@@ -51,7 +51,7 @@ function poseAt(time: number, heat: number, level: number) {
 }
 
 /** The bubbles on their way up: a few at work, many with many tokens. */
-function bubblesAt(time: number, heat: number, level: number) {
+export function bubblesAt(time: number, heat: number, level: number) {
   return Array.from({ length: heat < 0.3 ? 0 : heat > BUSY_HEAT ? 7 : 2 }, (_, i) => {
     const beat = time * (0.5 + 0.07 * i) + i * 0.37
     const age = beat - Math.floor(beat)
