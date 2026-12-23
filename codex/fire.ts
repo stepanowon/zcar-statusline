@@ -1,11 +1,6 @@
 import { type Burning, type Cell, type Scene, drawCells, drawShades, timeOf } from '../shared/scene'
 import type { Tint } from '../shared/tint'
-import type { Node } from './provider'
-
-export const countNodes = (node: Node): number =>
-  typeof node === 'string'
-    ? 1
-    : node.children.reduce((sum, child) => sum + countNodes(child), 1)
+import { type Node, countNodes } from './node'
 
 const column = (children: Node[]): Node => ({
   type: 'col',
