@@ -1,5 +1,5 @@
 import type { Rgb } from './rgb'
-import { BUSY_HEAT, type Moment, type Scene, clamp } from './scene'
+import { BUSY_HEAT, type Moment, type Scene, clamp, columnAt } from './scene'
 import { tintRgb } from './tint'
 
 const COFFEE: Rgb = [0x86, 0x4a, 0x20]
@@ -103,7 +103,7 @@ const scene = (rows: number, depth: number): Scene => ({
   columns: COLUMNS,
   width: COLUMNS,
   at: moment => (x, y) =>
-    look(Math.floor(x + COLUMNS / 2), Math.floor(y), depth, moment),
+    look(columnAt(x, COLUMNS), Math.floor(y), depth, moment),
   letters: lettersAt,
 })
 

@@ -1,5 +1,5 @@
 import type { Rgb } from './rgb'
-import { BUSY_HEAT, MOVING_HEAT, type Moment, type Scene, hash, roamFor } from './scene'
+import { BUSY_HEAT, MOVING_HEAT, type Moment, type Scene, columnAt, hash, roamFor, toAndFro } from './scene'
 import { tintRgb } from './tint'
 
 /** What each letter of the fish below is painted in. */
@@ -37,9 +37,7 @@ const WEEDS = [2, 13]
 function poseAt(time: number, heat: number, level: number) {
   const isSwimming = heat > MOVING_HEAT
   const step = Math.floor(time * TEMPO)
-  const along = step % (2 * PATH)
-  const isBack = along >= PATH
-  const place = (isBack ? 2 * PATH - along : along) - PATH / 2
+  const { place, isBack } = toAndFro(step, PATH)
   // It keeps clear of the surface, and rests on the sand.
   const room = Math.max(0, level - 3)
   const height = room * (0.5 + 0.5 * Math.sin(time * 1.3))
@@ -77,7 +75,7 @@ const scene = (rows: number, full: number): Scene => ({
     const sway = heat > MOVING_HEAT ? Math.floor(time * 1.5) % 2 : 0
 
     return (x, y) => {
-      const column = Math.floor(x + COLUMNS / 2)
+      const column = columnAt(x, COLUMNS)
       const up = Math.floor(y)
       if (column === 0 || column === COLUMNS - 1) return GLASS
       if (up === 0) return SAND

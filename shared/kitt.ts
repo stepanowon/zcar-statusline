@@ -1,6 +1,6 @@
 import { type Rgb, ramp } from './rgb'
 import { LAMP, glow, shade } from './scanner'
-import { type Scene, clamp } from './scene'
+import { type Scene, clamp, columnAt } from './scene'
 import { tintRamp } from './tint'
 
 /** What each letter of the pictures below is painted in. */
@@ -81,7 +81,7 @@ const scene = (picture: string[], letters: string[]): Scene => ({
     const fog = alarm ? (alarm.isOn ? HAZARD : HAZARD_OFF) : PAINTS.F
 
     return (x, y) => {
-      const column = Math.floor(x + COLUMNS / 2)
+      const column = columnAt(x, COLUMNS)
       const letter = picture[picture.length - 1 - Math.floor(y)]?.[column]
 
       return letter === LAMP_LETTER

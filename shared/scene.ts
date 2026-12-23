@@ -27,6 +27,20 @@ const ROAMING_HEAT = 0.7
  */
 export const roamFor = (heat: number) => clamp(heat / ROAMING_HEAT)
 
+/** The column of a picture this many wide that `x`, from its middle, falls in. */
+export const columnAt = (x: number, columns: number) => Math.floor(x + columns / 2)
+
+/**
+ * Where something that goes to and fro along `path` columns is after `step` of
+ * them, from the middle, and whether it is on its way back.
+ */
+export function toAndFro(step: number, path: number) {
+  const along = step % (2 * path)
+  const isBack = along >= path
+
+  return { place: (isBack ? 2 * path - along : along) - path / 2, isBack }
+}
+
 /** How high the fire burns, 0 to 1. On a log scale, as the scanner's speed. */
 export function heatFor(tokensPerSecond: number): number {
   return BASE_HEAT + (1 - BASE_HEAT) * rateLevel(tokensPerSecond)

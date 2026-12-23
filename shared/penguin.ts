@@ -1,5 +1,5 @@
 import type { Rgb } from './rgb'
-import { BUSY_HEAT, MOVING_HEAT, type Moment, type Scene, SOLID, hash, roamFor } from './scene'
+import { BUSY_HEAT, MOVING_HEAT, type Moment, type Scene, SOLID, columnAt, hash, roamFor, toAndFro } from './scene'
 import { tintRgb } from './tint'
 
 /** What each letter of the pictures below is painted in. */
@@ -47,8 +47,7 @@ function poseAt(time: number, heat: number) {
   const isWalking = heat > MOVING_HEAT
   const step = Math.floor(time * TEMPO)
   // To and fro, a column a step.
-  const along = step % (2 * PATH)
-  const place = (along < PATH ? along : 2 * PATH - along) - PATH / 2
+  const { place } = toAndFro(step, PATH)
 
   return {
     // It comes back to the middle as the work dies down, and stands there.
@@ -90,7 +89,7 @@ const scene = (rows: number, picture: string[]): Scene => ({
     const last = picture.length - 1
 
     return (x, y) => {
-      const column = Math.floor(x + COLUMNS / 2)
+      const column = columnAt(x, COLUMNS)
       const up = Math.floor(y)
       if (up < 1) return tintRgb(ICE, tint)
 

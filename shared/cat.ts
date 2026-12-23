@@ -1,5 +1,5 @@
 import type { Rgb } from './rgb'
-import { BUSY_HEAT, MOVING_HEAT, type Moment, type Scene } from './scene'
+import { BUSY_HEAT, MOVING_HEAT, type Moment, type Scene, columnAt } from './scene'
 import { tintRgb } from './tint'
 
 /** What each letter of the pictures below is painted in. */
@@ -156,7 +156,7 @@ const scene = (rows: number, { asleep, awake }: Pictures): Scene => ({
     }
 
     return (x, y) => {
-      const seen = letterAt(last - Math.floor(y), Math.floor(x + COLUMNS / 2))
+      const seen = letterAt(last - Math.floor(y), columnAt(x, COLUMNS))
       // A shut eye is a thin line: the lower half of its dot, fur above it.
       const letter = seen === 'E' && y % 1 > 0.5 ? 'O' : seen
       const paint = letter && PAINTS[letter]

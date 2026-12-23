@@ -1,5 +1,5 @@
 import type { Rgb } from './rgb'
-import { MOVING_HEAT, type Moment, type Scene, clamp } from './scene'
+import { MOVING_HEAT, type Moment, type Scene, clamp, columnAt } from './scene'
 import { tintRgb } from './tint'
 
 /** What each letter of the pictures below is painted in. */
@@ -79,7 +79,7 @@ const scene = (rows: number, picture: string[]): Scene => ({
     const roof = picture.length
 
     return (x, y) => {
-      const column = Math.floor(x + COLUMNS / 2)
+      const column = columnAt(x, COLUMNS)
       const up = Math.floor(y)
       if (up === 0) return (column + step) % SLEEPERS === 0 ? SLEEPER : RAIL
 
