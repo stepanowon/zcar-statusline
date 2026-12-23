@@ -385,6 +385,9 @@ for (const [light, columns, isLow] of [
   ['rocket', 9, false],
   ['penguin', 15, false],
   ['cat', 14, false],
+  ['coffee', 13, true],
+  ['fish', 16, false],
+  ['train', 19, false],
 ]) {
   test(`${light} burns beside the items, dies down and fits the limits`, () => {
     const everything = 'model effort context branch diff 5h / 5h-reset week week-reset cwd tokens / cache-hit duration version'

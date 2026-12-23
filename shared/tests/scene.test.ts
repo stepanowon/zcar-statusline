@@ -3,6 +3,8 @@ import { expect, test } from 'claude-code/testing'
 import { CAMPFIRE } from '../campfire'
 import { CANDLE } from '../candle'
 import { CAT } from '../cat'
+import { COFFEE_MUG } from '../coffee'
+import { FISH_TANK } from '../fish'
 import { SCENES } from '../layout'
 import { PENGUIN } from '../penguin'
 import { ROCKET } from '../rocket'
@@ -18,6 +20,7 @@ import {
   timeOf,
 } from '../scene'
 import { tintFor } from '../tint'
+import { TRAIN } from '../train'
 import { WAVE } from '../wave'
 
 const TIMES = Array.from({ length: 40 }, (_, i) => i * 0.37)
@@ -93,7 +96,7 @@ const glyphs = (scene: Scene, time: number, heat: number) =>
     .join('\n')
 
 test('every scene moves at work and shows a signal, at rest as well', () => {
-  for (const scene of [WAVE, ROCKET, PENGUIN, KITT]) {
+  for (const scene of [WAVE, ROCKET, PENGUIN, KITT, COFFEE_MUG, FISH_TANK, TRAIN]) {
     const frames = TIMES.map(time => JSON.stringify(drawCells(scene, time, 0.8, FIRE_ROWS)))
     expect(new Set(frames).size).toBeGreaterThan(5)
     for (const heat of [0, 1]) {
@@ -263,8 +266,8 @@ test('without color the car is drawn in lines, its light in shades', () => {
   }
 })
 
-test('the car, the candle and the rocket warn in their pictures, at rest as well', () => {
-  for (const scene of [KITT, CANDLE, ROCKET]) {
+test('some scenes warn in their pictures, at rest as well', () => {
+  for (const scene of [KITT, CANDLE, ROCKET, COFFEE_MUG, FISH_TANK, TRAIN]) {
     for (const rows of [3, FIRE_ROWS]) {
       for (const heat of [0, 1]) {
         for (const draw of [drawCells, drawShades]) {
@@ -276,10 +279,49 @@ test('the car, the candle and the rocket warn in their pictures, at rest as well
             return JSON.stringify(drawn)
           }
           expect(frame({ isOn: true })).not.toBe(frame())
-          // The candle is short, and does not blink.
-          expect(frame({ isOn: true }) === frame({ isOn: false })).toBe(scene === CANDLE)
+          // What is used up is low, and does not blink.
+          expect(frame({ isOn: true }) === frame({ isOn: false })).toBe(
+            scene === CANDLE || scene === COFFEE_MUG || scene === FISH_TANK,
+          )
         }
       }
     }
   }
+})
+
+test('the coffee, the fish and the train stand still at rest', () => {
+  for (const scene of [COFFEE_MUG, FISH_TANK, TRAIN]) {
+    for (const draw of [drawCells, drawShades]) {
+      for (const rows of [3, FIRE_ROWS]) {
+        const asleep = JSON.stringify(draw(scene, 0, 0, rows))
+        expect(TIMES.every(time => JSON.stringify(draw(scene, time, 0, rows)) === asleep)).toBe(true)
+      }
+    }
+  }
+})
+
+test('the fish stays whole in the water, however little there is', () => {
+  for (const tank of [FISH_TANK, FISH_TANK.short!]) {
+    for (const alarm of [undefined, { isOn: true }]) {
+      for (const heat of [0, 0.4, 0.75, 1]) {
+        for (const time of TIMES) {
+          const at = tank.at(time, heat, undefined, alarm)
+          let white = 0
+          for (let x = 0; x < tank.columns; x++) {
+            for (let y = 0; y < tank.rows * 2; y++) {
+              if (String(at(x - tank.columns / 2 + 0.5, y + 0.5)) === '255,244,230') white++
+            }
+          }
+          expect(white).toBe(3)
+        }
+      }
+    }
+  }
+})
+
+test('the train passes more sleepers with more tokens, under a dot a frame', () => {
+  const sweep = (rate: number, from = { heat: 0.75, burnt: 0, swept: 100 }) =>
+    timeOf(TRAIN, burn(from, true, rate, 100)) - 100
+  expect(sweep(5000) > sweep(0)).toBe(true)
+  expect(sweep(1e9, { heat: 1, burnt: 0, swept: 100 }) * 0.4).toBeLessThan(1)
 })

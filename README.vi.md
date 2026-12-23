@@ -18,8 +18,12 @@ Bạn cũng có thể chọn hiển thị mô hình, ngữ cảnh, Git, giới h
 | ![Ảnh động: chú mèo đang ngủ thức dậy gõ bàn phím rồi ngủ lại khi công việc kết thúc](images/cat.gif) | ![Ảnh động: chim cánh cụt lạch bạch trên băng rồi đứng lại ở giữa khi công việc kết thúc](images/penguin.gif) |
 | **Sóng biển `/zcar wave`** | **Tên lửa `/zcar rocket`** |
 | ![Ảnh động: mặt biển lặng nổi sóng rồi êm lại khi công việc kết thúc](images/wave.gif) | ![Ảnh động: tên lửa rời bệ phóng trên ngọn lửa rồi đáp xuống khi công việc kết thúc](images/rocket.gif) |
-| **Bảng chữ `/zcar sign`** | **Đèn quét `/zcar scanner`** |
-| ![Ảnh động: hai dòng chữ của riêng bạn chạy trên bảng chữ xuống, lên, sang trái và sang phải](images/sign.gif) | ![Ảnh động: ánh đèn đỏ quét qua lại, nhanh dần khi dùng nhiều token và tắt khi công việc kết thúc](images/scanner.gif) |
+| **Cà phê `/zcar coffee`** | **Bể cá `/zcar fish`** |
+| ![Ảnh động: ly cà phê nguội bốc hơi, sôi trào rồi lắng xuống khi công việc kết thúc](images/coffee.gif) | ![Ảnh động: chú cá rời đáy bể để bơi rồi chìm xuống lại khi công việc kết thúc](images/fish.gif) |
+| **Tàu hỏa `/zcar train`** | **Bảng chữ `/zcar sign`** |
+| ![Ảnh động: tàu hơi nước nhả khói chạy đi rồi dừng lại khi công việc kết thúc](images/train.gif) | ![Ảnh động: hai dòng chữ của riêng bạn chạy trên bảng chữ xuống, lên, sang trái và sang phải](images/sign.gif) |
+| **Đèn quét `/zcar scanner`** | |
+| ![Ảnh động: ánh đèn đỏ quét qua lại, nhanh dần khi dùng nhiều token và tắt khi công việc kết thúc](images/scanner.gif) | |
 
 [![David Hasselhoff ngồi trên nắp ca-pô của KITT và giơ ngón tay cái (liên kết đến Namuwiki, tiếng Hàn)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -106,7 +110,7 @@ Gõ `/zcar` trong Claude Code để mở bảng cài đặt. Thay đổi hiện 
 | `Tắt các mục đã thêm` | Tắt tất cả các mục đã thêm (`statusLine` của riêng bạn vẫn còn) |
 | `Ẩn dòng trạng thái của bạn` / `Hiện dòng trạng thái của bạn` | Ẩn hoặc hiện nội dung từ thiết lập `statusLine` của riêng bạn |
 | `Màu: …` | Đổi cặp màu tô xen kẽ cho các mục |
-| `Ánh sáng: …` | Chuyển lần lượt `kitt → fire → candle → wave → rocket → penguin → cat → sign → scanner` |
+| `Ánh sáng: …` | Chuyển lần lượt `kitt → fire → candle → wave → rocket → penguin → cat → coffee → fish → train → sign → scanner` |
 | `Báo khi xong (từ 1 phút): …` | Bật / tắt thông báo khi công việc dài kết thúc |
 | `Ngôn ngữ: …` | Chuyển lần lượt giữa `auto` (ngôn ngữ hệ thống) và chín ngôn ngữ |
 
@@ -128,6 +132,7 @@ Các mục hiện theo đúng thứ tự bạn gõ. Dấu `/` bắt đầu một
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Chuyển sang lửa trại / nến / đèn quét |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Chuyển sang sóng biển / tên lửa / chim cánh cụt |
 | `/zcar cat` | Chuyển sang mèo |
+| `/zcar coffee` / `/zcar fish` / `/zcar train` | Chuyển sang cà phê / bể cá / tàu hỏa |
 | `/zcar sign một / hai` | Hiện dòng chữ của riêng bạn trên bảng chữ |
 | `/zcar color <màu> <màu>` | Đặt hai màu tô xen kẽ cho các mục |
 | `/zcar color off` | Tắt màu của các mục |
@@ -156,6 +161,9 @@ Khi mới cài đặt, chiếc ô tô hiện ở bốn hàng bên trái. `/zcar 
 | Tên lửa `/zcar rocket` | Chờ trên bệ phóng | Bay lên | Ngọn lửa dài hơn |
 | Chim cánh cụt `/zcar penguin` | Đứng giữa mặt băng | Lạch bạch đi qua đi lại | Vỗ cánh và tuyết rơi dày hơn |
 | Mèo `/zcar cat` | Ngủ | Gõ bàn phím | Dựng đuôi và gõ nhanh hơn |
+| Cà phê `/zcar coffee` | Ly cà phê đã nguội | Bốc hơi | Sôi trào |
+| Bể cá `/zcar fish` | Cá nằm nghỉ dưới đáy | Bơi qua bơi lại | Bơi nhanh hơn, nhiều bọt khí hơn |
+| Tàu hỏa `/zcar train` | Chờ ở sân ga | Chạy và nhả khói | Chạy nhanh hơn, vệt khói dài hơn |
 
 `/zcar sign Hôm nay phát hành / không còn lỗi nào` đưa dòng chữ của riêng bạn lên bảng chữ. Khi làm việc, hai dòng cùng chạy lần lượt xuống, lên, sang trái, sang phải và dừng một chút ở giữa; khi nghỉ thì đứng yên ở giữa. Hai dòng dùng hai màu của các mục và, khác với các ánh sáng khác, không đổi màu theo trạng thái. Mỗi dòng tối đa 30 cột, chỉ viết một dòng cũng được. `/zcar sign` hiện lại chữ đã lưu.
 
@@ -262,7 +270,7 @@ Ngay cả khi không có gì đang chạy, đèn quét vẫn sáng để hiện 
 
 Trạng thái phiên đứng trước `tok/s` cho biết cùng trạng thái đó bằng chữ: theo thứ tự trong bảng là `waiting`, `ctx full`, `tool`, `done` và `5h low`; các trường hợp khác là `working` khi đang làm việc hoặc `idle` khi nghỉ. Nhờ vậy bạn vẫn biết trạng thái khi dùng bảng chữ, vốn không đổi màu, và trong terminal có `NO_COLOR`. `tool` và màu của nó còn hiện thêm một giây sau khi công cụ kết thúc để không nhấp nháy khi nhiều công cụ ngắn chạy liên tiếp.
 
-Khi ngữ cảnh đã đầy hoặc vượt 90% cửa sổ, hoặc giới hạn 5 giờ sắp hết, hình vẽ cũng thay đổi: ô tô nháy đèn khẩn cấp, nến ngắn lại, còn tên lửa sáng đèn báo nhiên liệu và ngọn lửa yếu đi. Khi nghỉ, đèn sáng liên tục thay vì nháy. Các loại đèn khác chỉ báo bằng màu và chữ.
+Khi ngữ cảnh đã đầy hoặc vượt 90% cửa sổ, hoặc giới hạn 5 giờ sắp hết, hình vẽ cũng thay đổi: ô tô nháy đèn khẩn cấp, nến ngắn lại, còn tên lửa sáng đèn báo nhiên liệu và ngọn lửa yếu đi. Ly cà phê gần cạn, bể cá vơi nước, và đèn tín hiệu đỏ nháy bên cạnh tàu. Khi nghỉ, đèn sáng liên tục thay vì nháy. Các loại đèn khác chỉ báo bằng màu và chữ.
 
 ### Những gì được tính
 
@@ -318,7 +326,7 @@ Chọn các mục trong `~/.codex/zcar.json`. Dấu `/` bắt đầu một dòng
 | `version` | Phiên bản Codex |
 
 - Màu: hai màu khác nhau trong `cyan teal amber blue purple pink`, hoặc `off`
-- Ánh sáng (`light`): `scanner` (mặc định), `kitt` / `car` (ô tô), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo) hoặc `sign` (bảng chữ)
+- Ánh sáng (`light`): `scanner` (mặc định), `kitt` / `car` (ô tô), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo), `coffee` (cà phê), `fish` (bể cá), `train` (tàu hỏa) hoặc `sign` (bảng chữ)
 - `sign`: chữ trên bảng, một hoặc hai dòng như `"sign": ["dòng một", "dòng hai"]`, mỗi dòng tối đa 30 cột. Chữ hiện khi `light` là `sign`.
 - Nếu tên mục hoặc tên màu bị sai, một thông báo như `zcar: Unknown item: …` sẽ hiện ở vị trí dòng mục thứ hai. Khi sai tên mục, các mục gợi ý được hiện thay thế.
 - Những mục mà Codex không gửi giá trị sẽ hiện `0` hoặc `--`.

@@ -1,13 +1,16 @@
 import { CAMPFIRE } from './campfire'
 import { CANDLE } from './candle'
 import { CAT } from './cat'
+import { COFFEE_MUG } from './coffee'
 import { type ColorPair, isPair } from './colors'
+import { FISH_TANK } from './fish'
 import { ITEM_IDS, type ItemId } from './items'
 import { KITT } from './kitt'
 import { ENGLISH, type Messages } from './messages'
 import { PENGUIN } from './penguin'
 import { ROCKET } from './rocket'
 import { type Sign, readSign } from './sign'
+import { TRAIN } from './train'
 import { WAVE } from './wave'
 
 /** Lines with a row of their own, of the five the engine gives a status line. */
@@ -28,6 +31,9 @@ export const LIGHTS = [
   'rocket',
   'penguin',
   'cat',
+  'coffee',
+  'fish',
+  'train',
   'sign',
 ] as const
 export type Light = (typeof LIGHTS)[number]
@@ -82,6 +88,9 @@ export const SCENES = {
   rocket: ROCKET,
   penguin: PENGUIN,
   cat: CAT,
+  coffee: COFFEE_MUG,
+  fish: FISH_TANK,
+  train: TRAIN,
   sign: undefined,
 }
 

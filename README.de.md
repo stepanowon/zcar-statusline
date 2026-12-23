@@ -18,8 +18,12 @@ Auf Wunsch zeigt es auch Modell, Kontext, Git, Nutzungslimits und mehr an, sodas
 | ![Animation: Eine schlafende Katze wacht auf, tippt auf der Tastatur und schläft wieder ein, wenn die Arbeit endet](images/cat.gif) | ![Animation: Ein Pinguin watschelt über das Eis und bleibt in der Mitte stehen, wenn die Arbeit endet](images/penguin.gif) |
 | **Wellen `/zcar wave`** | **Rakete `/zcar rocket`** |
 | ![Animation: Auf stiller See türmen sich Wellen auf und legen sich, wenn die Arbeit endet](images/wave.gif) | ![Animation: Eine Rakete hebt auf einer Flamme von der Rampe ab und landet, wenn die Arbeit endet](images/rocket.gif) |
-| **Anzeigetafel `/zcar sign`** | **Scanner `/zcar scanner`** |
-| ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) | ![Animation: Das rote Licht wandert hin und her, wird bei steigendem Tokenverbrauch schneller und erlischt, wenn die Arbeit endet](images/scanner.gif) |
+| **Kaffee `/zcar coffee`** | **Aquarium `/zcar fish`** |
+| ![Animation: Kalter Kaffee beginnt zu dampfen, kocht über und beruhigt sich, wenn die Arbeit endet](images/coffee.gif) | ![Animation: Ein Fisch schwimmt vom Sand los und sinkt zurück, wenn die Arbeit endet](images/fish.gif) |
+| **Zug `/zcar train`** | **Anzeigetafel `/zcar sign`** |
+| ![Animation: Ein Dampfzug fährt rauchend los und hält an, wenn die Arbeit endet](images/train.gif) | ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) |
+| **Scanner `/zcar scanner`** | |
+| ![Animation: Das rote Licht wandert hin und her, wird bei steigendem Tokenverbrauch schneller und erlischt, wenn die Arbeit endet](images/scanner.gif) | |
 
 [![David Hasselhoff sitzt mit erhobenem Daumen auf der Motorhaube von K.I.T.T. (Link zu Namuwiki, auf Koreanisch)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -106,7 +110,7 @@ Gib in Claude Code `/zcar` ein, um das Einstellungsfenster zu öffnen. Änderung
 | `Hinzugefügte aus` | Alle hinzugefügten Elemente ausschalten (deine eigene `statusLine` bleibt) |
 | `Eigene Statuszeile ausblenden` / `Eigene Statuszeile einblenden` | Die Ausgabe deiner eigenen `statusLine`-Einstellung aus- oder einblenden |
 | `Farben: …` | Die beiden Farben ändern, die sich bei den Elementen abwechseln |
-| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → sign → scanner` |
+| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → coffee → fish → train → sign → scanner` |
 | `Bei Abschluss melden (ab 1 min): …` | Die Meldung am Ende langer Arbeiten ein- / ausschalten |
 | `Sprache: …` | Der Reihe nach umschalten: `auto` (die Systemsprache) und die neun Sprachen |
 
@@ -128,6 +132,7 @@ Die Elemente erscheinen in der Reihenfolge, in der du sie eingibst. Ein `/` begi
 | `/zcar fire` / `/zcar candle` / `/zcar scanner` | Zum Lagerfeuer / zur Kerze / zum Scanner wechseln |
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Zu den Wellen / zur Rakete / zum Pinguin wechseln |
 | `/zcar cat` | Zur Katze wechseln |
+| `/zcar coffee` / `/zcar fish` / `/zcar train` | Zum Kaffee / zum Aquarium / zum Zug wechseln |
 | `/zcar sign eins / zwei` | Eigenen Text auf einer Anzeigetafel zeigen |
 | `/zcar color <Farbe> <Farbe>` | Die beiden Farben festlegen, die sich bei den Elementen abwechseln |
 | `/zcar color off` | Die Farben der Elemente ausschalten |
@@ -156,6 +161,9 @@ Nach der Installation erscheint zunächst das Auto links über vier Zeilen. `/zc
 | Rakete `/zcar rocket` | Wartet auf ihrer Rampe | Fliegt | Eine längere Flamme |
 | Pinguin `/zcar penguin` | Steht in der Mitte des Eises | Watschelt hin und her | Schlägt mit den Flügeln, und es schneit stärker |
 | Katze `/zcar cat` | Schläft | Tippt auf der Tastatur | Tippt schneller und stellt den Schwanz auf |
+| Kaffee `/zcar coffee` | Kalter Kaffee im Glas | Dampft | Kocht über |
+| Aquarium `/zcar fish` | Der Fisch ruht auf dem Sand | Schwimmt hin und her | Schwimmt schneller, mit mehr Blasen |
+| Zug `/zcar train` | Wartet am Bahnsteig | Fährt und stößt Rauch aus | Fährt schneller, mit einer längeren Rauchfahne |
 
 `/zcar sign Heute wird geliefert / ganz ohne Bugs` zeigt deinen eigenen Text auf einer Anzeigetafel. Bei der Arbeit ziehen beide Zeilen gemeinsam nacheinander nach unten, oben, links und rechts durch und halten in der Mitte kurz an; in Ruhe bleiben sie dort stehen. Sie nehmen die beiden Farben der Elemente an und wechseln, anders als die übrigen Lichter, die Farbe nicht je nach Zustand. Eine Zeile fasst bis zu 30 Spalten, und eine einzige genügt. `/zcar sign` zeigt den gespeicherten Text wieder an.
 
@@ -262,7 +270,7 @@ Auch wenn nichts läuft, bleibt der Scanner an, um die Farbe zu zeigen, und die 
 
 Der Sitzungsstatus vor `tok/s` sagt dasselbe in Worten: in der Reihenfolge der Tabelle `waiting`, `ctx full`, `tool`, `done` und `5h low`, sonst `working` bei der Arbeit oder `idle` in Ruhe. So erkennst du den Zustand auch neben der Anzeigetafel, deren Farben sich nicht ändern, und in einem Terminal mit `NO_COLOR`. `tool` und seine Farbe bleiben nach dem Ende eines Werkzeugs noch eine Sekunde stehen, damit es bei kurzen Werkzeugen nicht flackert.
 
-Wenn der Kontext voll ist oder 90% des Fensters überschreitet oder das 5-Stunden-Limit knapp wird, ändert sich auch das Bild: Das Auto blinkt mit der Warnblinkanlage, die Kerze ist heruntergebrannt, und an der Rakete leuchtet die Tankanzeige, während ihre Flamme schwächer wird. In Ruhe leuchten die Lampen dauerhaft, statt zu blinken. Die anderen Lichter zeigen es nur mit Farbe und Worten.
+Wenn der Kontext voll ist oder 90% des Fensters überschreitet oder das 5-Stunden-Limit knapp wird, ändert sich auch das Bild: Das Auto blinkt mit der Warnblinkanlage, die Kerze ist heruntergebrannt, und an der Rakete leuchtet die Tankanzeige, während ihre Flamme schwächer wird. Der Kaffee ist fast ausgetrunken, im Aquarium sinkt das Wasser, und neben dem Zug blinkt ein rotes Signal. In Ruhe leuchten die Lampen dauerhaft, statt zu blinken. Die anderen Lichter zeigen es nur mit Farbe und Worten.
 
 ### Was gezählt wird
 
@@ -318,7 +326,7 @@ Die Elemente legst du in `~/.codex/zcar.json` fest. Ein `/` beginnt eine neue Ze
 | `version` | Version von Codex |
 
 - Farben: zwei verschiedene aus `cyan teal amber blue purple pink` oder `off`
-- Licht (`light`): `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze) oder `sign` (Anzeigetafel)
+- Licht (`light`): `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `coffee` (Kaffee), `fish` (Aquarium), `train` (Zug) oder `sign` (Anzeigetafel)
 - `sign`: der Text der Anzeigetafel, eine oder zwei Zeilen wie `"sign": ["Zeile eins", "Zeile zwei"]` mit je höchstens 30 Spalten. Er erscheint, wenn `light` auf `sign` steht.
 - Ist der Name eines Elements oder einer Farbe falsch, erscheint anstelle der zweiten Elementzeile ein Hinweis wie `zcar: Unknown item: …`. Bei einem falschen Element werden stattdessen die vorgeschlagenen Elemente angezeigt.
 - Elemente, für die Codex keinen Wert sendet, zeigen `0` oder `--`.

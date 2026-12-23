@@ -1,0 +1,134 @@
+import type { Rgb } from './rgb'
+import { type Alarm, type Scene, clamp, hash } from './scene'
+import { type Tint, tintRgb } from './tint'
+
+/** What each letter of the fish below is painted in. */
+const PAINTS: Record<string, Rgb> = {
+  O: [0xff, 0x8a, 0x24],
+  W: [0xff, 0xf4, 0xe6],
+  // The eye.
+  K: [0x1c, 0x1c, 0x2c],
+}
+const WATER: Rgb = [0x24, 0x54, 0xa8]
+const SURFACE: Rgb = [0x5c, 0x94, 0xe0]
+const BUBBLE: Rgb = [0xcc, 0xe8, 0xff]
+const GLASS: Rgb = [0x9c, 0xac, 0xbc]
+const SAND: Rgb = [0xd0, 0xb0, 0x78]
+const WEED: Rgb = [0x3c, 0xa8, 0x58]
+
+/**
+ * The fish on its way to the right, a letter to a square dot, from the top. Its
+ * tail, before the first column, opens and closes.
+ */
+const FISH = ['  OWO ', ' OOWKO', '  OWO ']
+const LENGTH = 6
+
+const COLUMNS = 16
+/** The columns the fish can start in, between the panes. */
+const PATH = COLUMNS - 2 - LENGTH
+/** Dots swum in a second of burning, and with many tokens. */
+const TEMPO = 3
+const FAST = 5
+const BUSY = 0.88
+const WEEDS = [2, 13]
+
+/** Where the fish is, in a tank whose water ends at `level`. */
+function poseAt(time: number, heat: number, level: number) {
+  const isSwimming = heat > 0.1
+  const step = Math.floor(time * (heat > BUSY ? FAST : TEMPO))
+  const along = step % (2 * PATH)
+  const isBack = along >= PATH
+  const place = (isBack ? 2 * PATH - along : along) - PATH / 2
+  // It keeps clear of the surface, and rests on the sand.
+  const room = Math.max(0, level - 3)
+  const height = room * (0.5 + 0.5 * Math.sin(time * 1.3))
+
+  return {
+    left: 1 + PATH / 2 + Math.round(place * clamp(heat / 0.7)),
+    low: 1 + Math.round(height * clamp(heat / 0.7)),
+    isBack: isSwimming && isBack,
+    isTailOpen: !isSwimming || step % 2 === 0,
+  }
+}
+
+/** The bubbles on their way up: a few at work, many with many tokens. */
+function bubblesAt(time: number, heat: number, level: number) {
+  return Array.from({ length: heat < 0.3 ? 0 : heat > BUSY ? 7 : 2 }, (_, i) => {
+    const beat = time * (0.5 + 0.07 * i) + i * 0.37
+    const age = beat - Math.floor(beat)
+
+    return {
+      column: 1 + Math.floor(hash(Math.floor(beat), i + 40) * (COLUMNS - 2)),
+      up: 1 + Math.floor(age * level),
+    }
+  })
+}
+
+const scene = (rows: number, full: number): Scene => ({
+  rows,
+  columns: COLUMNS,
+  width: COLUMNS,
+  at: (time, heat, tint, alarm) => {
+    // The tank runs dry, to warn.
+    const level = alarm ? 3 : full
+    const { left, low, isBack, isTailOpen } = poseAt(time, heat, level)
+    const bubbles = bubblesAt(time, heat, level)
+    const sway = heat > 0.1 ? Math.floor(time * 1.5) % 2 : 0
+
+    return (x, y) => {
+      const column = Math.floor(x + COLUMNS / 2)
+      const up = Math.floor(y)
+      if (column === 0 || column === COLUMNS - 1) return GLASS
+      if (up === 0) return SAND
+      if (up > level) return undefined
+
+      const across = isBack ? left + LENGTH - 1 - column : column - left
+      const row = low + 2 - up
+      const letter = FISH[row]?.[across]
+      if (across === 0 && (isTailOpen ? row === 0 || row === 2 : row === 1)) {
+        return tintRgb(PAINTS.O!, tint)
+      }
+      const paint = letter && PAINTS[letter]
+      if (paint) return letter === 'O' ? tintRgb(paint, tint) : paint
+      if (bubbles.some(one => one.column === column && one.up === up)) return BUBBLE
+      if (up < level && up <= 3 && WEEDS.some(at => at + ((up + sway) % 2) === column)) return WEED
+
+      return tintRgb(up === level ? SURFACE : WATER, tint)
+    }
+  },
+  letters: (time, heat, count, alarm) => lettersAt(time, heat, count, full, alarm),
+})
+
+/** The tank in lines: the surface, the fish and its bubbles. */
+function lettersAt(
+  time: number,
+  heat: number,
+  rows: number,
+  full: number,
+  alarm?: Alarm,
+): string[] | undefined {
+  if (rows < 3) return undefined
+  const { left, low, isBack } = poseAt(time, heat, full)
+  const inside = COLUMNS - 2
+  // From the top: the surface, the water and the sand.
+  const lines = Array.from({ length: rows }, () => Array<string>(inside).fill(' '))
+  const top = alarm ? rows - 2 : 0
+  const put = (row: number, at: number, text: string) =>
+    Array.from(text).forEach((glyph, i) => {
+      if (lines[row] && at + i >= 0 && at + i < inside) lines[row]![at + i] = glyph
+    })
+
+  put(top, 0, '~'.repeat(inside))
+  put(rows - 1, 0, '_'.repeat(inside))
+  for (const { column, up } of bubblesAt(time, heat, full)) {
+    const row = rows - 1 - Math.floor((up * rows) / (full + 1))
+    if (row > top && row < rows - 1) put(row, column - 1, 'o')
+  }
+  const isHigh = rows > 3 && !alarm && low > 2
+  put(rows - (isHigh ? 3 : 2), left - 1, isBack ? "<')))<" : ">((('>")
+
+  return lines.map(line => `|${line.join('')}|`)
+}
+
+/** A goldfish in its tank: it rests on the sand, and swims the faster the more tokens are used. */
+export const FISH_TANK: Scene = { ...scene(4, 6), short: scene(3, 4) }

@@ -135,7 +135,7 @@ async function registerCommand($: EngineInterface) {
   await $.command.register({
     name: 'zcar',
     description: (await currentMessages($)).description,
-    argumentHint: '[model effort / context 5h | default | off | scanner | kitt (car) | fire | candle | wave | rocket | penguin | cat | sign one / two | color amber blue | notify on | lang en]',
+    argumentHint: '[model effort / context 5h | default | off | scanner | kitt (car) | fire | candle | wave | rocket | penguin | cat | coffee | fish | train | sign one / two | color amber blue | notify on | lang en]',
   })
 }
 
