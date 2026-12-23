@@ -134,7 +134,6 @@ Los elementos se muestran en el orden en que los escribes. Una `/` empieza una l
 | `/zcar emoji-fish` | Cambiar al acuario de emojis |
 | `/zcar sign uno / dos` | Mostrar tu propio texto en un letrero |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Sacar la figura de la luz encima del prompt / guardarla |
-| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | Definir cuántas figuras salen (1, 2, 3, 5) |
 | `/zcar color <color> <color>` | Definir los dos colores que se alternan en los elementos |
 | `/zcar color off` | Desactivar los colores de los elementos |
 | `/zcar lang <idioma>` | Cambiar el idioma de la configuración |
@@ -182,7 +181,7 @@ La coma no separa las líneas, sino que aparece en el texto, y no hacen falta co
 - Si hay menos de cuatro filas libres, el dibujo se hace más pequeño.
 - En Codex CLI se elige con `light` en `~/.codex/zcar.json`. Codex muestra como máximo tres filas de la línea de estado, así que allí el dibujo mide tres filas de alto.
 
-Con `/zcar effect`, la figura de tu luz sale a cuatro filas encima del prompt y cada una se mueve a su manera. El coche pasa a toda velocidad y salta, el gato acecha un ovillo, el cachorro corre tras una pelota que bota y el pingüino entra balanceándose y se desliza sobre la barriga. El cohete vuela entre las estrellas, el tren pasa echando humo, los delfines saltan de las olas y una llama enciende las velas una a una. Van más rápido cuantos más tokens se usan y cambian junto con la luz. Al principio está desactivado, no tiene botón en el panel y solo aparece en una terminal con al menos tres filas libres encima del prompt.
+La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El coche pasa a toda velocidad y salta, el gato acecha un ovillo, el cachorro corre tras una pelota que bota y el pingüino entra balanceándose y se desliza sobre la barriga. El cohete vuela entre las estrellas, el tren pasa echando humo, los delfines saltan de las olas y una llama enciende las velas una a una. Se mueven a velocidad constante, sin importar cuántos tokens se usen, y cambian junto con la luz. Al principio está activado; `/zcar effect off` lo desactiva, como indica también la línea bajo la figura. Las figuras son arte ASCII. Ocupan hasta ocho filas, incluida esa línea, y no aparecen con menos de seis. Solo aparece en una terminal y no tiene botón en el panel.
 
 ### Colores de los elementos
 

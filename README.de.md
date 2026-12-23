@@ -134,7 +134,6 @@ Die Elemente erscheinen in der Reihenfolge, in der du sie eingibst. Ein `/` begi
 | `/zcar emoji-fish` | Zum Emoji-Aquarium wechseln |
 | `/zcar sign eins / zwei` | Eigenen Text auf einer Anzeigetafel zeigen |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Die Figur des Lichts über den Prompt holen / zurückschicken |
-| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | Festlegen, wie viele Figuren herauskommen (1, 2, 3, 5) |
 | `/zcar color <Farbe> <Farbe>` | Die beiden Farben festlegen, die sich bei den Elementen abwechseln |
 | `/zcar color off` | Die Farben der Elemente ausschalten |
 | `/zcar lang <Sprache>` | Die Sprache der Einstellungen ändern |
@@ -182,7 +181,7 @@ Ein Komma trennt die Zeilen nicht, sondern erscheint im Text; Anführungszeichen
 - Sind weniger als vier Zeilen frei, wird das Bild kleiner gezeichnet.
 - In Codex CLI wählst du es mit `light` in `~/.codex/zcar.json`. Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher ist das Bild dort drei Zeilen hoch.
 
-Mit `/zcar effect` kommt die Figur deines Lichts in vier Zeilen über dem Prompt heraus, und jede bewegt sich auf ihre Art. Das Auto rast vorbei und springt, die Katze belauert ein Wollknäuel, der Welpe rennt einem hüpfenden Ball nach, und der Pinguin watschelt herein und rutscht auf dem Bauch davon. Die Rakete fliegt zwischen den Sternen, der Zug fährt unter seinem Rauch vorbei, Delfine springen aus den Wellen, und eine Flamme zündet die Kerzen der Reihe nach an. Je mehr Tokens verbraucht werden, desto schneller sind sie, und mit dem Licht wechselt auch die Figur. Das ist anfangs aus, hat keinen Knopf im Fenster der Einstellungen und erscheint nur in einem Terminal mit mindestens drei freien Zeilen über dem Prompt.
+Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihre Art. Das Auto rast vorbei und springt, die Katze belauert ein Wollknäuel, der Welpe rennt einem hüpfenden Ball nach, und der Pinguin watschelt herein und rutscht auf dem Bauch davon. Die Rakete fliegt zwischen den Sternen, der Zug fährt unter seinem Rauch vorbei, Delfine springen aus den Wellen, und eine Flamme zündet die Kerzen der Reihe nach an. Sie bewegen sich gleichmäßig schnell, egal wie viele Tokens verbraucht werden, und mit dem Licht wechselt auch die Figur. Das ist anfangs an; `/zcar effect off` schaltet es aus, wie auch die Zeile unter der Figur sagt. Die Figuren sind ASCII-Art. Sie nehmen bis zu acht Zeilen ein, diese Zeile mitgezählt, und erscheinen nicht bei weniger als sechs. Der Effekt erscheint nur im Terminal und hat keinen Knopf im Fenster der Einstellungen.
 
 ### Farben der Elemente
 

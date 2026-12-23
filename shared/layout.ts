@@ -42,14 +42,6 @@ export const LIGHTS = [
 ] as const
 export type Light = (typeof LIGHTS)[number]
 
-/** How many of the light's figures play above the prompt, from one to many. */
-export const EFFECT_LEVELS = ['light', 'normal', 'heavy', 'storm'] as const
-export type EffectLevel = (typeof EFFECT_LEVELS)[number]
-export const DEFAULT_EFFECT: EffectLevel = 'light'
-
-export const isEffectLevel = (value: unknown): value is EffectLevel =>
-  (EFFECT_LEVELS as readonly unknown[]).includes(value)
-
 /** The car's other names: a plain one, and the one it had at first, which is still saved. */
 const KITT_ALIASES = ['car', 'scanner2']
 
@@ -77,10 +69,8 @@ export type Layout = {
   light: Light
   /** The words on the sign, once the person wrote some. */
   sign?: Sign
-  /** Whether the light's figures play above the prompt; absent, they do not. */
+  /** Whether the light's figure plays above the prompt; absent, it does. */
   hasEffect?: boolean
-  /** How many of them, kept while it is off, once the person chose. */
-  effect?: EffectLevel
   /** The colors the items take in turn; absent, they are not colored. */
   colors?: ColorPair
 }
@@ -123,7 +113,7 @@ export const isItem = (id: unknown): id is ItemId =>
 
 /** What the store holds, which another version may have written. */
 export function readLayout(stored: unknown): Layout {
-  const { lines, isOwnHidden, isNotifying, light, sign, hasEffect, effect, colors } = (stored ?? {}) as Partial<Layout>
+  const { lines, isOwnHidden, isNotifying, light, sign, hasEffect, colors } = (stored ?? {}) as Partial<Layout>
 
   return {
     lines: fill(i => {
@@ -135,8 +125,7 @@ export function readLayout(stored: unknown): Layout {
     isNotifying: isNotifying === true || undefined,
     light: readLight(light) ?? DEFAULT_LIGHT,
     sign: readSign(sign),
-    hasEffect: hasEffect === true || undefined,
-    effect: isEffectLevel(effect) ? effect : undefined,
+    hasEffect: hasEffect === false ? false : undefined,
     colors: isPair(colors) ? colors : undefined,
   }
 }

@@ -5,7 +5,7 @@ import { type StageProps, drawStage } from './stage'
 const FRAME_MS = 100
 
 /** One object for as long as the stage is shown, for its timer to find. */
-type Show = { light: string; time: number; pace: number; isResting: boolean; owner?: object }
+type Show = { light: string; time: number; isResting: boolean; owner?: object }
 
 /** This copy of the module: after a reload, a new copy takes the timer over. */
 const OWNER = {}
@@ -14,15 +14,15 @@ const OWNER = {}
 const StageView: ClientModule<StageProps, { show: Show }> = (props, surface) => {
   const { Box, Text } = surface.elements
   const { columns, rows } = surface
-  const { light, pace } = props
-  const show = surface.state?.show ?? { light, time: 0, pace, isResting: false }
+  const { light } = props
+  const show = surface.state?.show ?? { light, time: 0, isResting: false }
 
   if (show.owner !== OWNER) {
     show.owner = OWNER
     surface.setState({ show })
     surface.every(FRAME_MS, () => {
       if (show.isResting || show.owner !== OWNER) return
-      show.time += (show.pace * FRAME_MS) / 1000
+      show.time += FRAME_MS / 1000
       surface.setState({ show })
     })
   }
@@ -31,7 +31,6 @@ const StageView: ClientModule<StageProps, { show: Show }> = (props, surface) => 
     // The new figure makes its entrance.
     show.time = 0
   }
-  show.pace = pace
   // Nobody is looking, or they asked for less motion: it stands still.
   show.isResting = !surface.isWindowFocused || surface.isMotionReduced || columns === 0
   if (columns === 0 || rows === 0) return <Box />
@@ -43,9 +42,9 @@ const StageView: ClientModule<StageProps, { show: Show }> = (props, surface) => 
     <Box flexDirection="column" width={columns} height={rows}>
       {drawStage(props, time, columns, rows).map(runs => (
         <Text wrap="clip">
-          {runs.map(({ text, color, back }) =>
+          {runs.map(({ text, color }) =>
             color === undefined ? text : (
-              <Text color={color} backgroundColor={back}>
+              <Text color={color}>
                 {text}
               </Text>
             ),

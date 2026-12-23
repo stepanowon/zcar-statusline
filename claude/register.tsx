@@ -3,7 +3,6 @@ import type { EngineInterface, Register, Timer } from 'claude-code'
 import { drawFigures, drawLines, placeLines } from '../shared/display'
 import { type Facts, type ItemId, drawState, isAlarming } from '../shared/items'
 import {
-  DEFAULT_EFFECT,
   type Layout,
   OWN_LINES,
   SCENES,
@@ -23,7 +22,7 @@ import {
 import { drawSign } from '../shared/sign'
 import { estimateTokens, inputTokens, totalTokens } from '../shared/usage'
 import { drawBand } from './band'
-import { COMMAND_HINT, parseCommand, readLanguageCommand } from './command'
+import { COMMAND_HINT, EFFECT_OFF, parseCommand, readLanguageCommand } from './command'
 import { forgetEffort, namedEffort, rememberEffort } from './effort'
 import {
   currentFacts,
@@ -62,7 +61,7 @@ import {
 } from './pane'
 import { changeLayout, currentLayout } from './settings'
 import { beginTool, endTool, setStatus } from './signal'
-import { MIN_STAGE_ROWS, STAGE_ROWS, stageProps } from './stage'
+import { EFFECT_ROWS, HINT_ROWS, MIN_EFFECT_ROWS, type StageProps } from './stage'
 import { addStar, currentStar, lookUpStar } from './star'
 import { drawStatusLine } from './statusline'
 import { addResponse, countSession, readTotals } from './totals'
@@ -277,13 +276,12 @@ function drawLight<T>(
   }
 }
 
-/** What the light's figures are drawn from now, or undefined while they are off. */
-async function readStage($: EngineInterface) {
-  const { hasEffect, effect = DEFAULT_EFFECT, light, sign = SAMPLE_SIGN } = await currentLayout($)
-  if (!hasEffect) return undefined
-  const { heat } = readMeter(currentWarnings()).fire
+/** What the light's figure is drawn from now, or undefined while it is off. */
+async function readStage($: EngineInterface): Promise<StageProps | undefined> {
+  const { hasEffect, light, sign = SAMPLE_SIGN } = await currentLayout($)
+  if (hasEffect === false) return undefined
 
-  return stageProps(light, effect, heat, sign.join('  '), await readColorless($))
+  return { light, words: sign.join('  '), isColorless: await readColorless($) }
 }
 
 export const register: Register = on => {
@@ -408,12 +406,13 @@ export const register: Register = on => {
   // The desktop app and VS Code raise no StatusLine, so it goes above the prompt.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
     if (e.surface === 'terminal') {
-      const rows = Math.min(STAGE_ROWS, e.props.maxRows)
-      const isShown = !e.props.hasSurvey && rows >= MIN_STAGE_ROWS
+      const rows = Math.min(EFFECT_ROWS, e.props.maxRows)
+      const isShown = !e.props.hasSurvey && rows >= MIN_EFFECT_ROWS
       const stage = isShown ? await readStage($) : undefined
       const beneath = await next(e)
       if (!stage) return beneath
-      const { Box, Client } = $.ui.resolve(e)
+      const { Box, Client, Text } = $.ui.resolve(e)
+      const say = await currentMessages($)
 
       return (
         <Box flexDirection="column">
@@ -422,8 +421,11 @@ export const register: Register = on => {
             module="./stage-view.tsx"
             props={stage}
             width={e.props.bodyColumns}
-            height={rows}
+            height={rows - HINT_ROWS}
           />
+          <Text dimColor wrap="truncate-end">
+            {`${say.effectOff}: ${EFFECT_OFF}`}
+          </Text>
           {beneath}
         </Box>
       )
@@ -483,10 +485,10 @@ export const register: Register = on => {
         return { text: `${say.notify}: ${isNotifying ? 'on' : 'off'}\n${NOTIFY_USAGE}` }
       }
       case 'switchEffect': {
-        const { hasEffect, effect = DEFAULT_EFFECT } = await currentLayout($)
-        const isOn = command.isOn ?? !hasEffect
+        const { hasEffect } = await currentLayout($)
+        const isOn = command.isOn ?? hasEffect === false
 
-        return changeByCommand($, { hasEffect: isOn }, `${say.effect}: ${isOn ? effect : 'off'}`)
+        return changeByCommand($, { hasEffect: isOn }, `${say.effect}: ${isOn ? 'on' : 'off'}`)
       }
       case 'change':
         return changeByCommand($, command.change, command.done)

@@ -134,7 +134,6 @@ Les éléments s'affichent dans l'ordre où vous les saisissez. Un `/` commence 
 | `/zcar emoji-fish` | Passer à l'aquarium d'emojis |
 | `/zcar sign un / deux` | Afficher votre propre texte sur un panneau |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Faire sortir la figure de la lumière au-dessus du prompt / la ranger |
-| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | Régler le nombre de figures (1, 2, 3, 5) |
 | `/zcar color <couleur> <couleur>` | Définir les deux couleurs qui alternent sur les éléments |
 | `/zcar color off` | Désactiver les couleurs des éléments |
 | `/zcar lang <langue>` | Changer la langue des réglages |
@@ -182,7 +181,7 @@ Une virgule ne sépare pas les lignes, elle s'affiche dans le texte, et les guil
 - S'il y a moins de quatre rangées disponibles, l'image est dessinée plus petite.
 - Dans Codex CLI, choisissez-le avec `light` dans `~/.codex/zcar.json`. Codex affiche au plus trois rangées de ligne d'état ; l'image y fait donc trois rangées de haut.
 
-Avec `/zcar effect`, la figure de votre lumière sort sur quatre lignes au-dessus du prompt, et chacune bouge à sa façon. La voiture file et bondit, le chat guette une pelote de laine, le chiot court après une balle qui rebondit, et le pingouin arrive en se dandinant puis glisse sur le ventre. La fusée vole entre les étoiles, le train passe sous sa fumée, des dauphins sautent hors des vagues et une flamme allume les bougies une à une. Elles accélèrent avec le nombre de tokens utilisés et changent avec la lumière. C'est désactivé au départ, sans bouton dans le panneau, et ne s'affiche que dans un terminal ayant au moins trois lignes libres au-dessus du prompt.
+La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa façon. La voiture file et bondit, le chat guette une pelote de laine, le chiot court après une balle qui rebondit, et le pingouin arrive en se dandinant puis glisse sur le ventre. La fusée vole entre les étoiles, le train passe sous sa fumée, des dauphins sautent hors des vagues et une flamme allume les bougies une à une. Elles avancent à vitesse constante, quel que soit le nombre de tokens utilisés, et changent avec la lumière. C'est activé au départ ; `/zcar effect off` le désactive, comme le rappelle la ligne sous la figure. Les figures sont en art ASCII. Elles prennent jusqu'à huit lignes, celle-ci comprise, et ne s'affichent pas avec moins de six. L'effet ne s'affiche que dans un terminal et n'a pas de bouton dans le panneau.
 
 ### Couleurs des éléments
 

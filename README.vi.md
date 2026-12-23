@@ -134,7 +134,6 @@ Các mục hiện theo đúng thứ tự bạn gõ. Dấu `/` bắt đầu một
 | `/zcar emoji-fish` | Chuyển sang bể cá emoji |
 | `/zcar sign một / hai` | Hiện dòng chữ của riêng bạn trên bảng chữ |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Gọi hình của ánh sáng ra phía trên ô nhập / cho về |
-| `/zcar effect light` / `/zcar effect normal` / `/zcar effect heavy` / `/zcar effect storm` | Đặt số hình xuất hiện (1, 2, 3, 5) |
 | `/zcar color <màu> <màu>` | Đặt hai màu tô xen kẽ cho các mục |
 | `/zcar color off` | Tắt màu của các mục |
 | `/zcar lang <ngôn ngữ>` | Đổi ngôn ngữ của phần cài đặt |
@@ -182,7 +181,7 @@ Dấu phẩy không tách dòng mà hiện nguyên trong chữ, và không cần
 - Nếu còn chưa đến bốn hàng trống, hình được vẽ nhỏ hơn.
 - Trong Codex CLI, hãy chọn bằng `light` trong `~/.codex/zcar.json`. Codex chỉ hiện tối đa ba hàng của dòng trạng thái nên ở đó hình cao ba hàng.
 
-Với `/zcar effect`, hình của ánh sáng bạn chọn sẽ ra bốn dòng phía trên ô nhập, mỗi hình chuyển động theo cách riêng. Ô tô lao qua và nhảy vọt, mèo rình cuộn len, cún con chạy theo quả bóng nảy, chim cánh cụt lạch bạch đi vào rồi trượt bằng bụng. Tên lửa bay giữa các vì sao, tàu hỏa nhả khói chạy qua, cá heo nhảy khỏi sóng, và một ngọn lửa lần lượt thắp các cây nến. Càng dùng nhiều token thì càng nhanh, và hình đổi theo ánh sáng. Ban đầu tính năng này tắt, không có nút trong bảng cài đặt và chỉ hiện trong terminal còn ít nhất ba dòng trống phía trên ô nhập.
+Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hình chuyển động theo cách riêng. Ô tô lao qua và nhảy vọt, mèo rình cuộn len, cún con chạy theo quả bóng nảy, chim cánh cụt lạch bạch đi vào rồi trượt bằng bụng. Tên lửa bay giữa các vì sao, tàu hỏa nhả khói chạy qua, cá heo nhảy khỏi sóng, và một ngọn lửa lần lượt thắp các cây nến. Hình chuyển động với tốc độ đều, dù dùng bao nhiêu token, và đổi theo ánh sáng. Ban đầu tính năng này bật; dùng `/zcar effect off` để tắt, như dòng ngay dưới hình cũng nhắc. Hình được vẽ bằng ASCII, chiếm tối đa tám dòng, kể cả dòng nhắc đó, và không hiện nếu còn dưới sáu dòng. Hiệu ứng chỉ hiện trong terminal và không có nút trong bảng cài đặt.
 
 ### Màu của các mục
 

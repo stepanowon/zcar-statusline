@@ -1,11 +1,9 @@
 import { parseColors } from '../shared/colors'
 import {
-  EFFECT_LEVELS,
   EMPTY,
   LIGHTS,
   type Layout,
   SUGGESTED,
-  isEffectLevel,
   parseLines,
   readLight,
 } from '../shared/layout'
@@ -18,10 +16,13 @@ const LIGHT_HINTS = LIGHTS.map(light =>
 ).join(' | ')
 
 /** What can be typed after `/zcar`, as the menu shows it. */
-export const COMMAND_HINT = `[model effort / context 5h | default | off | ${LIGHT_HINTS} | color amber blue | effect on | notify on | lang en]`
+export const COMMAND_HINT = `[model effort / context 5h | default | off | ${LIGHT_HINTS} | color amber blue | effect off | notify on | lang en]`
 
 /** What the person can type after `/zcar effect`; nothing turns it on or off in turn. */
-export const EFFECT_USAGE = `/zcar effect ${['on', 'off', ...EFFECT_LEVELS].join(' | ')}`
+export const EFFECT_USAGE = '/zcar effect on | off'
+
+/** Shown under the effect, for it to be easy to be rid of. */
+export const EFFECT_OFF = '/zcar effect off'
 
 /** What `/zcar` is asked to do. */
 export type Command =
@@ -77,14 +78,9 @@ export function parseCommand(typed: string, say: Messages): Command {
   if (effect) {
     const value = (effect[1] ?? '').trim().toLowerCase()
     if (value === '') return { kind: 'switchEffect' }
-    if (value === 'on' || value === 'off') return { kind: 'switchEffect', isOn: value === 'on' }
 
-    return isEffectLevel(value)
-      ? {
-          kind: 'change',
-          change: { hasEffect: true, effect: value },
-          done: `${say.effect}: ${value}`,
-        }
+    return value === 'on' || value === 'off'
+      ? { kind: 'switchEffect', isOn: value === 'on' }
       : { kind: 'refuse', text: EFFECT_USAGE }
   }
 
