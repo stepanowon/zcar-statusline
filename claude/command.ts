@@ -1,0 +1,91 @@
+import { parseColors } from '../shared/colors'
+import {
+  EMPTY,
+  LIGHTS,
+  type Layout,
+  SUGGESTED,
+  parseLines,
+  readLight,
+} from '../shared/layout'
+import type { Messages } from '../shared/messages'
+import { SIGN_COLUMNS, readSign } from '../shared/sign'
+
+/** The lights as the command takes them, those with more to say spelt out. */
+const LIGHT_HINTS = LIGHTS.map(light =>
+  light === 'kitt' ? 'kitt (car)' : light === 'sign' ? 'sign one / two' : light,
+).join(' | ')
+
+/** What can be typed after `/zcar`, as the menu shows it. */
+export const COMMAND_HINT = `[model effort / context 5h | default | off | ${LIGHT_HINTS} | color amber blue | notify on | lang en]`
+
+/** What `/zcar` is asked to do. */
+export type Command =
+  | { kind: 'open' }
+  /** Tells whether the end of a long turn is notified of. */
+  | { kind: 'tellNotify' }
+  /** Changes the layout, and answers with `done`. */
+  | { kind: 'change'; change: Partial<Layout>; done: string }
+  /** Nothing to do but to answer: what was typed cannot be used. */
+  | { kind: 'refuse'; text: string }
+
+/**
+ * The language typed after `lang`, empty if none is; undefined for any other
+ * command. Read on its own, as the words of the others' answers need a
+ * language already.
+ */
+export function readLanguageCommand(args: string): string | undefined {
+  const lang = /^lang(?:uage)?(?:\s+(.*))?$/s.exec(args.trim())
+
+  return lang ? (lang[1] ?? '').trim() : undefined
+}
+
+/** Reads what was typed after `/zcar`, the language aside; `say` words the answer. */
+export function parseCommand(typed: string, say: Messages): Command {
+  const args = typed.trim()
+  if (args === '') return { kind: 'open' }
+
+  const color = /^colors?(?:\s+(.*))?$/s.exec(args)
+  if (color) {
+    const read = parseColors(color[1] ?? '', say)
+
+    return 'error' in read
+      ? { kind: 'refuse', text: read.error }
+      : { kind: 'change', change: read, done: say.colorsUpdated }
+  }
+
+  const notify = /^notify(?:\s+(.*))?$/s.exec(args)
+  if (notify) {
+    const value = (notify[1] ?? '').trim().toLowerCase()
+
+    return value === 'on' || value === 'off'
+      ? {
+          kind: 'change',
+          change: { isNotifying: value === 'on' },
+          done: `${say.notify}: ${value}`,
+        }
+      : { kind: 'tellNotify' }
+  }
+
+  const written = /^sign\s+(.*)$/s.exec(args)
+  if (written) {
+    const sign = readSign(written[1])
+
+    return sign
+      ? { kind: 'change', change: { light: 'sign', sign }, done: say.lit.sign }
+      : { kind: 'refuse', text: say.signLimits(SIGN_COLUMNS) }
+  }
+
+  const light = readLight(args)
+  if (light) return { kind: 'change', change: { light }, done: say.lit[light] }
+
+  const lines =
+    args === 'off'
+      ? EMPTY.lines
+      : args === 'default'
+        ? SUGGESTED
+        : parseLines(args, say)
+
+  return 'error' in lines
+    ? { kind: 'refuse', text: lines.error }
+    : { kind: 'change', change: { lines }, done: say.updated }
+}

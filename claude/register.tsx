@@ -1,19 +1,14 @@
 import type { EngineInterface, Register, Timer } from 'claude-code'
 
-import { parseColors } from '../shared/colors'
 import { drawFigures, drawLines, placeLines } from '../shared/display'
 import { type Facts, type ItemId, drawState, isAlarming } from '../shared/items'
 import {
-  EMPTY,
-  LIGHTS,
   type Layout,
   OWN_LINES,
   SCENES,
-  SUGGESTED,
-  parseLines,
-  readLight,
   reorder,
 } from '../shared/layout'
+import type { Messages } from '../shared/messages'
 import {
   type Alarm,
   FIRE_ROWS,
@@ -23,10 +18,11 @@ import {
   drawShades,
   timeOf,
 } from '../shared/scene'
-import { SIGN_COLUMNS, drawSign, readSign } from '../shared/sign'
+import { drawSign } from '../shared/sign'
 import type { Tint } from '../shared/tint'
 import { estimateTokens, inputTokens, totalTokens } from '../shared/usage'
 import { drawBand } from './band'
+import { COMMAND_HINT, parseCommand, readLanguageCommand } from './command'
 import { forgetEffort, namedEffort, rememberEffort } from './effort'
 import {
   currentFacts,
@@ -131,18 +127,30 @@ async function changeInPane(
   await gather($)
 }
 
-/** The lights as the command takes them, those with more to say spelt out. */
-const LIGHT_HINTS = LIGHTS.map(light =>
-  light === 'kitt' ? 'kitt (car)' : light === 'sign' ? 'sign one / two' : light,
-).join(' | ')
-
 /** Puts the command in the menu, or puts it there anew in another language. */
 async function registerCommand($: EngineInterface) {
   await $.command.register({
     name: 'zcar',
     description: (await currentMessages($)).description,
-    argumentHint: `[model effort / context 5h | default | off | ${LIGHT_HINTS} | color amber blue | notify on | lang en]`,
+    argumentHint: COMMAND_HINT,
   })
+}
+
+/** Opens the settings pane, and looks up what it shows without waiting for it. */
+async function openPane($: EngineInterface, say: Messages) {
+  await $.ui.open({
+    id: PANE,
+    title: say.title,
+    focus: true,
+    closeOnEscape: true,
+    rows: PANE_ROWS,
+  })
+  setPreviewing(true)
+  void gather($)
+  void lookUpStar($).catch(() => undefined)
+  void lookUpLatest($).catch(() => undefined)
+
+  return { text: say.opened }
 }
 
 /**
@@ -420,11 +428,9 @@ export const register: Register = on => {
   })
 
   on('command.run', { command: 'zcar' }, async ($, e) => {
-    const args = e.args.trim()
-
-    const lang = /^lang(?:uage)?(?:\s+(.*))?$/s.exec(args)
-    if (lang) {
-      const text = await chooseLanguage($, (lang[1] ?? '').trim()).catch(
+    const typed = readLanguageCommand(e.args)
+    if (typed !== undefined) {
+      const text = await chooseLanguage($, typed).catch(
         // Goes back to the language that is still saved.
         async () => (await loadLanguage($)).unsaved,
       )
@@ -434,67 +440,20 @@ export const register: Register = on => {
     }
 
     const say = await loadLanguage($)
-    if (args === '') {
-      await $.ui.open({
-        id: PANE,
-        title: say.title,
-        focus: true,
-        closeOnEscape: true,
-        rows: PANE_ROWS,
-      })
-      setPreviewing(true)
-      void gather($)
-      void lookUpStar($).catch(() => undefined)
-      void lookUpLatest($).catch(() => undefined)
+    const command = parseCommand(e.args, say)
+    switch (command.kind) {
+      case 'open':
+        return openPane($, say)
+      case 'tellNotify': {
+        const { isNotifying } = await currentLayout($)
 
-      return { text: say.opened }
-    }
-
-    const color = /^colors?(?:\s+(.*))?$/s.exec(args)
-    if (color) {
-      const read = parseColors(color[1] ?? '', say)
-      if ('error' in read) return { text: read.error }
-
-      return changeByCommand($, read, say.colorsUpdated)
-    }
-
-    const notify = /^notify(?:\s+(.*))?$/s.exec(args)
-    if (notify) {
-      const typed = (notify[1] ?? '').trim().toLowerCase()
-      if (typed === 'on' || typed === 'off') {
-        return changeByCommand(
-          $,
-          { isNotifying: typed === 'on' },
-          `${say.notify}: ${typed}`,
-        )
+        return { text: `${say.notify}: ${isNotifying ? 'on' : 'off'}\n${NOTIFY_USAGE}` }
       }
-      const { isNotifying } = await currentLayout($)
-
-      return { text: `${say.notify}: ${isNotifying ? 'on' : 'off'}\n${NOTIFY_USAGE}` }
+      case 'change':
+        return changeByCommand($, command.change, command.done)
+      case 'refuse':
+        return { text: command.text }
     }
-
-    const written = /^sign\s+(.*)$/s.exec(args)
-    if (written) {
-      const sign = readSign(written[1])
-      if (!sign) return { text: say.signLimits(SIGN_COLUMNS) }
-
-      return changeByCommand($, { light: 'sign', sign }, say.lit.sign)
-    }
-
-    const light = readLight(args)
-    if (light) {
-      return changeByCommand($, { light }, say.lit[light])
-    }
-
-    const lines =
-      args === 'off'
-        ? EMPTY.lines
-        : args === 'default'
-          ? SUGGESTED
-          : parseLines(args, say)
-    if ('error' in lines) return { text: lines.error }
-
-    return changeByCommand($, { lines }, say.updated)
   })
 
   on('ui.focus', { requestId: PANE }, async (_, e, next) => {
