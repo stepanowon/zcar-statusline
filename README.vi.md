@@ -22,8 +22,8 @@ Bạn cũng có thể chọn hiển thị mô hình, ngữ cảnh, Git, giới h
 | ![Ảnh động: ly cà phê nguội bốc hơi, sôi trào rồi lắng xuống khi công việc kết thúc](images/coffee.gif) | ![Ảnh động: chú cá rời đáy bể để bơi rồi chìm xuống lại khi công việc kết thúc](images/fish.gif) |
 | **Tàu hỏa `/zcar train`** | **Bảng chữ `/zcar sign`** |
 | ![Ảnh động: tàu hơi nước nhả khói chạy đi rồi dừng lại khi công việc kết thúc](images/train.gif) | ![Ảnh động: hai dòng chữ của riêng bạn chạy trên bảng chữ xuống, lên, sang trái và sang phải](images/sign.gif) |
-| **Đèn quét `/zcar scanner`** | |
-| ![Ảnh động: ánh đèn đỏ quét qua lại, nhanh dần khi dùng nhiều token và tắt khi công việc kết thúc](images/scanner.gif) | |
+| **Đèn quét `/zcar scanner`** | **Bể cá emoji `/zcar emoji-fish`** |
+| ![Ảnh động: ánh đèn đỏ quét qua lại, nhanh dần khi dùng nhiều token và tắt khi công việc kết thúc](images/scanner.gif) | ![Ảnh động: ba chú cá emoji rời đáy bể để bơi sang trái rồi chìm xuống lại khi công việc kết thúc](images/emoji-fish.gif) |
 
 [![David Hasselhoff ngồi trên nắp ca-pô của KITT và giơ ngón tay cái (liên kết đến Namuwiki, tiếng Hàn)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 

@@ -22,8 +22,8 @@ Auf Wunsch zeigt es auch Modell, Kontext, Git, Nutzungslimits und mehr an, sodas
 | ![Animation: Kalter Kaffee beginnt zu dampfen, kocht über und beruhigt sich, wenn die Arbeit endet](images/coffee.gif) | ![Animation: Ein Fisch schwimmt vom Sand los und sinkt zurück, wenn die Arbeit endet](images/fish.gif) |
 | **Zug `/zcar train`** | **Anzeigetafel `/zcar sign`** |
 | ![Animation: Ein Dampfzug fährt rauchend los und hält an, wenn die Arbeit endet](images/train.gif) | ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) |
-| **Scanner `/zcar scanner`** | |
-| ![Animation: Das rote Licht wandert hin und her, wird bei steigendem Tokenverbrauch schneller und erlischt, wenn die Arbeit endet](images/scanner.gif) | |
+| **Scanner `/zcar scanner`** | **Emoji-Aquarium `/zcar emoji-fish`** |
+| ![Animation: Das rote Licht wandert hin und her, wird bei steigendem Tokenverbrauch schneller und erlischt, wenn die Arbeit endet](images/scanner.gif) | ![Animation: Drei Emoji-Fische schwimmen vom Sand los, ziehen nach links vorbei und sinken zurück, wenn die Arbeit endet](images/emoji-fish.gif) |
 
 [![David Hasselhoff sitzt mit erhobenem Daumen auf der Motorhaube von K.I.T.T. (Link zu Namuwiki, auf Koreanisch)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 

@@ -22,8 +22,8 @@ You can also choose to show the model, context, Git, usage limits and more, so y
 | ![Animation: cold coffee starts to steam, boils over and calms down when the work ends](images/coffee.gif) | ![Animation: a fish leaves the sand to swim and sinks back when the work ends](images/fish.gif) |
 | **Train `/zcar train`** | **Sign `/zcar sign`** |
 | ![Animation: a steam train sets off, puffing smoke, and stops when the work ends](images/train.gif) | ![Animation: two lines of your own words pass over a sign, down, up, left and right](images/sign.gif) |
-| **Scanner `/zcar scanner`** | |
-| ![Animation: the red light sweeps from side to side, speeds up as tokens are used, and goes dark when the work ends](images/scanner.gif) | |
+| **Scanner `/zcar scanner`** | **Emoji fish tank `/zcar emoji-fish`** |
+| ![Animation: the red light sweeps from side to side, speeds up as tokens are used, and goes dark when the work ends](images/scanner.gif) | ![Animation: three emoji fish leave the sand to swim by to the left and sink back when the work ends](images/emoji-fish.gif) |
 
 [![David Hasselhoff sitting on the hood of KITT with his thumb up (links to Namuwiki, in Korean)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
@@ -328,7 +328,7 @@ Choose the items in `~/.codex/zcar.json`. A `/` starts a new line, and a saved c
 | `version` | Codex version |
 
 - Colors: two different ones of `cyan teal amber blue purple pink`, or `off`
-- Light (`light`): `scanner` (the default), `kitt` / `car` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `coffee` (coffee), `fish` (fish tank), `emoji-fish` (emoji-emoji fish tank), `train` (train) or `sign`
+- Light (`light`): `scanner` (the default), `kitt` / `car` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `coffee` (coffee), `fish` (fish tank), `emoji-fish` (emoji fish tank), `train` (train) or `sign`
 - `sign`: the words on the sign, one or two lines such as `"sign": ["line one", "line two"]`, each up to 30 columns (East Asian letters take two). They show when `light` is `sign`.
 - If an item or color name is wrong, a note such as `zcar: Unknown item: …` takes the place of the second line of items. With a wrong item, the suggested items are shown instead.
 - Items Codex sends no value for show `0` or `--`.

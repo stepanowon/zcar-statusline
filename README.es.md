@@ -22,8 +22,8 @@ También puedes mostrar el modelo, el contexto, Git, los límites de uso y más,
 | ![Animación: un café frío empieza a humear, se desborda y se calma cuando termina el trabajo](images/coffee.gif) | ![Animación: un pez deja la arena para nadar y vuelve al fondo cuando termina el trabajo](images/fish.gif) |
 | **Tren `/zcar train`** | **Letrero `/zcar sign`** |
 | ![Animación: un tren de vapor arranca echando humo y se detiene cuando termina el trabajo](images/train.gif) | ![Animación: dos líneas de tu propio texto pasan por un letrero hacia abajo, arriba, la izquierda y la derecha](images/sign.gif) |
-| **Escáner `/zcar scanner`** | |
-| ![Animación: la luz roja se mueve de un lado a otro, se acelera al usar más tokens y se apaga cuando termina el trabajo](images/scanner.gif) | |
+| **Escáner `/zcar scanner`** | **Acuario de emojis `/zcar emoji-fish`** |
+| ![Animación: la luz roja se mueve de un lado a otro, se acelera al usar más tokens y se apaga cuando termina el trabajo](images/scanner.gif) | ![Animación: tres peces emoji dejan la arena para nadar hacia la izquierda y vuelven al fondo cuando termina el trabajo](images/emoji-fish.gif) |
 
 [![David Hasselhoff sentado en el capó de KITT con el pulgar en alto (enlaza a Namuwiki, en coreano)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 

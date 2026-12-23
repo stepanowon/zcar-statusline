@@ -22,8 +22,8 @@
 | ![动画：凉咖啡冒出热气，沸腾溢出，工作结束后平静下来](images/coffee.gif) | ![动画：在缸底休息的鱼游动起来，工作结束后又沉到缸底](images/fish.gif) |
 | **火车 `/zcar train`** | **电子屏 `/zcar sign`** |
 | ![动画：停着的蒸汽火车冒着烟行驶，工作结束后停下](images/train.gif) | ![动画：电子屏上你自己写的两行文字依次向下、上、左、右移动](images/sign.gif) |
-| **扫描灯 `/zcar scanner`** | |
-| ![动画：红光左右扫动，token 用量增加时加快，工作结束后熄灭](images/scanner.gif) | |
+| **扫描灯 `/zcar scanner`** | **表情鱼缸 `/zcar emoji-fish`** |
+| ![动画：红光左右扫动，token 用量增加时加快，工作结束后熄灭](images/scanner.gif) | ![动画：在缸底休息的三条表情鱼向左游过，工作结束后又沉到缸底](images/emoji-fish.gif) |
 
 [![大卫·哈塞尔霍夫坐在 KITT 的引擎盖上竖起大拇指（点击前往韩语的 Namuwiki）](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
