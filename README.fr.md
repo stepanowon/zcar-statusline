@@ -181,7 +181,9 @@ Une virgule ne sépare pas les lignes, elle s'affiche dans le texte, et les guil
 - S'il y a moins de quatre rangées disponibles, l'image est dessinée plus petite.
 - Dans Codex CLI, choisissez-le avec `light` dans `~/.codex/zcar.json`. Codex affiche au plus trois rangées de ligne d'état ; l'image y fait donc trois rangées de haut.
 
-La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa façon. La voiture file et bondit, le chat guette une pelote de laine, le chiot court après une balle qui rebondit, et le pingouin arrive en se dandinant puis glisse sur le ventre. La fusée vole entre les étoiles, le train passe sous sa fumée, des dauphins sautent hors des vagues et une flamme allume les bougies une à une. Elles avancent à vitesse constante, quel que soit le nombre de tokens utilisés, et changent avec la lumière. C'est activé au départ ; `/zcar effect off` le désactive, comme le rappelle la ligne sous la figure. Les figures sont en art ASCII. Elles prennent jusqu'à huit lignes, celle-ci comprise, et ne s'affichent pas avec moins de six. L'effet ne s'affiche que dans un terminal et n'a pas de bouton dans le panneau.
+La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa façon. La voiture file et bondit, le chat guette une pelote de laine, le chiot court après une balle qui rebondit, et le pingouin arrive en se dandinant puis glisse sur le ventre. La fusée vole entre les étoiles, le train passe sous sa fumée, des dauphins sautent hors des vagues et une flamme allume les bougies une à une. Elles avancent à vitesse constante, quel que soit le nombre de tokens utilisés, et changent avec la lumière. C'est activé au départ ; `/zcar effect` le désactive, comme le rappelle la ligne sous la figure. Les figures sont en art ASCII. Elles prennent jusqu'à huit lignes, celle-ci comprise, et ne s'affichent pas avec moins de six. L'effet ne s'affiche que dans un terminal et n'a pas de bouton dans le panneau.
+
+![Animation d'une voiture en art ASCII qui va et vient au-dessus du prompt et bondit, avec Toggle Effect : /zcar effect en dessous à droite](images/effect.gif)
 
 ### Couleurs des éléments
 

@@ -181,7 +181,9 @@ A comma does not break the line but shows as part of the words, and no quotes ar
 - With fewer than four rows to spare, the picture is drawn smaller.
 - In Codex CLI, choose it with `light` in `~/.codex/zcar.json`. Codex shows three rows of a status line at most, so the picture is three rows tall there.
 
-The figure of your light plays above the prompt, and each moves in its own way. The car races by and leaps, the cat stalks a ball of yarn, the puppy runs after a bouncing ball, and the penguin waddles in and slides off on its belly. The rocket weaves among the stars, the train passes under its smoke, dolphins leap out of the waves, and a flame hops from candle to candle and lights them. They move at a steady speed, however many tokens are used, and change along with the light. This is on at first; `/zcar effect off` turns it off, as the line below the figure says too. The figures are ASCII art. They take up to eight rows, that line included, and do not show with fewer than six. The effect shows only in a terminal, and has no button in the pane.
+The figure of your light plays above the prompt, and each moves in its own way. The car races by and leaps, the cat stalks a ball of yarn, the puppy runs after a bouncing ball, and the penguin waddles in and slides off on its belly. The rocket weaves among the stars, the train passes under its smoke, dolphins leap out of the waves, and a flame hops from candle to candle and lights them. They move at a steady speed, however many tokens are used, and change along with the light. This is on at first; `/zcar effect` turns it off, as the line below the figure says too. The figures are ASCII art. They take up to eight rows, that line included, and do not show with fewer than six. The effect shows only in a terminal, and has no button in the pane.
+
+![Animation of an ASCII art car that drives to and fro above the prompt and leaps, with Toggle Effect : /zcar effect below it on the right](images/effect.gif)
 
 ### Item colors
 

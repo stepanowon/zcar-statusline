@@ -59,7 +59,7 @@ test('the effect is on at first, tells how to turn it off, and stays off', async
   const heightOf = async (props = {}) => {
     const ui = await $.ui.mount({ ...TERMINAL, props: { ...BAND_PROPS, ...props } })
     const client = await ui.find({ type: 'Client', key: 'effect' })
-    const hint = await ui.find({ type: 'Text', text: 'Turn the effect off: /zcar effect off' })
+    const hint = await ui.find({ type: 'Text', text: 'Toggle Effect : /zcar effect' })
     expect(Boolean(hint)).toBe(Boolean(client))
     // What others draw there stays.
     expect(await ui.find({ type: 'Text', text: 'no band' })).toBeDefined()

@@ -22,7 +22,7 @@ import {
 import { drawSign } from '../shared/sign'
 import { estimateTokens, inputTokens, totalTokens } from '../shared/usage'
 import { drawBand } from './band'
-import { COMMAND_HINT, EFFECT_OFF, parseCommand, readLanguageCommand } from './command'
+import { COMMAND_HINT, EFFECT_HINT, parseCommand, readLanguageCommand } from './command'
 import { forgetEffort, namedEffort, rememberEffort } from './effort'
 import {
   currentFacts,
@@ -412,7 +412,6 @@ export const register: Register = on => {
       const beneath = await next(e)
       if (!stage) return beneath
       const { Box, Client, Text } = $.ui.resolve(e)
-      const say = await currentMessages($)
 
       return (
         <Box flexDirection="column">
@@ -423,9 +422,11 @@ export const register: Register = on => {
             width={e.props.bodyColumns}
             height={rows - HINT_ROWS}
           />
-          <Text dimColor wrap="truncate-end">
-            {`${say.effectOff}: ${EFFECT_OFF}`}
-          </Text>
+          <Box width={e.props.bodyColumns} justifyContent="flex-end">
+            <Text dimColor wrap="truncate-end">
+              {EFFECT_HINT}
+            </Text>
+          </Box>
           {beneath}
         </Box>
       )

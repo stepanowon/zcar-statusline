@@ -21,8 +21,8 @@ export const COMMAND_HINT = `[model effort / context 5h | default | off | ${LIGH
 /** What the person can type after `/zcar effect`; nothing turns it on or off in turn. */
 export const EFFECT_USAGE = '/zcar effect on | off'
 
-/** Shown under the effect, for it to be easy to be rid of. */
-export const EFFECT_OFF = '/zcar effect off'
+/** Shown under the effect, for it to be easy to be rid of; the same in every language. */
+export const EFFECT_HINT = 'Toggle Effect : /zcar effect'
 
 /** What `/zcar` is asked to do. */
 export type Command =
