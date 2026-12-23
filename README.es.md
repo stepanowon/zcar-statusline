@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | **Español** | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
-<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff sentado en el capó de KITT con el pulgar en alto (enlaza a Namuwiki, en coreano)" width="360" align="left"></a>
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff sentado en el capó de KITT con el pulgar en alto (enlaza a Namuwiki, en coreano)" width="270" align="left"></a>
 Un plugin que pone el ojo rojo de KITT, de *El coche fantástico* (*Knight Rider*), en la línea de estado de Claude Code.
 Cuantos más tokens usas, más rápido se mueve la luz de un lado a otro; junto a ella aparecen el total de tokens y el coste de la sesión.
 Al principio aparece un coche con el escáner en el morro. En su lugar puedes [elegir](#elegir-la-luz) el escáner solo, una hoguera, una vela, un gato que teclea, un pingüino que se balancea, olas, un cohete o un letrero con tu propio texto.

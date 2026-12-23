@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README.en.md) | **日本語** | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
-<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="キットのボンネットに腰かけて親指を立てるデビッド・ハッセルホフ (クリックすると韓国語のナムウィキへ移動)" width="360" align="left"></a>
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="キットのボンネットに腰かけて親指を立てるデビッド・ハッセルホフ (クリックすると韓国語のナムウィキへ移動)" width="270" align="left"></a>
 ドラマ『ナイトライダー』に登場するキットの赤い目を、Claude Code のステータスラインに表示するプラグインです。
 トークンを多く使うほど光が速く左右に動き、セッションの合計トークン数とコストも一緒に表示します。
 最初はスキャナー付きの車が表示されます。代わりに、スキャナーだけ、焚き火、ろうそく、キーボードを打つ猫、よちよち歩くペンギン、波、ロケット、自分の言葉が流れる電光掲示板を[選ぶこともできます](#光を選ぶ)。

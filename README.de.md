@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | **Deutsch** | [Tiếng Việt](README.vi.md)
 
-<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff sitzt mit erhobenem Daumen auf der Motorhaube von K.I.T.T. (Link zu Namuwiki, auf Koreanisch)" width="360" align="left"></a>
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff sitzt mit erhobenem Daumen auf der Motorhaube von K.I.T.T. (Link zu Namuwiki, auf Koreanisch)" width="270" align="left"></a>
 Ein Plugin, das K.I.T.T.s rotes Auge aus *Knight Rider* in die Statuszeile von Claude Code bringt.
 Je mehr Tokens du verbrauchst, desto schneller wandert das Licht hin und her; daneben stehen die gesamten Tokens und die Kosten der Sitzung.
 Zu Beginn erscheint ein Auto mit dem Scanner in der Front. Stattdessen kannst du auch den Scanner allein, ein Lagerfeuer, eine Kerze, eine tippende Katze, einen watschelnden Pinguin, Wellen, eine Rakete oder eine Anzeigetafel mit deinem eigenen Text [wählen](#licht-wählen).

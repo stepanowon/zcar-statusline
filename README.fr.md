@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | **Français** | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
-<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff assis sur le capot de KITT, le pouce levé (lien vers Namuwiki, en coréen)" width="360" align="left"></a>
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff assis sur le capot de KITT, le pouce levé (lien vers Namuwiki, en coréen)" width="270" align="left"></a>
 Un plugin qui place l'œil rouge de KITT, la voiture de *K 2000* (*Knight Rider*), dans la ligne d'état de Claude Code.
 Plus vous utilisez de tokens, plus la lumière balaie vite de gauche à droite ; le total de tokens et le coût de la session s'affichent à côté.
 Au départ s'affiche une voiture avec le scanner à l'avant. À sa place, vous pouvez [choisir](#choisir-la-lumière) le scanner seul, un feu de camp, une bougie, un chat au clavier, un manchot qui se dandine, des vagues, une fusée ou un panneau avec votre propre texte.
