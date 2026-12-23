@@ -2,10 +2,13 @@
 
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | **Português** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff sentado no capô do KITT com o polegar para cima (link para a Namuwiki, em coreano)" width="360" align="left"></a>
 Um plugin que coloca o olho vermelho do KITT, de *A Super Máquina* (*Knight Rider*), na linha de status do Claude Code.
 Quanto mais tokens você usa, mais rápido a luz se move de um lado para o outro; ao lado dela aparecem o total de tokens e o custo da sessão.
 No início aparece um carro com o scanner na frente. No lugar dele, você pode [escolher](#escolher-a-luz) só o scanner, uma fogueira, uma vela, um gato que digita, um pinguim gingando, ondas, um foguete ou um letreiro com seu próprio texto.
 Também dá para mostrar o modelo, o contexto, o Git, os limites de uso e mais, sem precisar de outra ferramenta de linha de status.
+
+<br clear="left"><br>
 
 | Padrão · Carro `/zcar car` ou `/zcar kitt` |
 | :---: |
@@ -20,8 +23,6 @@ Também dá para mostrar o modelo, o contexto, o Git, os limites de uso e mais, 
 | ![Animação: um pinguim anda gingando no gelo e para no centro quando o trabalho termina](images/penguin.gif) | ![Animação: um gato adormecido acorda para digitar e volta a dormir quando o trabalho termina](images/cat.gif) | ![Animação: um cachorrinho que dorme ao lado da bola acorda para correr atrás dela e volta a dormir quando o trabalho termina](images/puppy.gif) | ![Animação: um café frio começa a soltar vapor, transborda e se acalma quando o trabalho termina](images/coffee.gif) |
 | **Aquário**<br>`/zcar fish` | **Aquário de emojis**<br>`/zcar emoji-fish` | **Trem**<br>`/zcar train` | **Letreiro**<br>`/zcar sign` |
 | ![Animação: um peixe deixa a areia para nadar e volta ao fundo quando o trabalho termina](images/fish.gif) | ![Animação: três peixes emoji deixam a areia para nadar para a esquerda e voltam ao fundo quando o trabalho termina](images/emoji-fish.gif) | ![Animação: um trem a vapor parte soltando fumaça e para quando o trabalho termina](images/train.gif) | ![Animação: duas linhas do seu próprio texto passam por um letreiro para baixo, para cima, para a esquerda e para a direita](images/sign.gif) |
-
-[![David Hasselhoff sentado no capô do KITT com o polegar para cima (link para a Namuwiki, em coreano)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
 - [Instalação](#instalação)
 - [Configuração](#configuração)

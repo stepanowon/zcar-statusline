@@ -2,10 +2,13 @@
 
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | **Français** | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff assis sur le capot de KITT, le pouce levé (lien vers Namuwiki, en coréen)" width="360" align="left"></a>
 Un plugin qui place l'œil rouge de KITT, la voiture de *K 2000* (*Knight Rider*), dans la ligne d'état de Claude Code.
 Plus vous utilisez de tokens, plus la lumière balaie vite de gauche à droite ; le total de tokens et le coût de la session s'affichent à côté.
 Au départ s'affiche une voiture avec le scanner à l'avant. À sa place, vous pouvez [choisir](#choisir-la-lumière) le scanner seul, un feu de camp, une bougie, un chat au clavier, un manchot qui se dandine, des vagues, une fusée ou un panneau avec votre propre texte.
 Vous pouvez aussi afficher le modèle, le contexte, Git, les limites d'utilisation et plus encore : aucun autre outil de ligne d'état n'est nécessaire.
+
+<br clear="left"><br>
 
 | Par défaut · Voiture `/zcar car` ou `/zcar kitt` |
 | :---: |
@@ -20,8 +23,6 @@ Vous pouvez aussi afficher le modèle, le contexte, Git, les limites d'utilisati
 | ![Animation : un manchot se dandine sur la glace et s'arrête au centre à la fin du travail](images/penguin.gif) | ![Animation : un chat endormi se réveille pour taper au clavier et se rendort à la fin du travail](images/cat.gif) | ![Animation : un chiot endormi à côté de sa balle se réveille pour courir après elle et se rendort à la fin du travail](images/puppy.gif) | ![Animation : un café froid se met à fumer, déborde et se calme à la fin du travail](images/coffee.gif) |
 | **Aquarium**<br>`/zcar fish` | **Aquarium d'emojis**<br>`/zcar emoji-fish` | **Train**<br>`/zcar train` | **Panneau**<br>`/zcar sign` |
 | ![Animation : un poisson quitte le sable pour nager et y redescend à la fin du travail](images/fish.gif) | ![Animation : trois poissons emoji quittent le sable pour nager vers la gauche et y redescendent à la fin du travail](images/emoji-fish.gif) | ![Animation : un train à vapeur démarre en fumant et s'arrête à la fin du travail](images/train.gif) | ![Animation : deux lignes de votre propre texte défilent sur un panneau vers le bas, le haut, la gauche et la droite](images/sign.gif) |
-
-[![David Hasselhoff assis sur le capot de KITT, le pouce levé (lien vers Namuwiki, en coréen)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
 - [Installation](#installation)
 - [Configuration](#configuration)

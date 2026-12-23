@@ -2,10 +2,13 @@
 
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | **Deutsch** | [Tiếng Việt](README.vi.md)
 
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff sitzt mit erhobenem Daumen auf der Motorhaube von K.I.T.T. (Link zu Namuwiki, auf Koreanisch)" width="360" align="left"></a>
 Ein Plugin, das K.I.T.T.s rotes Auge aus *Knight Rider* in die Statuszeile von Claude Code bringt.
 Je mehr Tokens du verbrauchst, desto schneller wandert das Licht hin und her; daneben stehen die gesamten Tokens und die Kosten der Sitzung.
 Zu Beginn erscheint ein Auto mit dem Scanner in der Front. Stattdessen kannst du auch den Scanner allein, ein Lagerfeuer, eine Kerze, eine tippende Katze, einen watschelnden Pinguin, Wellen, eine Rakete oder eine Anzeigetafel mit deinem eigenen Text [wählen](#licht-wählen).
 Auf Wunsch zeigt es auch Modell, Kontext, Git, Nutzungslimits und mehr an, sodass du kein weiteres Werkzeug für die Statuszeile brauchst.
+
+<br clear="left"><br>
 
 | Standard · Auto `/zcar car` oder `/zcar kitt` |
 | :---: |
@@ -20,8 +23,6 @@ Auf Wunsch zeigt es auch Modell, Kontext, Git, Nutzungslimits und mehr an, sodas
 | ![Animation: Ein Pinguin watschelt über das Eis und bleibt in der Mitte stehen, wenn die Arbeit endet](images/penguin.gif) | ![Animation: Eine schlafende Katze wacht auf, tippt auf der Tastatur und schläft wieder ein, wenn die Arbeit endet](images/cat.gif) | ![Animation: Ein Welpe schläft neben seinem Ball, läuft ihm dann nach und schläft wieder ein, wenn die Arbeit endet](images/puppy.gif) | ![Animation: Kalter Kaffee beginnt zu dampfen, kocht über und beruhigt sich, wenn die Arbeit endet](images/coffee.gif) |
 | **Aquarium**<br>`/zcar fish` | **Emoji-Aquarium**<br>`/zcar emoji-fish` | **Zug**<br>`/zcar train` | **Anzeigetafel**<br>`/zcar sign` |
 | ![Animation: Ein Fisch schwimmt vom Sand los und sinkt zurück, wenn die Arbeit endet](images/fish.gif) | ![Animation: Drei Emoji-Fische schwimmen vom Sand los, ziehen nach links vorbei und sinken zurück, wenn die Arbeit endet](images/emoji-fish.gif) | ![Animation: Ein Dampfzug fährt rauchend los und hält an, wenn die Arbeit endet](images/train.gif) | ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) |
-
-[![David Hasselhoff sitzt mit erhobenem Daumen auf der Motorhaube von K.I.T.T. (Link zu Namuwiki, auf Koreanisch)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
 - [Installation](#installation)
 - [Einstellungen](#einstellungen)

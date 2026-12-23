@@ -2,10 +2,13 @@
 
 [한국어](README.md) | **English** | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff sitting on the hood of KITT with his thumb up (links to Namuwiki, in Korean)" width="360" align="left"></a>
 A plugin that puts KITT's red eye from *Knight Rider* in the Claude Code status line.
 The more tokens you use, the faster the light sweeps from side to side, with the session's total tokens and cost beside it.
 It starts with a car that has the scanner in its nose. Instead you can [choose](#choosing-the-light) the scanner alone, a campfire, a candle, a cat at its keyboard, a waddling penguin, waves, a rocket, or a sign with your own words.
 You can also choose to show the model, context, Git, usage limits and more, so you need no separate status line tool.
+
+<br clear="left"><br>
 
 | Default · Car `/zcar car` or `/zcar kitt` |
 | :---: |
@@ -20,8 +23,6 @@ You can also choose to show the model, context, Git, usage limits and more, so y
 | ![Animation: a penguin waddles over the ice and stands in the middle when the work ends](images/penguin.gif) | ![Animation: a sleeping cat wakes to type on a keyboard and falls asleep again when the work ends](images/cat.gif) | ![Animation: a puppy asleep beside its ball wakes to run after it and falls asleep again when the work ends](images/puppy.gif) | ![Animation: cold coffee starts to steam, boils over and calms down when the work ends](images/coffee.gif) |
 | **Fish tank**<br>`/zcar fish` | **Emoji fish tank**<br>`/zcar emoji-fish` | **Train**<br>`/zcar train` | **Sign**<br>`/zcar sign` |
 | ![Animation: a fish leaves the sand to swim and sinks back when the work ends](images/fish.gif) | ![Animation: three emoji fish leave the sand to swim by to the left and sink back when the work ends](images/emoji-fish.gif) | ![Animation: a steam train sets off, puffing smoke, and stops when the work ends](images/train.gif) | ![Animation: two lines of your own words pass over a sign, down, up, left and right](images/sign.gif) |
-
-[![David Hasselhoff sitting on the hood of KITT with his thumb up (links to Namuwiki, in Korean)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
 - [Install](#install)
 - [Configure](#configure)

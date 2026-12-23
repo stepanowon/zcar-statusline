@@ -2,10 +2,13 @@
 
 **한국어** | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="키트의 보닛에 걸터앉아 엄지를 든 데이빗 핫셀호프 (클릭하면 나무위키로 이동)" width="360" align="left"></a>
 드라마 *전격 Z작전*에 나오는 키트의 붉은 눈을 Claude Code statusline에 띄우는 플러그인입니다.
 토큰을 많이 쓸수록 불빛이 빠르게 좌우로 움직이고, 세션의 총 토큰과 비용도 함께 보여줍니다.
 처음에는 스캐너를 단 자동차가 나옵니다. 그 대신 스캐너만 띄우거나 타오르는 모닥불과 촛불, 키보드를 치는 고양이, 뒤뚱거리는 펭귄, 파도, 로켓, 직접 쓴 문구가 흐르는 전광판을 [골라 켤 수도](#불빛-고르기) 있습니다.
 모델, 컨텍스트, Git, 사용 한도 같은 항목도 골라서 표시할 수 있어 별도의 statusline 도구 없이 쓸 수 있습니다.
+
+<br clear="left"><br>
 
 | 기본 · 자동차 `/zcar car` 또는 `/zcar kitt` |
 | :---: |
@@ -20,8 +23,6 @@
 | ![펭귄이 빙판 위를 뒤뚱뒤뚱 걷다가 작업이 끝나자 가운데에 서는 애니메이션](images/penguin.gif) | ![자던 고양이가 키보드를 두드리다가 작업이 끝나자 다시 잠드는 애니메이션](images/cat.gif) | ![공 옆에서 자던 강아지가 튀는 공을 쫓아 달리다가 작업이 끝나자 다시 잠드는 애니메이션](images/puppy.gif) | ![식은 커피에서 김이 오르고 끓어 넘치다가 작업이 끝나자 잦아드는 애니메이션](images/coffee.gif) |
 | **어항**<br>`/zcar fish` | **이모지 어항**<br>`/zcar emoji-fish` | **기차**<br>`/zcar train` | **전광판**<br>`/zcar sign` |
 | ![바닥에서 쉬던 물고기가 헤엄치다가 작업이 끝나자 다시 바닥으로 내려가는 애니메이션](images/fish.gif) | ![바닥에서 쉬던 이모지 물고기 세 마리가 왼쪽으로 헤엄쳐 지나가다가 작업이 끝나자 다시 바닥으로 내려가는 애니메이션](images/emoji-fish.gif) | ![서 있던 증기 기관차가 연기를 뿜으며 달리다가 작업이 끝나자 멈추는 애니메이션](images/train.gif) | ![직접 쓴 두 줄 문구가 아래, 위, 왼쪽, 오른쪽으로 지나가는 전광판 애니메이션](images/sign-ko.gif) |
-
-[![키트의 보닛에 걸터앉아 엄지를 든 데이빗 핫셀호프 (클릭하면 나무위키로 이동)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
 - [설치](#설치)
 - [설정](#설정)

@@ -2,10 +2,13 @@
 
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | **简体中文** | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="大卫·哈塞尔霍夫坐在 KITT 的引擎盖上竖起大拇指（点击前往韩语的 Namuwiki）" width="360" align="left"></a>
 把美剧《霹雳游侠》（*Knight Rider*）中 KITT 的红色“眼睛”放进 Claude Code 状态栏的插件。
 消耗的 token 越多，红光左右扫动得越快，旁边还会显示本次会话的 token 总数和费用。
 默认显示一辆带扫描灯的汽车，你也可以把它[换成](#选择灯光)单独的扫描灯、篝火、蜡烛、敲键盘的猫、摇摇摆摆的企鹅、海浪、火箭，或显示你自己文字的电子屏。
 模型、上下文、Git、用量限额等项目也可以自由选择显示，无需再安装其他状态栏工具。
+
+<br clear="left"><br>
 
 | 默认 · 汽车 `/zcar car` 或 `/zcar kitt` |
 | :---: |
@@ -20,8 +23,6 @@
 | ![动画：企鹅在冰面上摇摇摆摆地走，工作结束后站在中间](images/penguin.gif) | ![动画：睡着的猫醒来敲键盘，工作结束后又睡着](images/cat.gif) | ![动画：在球旁睡觉的小狗醒来追着弹跳的球跑，工作结束后又睡着](images/puppy.gif) | ![动画：凉咖啡冒出热气，沸腾溢出，工作结束后平静下来](images/coffee.gif) |
 | **鱼缸**<br>`/zcar fish` | **表情鱼缸**<br>`/zcar emoji-fish` | **火车**<br>`/zcar train` | **电子屏**<br>`/zcar sign` |
 | ![动画：在缸底休息的鱼游动起来，工作结束后又沉到缸底](images/fish.gif) | ![动画：在缸底休息的三条表情鱼向左游过，工作结束后又沉到缸底](images/emoji-fish.gif) | ![动画：停着的蒸汽火车冒着烟行驶，工作结束后停下](images/train.gif) | ![动画：电子屏上你自己写的两行文字依次向下、上、左、右移动](images/sign.gif) |
-
-[![大卫·哈塞尔霍夫坐在 KITT 的引擎盖上竖起大拇指（点击前往韩语的 Namuwiki）](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
 - [安装](#安装)
 - [设置](#设置)

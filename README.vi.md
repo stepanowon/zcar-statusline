@@ -2,10 +2,13 @@
 
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | **Tiếng Việt**
 
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff ngồi trên nắp ca-pô của KITT và giơ ngón tay cái (liên kết đến Namuwiki, tiếng Hàn)" width="360" align="left"></a>
 Plugin đưa con mắt đỏ của KITT trong phim *Knight Rider* lên dòng trạng thái của Claude Code.
 Bạn dùng càng nhiều token, ánh đèn quét qua lại càng nhanh; bên cạnh là tổng số token và chi phí của phiên.
 Ban đầu là chiếc ô tô gắn đèn quét ở mũi xe. Thay cho nó, bạn có thể [chọn](#chọn-ánh-sáng) riêng đèn quét, lửa trại, nến, chú mèo gõ bàn phím, chim cánh cụt lạch bạch, sóng biển, tên lửa hoặc bảng chữ với dòng chữ của riêng bạn.
 Bạn cũng có thể chọn hiển thị mô hình, ngữ cảnh, Git, giới hạn sử dụng và nhiều mục khác, nên không cần thêm công cụ dòng trạng thái nào nữa.
+
+<br clear="left"><br>
 
 | Mặc định · Ô tô `/zcar car` hoặc `/zcar kitt` |
 | :---: |
@@ -20,8 +23,6 @@ Bạn cũng có thể chọn hiển thị mô hình, ngữ cảnh, Git, giới h
 | ![Ảnh động: chim cánh cụt lạch bạch trên băng rồi đứng lại ở giữa khi công việc kết thúc](images/penguin.gif) | ![Ảnh động: chú mèo đang ngủ thức dậy gõ bàn phím rồi ngủ lại khi công việc kết thúc](images/cat.gif) | ![Ảnh động: chú cún con ngủ bên quả bóng thức dậy đuổi theo bóng rồi ngủ lại khi công việc kết thúc](images/puppy.gif) | ![Ảnh động: ly cà phê nguội bốc hơi, sôi trào rồi lắng xuống khi công việc kết thúc](images/coffee.gif) |
 | **Bể cá**<br>`/zcar fish` | **Bể cá emoji**<br>`/zcar emoji-fish` | **Tàu hỏa**<br>`/zcar train` | **Bảng chữ**<br>`/zcar sign` |
 | ![Ảnh động: chú cá rời đáy bể để bơi rồi chìm xuống lại khi công việc kết thúc](images/fish.gif) | ![Ảnh động: ba chú cá emoji rời đáy bể để bơi sang trái rồi chìm xuống lại khi công việc kết thúc](images/emoji-fish.gif) | ![Ảnh động: tàu hơi nước nhả khói chạy đi rồi dừng lại khi công việc kết thúc](images/train.gif) | ![Ảnh động: hai dòng chữ của riêng bạn chạy trên bảng chữ xuống, lên, sang trái và sang phải](images/sign.gif) |
-
-[![David Hasselhoff ngồi trên nắp ca-pô của KITT và giơ ngón tay cái (liên kết đến Namuwiki, tiếng Hàn)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
 - [Cài đặt](#cài-đặt)
 - [Cấu hình](#cấu-hình)
