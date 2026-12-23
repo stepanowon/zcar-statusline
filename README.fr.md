@@ -10,6 +10,8 @@ Vous pouvez aussi afficher le modèle, le contexte, Git, les limites d'utilisati
 | Par défaut · Voiture `/zcar car` ou `/zcar kitt` |
 | :---: |
 | ![Animation : la lumière à l'avant d'une voiture va et vient, puis s'éteint à la fin du travail](images/kitt.gif) |
+| **Scanner `/zcar scanner`** |
+| ![Animation : la lumière rouge balaie de gauche à droite, accélère quand des tokens sont utilisés et s'éteint à la fin du travail](images/scanner.gif) |
 
 | Feu de camp `/zcar fire` | Bougie `/zcar candle` |
 | :---: | :---: |
@@ -22,10 +24,8 @@ Vous pouvez aussi afficher le modèle, le contexte, Git, les limites d'utilisati
 | ![Animation : un café froid se met à fumer, déborde et se calme à la fin du travail](images/coffee.gif) | ![Animation : un poisson quitte le sable pour nager et y redescend à la fin du travail](images/fish.gif) |
 | **Train `/zcar train`** | **Panneau `/zcar sign`** |
 | ![Animation : un train à vapeur démarre en fumant et s'arrête à la fin du travail](images/train.gif) | ![Animation : deux lignes de votre propre texte défilent sur un panneau vers le bas, le haut, la gauche et la droite](images/sign.gif) |
-| **Scanner `/zcar scanner`** | **Aquarium d'emojis `/zcar emoji-fish`** |
-| ![Animation : la lumière rouge balaie de gauche à droite, accélère quand des tokens sont utilisés et s'éteint à la fin du travail](images/scanner.gif) | ![Animation : trois poissons emoji quittent le sable pour nager vers la gauche et y redescendent à la fin du travail](images/emoji-fish.gif) |
-| **Chiot `/zcar puppy`** | |
-| ![Animation : un chiot endormi à côté de sa balle se réveille pour courir après elle et se rendort à la fin du travail](images/puppy.gif) | |
+| **Chiot `/zcar puppy`** | **Aquarium d'emojis `/zcar emoji-fish`** |
+| ![Animation : un chiot endormi à côté de sa balle se réveille pour courir après elle et se rendort à la fin du travail](images/puppy.gif) | ![Animation : trois poissons emoji quittent le sable pour nager vers la gauche et y redescendent à la fin du travail](images/emoji-fish.gif) |
 
 [![David Hasselhoff assis sur le capot de KITT, le pouce levé (lien vers Namuwiki, en coréen)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 

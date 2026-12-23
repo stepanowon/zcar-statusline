@@ -10,6 +10,8 @@ You can also choose to show the model, context, Git, usage limits and more, so y
 | Default · Car `/zcar car` or `/zcar kitt` |
 | :---: |
 | ![Animation: the light in the nose of a car runs to and fro and goes out when the work ends](images/kitt.gif) |
+| **Scanner `/zcar scanner`** |
+| ![Animation: the red light sweeps from side to side, speeds up as tokens are used, and goes dark when the work ends](images/scanner.gif) |
 
 | Campfire `/zcar fire` | Candle `/zcar candle` |
 | :---: | :---: |
@@ -22,10 +24,8 @@ You can also choose to show the model, context, Git, usage limits and more, so y
 | ![Animation: cold coffee starts to steam, boils over and calms down when the work ends](images/coffee.gif) | ![Animation: a fish leaves the sand to swim and sinks back when the work ends](images/fish.gif) |
 | **Train `/zcar train`** | **Sign `/zcar sign`** |
 | ![Animation: a steam train sets off, puffing smoke, and stops when the work ends](images/train.gif) | ![Animation: two lines of your own words pass over a sign, down, up, left and right](images/sign.gif) |
-| **Scanner `/zcar scanner`** | **Emoji fish tank `/zcar emoji-fish`** |
-| ![Animation: the red light sweeps from side to side, speeds up as tokens are used, and goes dark when the work ends](images/scanner.gif) | ![Animation: three emoji fish leave the sand to swim by to the left and sink back when the work ends](images/emoji-fish.gif) |
-| **Puppy `/zcar puppy`** | |
-| ![Animation: a puppy asleep beside its ball wakes to run after it and falls asleep again when the work ends](images/puppy.gif) | |
+| **Puppy `/zcar puppy`** | **Emoji fish tank `/zcar emoji-fish`** |
+| ![Animation: a puppy asleep beside its ball wakes to run after it and falls asleep again when the work ends](images/puppy.gif) | ![Animation: three emoji fish leave the sand to swim by to the left and sink back when the work ends](images/emoji-fish.gif) |
 
 [![David Hasselhoff sitting on the hood of KITT with his thumb up (links to Namuwiki, in Korean)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
