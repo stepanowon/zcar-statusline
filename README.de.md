@@ -13,19 +13,13 @@ Auf Wunsch zeigt es auch Modell, Kontext, Git, Nutzungslimits und mehr an, sodas
 | **Scanner `/zcar scanner`** |
 | ![Animation: Das rote Licht wandert hin und her, wird bei steigendem Tokenverbrauch schneller und erlischt, wenn die Arbeit endet](images/scanner.gif) |
 
-| Lagerfeuer `/zcar fire` | Kerze `/zcar candle` |
-| :---: | :---: |
-| ![Animation: Ein Lagerfeuer lodert über den Holzscheiten und brennt zu Glut herunter, wenn die Arbeit endet](images/campfire.gif) | ![Animation: Eine Kerze flackert und erlischt, wenn die Arbeit endet; nur der Docht glüht rot nach](images/candle.gif) |
-| **Katze `/zcar cat`** | **Pinguin `/zcar penguin`** |
-| ![Animation: Eine schlafende Katze wacht auf, tippt auf der Tastatur und schläft wieder ein, wenn die Arbeit endet](images/cat.gif) | ![Animation: Ein Pinguin watschelt über das Eis und bleibt in der Mitte stehen, wenn die Arbeit endet](images/penguin.gif) |
-| **Wellen `/zcar wave`** | **Rakete `/zcar rocket`** |
-| ![Animation: Auf stiller See türmen sich Wellen auf und legen sich, wenn die Arbeit endet](images/wave.gif) | ![Animation: Eine Rakete hebt auf einer Flamme von der Rampe ab und landet, wenn die Arbeit endet](images/rocket.gif) |
-| **Kaffee `/zcar coffee`** | **Aquarium `/zcar fish`** |
-| ![Animation: Kalter Kaffee beginnt zu dampfen, kocht über und beruhigt sich, wenn die Arbeit endet](images/coffee.gif) | ![Animation: Ein Fisch schwimmt vom Sand los und sinkt zurück, wenn die Arbeit endet](images/fish.gif) |
-| **Zug `/zcar train`** | **Anzeigetafel `/zcar sign`** |
-| ![Animation: Ein Dampfzug fährt rauchend los und hält an, wenn die Arbeit endet](images/train.gif) | ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) |
-| **Welpe `/zcar puppy`** | **Emoji-Aquarium `/zcar emoji-fish`** |
-| ![Animation: Ein Welpe schläft neben seinem Ball, läuft ihm dann nach und schläft wieder ein, wenn die Arbeit endet](images/puppy.gif) | ![Animation: Drei Emoji-Fische schwimmen vom Sand los, ziehen nach links vorbei und sinken zurück, wenn die Arbeit endet](images/emoji-fish.gif) |
+| Lagerfeuer<br>`/zcar fire` | Kerze<br>`/zcar candle` | Wellen<br>`/zcar wave` | Rakete<br>`/zcar rocket` |
+| :---: | :---: | :---: | :---: |
+| ![Animation: Ein Lagerfeuer lodert über den Holzscheiten und brennt zu Glut herunter, wenn die Arbeit endet](images/campfire.gif) | ![Animation: Eine Kerze flackert und erlischt, wenn die Arbeit endet; nur der Docht glüht rot nach](images/candle.gif) | ![Animation: Auf stiller See türmen sich Wellen auf und legen sich, wenn die Arbeit endet](images/wave.gif) | ![Animation: Eine Rakete hebt auf einer Flamme von der Rampe ab und landet, wenn die Arbeit endet](images/rocket.gif) |
+| **Pinguin**<br>`/zcar penguin` | **Katze**<br>`/zcar cat` | **Welpe**<br>`/zcar puppy` | **Kaffee**<br>`/zcar coffee` |
+| ![Animation: Ein Pinguin watschelt über das Eis und bleibt in der Mitte stehen, wenn die Arbeit endet](images/penguin.gif) | ![Animation: Eine schlafende Katze wacht auf, tippt auf der Tastatur und schläft wieder ein, wenn die Arbeit endet](images/cat.gif) | ![Animation: Ein Welpe schläft neben seinem Ball, läuft ihm dann nach und schläft wieder ein, wenn die Arbeit endet](images/puppy.gif) | ![Animation: Kalter Kaffee beginnt zu dampfen, kocht über und beruhigt sich, wenn die Arbeit endet](images/coffee.gif) |
+| **Aquarium**<br>`/zcar fish` | **Emoji-Aquarium**<br>`/zcar emoji-fish` | **Zug**<br>`/zcar train` | **Anzeigetafel**<br>`/zcar sign` |
+| ![Animation: Ein Fisch schwimmt vom Sand los und sinkt zurück, wenn die Arbeit endet](images/fish.gif) | ![Animation: Drei Emoji-Fische schwimmen vom Sand los, ziehen nach links vorbei und sinken zurück, wenn die Arbeit endet](images/emoji-fish.gif) | ![Animation: Ein Dampfzug fährt rauchend los und hält an, wenn die Arbeit endet](images/train.gif) | ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) |
 
 [![David Hasselhoff sitzt mit erhobenem Daumen auf der Motorhaube von K.I.T.T. (Link zu Namuwiki, auf Koreanisch)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 

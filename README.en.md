@@ -13,19 +13,13 @@ You can also choose to show the model, context, Git, usage limits and more, so y
 | **Scanner `/zcar scanner`** |
 | ![Animation: the red light sweeps from side to side, speeds up as tokens are used, and goes dark when the work ends](images/scanner.gif) |
 
-| Campfire `/zcar fire` | Candle `/zcar candle` |
-| :---: | :---: |
-| ![Animation: a campfire blazes over its logs and dies down to embers when the work ends](images/campfire.gif) | ![Animation: a candle flickers and goes out when the work ends, leaving a red wick](images/candle.gif) |
-| **Cat `/zcar cat`** | **Penguin `/zcar penguin`** |
-| ![Animation: a sleeping cat wakes to type on a keyboard and falls asleep again when the work ends](images/cat.gif) | ![Animation: a penguin waddles over the ice and stands in the middle when the work ends](images/penguin.gif) |
-| **Waves `/zcar wave`** | **Rocket `/zcar rocket`** |
-| ![Animation: a calm sea rises into waves and settles when the work ends](images/wave.gif) | ![Animation: a rocket leaves its pad on a flame and lands when the work ends](images/rocket.gif) |
-| **Coffee `/zcar coffee`** | **Fish tank `/zcar fish`** |
-| ![Animation: cold coffee starts to steam, boils over and calms down when the work ends](images/coffee.gif) | ![Animation: a fish leaves the sand to swim and sinks back when the work ends](images/fish.gif) |
-| **Train `/zcar train`** | **Sign `/zcar sign`** |
-| ![Animation: a steam train sets off, puffing smoke, and stops when the work ends](images/train.gif) | ![Animation: two lines of your own words pass over a sign, down, up, left and right](images/sign.gif) |
-| **Puppy `/zcar puppy`** | **Emoji fish tank `/zcar emoji-fish`** |
-| ![Animation: a puppy asleep beside its ball wakes to run after it and falls asleep again when the work ends](images/puppy.gif) | ![Animation: three emoji fish leave the sand to swim by to the left and sink back when the work ends](images/emoji-fish.gif) |
+| Campfire<br>`/zcar fire` | Candle<br>`/zcar candle` | Waves<br>`/zcar wave` | Rocket<br>`/zcar rocket` |
+| :---: | :---: | :---: | :---: |
+| ![Animation: a campfire blazes over its logs and dies down to embers when the work ends](images/campfire.gif) | ![Animation: a candle flickers and goes out when the work ends, leaving a red wick](images/candle.gif) | ![Animation: a calm sea rises into waves and settles when the work ends](images/wave.gif) | ![Animation: a rocket leaves its pad on a flame and lands when the work ends](images/rocket.gif) |
+| **Penguin**<br>`/zcar penguin` | **Cat**<br>`/zcar cat` | **Puppy**<br>`/zcar puppy` | **Coffee**<br>`/zcar coffee` |
+| ![Animation: a penguin waddles over the ice and stands in the middle when the work ends](images/penguin.gif) | ![Animation: a sleeping cat wakes to type on a keyboard and falls asleep again when the work ends](images/cat.gif) | ![Animation: a puppy asleep beside its ball wakes to run after it and falls asleep again when the work ends](images/puppy.gif) | ![Animation: cold coffee starts to steam, boils over and calms down when the work ends](images/coffee.gif) |
+| **Fish tank**<br>`/zcar fish` | **Emoji fish tank**<br>`/zcar emoji-fish` | **Train**<br>`/zcar train` | **Sign**<br>`/zcar sign` |
+| ![Animation: a fish leaves the sand to swim and sinks back when the work ends](images/fish.gif) | ![Animation: three emoji fish leave the sand to swim by to the left and sink back when the work ends](images/emoji-fish.gif) | ![Animation: a steam train sets off, puffing smoke, and stops when the work ends](images/train.gif) | ![Animation: two lines of your own words pass over a sign, down, up, left and right](images/sign.gif) |
 
 [![David Hasselhoff sitting on the hood of KITT with his thumb up (links to Namuwiki, in Korean)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 

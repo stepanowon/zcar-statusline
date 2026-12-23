@@ -13,19 +13,13 @@ También puedes mostrar el modelo, el contexto, Git, los límites de uso y más,
 | **Escáner `/zcar scanner`** |
 | ![Animación: la luz roja se mueve de un lado a otro, se acelera al usar más tokens y se apaga cuando termina el trabajo](images/scanner.gif) |
 
-| Hoguera `/zcar fire` | Vela `/zcar candle` |
-| :---: | :---: |
-| ![Animación: una hoguera arde sobre los troncos y se reduce a brasas cuando termina el trabajo](images/campfire.gif) | ![Animación: una vela titila y se apaga cuando termina el trabajo, dejando la mecha al rojo](images/candle.gif) |
-| **Gato `/zcar cat`** | **Pingüino `/zcar penguin`** |
-| ![Animación: un gato dormido se despierta para teclear y vuelve a dormirse cuando termina el trabajo](images/cat.gif) | ![Animación: un pingüino camina balanceándose sobre el hielo y se queda en el centro cuando termina el trabajo](images/penguin.gif) |
-| **Olas `/zcar wave`** | **Cohete `/zcar rocket`** |
-| ![Animación: en un mar en calma se levantan olas que se apaciguan cuando termina el trabajo](images/wave.gif) | ![Animación: un cohete despega de su plataforma con una llama y aterriza cuando termina el trabajo](images/rocket.gif) |
-| **Café `/zcar coffee`** | **Acuario `/zcar fish`** |
-| ![Animación: un café frío empieza a humear, se desborda y se calma cuando termina el trabajo](images/coffee.gif) | ![Animación: un pez deja la arena para nadar y vuelve al fondo cuando termina el trabajo](images/fish.gif) |
-| **Tren `/zcar train`** | **Letrero `/zcar sign`** |
-| ![Animación: un tren de vapor arranca echando humo y se detiene cuando termina el trabajo](images/train.gif) | ![Animación: dos líneas de tu propio texto pasan por un letrero hacia abajo, arriba, la izquierda y la derecha](images/sign.gif) |
-| **Cachorro `/zcar puppy`** | **Acuario de emojis `/zcar emoji-fish`** |
-| ![Animación: un cachorro dormido junto a su pelota se despierta para correr tras ella y vuelve a dormirse cuando termina el trabajo](images/puppy.gif) | ![Animación: tres peces emoji dejan la arena para nadar hacia la izquierda y vuelven al fondo cuando termina el trabajo](images/emoji-fish.gif) |
+| Hoguera<br>`/zcar fire` | Vela<br>`/zcar candle` | Olas<br>`/zcar wave` | Cohete<br>`/zcar rocket` |
+| :---: | :---: | :---: | :---: |
+| ![Animación: una hoguera arde sobre los troncos y se reduce a brasas cuando termina el trabajo](images/campfire.gif) | ![Animación: una vela titila y se apaga cuando termina el trabajo, dejando la mecha al rojo](images/candle.gif) | ![Animación: en un mar en calma se levantan olas que se apaciguan cuando termina el trabajo](images/wave.gif) | ![Animación: un cohete despega de su plataforma con una llama y aterriza cuando termina el trabajo](images/rocket.gif) |
+| **Pingüino**<br>`/zcar penguin` | **Gato**<br>`/zcar cat` | **Cachorro**<br>`/zcar puppy` | **Café**<br>`/zcar coffee` |
+| ![Animación: un pingüino camina balanceándose sobre el hielo y se queda en el centro cuando termina el trabajo](images/penguin.gif) | ![Animación: un gato dormido se despierta para teclear y vuelve a dormirse cuando termina el trabajo](images/cat.gif) | ![Animación: un cachorro dormido junto a su pelota se despierta para correr tras ella y vuelve a dormirse cuando termina el trabajo](images/puppy.gif) | ![Animación: un café frío empieza a humear, se desborda y se calma cuando termina el trabajo](images/coffee.gif) |
+| **Acuario**<br>`/zcar fish` | **Acuario de emojis**<br>`/zcar emoji-fish` | **Tren**<br>`/zcar train` | **Letrero**<br>`/zcar sign` |
+| ![Animación: un pez deja la arena para nadar y vuelve al fondo cuando termina el trabajo](images/fish.gif) | ![Animación: tres peces emoji dejan la arena para nadar hacia la izquierda y vuelven al fondo cuando termina el trabajo](images/emoji-fish.gif) | ![Animación: un tren de vapor arranca echando humo y se detiene cuando termina el trabajo](images/train.gif) | ![Animación: dos líneas de tu propio texto pasan por un letrero hacia abajo, arriba, la izquierda y la derecha](images/sign.gif) |
 
 [![David Hasselhoff sentado en el capó de KITT con el pulgar en alto (enlaza a Namuwiki, en coreano)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 

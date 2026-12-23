@@ -13,19 +13,13 @@ Vous pouvez aussi afficher le modèle, le contexte, Git, les limites d'utilisati
 | **Scanner `/zcar scanner`** |
 | ![Animation : la lumière rouge balaie de gauche à droite, accélère quand des tokens sont utilisés et s'éteint à la fin du travail](images/scanner.gif) |
 
-| Feu de camp `/zcar fire` | Bougie `/zcar candle` |
-| :---: | :---: |
-| ![Animation : un feu de camp flambe sur ses bûches et se réduit à des braises à la fin du travail](images/campfire.gif) | ![Animation : une bougie vacille puis s'éteint à la fin du travail, ne laissant qu'une mèche rougeoyante](images/candle.gif) |
-| **Chat `/zcar cat`** | **Manchot `/zcar penguin`** |
-| ![Animation : un chat endormi se réveille pour taper au clavier et se rendort à la fin du travail](images/cat.gif) | ![Animation : un manchot se dandine sur la glace et s'arrête au centre à la fin du travail](images/penguin.gif) |
-| **Vagues `/zcar wave`** | **Fusée `/zcar rocket`** |
-| ![Animation : une mer calme se soulève en vagues et s'apaise à la fin du travail](images/wave.gif) | ![Animation : une fusée quitte son pas de tir sur une flamme et se pose à la fin du travail](images/rocket.gif) |
-| **Café `/zcar coffee`** | **Aquarium `/zcar fish`** |
-| ![Animation : un café froid se met à fumer, déborde et se calme à la fin du travail](images/coffee.gif) | ![Animation : un poisson quitte le sable pour nager et y redescend à la fin du travail](images/fish.gif) |
-| **Train `/zcar train`** | **Panneau `/zcar sign`** |
-| ![Animation : un train à vapeur démarre en fumant et s'arrête à la fin du travail](images/train.gif) | ![Animation : deux lignes de votre propre texte défilent sur un panneau vers le bas, le haut, la gauche et la droite](images/sign.gif) |
-| **Chiot `/zcar puppy`** | **Aquarium d'emojis `/zcar emoji-fish`** |
-| ![Animation : un chiot endormi à côté de sa balle se réveille pour courir après elle et se rendort à la fin du travail](images/puppy.gif) | ![Animation : trois poissons emoji quittent le sable pour nager vers la gauche et y redescendent à la fin du travail](images/emoji-fish.gif) |
+| Feu de camp<br>`/zcar fire` | Bougie<br>`/zcar candle` | Vagues<br>`/zcar wave` | Fusée<br>`/zcar rocket` |
+| :---: | :---: | :---: | :---: |
+| ![Animation : un feu de camp flambe sur ses bûches et se réduit à des braises à la fin du travail](images/campfire.gif) | ![Animation : une bougie vacille puis s'éteint à la fin du travail, ne laissant qu'une mèche rougeoyante](images/candle.gif) | ![Animation : une mer calme se soulève en vagues et s'apaise à la fin du travail](images/wave.gif) | ![Animation : une fusée quitte son pas de tir sur une flamme et se pose à la fin du travail](images/rocket.gif) |
+| **Manchot**<br>`/zcar penguin` | **Chat**<br>`/zcar cat` | **Chiot**<br>`/zcar puppy` | **Café**<br>`/zcar coffee` |
+| ![Animation : un manchot se dandine sur la glace et s'arrête au centre à la fin du travail](images/penguin.gif) | ![Animation : un chat endormi se réveille pour taper au clavier et se rendort à la fin du travail](images/cat.gif) | ![Animation : un chiot endormi à côté de sa balle se réveille pour courir après elle et se rendort à la fin du travail](images/puppy.gif) | ![Animation : un café froid se met à fumer, déborde et se calme à la fin du travail](images/coffee.gif) |
+| **Aquarium**<br>`/zcar fish` | **Aquarium d'emojis**<br>`/zcar emoji-fish` | **Train**<br>`/zcar train` | **Panneau**<br>`/zcar sign` |
+| ![Animation : un poisson quitte le sable pour nager et y redescend à la fin du travail](images/fish.gif) | ![Animation : trois poissons emoji quittent le sable pour nager vers la gauche et y redescendent à la fin du travail](images/emoji-fish.gif) | ![Animation : un train à vapeur démarre en fumant et s'arrête à la fin du travail](images/train.gif) | ![Animation : deux lignes de votre propre texte défilent sur un panneau vers le bas, le haut, la gauche et la droite](images/sign.gif) |
 
 [![David Hasselhoff assis sur le capot de KITT, le pouce levé (lien vers Namuwiki, en coréen)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 

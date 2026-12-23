@@ -13,19 +13,13 @@
 | **스캐너 `/zcar scanner`** |
 | ![스캐너의 붉은 불빛이 좌우로 움직이다가 토큰이 늘면 빨라지고, 작업이 끝나면 꺼지는 애니메이션](images/scanner.gif) |
 
-| 모닥불 `/zcar fire` | 촛불 `/zcar candle` |
-| :---: | :---: |
-| ![장작 위에서 타오르던 모닥불이 작업이 끝나자 잔불로 사그라드는 애니메이션](images/campfire.gif) | ![흔들리며 타던 촛불이 작업이 끝나자 꺼지고 심지만 붉게 남는 애니메이션](images/candle.gif) |
-| **고양이 `/zcar cat`** | **펭귄 `/zcar penguin`** |
-| ![자던 고양이가 키보드를 두드리다가 작업이 끝나자 다시 잠드는 애니메이션](images/cat.gif) | ![펭귄이 빙판 위를 뒤뚱뒤뚱 걷다가 작업이 끝나자 가운데에 서는 애니메이션](images/penguin.gif) |
-| **파도 `/zcar wave`** | **로켓 `/zcar rocket`** |
-| ![잔잔하던 바다에 파도가 높아졌다가 작업이 끝나자 가라앉는 애니메이션](images/wave.gif) | ![발사대의 로켓이 불꽃을 뿜으며 날다가 작업이 끝나자 내려앉는 애니메이션](images/rocket.gif) |
-| **커피잔 `/zcar coffee`** | **어항 `/zcar fish`** |
-| ![식은 커피에서 김이 오르고 끓어 넘치다가 작업이 끝나자 잦아드는 애니메이션](images/coffee.gif) | ![바닥에서 쉬던 물고기가 헤엄치다가 작업이 끝나자 다시 바닥으로 내려가는 애니메이션](images/fish.gif) |
-| **기차 `/zcar train`** | **전광판 `/zcar sign`** |
-| ![서 있던 증기 기관차가 연기를 뿜으며 달리다가 작업이 끝나자 멈추는 애니메이션](images/train.gif) | ![직접 쓴 두 줄 문구가 아래, 위, 왼쪽, 오른쪽으로 지나가는 전광판 애니메이션](images/sign-ko.gif) |
-| **강아지 `/zcar puppy`** | **이모지 어항 `/zcar emoji-fish`** |
-| ![공 옆에서 자던 강아지가 튀는 공을 쫓아 달리다가 작업이 끝나자 다시 잠드는 애니메이션](images/puppy.gif) | ![바닥에서 쉬던 이모지 물고기 세 마리가 왼쪽으로 헤엄쳐 지나가다가 작업이 끝나자 다시 바닥으로 내려가는 애니메이션](images/emoji-fish.gif) |
+| 모닥불<br>`/zcar fire` | 촛불<br>`/zcar candle` | 파도<br>`/zcar wave` | 로켓<br>`/zcar rocket` |
+| :---: | :---: | :---: | :---: |
+| ![장작 위에서 타오르던 모닥불이 작업이 끝나자 잔불로 사그라드는 애니메이션](images/campfire.gif) | ![흔들리며 타던 촛불이 작업이 끝나자 꺼지고 심지만 붉게 남는 애니메이션](images/candle.gif) | ![잔잔하던 바다에 파도가 높아졌다가 작업이 끝나자 가라앉는 애니메이션](images/wave.gif) | ![발사대의 로켓이 불꽃을 뿜으며 날다가 작업이 끝나자 내려앉는 애니메이션](images/rocket.gif) |
+| **펭귄**<br>`/zcar penguin` | **고양이**<br>`/zcar cat` | **강아지**<br>`/zcar puppy` | **커피잔**<br>`/zcar coffee` |
+| ![펭귄이 빙판 위를 뒤뚱뒤뚱 걷다가 작업이 끝나자 가운데에 서는 애니메이션](images/penguin.gif) | ![자던 고양이가 키보드를 두드리다가 작업이 끝나자 다시 잠드는 애니메이션](images/cat.gif) | ![공 옆에서 자던 강아지가 튀는 공을 쫓아 달리다가 작업이 끝나자 다시 잠드는 애니메이션](images/puppy.gif) | ![식은 커피에서 김이 오르고 끓어 넘치다가 작업이 끝나자 잦아드는 애니메이션](images/coffee.gif) |
+| **어항**<br>`/zcar fish` | **이모지 어항**<br>`/zcar emoji-fish` | **기차**<br>`/zcar train` | **전광판**<br>`/zcar sign` |
+| ![바닥에서 쉬던 물고기가 헤엄치다가 작업이 끝나자 다시 바닥으로 내려가는 애니메이션](images/fish.gif) | ![바닥에서 쉬던 이모지 물고기 세 마리가 왼쪽으로 헤엄쳐 지나가다가 작업이 끝나자 다시 바닥으로 내려가는 애니메이션](images/emoji-fish.gif) | ![서 있던 증기 기관차가 연기를 뿜으며 달리다가 작업이 끝나자 멈추는 애니메이션](images/train.gif) | ![직접 쓴 두 줄 문구가 아래, 위, 왼쪽, 오른쪽으로 지나가는 전광판 애니메이션](images/sign-ko.gif) |
 
 [![키트의 보닛에 걸터앉아 엄지를 든 데이빗 핫셀호프 (클릭하면 나무위키로 이동)](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 

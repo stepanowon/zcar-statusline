@@ -13,19 +13,13 @@
 | **扫描灯 `/zcar scanner`** |
 | ![动画：红光左右扫动，token 用量增加时加快，工作结束后熄灭](images/scanner.gif) |
 
-| 篝火 `/zcar fire` | 蜡烛 `/zcar candle` |
-| :---: | :---: |
-| ![动画：篝火在木柴上燃烧，工作结束后渐渐变成余烬](images/campfire.gif) | ![动画：烛火摇曳，工作结束后熄灭，只留下发红的烛芯](images/candle.gif) |
-| **猫 `/zcar cat`** | **企鹅 `/zcar penguin`** |
-| ![动画：睡着的猫醒来敲键盘，工作结束后又睡着](images/cat.gif) | ![动画：企鹅在冰面上摇摇摆摆地走，工作结束后站在中间](images/penguin.gif) |
-| **海浪 `/zcar wave`** | **火箭 `/zcar rocket`** |
-| ![动画：平静的海面涌起波浪，工作结束后恢复平静](images/wave.gif) | ![动画：火箭喷着火焰离开发射台，工作结束后落回](images/rocket.gif) |
-| **咖啡 `/zcar coffee`** | **鱼缸 `/zcar fish`** |
-| ![动画：凉咖啡冒出热气，沸腾溢出，工作结束后平静下来](images/coffee.gif) | ![动画：在缸底休息的鱼游动起来，工作结束后又沉到缸底](images/fish.gif) |
-| **火车 `/zcar train`** | **电子屏 `/zcar sign`** |
-| ![动画：停着的蒸汽火车冒着烟行驶，工作结束后停下](images/train.gif) | ![动画：电子屏上你自己写的两行文字依次向下、上、左、右移动](images/sign.gif) |
-| **小狗 `/zcar puppy`** | **表情鱼缸 `/zcar emoji-fish`** |
-| ![动画：在球旁睡觉的小狗醒来追着弹跳的球跑，工作结束后又睡着](images/puppy.gif) | ![动画：在缸底休息的三条表情鱼向左游过，工作结束后又沉到缸底](images/emoji-fish.gif) |
+| 篝火<br>`/zcar fire` | 蜡烛<br>`/zcar candle` | 海浪<br>`/zcar wave` | 火箭<br>`/zcar rocket` |
+| :---: | :---: | :---: | :---: |
+| ![动画：篝火在木柴上燃烧，工作结束后渐渐变成余烬](images/campfire.gif) | ![动画：烛火摇曳，工作结束后熄灭，只留下发红的烛芯](images/candle.gif) | ![动画：平静的海面涌起波浪，工作结束后恢复平静](images/wave.gif) | ![动画：火箭喷着火焰离开发射台，工作结束后落回](images/rocket.gif) |
+| **企鹅**<br>`/zcar penguin` | **猫**<br>`/zcar cat` | **小狗**<br>`/zcar puppy` | **咖啡**<br>`/zcar coffee` |
+| ![动画：企鹅在冰面上摇摇摆摆地走，工作结束后站在中间](images/penguin.gif) | ![动画：睡着的猫醒来敲键盘，工作结束后又睡着](images/cat.gif) | ![动画：在球旁睡觉的小狗醒来追着弹跳的球跑，工作结束后又睡着](images/puppy.gif) | ![动画：凉咖啡冒出热气，沸腾溢出，工作结束后平静下来](images/coffee.gif) |
+| **鱼缸**<br>`/zcar fish` | **表情鱼缸**<br>`/zcar emoji-fish` | **火车**<br>`/zcar train` | **电子屏**<br>`/zcar sign` |
+| ![动画：在缸底休息的鱼游动起来，工作结束后又沉到缸底](images/fish.gif) | ![动画：在缸底休息的三条表情鱼向左游过，工作结束后又沉到缸底](images/emoji-fish.gif) | ![动画：停着的蒸汽火车冒着烟行驶，工作结束后停下](images/train.gif) | ![动画：电子屏上你自己写的两行文字依次向下、上、左、右移动](images/sign.gif) |
 
 [![大卫·哈塞尔霍夫坐在 KITT 的引擎盖上竖起大拇指（点击前往韩语的 Namuwiki）](images/knight-rider.png)](https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84)
 
