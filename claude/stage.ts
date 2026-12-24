@@ -104,6 +104,9 @@ const NAVY: Rgb = [0x6c, 0x84, 0xc8]
 const ICE: Rgb = [0x6c, 0xb0, 0xdc]
 const SEA: Rgb = [0x2c, 0x74, 0xc8]
 const FOAM: Rgb = [0x5a, 0xac, 0xe6]
+const BROWN: Rgb = [0xa8, 0x78, 0x48]
+const CREAM: Rgb = [0xd8, 0xc0, 0x9c]
+const BARK: Rgb = [0x7a, 0x56, 0x34]
 const LIME: Rgb = [0x90, 0xac, 0x28]
 const WAX: Rgb = [0xb8, 0xa4, 0x80]
 const COFFEE: Rgb = [0xb0, 0x70, 0x38]
@@ -233,13 +236,19 @@ const ROCKET = [
   ' |/              ',
 ]
 
+/** Stars that twinkle, and pass by to the left at this pace. */
+function twinkle(canvas: Canvas, time: number, pace: number) {
+  const { columns, rows } = canvas
+  for (let i = 0; i < columns / 7; i++) {
+    const x = turnOf(hash(i, 5) * columns - time * pace * (3 + 5 * hash(i, 6)), columns)
+    canvas.put(x, hash(i, 7) * rows, Math.sin(time * 3 + i * 2) > 0 ? '+' : '.', GOLD)
+  }
+}
+
 /** The rocket weaves among the stars on its flame. */
 const fly: Play = (canvas, time) => {
   const { columns, rows } = canvas
-  for (let i = 0; i < columns / 7; i++) {
-    const x = turnOf(hash(i, 5) * columns - time * (3 + 5 * hash(i, 6)), columns)
-    canvas.put(x, hash(i, 7) * rows, Math.sin(time * 3 + i * 2) > 0 ? '+' : '.', GOLD)
-  }
+  twinkle(canvas, time, 1)
   const { x, isBack, gone, behind } = ride(columns, time * 24, 17)
   const up = Math.round(((rows - ROCKET.length) / 2) * (1 + Math.sin(gone / 11)))
   canvas.picture(ROCKET, x, up, {
@@ -255,6 +264,62 @@ const fly: Play = (canvas, time) => {
       canvas.put(behind(far + (off === 0 ? 1 : 0)), up + 2 + off, letter, flameColor(clamp(level + 0.15)))
     }
   }
+}
+
+/** An owl on its branch, as it looks to the left, ahead and to the right. */
+const OWL = [
+  ['  /\\_____/\\  ', ' ((O) (O)  ) ', ' (   V     ) ', ' /(  ~~~  )\\ ', '  `--"-"--\'  '],
+  ['  /\\_____/\\  ', ' ( (O) (O) ) ', ' (    V    ) ', ' /(  ~~~  )\\ ', '  `--"-"--\'  '],
+  ['  /\\_____/\\  ', ' (  (O) (O)) ', ' (     V   ) ', ' /(  ~~~  )\\ ', '  `--"-"--\'  '],
+]
+/** Its wings up, and down. */
+const OWL_FLIES = [
+  [
+    ' \\`-.   /\\___/\\   .-\'/ ',
+    '  \\  `-( (O,O) )-\'  /  ',
+    '   `-._ \\ ~~~ / _.-\'   ',
+    '         `"-"\'         ',
+  ],
+  [
+    '        /\\___/\\        ',
+    '   _.--( (O,O) )--._   ',
+    ' .\' _.-\'\\ ~~~ /\'-._ \'. ',
+    '/.-\'     `"-"\'     \'-.\\',
+  ],
+]
+/** Where it looks while it sits, one after the other, and for how long each. */
+const GLANCES = [1, 0, 0, 1, 2, 2, 1]
+const GLANCE_SECONDS = 0.7
+const BRANCH = '-'.repeat(33)
+
+/** The owl flies in under the stars, looks about from a branch, and flies off. */
+const perch: Play = (canvas, time) => {
+  const { columns, rows } = canvas
+  twinkle(canvas, time, 0)
+  const middle = Math.floor(columns / 2)
+  canvas.put(middle - (BRANCH.length >> 1), 0, BRANCH, BARK)
+
+  const speed = 24
+  // From out of sight to the branch.
+  const way = middle + 12
+  const flight = way / speed
+  const stay = GLANCES.length * GLANCE_SECONDS
+  const lap = 2 * flight + stay
+  const age = time % lap
+  const look = { color: BROWN, paints: { O: GOLD, V: ORANGE, ',': ORANGE, '"': ORANGE, '~': CREAM } }
+  const sat = age - flight
+  if (sat >= 0 && sat < stay) {
+    const owl = OWL[GLANCES[Math.floor(sat / GLANCE_SECONDS)]!]!
+    // It blinks now and then.
+    const isBlinking = sat % (3 * GLANCE_SECONDS) > 3 * GLANCE_SECONDS - 0.2
+    canvas.picture(isBlinking ? owl.map(row => row.replaceAll('O', '-')) : owl, middle - 6, 0, look)
+    return
+  }
+  // How far from the branch it is: before it, then past it.
+  const off = (sat < 0 ? sat : sat - stay) * speed
+  const isBack = Math.floor(time / lap) % 2 === 1
+  const up = 1 + Math.round((rows - 5) * Math.sin((Math.min(1, Math.abs(off) / way) * Math.PI) / 2))
+  canvas.picture(OWL_FLIES[turnOf(time * 6, 2)]!, middle + (isBack ? -off : off) - 11, up, look)
 }
 
 const ENGINE = [
@@ -470,6 +535,7 @@ const PLAYS: Record<Light, Play> = {
   penguin: slide,
   cat: hunt,
   puppy: chase,
+  owl: perch,
   coffee: serve,
   fish: swim,
   'emoji-fish': school,

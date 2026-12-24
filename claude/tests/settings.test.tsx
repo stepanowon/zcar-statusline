@@ -158,6 +158,6 @@ test('the command names every light in its hint', async ($, on) => {
   await $.session.start(START)
   await clock.settle()
   expect(hints).toEqual([
-    '[model effort / context 5h | default | off | scanner | kitt (car) | fire | candle | wave | rocket | penguin | cat | puppy | coffee | fish | emoji-fish | train | sign one / two | color amber blue | effect off | notify on | lang en]',
+    '[model effort / context 5h | default | off | scanner | kitt (car) | fire | candle | wave | rocket | penguin | cat | puppy | owl | coffee | fish | emoji-fish | train | sign one / two | color amber blue | effect off | notify on | lang en]',
   ])
 })

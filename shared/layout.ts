@@ -8,6 +8,7 @@ import { FISH_TANK } from './fish'
 import { ITEM_IDS, type ItemId } from './items'
 import { KITT } from './kitt'
 import { ENGLISH, type Messages } from './messages'
+import { OWL } from './owl'
 import { PENGUIN } from './penguin'
 import { PUPPY } from './puppy'
 import { ROCKET } from './rocket'
@@ -34,6 +35,7 @@ export const LIGHTS = [
   'penguin',
   'cat',
   'puppy',
+  'owl',
   'coffee',
   'fish',
   'emoji-fish',
@@ -95,6 +97,7 @@ export const SCENES = {
   penguin: PENGUIN,
   cat: CAT,
   puppy: PUPPY,
+  owl: OWL,
   coffee: COFFEE_MUG,
   fish: FISH_TANK,
   'emoji-fish': EMOJI_FISH_TANK,

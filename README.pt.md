@@ -23,6 +23,8 @@ Também dá para mostrar o modelo, o contexto, o Git, os limites de uso e mais, 
 | ![Animação: um pinguim anda gingando no gelo e para no centro quando o trabalho termina](images/penguin.gif) | ![Animação: um gato adormecido acorda para digitar e volta a dormir quando o trabalho termina](images/cat.gif) | ![Animação: um cachorrinho que dorme ao lado da bola acorda para correr atrás dela e volta a dormir quando o trabalho termina](images/puppy.gif) | ![Animação: um café frio começa a soltar vapor, transborda e se acalma quando o trabalho termina](images/coffee.gif) |
 | **Aquário**<br>`/zcar fish` | **Aquário de emojis**<br>`/zcar emoji-fish` | **Trem**<br>`/zcar train` | **Letreiro**<br>`/zcar sign` |
 | ![Animação: um peixe deixa a areia para nadar e volta ao fundo quando o trabalho termina](images/fish.gif) | ![Animação: três peixes emoji deixam a areia para nadar para a esquerda e voltam ao fundo quando o trabalho termina](images/emoji-fish.gif) | ![Animação: um trem a vapor parte soltando fumaça e para quando o trabalho termina](images/train.gif) | ![Animação: duas linhas do seu próprio texto passam por um letreiro para baixo, para cima, para a esquerda e para a direita](images/sign.gif) |
+| **Coruja**<br>`/zcar owl` | | | |
+| ![Animação: uma coruja que dorme no galho acorda para olhar ao redor e volta a dormir quando o trabalho termina](images/owl.gif) | | | |
 
 - [Instalação](#instalação)
 - [Configuração](#configuração)
@@ -107,7 +109,7 @@ Digite `/zcar` no Claude Code para abrir o painel de configuração. As mudança
 | `Desligar os adicionados` | Desligar todos os itens adicionados (seu próprio `statusLine` continua) |
 | `Ocultar sua linha de status` / `Mostrar sua linha de status` | Ocultar ou mostrar a saída do seu próprio `statusLine` |
 | `Cores: …` | Mudar as duas cores que se alternam nos itens |
-| `Luz: …` | Percorrer `kitt → fire → candle → wave → rocket → penguin → cat → puppy → coffee → fish → emoji-fish → train → sign → scanner` |
+| `Luz: …` | Percorrer `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → emoji-fish → train → sign → scanner` |
 | `Avisar ao terminar (1 min+): …` | Ativar / desativar o aviso ao fim de um trabalho longo |
 | `Idioma: …` | Percorrer `auto` (o idioma do sistema) e os nove idiomas |
 
@@ -130,6 +132,7 @@ Os itens aparecem na ordem em que você os digita. Uma `/` começa uma nova linh
 | `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Mudar para as ondas / o foguete / o pinguim |
 | `/zcar cat` | Mudar para o gato |
 | `/zcar puppy` | Mudar para o cachorrinho |
+| `/zcar owl` | Mudar para a coruja |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Mudar para o café / o aquário / o trem |
 | `/zcar emoji-fish` | Mudar para o aquário de emojis |
 | `/zcar sign um / dois` | Mostrar seu próprio texto em um letreiro |
@@ -162,6 +165,7 @@ Logo após a instalação aparece o carro, nas quatro linhas da esquerda. `/zcar
 | Pinguim `/zcar penguin` | Fica no centro do gelo | Anda gingando de um lado para o outro | Bate as asas e neva mais |
 | Gato `/zcar cat` | Dorme | Digita no teclado | Digita mais rápido, de rabo em pé |
 | Cachorrinho `/zcar puppy` | Dorme ao lado da bola | Corre atrás da bola que quica | Põe a língua para fora, e a bola quica mais alto |
+| Coruja `/zcar owl` | Dorme no galho | Vira a cabeça e olha ao redor | Arregala os olhos e bate as asas |
 | Café `/zcar coffee` | Café frio no copo | Solta vapor | Ferve e transborda |
 | Aquário `/zcar fish` | O peixe descansa na areia | Nada de um lado para o outro | Nada mais rápido, com mais bolhas |
 | Aquário de emojis `/zcar emoji-fish` | 🐠🐟🐡 descansam na areia | Passam nadando para a esquerda | Nadam mais rápido, com mais bolhas |
@@ -181,7 +185,7 @@ A vírgula não separa as linhas, ela aparece no texto, e não é preciso usar a
 - Com menos de quatro linhas livres, o desenho fica menor.
 - No Codex CLI, escolha com `light` em `~/.codex/zcar.json`. O Codex mostra no máximo três linhas na linha de status, então lá o desenho tem três linhas de altura.
 
-A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O carro passa correndo e salta, o gato persegue um novelo, o cachorrinho corre atrás de uma bola que quica e o pinguim entra gingando e desliza de barriga. O foguete voa entre as estrelas, o trem passa soltando fumaça, golfinhos saltam das ondas e uma chama acende as velas uma a uma. Movem-se em velocidade constante, não importa quantos tokens sejam usados, e mudam junto com a luz. Começa ativado; `/zcar effect` o desativa, como diz também a linha abaixo da figura. As figuras são arte ASCII. Ocupam até oito linhas, incluindo essa, e não aparecem com menos de seis. Só aparece em um terminal e não tem botão no painel.
+A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O carro passa correndo e salta, o gato persegue um novelo, o cachorrinho corre atrás de uma bola que quica e o pinguim entra gingando e desliza de barriga. O foguete voa entre as estrelas, o trem passa soltando fumaça, golfinhos saltam das ondas e uma chama acende as velas uma a uma. A coruja chega voando, olha ao redor de um galho e vai embora voando. Movem-se em velocidade constante, não importa quantos tokens sejam usados, e mudam junto com a luz. Começa ativado; `/zcar effect` o desativa, como diz também a linha abaixo da figura. As figuras são arte ASCII. Ocupam até oito linhas, incluindo essa, e não aparecem com menos de seis. Só aparece em um terminal e não tem botão no painel.
 
 ![Animação de um carro em arte ASCII que vai e volta acima do prompt e salta, com Toggle Effect : /zcar effect abaixo à direita](images/effect.gif)
 
@@ -248,7 +252,7 @@ Em um terminal onde a variável de ambiente `NO_COLOR` desativa as cores, o bril
 
 ![Linha de status sem cor, com o carro desenhado com linhas e a luz com caracteres sombreados](images/no-color-snapshot.png)
 
-![Animação do carro, do scanner, da fogueira, da vela, da onda, do foguete, do pinguim, do gato, do cachorrinho, do café, do aquário, do aquário de emojis e do trem desenhados sem cor, que se movem durante o trabalho e param quando ele termina](images/no-color-lights.gif)
+![Animação do carro, do scanner, da fogueira, da vela, da onda, do foguete, do pinguim, do gato, do cachorrinho, da coruja, do café, do aquário, do aquário de emojis e do trem desenhados sem cor, que se movem durante o trabalho e param quando ele termina](images/no-color-lights.gif)
 
 ### Velocidade do scanner e intensidade do fogo
 
@@ -332,7 +336,7 @@ Escolha os itens em `~/.codex/zcar.json`. Uma `/` começa uma nova linha, e uma 
 | `version` | Versão do Codex |
 
 - Cores: duas diferentes entre `cyan teal amber blue purple pink`, ou `off`
-- Luz (`light`): `scanner` (padrão), `kitt` / `car` (carro), `fire`, `candle`, `wave` (ondas), `rocket` (foguete), `penguin` (pinguim), `cat` (gato), `puppy` (cachorrinho), `coffee` (café), `fish` (aquário), `emoji-fish` (aquário de emojis), `train` (trem) ou `sign` (letreiro)
+- Luz (`light`): `scanner` (padrão), `kitt` / `car` (carro), `fire`, `candle`, `wave` (ondas), `rocket` (foguete), `penguin` (pinguim), `cat` (gato), `puppy` (cachorrinho), `owl` (coruja), `coffee` (café), `fish` (aquário), `emoji-fish` (aquário de emojis), `train` (trem) ou `sign` (letreiro)
 - `sign`: o texto do letreiro, uma ou duas linhas como `"sign": ["linha um", "linha dois"]`, de até 30 colunas cada. Aparece quando `light` é `sign`.
 - Se o nome de um item ou de uma cor estiver errado, um aviso como `zcar: Unknown item: …` ocupa o lugar da segunda linha de itens. Se o erro for em um item, os itens sugeridos são mostrados no lugar.
 - Itens para os quais o Codex não envia valor mostram `0` ou `--`.

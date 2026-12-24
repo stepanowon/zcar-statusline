@@ -7,6 +7,7 @@ import { COFFEE_MUG } from '../coffee'
 import { EMOJI_FISH_TANK } from '../emojiFish'
 import { FISH_TANK } from '../fish'
 import { SCENES } from '../layout'
+import { OWL } from '../owl'
 import { PENGUIN } from '../penguin'
 import { PUPPY } from '../puppy'
 import { ROCKET } from '../rocket'
@@ -104,6 +105,7 @@ for (const [name, scene] of Object.entries({
   ROCKET,
   PENGUIN,
   PUPPY,
+  OWL,
   KITT,
   COFFEE_MUG,
   FISH_TANK,
@@ -303,8 +305,8 @@ test('some scenes warn in their pictures, at rest as well', () => {
   }
 })
 
-test('the puppy, the coffee, the fish and the train stand still at rest', () => {
-  for (const scene of [PUPPY, COFFEE_MUG, FISH_TANK, EMOJI_FISH_TANK, TRAIN]) {
+test('the puppy, the owl, the coffee, the fish and the train stand still at rest', () => {
+  for (const scene of [PUPPY, OWL, COFFEE_MUG, FISH_TANK, EMOJI_FISH_TANK, TRAIN]) {
     for (const draw of [drawCells, drawShades]) {
       for (const rows of [3, FIRE_ROWS]) {
         const asleep = JSON.stringify(draw(scene, rows, { time: 0, heat: 0 }))
@@ -385,6 +387,21 @@ test('the puppy keeps its ball in sight, however high it bounces', () => {
 /** The puppy as a terminal without color shows it. */
 const glyphLines = (rows: number, time: number, heat: number) =>
   drawShades(PUPPY, rows, { time, heat }).map(row => row.map(({ glyph }) => glyph).join(''))
+
+test('the owl sleeps at rest, looks about at work, and beats its wings with many tokens alone', () => {
+  for (const rows of [3, FIRE_ROWS]) {
+    const text = (time: number, heat: number) =>
+      drawShades(OWL, rows, { time, heat }).map(row => row.map(({ glyph }) => glyph).join(''))
+    const all = (heat: number) => TIMES.map(time => text(time, heat).join('\n'))
+    expect(all(0).every(one => one.includes('ZZZ') && one.includes('-,-'))).toBe(true)
+    expect(all(heatFor(0)).some(one => /ZZZ|@|\\\)/.test(one))).toBe(false)
+    // To the left, ahead and to the right.
+    const eyes = all(heatFor(0)).map(one => one.split('\n').find(row => row.includes('O,O'))?.indexOf('O,O'))
+    expect(new Set(eyes.filter(at => at !== undefined)).size).toBe(3)
+    expect(all(1).some(one => one.includes('\\)___(/'))).toBe(true)
+    expect(all(1).some(one => one.includes('@,@'))).toBe(true)
+  }
+})
 
 test('the emoji fish swim to the left, the way they look', () => {
   const at = (time: number) =>
