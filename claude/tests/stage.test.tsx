@@ -60,8 +60,8 @@ for (const light of LIGHTS) {
         const lines = textOf(light, time, { columns, rows, isColorless: true }).split('\n')
         expect(lines.length).toBe(rows)
         expect(lines.every(line => widthOf(line) === columns)).toBe(true)
-        // In letters, as dots would run together.
-        if (light !== 'sign') expect(lines.every(line => /^[ -~]*$/.test(line))).toBe(true)
+        // In shades of the same dots: no light is ASCII art.
+        if (light !== 'sign') expect(lines.every(line => /^[ ░▒▓▀▄█]*$/.test(line))).toBe(true)
       }
     }
     const runs = draw(light, 2.5, { isColorless: true }).flat()
@@ -93,8 +93,25 @@ test('the figures have the colors they have in the status line, whichever way th
 })
 
 test('the stars do not touch the owl', () => {
+  const stars = new Set(['#d9a030', '#7a5c24'])
   for (let time = 0; time < 30; time += 0.1) {
-    expect(/[^ ]\+|\+[^ ]/.test(textOf('owl', time, { isColorless: true }))).toBe(false)
+    // The dots from the top, two rows of them to a row of text.
+    const dots = draw('owl', time).flatMap(runs => {
+      const cells = runs.flatMap(({ text, color, back }) => Array.from(text, letter => ({ letter, color, back })))
+
+      return [
+        cells.map(({ letter, color }) => ('▀█'.includes(letter) ? color : undefined)),
+        cells.map(({ letter, color, back }) => (letter === '▀' ? back : color)),
+      ]
+    })
+    const touched = dots.some((row, y) =>
+      row.some(
+        (dot, x) =>
+          stars.has(dot!) &&
+          [-1, 0, 1].some(by => [-1, 0, 1].some(over => (by || over) && dots[y + by]?.[x + over])),
+      ),
+    )
+    expect(touched).toBe(false)
   }
 })
 

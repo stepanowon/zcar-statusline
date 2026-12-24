@@ -23,6 +23,24 @@ type Paints = Record<string, Rgb>
 /** The heat of a scene of the status line as it plays here: that of plain work. */
 const HEAT = 0.8
 
+/** How bright a color is, 0 to 255. */
+const lightOf = ([r, g, b]: Rgb) => 0.299 * r + 0.587 * g + 0.114 * b
+/** Below the first a dot is left dark where there is no color, and from the second on it is bright. */
+const DARK = 60
+const BRIGHT = 114
+/** Two dots without color, by how bright the upper and the lower one are: dark, dim or bright. */
+const SHADES = [
+  [' ', '░', '▄'],
+  ['░', '▒', '▓'],
+  ['▀', '▓', '█'],
+] as const
+
+const shadeOf = (rgb: Rgb | undefined) => {
+  const light = rgb ? lightOf(rgb) : 0
+
+  return light < DARK ? 0 : light < BRIGHT ? 1 : 2
+}
+
 /** A stage of square dots, two rows of them to a row of text; `up` counts them from the ground. */
 class Dots {
   private readonly dots: (Rgb | undefined)[][]
@@ -66,10 +84,18 @@ class Dots {
     })
   }
 
-  /** In characters, each with two dots. */
-  runs(): Run[][] {
+  /** In characters, each with two dots; without color, in shades. */
+  runs(isColorless: boolean): Run[][] {
     return Array.from({ length: this.height / 2 }, (_, row) => {
       const [upper, lower] = [this.dots[this.height - 1 - 2 * row]!, this.dots[this.height - 2 - 2 * row]!]
+      if (isColorless) {
+        const shades = Array.from(
+          { length: this.columns },
+          (_, column) => SHADES[shadeOf(upper[column])]![shadeOf(lower[column])]!,
+        )
+
+        return [{ text: shades.join('') }]
+      }
       const runs: Run[] = []
       for (let column = 0; column < this.columns; column++) {
         const [top, bottom] = [upper[column], lower[column]].map(rgb => rgb && hex(rgb))
@@ -571,8 +597,10 @@ const sweep: Play = (stage, time) => {
   }
 }
 
-/** The lights that play in dots, as they are drawn in the status line; the sign's words stay letters. */
-const PLAYS: Partial<Record<Light, Play>> = {
+/** All but the sign, whose words are letters. */
+type Figure = Exclude<Light, 'sign'>
+
+const PLAYS: Record<Figure, Play> = {
   scanner: sweep,
   kitt: drive,
   fire: blaze,
@@ -588,12 +616,10 @@ const PLAYS: Partial<Record<Light, Play>> = {
   train: haul,
 }
 
-/** The light at play in dots, or undefined if it has none. */
-export function drawDotStage(light: Light, time: number, columns: number, rows: number): Run[][] | undefined {
-  const play = PLAYS[light]
-  if (!play) return undefined
+/** The light at play in dots, as it is drawn in the status line. */
+export function drawDotStage(light: Figure, isColorless: boolean, time: number, columns: number, rows: number): Run[][] {
   const stage = new Dots(columns, rows)
-  play(stage, time)
+  PLAYS[light](stage, time)
 
-  return stage.runs()
+  return stage.runs(isColorless)
 }
