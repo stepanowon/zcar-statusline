@@ -49,6 +49,33 @@ for (const light of LIGHTS) {
   })
 }
 
+test('the penguin keeps the color of its beak both ways, and its tail that of its body', () => {
+  const colors = { '<_o': new Set<string>(), 'o_>': new Set<string>() }
+  const tails = new Set<string>()
+  for (let time = 0; time < 30; time += 0.1) {
+    for (const runs of draw('penguin', time)) {
+      const cells = runs.flatMap(({ text, color }) => Array.from(text, letter => ({ letter, color })))
+      const text = cells.map(({ letter }) => letter).join('')
+      for (const beak of ['<_o', 'o_>'] as const) {
+        const at = text.indexOf(beak)
+        if (at >= 0) colors[beak].add(cells[at + beak.indexOf(beak === '<_o' ? '<' : '>')]!.color!)
+      }
+      const tail = /<_{9}|_{9}>/.exec(text)
+      if (tail) tails.add(cells[tail[0][0] === '<' ? tail.index : tail.index + 9]!.color!)
+    }
+  }
+  expect(colors['<_o'].size).toBe(1)
+  expect([...colors['<_o']]).toEqual([...colors['o_>']])
+  expect(tails.size).toBe(1)
+  expect(tails.has([...colors['o_>']][0]!)).toBe(false)
+})
+
+test('the stars do not touch the owl', () => {
+  for (let time = 0; time < 30; time += 0.1) {
+    expect(/[^ ]\+|\+[^ ]/.test(textOf('owl', time))).toBe(false)
+  }
+})
+
 const TERMINAL = { ...BAND, surface: 'terminal' } as const
 
 test('the effect is on at first, tells how to turn it off, and stays off', async ($, on) => {

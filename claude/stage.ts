@@ -29,10 +29,12 @@ const MIRRORED: Record<string, string> = Object.fromEntries(
 
 type Look = {
   color: Rgb
-  /** The letters that have a color of their own. */
+  /** The letters that have a color of their own, as the picture has them when it looks to the right. */
   paints?: Record<string, Rgb>
   /** Whether it looks to the left; the pictures look to the right. */
   isBack?: boolean
+  /** Whether it keeps a cell clear on either side, for its outline not to run into another's. */
+  isApart?: boolean
 }
 
 /** What stands in a cell; the second cell of a wide letter is covered by it. */
@@ -68,24 +70,32 @@ class Canvas {
     if (width === 2) row[column + 1] = 'covered'
   }
 
+  /** A dot of the background, where it touches nothing to its left or right. */
+  speck(x: number, up: number, text: string, color?: Rgb) {
+    const row = this.cells[this.rows - 1 - Math.floor(up)]
+    const column = Math.floor(x)
+    if (row && !row[column - 1] && !row[column] && !row[column + 1]) this.put(x, up, text, color)
+  }
+
   /** A picture whose lowest row is at `low`; it hides what is behind it, up to its outline. */
-  picture(picture: readonly string[], x: number, low: number, { color, paints = {}, isBack }: Look) {
+  picture(picture: readonly string[], x: number, low: number, { color, paints = {}, isBack, isApart }: Look) {
     const wide = Math.max(...picture.map(row => row.length))
     picture.forEach((row, at) => {
-      const seen = isBack
-        ? Array.from(row.padEnd(wide), letter => MIRRORED[letter] ?? letter).reverse()
-        : Array.from(row)
+      const seen = isBack ? Array.from(row.padEnd(wide)).reverse() : Array.from(row)
       const start = seen.findIndex(letter => letter !== ' ')
       const end = seen.findLastIndex(letter => letter !== ' ')
-      for (let i = Math.max(0, start); i <= end; i++) {
+      if (start < 0) return
+      const up = Math.floor(low) + picture.length - 1 - at
+      for (let i = start; i <= end; i++) {
         const letter = seen[i]!
         this.put(
           Math.floor(x) + i,
-          Math.floor(low) + picture.length - 1 - at,
-          letter,
+          up,
+          isBack ? (MIRRORED[letter] ?? letter) : letter,
           letter === ' ' ? undefined : (paints[letter] ?? color),
         )
       }
+      if (isApart) for (const i of [start - 1, end + 1]) this.put(Math.floor(x) + i, up, ' ')
     })
   }
 }
@@ -149,7 +159,7 @@ const CAT = [
 ]
 const CAT_WAITS = ['  | |-----| |', '  |_|     |_|']
 const CAT_RUNS = [
-  [' _/ /-----\\ \\_', '/_/        \\__>'],
+  [' _/ /-----\\ \\_', '/__/       \\__>'],
   ['   \\ \\---/ /', '    \\_\\ /_/'],
 ]
 /** A ball two rows high. */
@@ -178,7 +188,7 @@ const hunt: Play = (canvas, time) => {
 
 const PUPPY = [
   '            ,-.__  ',
-  ' /         /| o  \\@',
+  '  /        /| o  \\@',
   '  \\_______/ |_|___/',
   '  (          )  U  ',
 ]
@@ -190,7 +200,7 @@ const chase: Play = (canvas, time) => {
   const { x, isBack, gone } = ride(canvas.columns, time * 18, width)
   const step = turnOf(gone / 4, 2)
   const isWagging = turnOf(time * 6, 2) === 1
-  const body = PUPPY.map((row, at) => (at === 1 && isWagging ? `|${row.slice(1).replace('/', ' ')}` : row))
+  const body = PUPPY.map((row, at) => (at === 1 && isWagging ? row.replace('  /', ' \\ ') : row))
   canvas.picture([...body, PUPPY_LEGS[step]!], isBack ? x + 11 : x, Math.min(step, canvas.rows - 5), {
     color: TAN,
     paints: { U: PINK, '@': SMOKE },
@@ -236,19 +246,18 @@ const ROCKET = [
   ' |/              ',
 ]
 
-/** Stars that twinkle, and pass by to the left at this pace. */
+/** Stars that twinkle behind what is there already, and pass by to the left at this pace. */
 function twinkle(canvas: Canvas, time: number, pace: number) {
   const { columns, rows } = canvas
   for (let i = 0; i < columns / 7; i++) {
     const x = turnOf(hash(i, 5) * columns - time * pace * (3 + 5 * hash(i, 6)), columns)
-    canvas.put(x, hash(i, 7) * rows, Math.sin(time * 3 + i * 2) > 0 ? '+' : '.', GOLD)
+    canvas.speck(x, hash(i, 7) * rows, Math.sin(time * 3 + i * 2) > 0 ? '+' : '.', GOLD)
   }
 }
 
 /** The rocket weaves among the stars on its flame. */
 const fly: Play = (canvas, time) => {
   const { columns, rows } = canvas
-  twinkle(canvas, time, 1)
   const { x, isBack, gone, behind } = ride(columns, time * 24, 17)
   const up = Math.round(((rows - ROCKET.length) / 2) * (1 + Math.sin(gone / 11)))
   canvas.picture(ROCKET, x, up, {
@@ -264,6 +273,7 @@ const fly: Play = (canvas, time) => {
       canvas.put(behind(far + (off === 0 ? 1 : 0)), up + 2 + off, letter, flameColor(clamp(level + 0.15)))
     }
   }
+  twinkle(canvas, time, 1)
 }
 
 /** An owl on its branch, as it looks to the left, ahead and to the right. */
@@ -272,21 +282,37 @@ const OWL = [
   ['  /\\_____/\\  ', ' ( (O) (O) ) ', ' (    V    ) ', ' /(  ~~~  )\\ ', '  `--"-"--\'  '],
   ['  /\\_____/\\  ', ' (  (O) (O)) ', ' (     V   ) ', ' /(  ~~~  )\\ ', '  `--"-"--\'  '],
 ]
-/** Its wings up, and down. */
+/**
+ * On the wing, seen from the side with its face to us: a round head, a fan of a
+ * tail and broad wings in rows of feathers, up, level and down. A small head with
+ * ears between two pointed wings would be a bat.
+ */
 const OWL_FLIES = [
   [
-    ' \\`-.   /\\___/\\   .-\'/ ',
-    '  \\  `-( (O,O) )-\'  /  ',
-    '   `-._ \\ ~~~ / _.-\'   ',
-    '         `"-"\'         ',
+    '    .-======.          ',
+    '     \\\\\\:::::\\ .-"""-. ',
+    ' ___..\\\\\\:::::(( O,O ))',
+    "<_=_=_~~~~~~~~~'-.V.-' ",
   ],
   [
-    '        /\\___/\\        ',
-    '   _.--( (O,O) )--._   ',
-    ' .\' _.-\'\\ ~~~ /\'-._ \'. ',
-    '/.-\'     `"-"\'     \'-.\\',
+    '               .-"""-. ',
+    " ___..-=======(( O,O ))",
+    "<_=_=///::::::~'-.V.-' ",
+    "    '-======-'         ",
+  ],
+  [
+    ' ___...------- .-"""-. ',
+    '<_=_=_/:::::::(( O,O ))',
+    "     ///::::::/'-.V.-' ",
+    "    '-======-'         ",
   ],
 ]
+/** Slow strokes, as an owl's are: up, level, down and level again. */
+const STROKES = [0, 1, 2, 1]
+const STROKE_PACE = 6
+/** The columns of the picture, and the middle of its head. */
+const OWL_WIDTH = 23
+const OWL_HEAD = 18
 /** Where it looks while it sits, one after the other, and for how long each. */
 const GLANCES = [1, 0, 0, 1, 2, 2, 1]
 const GLANCE_SECONDS = 0.7
@@ -295,13 +321,12 @@ const BRANCH = '-'.repeat(33)
 /** The owl flies in under the stars, looks about from a branch, and flies off. */
 const perch: Play = (canvas, time) => {
   const { columns, rows } = canvas
-  twinkle(canvas, time, 0)
   const middle = Math.floor(columns / 2)
   canvas.put(middle - (BRANCH.length >> 1), 0, BRANCH, BARK)
 
   const speed = 24
   // From out of sight to the branch.
-  const way = middle + 12
+  const way = middle + OWL_HEAD + 1
   const flight = way / speed
   const stay = GLANCES.length * GLANCE_SECONDS
   const lap = 2 * flight + stay
@@ -313,13 +338,21 @@ const perch: Play = (canvas, time) => {
     // It blinks now and then.
     const isBlinking = sat % (3 * GLANCE_SECONDS) > 3 * GLANCE_SECONDS - 0.2
     canvas.picture(isBlinking ? owl.map(row => row.replaceAll('O', '-')) : owl, middle - 6, 0, look)
+    twinkle(canvas, time, 0)
     return
   }
   // How far from the branch it is: before it, then past it.
   const off = (sat < 0 ? sat : sat - stay) * speed
   const isBack = Math.floor(time / lap) % 2 === 1
   const up = 1 + Math.round((rows - 5) * Math.sin((Math.min(1, Math.abs(off) / way) * Math.PI) / 2))
-  canvas.picture(OWL_FLIES[turnOf(time * 6, 2)]!, middle + (isBack ? -off : off) - 11, up, look)
+  // Its head comes to where it is once it sits.
+  const x = isBack ? middle - off - (OWL_WIDTH - 1 - OWL_HEAD) : middle + off - OWL_HEAD
+  canvas.picture(OWL_FLIES[STROKES[turnOf(time * STROKE_PACE, STROKES.length)]!]!, x, up, {
+    ...look,
+    paints: { ...look.paints, '"': BROWN, ':': CREAM },
+    isBack,
+  })
+  twinkle(canvas, time, 0)
 }
 
 const ENGINE = [
@@ -332,7 +365,7 @@ const ENGINE = [
 const COACH = [
   '                ',
   ' ______________ ',
-  ' | [] [] [] []| ',
+  ' | []  []  [] | ',
   '=|____________|=',
   '  (@)------(@)  ',
 ]
@@ -348,14 +381,15 @@ const haul: Play = (canvas, time) => {
     isBack,
   })
   // The puffs stay where they left the chimney, rise and thin out.
+  const steps = isBack ? Math.ceil(gone) : Math.floor(gone)
   for (let i = 0; i < 9; i++) {
-    const far = i * 5 + (gone % 5)
+    const far = i * 5 + (steps % 5)
     canvas.put(ahead(-7 - far), 5 + Math.min(1, far / 12), far < 8 ? 'o' : far < 26 ? 'O' : '.', SMOKE)
     if (far > 6 && far < 30) canvas.put(ahead(-9 - far), 5 + Math.min(1, far / 16), 'o', SMOKE)
   }
 }
 
-const DOLPHIN = ['       _/|__     ', " \\\\_.-'     o'-. ", ' //-.______,___=>']
+const DOLPHIN = ['       _/|___    ', " \\\\_.-'     o'-. ", ' //-.______,___=>']
 
 /** Waves roll along, and a dolphin leaps out of them. */
 const surf: Play = (canvas, time) => {
@@ -455,7 +489,7 @@ function bubble(canvas: Canvas, time: number) {
     const beat = time * (0.25 + 0.1 * hash(i, 11)) + hash(i, 12)
     const age = beat % 1
     const x = hash(Math.floor(beat), i + 20) * columns + Math.sin(time * 2 + i)
-    canvas.glyph(x, age * rows, age < 0.4 ? '.' : age < 0.75 ? 'o' : 'O', 1, FOAM)
+    canvas.speck(x, age * rows, age < 0.4 ? '.' : age < 0.75 ? 'o' : 'O', FOAM)
   }
 }
 
@@ -468,7 +502,11 @@ const swim: Play = (canvas, time) => {
     const isBack = i % 2 === 1
     const along = (gone % lap) - 12
     const up = (rows - 3) * (0.5 + 0.5 * Math.sin(time * 0.9 + i * 2.3))
-    canvas.picture(FISH[turnOf(gone / 3, 2)]!, isBack ? columns - 12 - along : along, Math.round(up), { color, isBack })
+    canvas.picture(FISH[turnOf(gone / 3, 2)]!, isBack ? columns - 12 - along : along, Math.round(up), {
+      color,
+      isBack,
+      isApart: true,
+    })
   })
   bubble(canvas, time)
 }
