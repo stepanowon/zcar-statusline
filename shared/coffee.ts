@@ -18,16 +18,17 @@ const FLOOR = 2
 /** The heat above which it steams. */
 const STEAMING = 0.3
 
-/** Where the steam rises from, the last only while the coffee boils. */
-const WISPS = [4, 7, 5.5]
+/** Where the steam rises from, and while the coffee boils; the wisps curl together, so that none meet. */
+const WISPS = [4, 7]
+const BOILING_WISPS = [4, 6, 8]
 
 /** Whether steam is seen `above` the coffee, which it leaves in curls. */
 function isSteam(column: number, above: number, time: number, heat: number, rise: number) {
   if (heat < STEAMING || above >= rise * clamp(heat / 0.75)) return false
 
-  return WISPS.slice(0, heat > BUSY_HEAT ? 3 : 2).some(
-    (from, i) => Math.round(from + 1.2 * Math.sin(above * 1.1 - time * 3 + i * 2.2)) === column,
-  )
+  const curl = Math.round(1.2 * Math.sin(above * 1.1 - time * 3))
+
+  return (heat > BUSY_HEAT ? BOILING_WISPS : WISPS).some(from => from + curl === column)
 }
 
 /** Whether a drop runs down the glass at this height. */
@@ -47,7 +48,10 @@ function look(
   const isInside = column > LEFT && column < RIGHT
 
   if (up === 0) return column >= LEFT - 1 && column <= RIGHT + 1 ? SAUCER : undefined
-  if (up === 1) return isInside ? GLASS : undefined
+  // A ring of three dots, which in a low mug reaches down to its bottom.
+  const ring = up - (brim - 2)
+  const isHandle = Math.abs(ring) === 1 ? column === RIGHT + 1 : ring === 0 && column === RIGHT + 2
+  if (up === 1) return isInside || isHandle ? GLASS : undefined
   if (isInside && up < FLOOR + level) {
     return tintRgb(up === FLOOR + level - 1 ? CREMA : COFFEE, tint)
   }
@@ -60,10 +64,7 @@ function look(
     }
   }
   if (up < brim) {
-    if (column === LEFT || column === RIGHT) return GLASS
-    const isHandle =
-      up === FLOOR || up === brim - 1 ? column === RIGHT + 1 : column === RIGHT + 2
-    if (isHandle) return GLASS
+    if (column === LEFT || column === RIGHT || isHandle) return GLASS
   }
 
   return isSteam(column, up - FLOOR - level, time, heat, 5) ? STEAM : undefined

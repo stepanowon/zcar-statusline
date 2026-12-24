@@ -32,16 +32,18 @@ const WHOLE = [
   'RGGR RGGR Y K  ',
   'RGGR RGGRRRRRR ',
   'RRRRKRRRRRRRRRL',
-  ' W W  W W W W  ',
+  'W  W  W W W W  ',
 ]
 const LOW = [
   'KKKK KKKK Y K  ',
   'RGGR RGGRRRRRR ',
   'RRRRKRRRRRRRRRL',
-  ' W W  W W W W  ',
+  'W  W  W W W W  ',
 ]
 const COLUMNS = 19
 const CHIMNEY = 12
+/** The lamp at its front: what goes by behind the train is hidden up to there. */
+const FRONT = 14
 /** Where the signal stands, two dots wide, and its post. */
 const SIGNAL = 17
 
@@ -103,7 +105,8 @@ const scene = (rows: number, picture: string[]): Scene => ({
 
         return isPuff ? SMOKE : undefined
       }
-      // A tree goes by behind the train.
+      if (column < FRONT) return undefined
+      // A tree goes by behind the train, whose wheels alone would show its trunk.
       const tree = (column + step) % TREES
       if (tree === 16 && up <= 3) return up === 1 ? SLEEPER : TREE
       if ((tree === 15 || tree === 17) && up === 2) return TREE
@@ -125,7 +128,7 @@ function lettersAt({ time: swept, heat, alarm }: Moment, rows: number): string[]
   const lamp = alarm ? (alarm.isOn ? '(!)' : '( )') : '   '
   const post = alarm ? '|' : ' '
   const wheel = step % 2 === 0 ? 'o' : 'O'
-  const wheels = ` ${wheel} ${wheel}  ${wheel} ${wheel} ${wheel} ${wheel}`
+  const wheels = `${wheel}  ${wheel}  ${wheel} ${wheel} ${wheel} ${wheel}`
   const track = Array.from({ length: COLUMNS }, (_, column) =>
     wheels[column]?.trim() || ((column + step) % SLEEPERS === 0 ? '+' : '-'),
   ).join('')

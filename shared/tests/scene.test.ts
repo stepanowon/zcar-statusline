@@ -361,11 +361,69 @@ test('the emoji fish stay whole, apart and in the water, two columns each', () =
   }
 })
 
+/** What is seen in the middle of each dot, row by row from the top. */
+const dotsOf = (scene: Scene, time: number, heat: number) => {
+  const at = scene.at({ time, heat })
+
+  return Array.from({ length: scene.rows * 2 }, (_, row) =>
+    Array.from({ length: scene.columns }, (_, x) =>
+      String(at(x - scene.columns / 2 + 0.5, scene.rows * 2 - row - 0.5) ?? ''),
+    ),
+  )
+}
+
+test('the rocket is as wide to its left as to its right, and its flame does not stain it', () => {
+  for (const rocket of [ROCKET, ROCKET.short!]) {
+    for (const row of dotsOf(rocket, 1, 0)) {
+      expect(row.map(Boolean)).toEqual(row.map(Boolean).reverse())
+    }
+    const top = (time: number) => dotsOf(rocket, time, 1).slice(0, rocket.rows * 2 - 3)
+    for (const time of TIMES) expect(top(time)).toEqual(top(0))
+  }
+})
+
+test('the pupils of the owl have its eyes or feathers above them', () => {
+  for (const owl of [OWL, OWL.short!]) {
+    for (const time of TIMES) {
+      const dots = dotsOf(owl, time, heatFor(0))
+      dots.forEach((row, y) =>
+        row.forEach((dot, x) => {
+          if (dot === '36,26,24') expect(dots[y - 1]![x]).not.toBe('')
+        }),
+      )
+    }
+  }
+})
+
+test('the wisps of steam do not meet', () => {
+  for (const mug of [COFFEE_MUG, COFFEE_MUG.short!]) {
+    for (const heat of [heatFor(0), 1]) {
+      for (const time of TIMES) {
+        for (const row of dotsOf(mug, time, heat)) {
+          const steam = row.map(dot => dot === '168,178,196')
+          expect(steam.some((is, x) => is && steam[x + 1])).toBe(false)
+        }
+      }
+    }
+  }
+})
+
+test('without color no bubble touches a fish', () => {
+  for (const tank of [FISH_TANK, EMOJI_FISH_TANK]) {
+    for (const rows of [3, FIRE_ROWS]) {
+      for (const time of TIMES) {
+        const text = drawShades(tank, rows, { time, heat: 1 }).map(row => row.map(({ glyph }) => glyph).join(''))
+        expect(text.some(row => /o[<>]|[<>]o/.test(row))).toBe(false)
+      }
+    }
+  }
+})
+
 test('the puppy sleeps at rest, and its tongue is out with many tokens alone', () => {
   for (const rows of [3, FIRE_ROWS]) {
     const text = (heat: number) => glyphLines(rows, 0.1, heat).join('')
     expect(text(0)).toContain('-')
-    expect(text(0)).toContain('Z')
+    expect(text(0)).toContain(' ZZZ')
     expect(text(0.8)).not.toContain('Z')
     expect(text(0.8)).not.toContain('u')
     expect(text(1)).toContain('u')

@@ -50,6 +50,10 @@ function poseAt(time: number, heat: number, level: number) {
   }
 }
 
+/** Whether something in a column would touch what is `long` columns from `left` on. */
+export const isBeside = (column: number, left: number, long: number) =>
+  column >= left - 1 && column <= left + long
+
 /** The bubbles on their way up: a few at work, many with many tokens. */
 export function bubblesAt(time: number, heat: number, level: number) {
   return Array.from({ length: heat < 0.3 ? 0 : heat > BUSY_HEAT ? 7 : 2 }, (_, i) => {
@@ -71,7 +75,10 @@ const scene = (rows: number, full: number): Scene => ({
     // The tank runs dry, to warn.
     const level = alarm ? 3 : full
     const { left, low, isBack, isTailOpen } = poseAt(time, heat, level)
-    const bubbles = bubblesAt(time, heat, level)
+    // Those that touch the fish are left out, as they would change its shape.
+    const bubbles = bubblesAt(time, heat, level).filter(
+      ({ column, up }) => !isBeside(column, left, LENGTH) || up < low - 1 || up > low + 3,
+    )
     const sway = heat > MOVING_HEAT ? Math.floor(time * 1.5) % 2 : 0
 
     return (x, y) => {
@@ -117,12 +124,14 @@ function lettersAt(
 
   put(top, 0, '~'.repeat(inside))
   put(rows - 1, 0, '_'.repeat(inside))
+  const isHigh = rows > 3 && !alarm && low > 2
+  const fishRow = rows - (isHigh ? 3 : 2)
   for (const { column, up } of bubblesAt(time, heat, full)) {
     const row = rows - 1 - Math.floor((up * rows) / (full + 1))
+    if (row === fishRow && isBeside(column, left, LENGTH)) continue
     if (row > top && row < rows - 1) put(row, column - 1, 'o')
   }
-  const isHigh = rows > 3 && !alarm && low > 2
-  put(rows - (isHigh ? 3 : 2), left - 1, isBack ? "<')))<" : ">((('>")
+  put(fishRow, left - 1, isBack ? "<')))<" : ">((('>")
 
   return lines.map(line => `|${line.join('')}|`)
 }

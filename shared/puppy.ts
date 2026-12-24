@@ -115,7 +115,7 @@ function lettersAt({ time, heat }: Moment, rows: number): string[] | undefined {
         ` ${isEven ? '\\' : '|'}_____/ o\\_`,
         `  (   ,U __${isFast ? 'u' : '/'}`,
       ]
-    : ['', '    ____/ -\\_', '  (_____U___/']
+    : ['', '   ____/ -\\_', '  (____U___/']
   const legs = isAwake ? (isEven ? '  /\\   /\\' : '   \\/ \\/') : ''
   const ground = Array.from({ length: COLUMNS }, (_, column) => {
     const leg = legs[column] ?? ' '
@@ -171,7 +171,7 @@ const scene = (rows: number, { asleep, awake, tongue }: Pictures): Scene => ({
     heat > MOVING_HEAT
       ? []
       : Array.from(SNORE, (glyph, i) => ({
-          x: 12.5 + i - COLUMNS / 2,
+          x: 13.5 + i - COLUMNS / 2,
           // The top row.
           y: rows * 2 - 1,
           light: 1,

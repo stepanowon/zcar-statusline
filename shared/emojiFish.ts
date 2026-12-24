@@ -1,4 +1,4 @@
-import { COLUMNS, GLASS, SAND, SURFACE, WATER, WEED, WEEDS, BUBBLE, bubblesAt } from './fish'
+import { COLUMNS, GLASS, SAND, SURFACE, WATER, WEED, WEEDS, BUBBLE, bubblesAt, isBeside } from './fish'
 import { MOVING_HEAT, type Moment, type Scene, columnAt, roamFor } from './scene'
 import { tintRgb } from './tint'
 
@@ -27,6 +27,8 @@ const waterRows = (level: number) => (level - 1) / 2
  */
 function schoolAt({ time, heat }: Moment, level: number) {
   const roam = roamFor(heat)
+  // Clear of the surface, which they would break, where the water is deep enough.
+  const highest = waterRows(level) > 2 ? waterRows(level) - 1 : waterRows(level)
   const swum = Math.round((Math.floor(time * TEMPO) % LOOP) * roam + LOOP * (1 - roam))
 
   return FISH.map((glyph, i) => {
@@ -35,7 +37,7 @@ function schoolAt({ time, heat }: Moment, level: number) {
     return {
       glyph,
       left: (i * APART - swum + LOOP) % LOOP,
-      row: 1 + Math.round((waterRows(level) - 1) * height * roam),
+      row: 1 + Math.round((highest - 1) * height * roam),
     }
   })
 }
@@ -91,10 +93,13 @@ function lettersAt(moment: Moment, rows: number, level: number): string[] {
 
   put(rows - 1 - waterRows(level), 0, '~'.repeat(INSIDE))
   put(rows - 1, 0, '_'.repeat(INSIDE))
+  const school = schoolAt(moment, level)
   for (const { column, up } of bubblesAt(moment.time, moment.heat, level)) {
-    if (up > 1 && up < level - 1) put(rows - 1 - Math.floor(up / 2), column - 1, 'o')
+    const at = Math.floor(up / 2)
+    if (school.some(({ left, row }) => row === at && isBeside(column - 1, left, PLAIN.length))) continue
+    if (up > 1 && up < level - 1) put(rows - 1 - at, column - 1, 'o')
   }
-  for (const { left, row } of schoolAt(moment, level)) put(rows - 1 - row, left, PLAIN)
+  for (const { left, row } of school) put(rows - 1 - row, left, PLAIN)
 
   return lines.map(line => `|${line.join('')}|`)
 }

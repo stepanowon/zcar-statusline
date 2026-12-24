@@ -118,6 +118,8 @@ const scene = (rows: number, picture: string[]): Scene => ({
     /** The upper row of its eyes; they are two high. */
     const eyes = picture.findIndex(row => row.includes('G'))
     const areShut = !isAwake || isBlinking
+    // At the top of its head they would look like bites out of it.
+    const pupils = picture[eyes - 1]?.includes('OOO') ? eyes : eyes + 1
 
     const letterAt = (row: number, column: number): string | undefined => {
       if (row === last) return FEET.includes(column) ? 'P' : 'B'
@@ -127,13 +129,15 @@ const scene = (rows: number, picture: string[]): Scene => ({
       if (letter !== 'G') return letter
       if (areShut) return row === eyes ? 'O' : 'E'
 
-      return row === eyes && PUPILS.includes(column - look) ? 'K' : 'G'
+      return row === pupils && PUPILS.includes(column - look) ? 'K' : 'G'
     }
 
     return (x, y) => {
       const seen = letterAt(last - Math.floor(y), columnAt(x, COLUMNS))
       // A shut eye is a thin line: the lower half of its dot, feathers above it.
-      const letter = seen === 'E' && y % 1 > 0.5 ? 'O' : seen
+      // In the upper dot of a character it is a whole one, or its color would blur.
+      const isThin = eyes % 2 === 0
+      const letter = seen === 'E' && isThin && y % 1 > 0.5 ? 'O' : seen
       const paint = letter && PAINTS[letter]
       if (!paint) return undefined
 
