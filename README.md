@@ -19,12 +19,10 @@
 | 모닥불<br>`/zcar fire` | 촛불<br>`/zcar candle` | 파도<br>`/zcar wave` | 로켓<br>`/zcar rocket` |
 | :---: | :---: | :---: | :---: |
 | ![장작 위에서 타오르던 모닥불이 작업이 끝나자 잔불로 사그라드는 애니메이션](images/campfire.gif) | ![흔들리며 타던 촛불이 작업이 끝나자 꺼지고 심지만 붉게 남는 애니메이션](images/candle.gif) | ![잔잔하던 바다에 파도가 높아졌다가 작업이 끝나자 가라앉는 애니메이션](images/wave.gif) | ![발사대의 로켓이 불꽃을 뿜으며 날다가 작업이 끝나자 내려앉는 애니메이션](images/rocket.gif) |
-| **펭귄**<br>`/zcar penguin` | **고양이**<br>`/zcar cat` | **강아지**<br>`/zcar puppy` | **커피잔**<br>`/zcar coffee` |
-| ![펭귄이 빙판 위를 뒤뚱뒤뚱 걷다가 작업이 끝나자 가운데에 서는 애니메이션](images/penguin.gif) | ![자던 고양이가 키보드를 두드리다가 작업이 끝나자 다시 잠드는 애니메이션](images/cat.gif) | ![공 옆에서 자던 강아지가 튀는 공을 쫓아 달리다가 작업이 끝나자 다시 잠드는 애니메이션](images/puppy.gif) | ![식은 커피에서 김이 오르고 끓어 넘치다가 작업이 끝나자 잦아드는 애니메이션](images/coffee.gif) |
-| **어항**<br>`/zcar fish` | **이모지 어항**<br>`/zcar emoji-fish` | **기차**<br>`/zcar train` | **전광판**<br>`/zcar sign` |
-| ![바닥에서 쉬던 물고기가 헤엄치다가 작업이 끝나자 다시 바닥으로 내려가는 애니메이션](images/fish.gif) | ![바닥에서 쉬던 이모지 물고기 세 마리가 왼쪽으로 헤엄쳐 지나가다가 작업이 끝나자 다시 바닥으로 내려가는 애니메이션](images/emoji-fish.gif) | ![서 있던 증기 기관차가 연기를 뿜으며 달리다가 작업이 끝나자 멈추는 애니메이션](images/train.gif) | ![직접 쓴 두 줄 문구가 아래, 위, 왼쪽, 오른쪽으로 지나가는 전광판 애니메이션](images/sign-ko.gif) |
-| **부엉이**<br>`/zcar owl` | | | |
-| ![나뭇가지에서 자던 부엉이가 깨어나 고개를 돌려 살피다가 작업이 끝나자 다시 잠드는 애니메이션](images/owl.gif) | | | |
+| **펭귄**<br>`/zcar penguin` | **고양이**<br>`/zcar cat` | **강아지**<br>`/zcar puppy` | **부엉이**<br>`/zcar owl` |
+| ![펭귄이 빙판 위를 뒤뚱뒤뚱 걷다가 작업이 끝나자 가운데에 서는 애니메이션](images/penguin.gif) | ![자던 고양이가 키보드를 두드리다가 작업이 끝나자 다시 잠드는 애니메이션](images/cat.gif) | ![공 옆에서 자던 강아지가 튀는 공을 쫓아 달리다가 작업이 끝나자 다시 잠드는 애니메이션](images/puppy.gif) | ![나뭇가지에서 자던 부엉이가 깨어나 고개를 돌려 살피다가 작업이 끝나자 다시 잠드는 애니메이션](images/owl.gif) |
+| **커피잔**<br>`/zcar coffee` | **어항**<br>`/zcar fish` | **기차**<br>`/zcar train` | **전광판**<br>`/zcar sign` |
+| ![식은 커피에서 김이 오르고 끓어 넘치다가 작업이 끝나자 잦아드는 애니메이션](images/coffee.gif) | ![바닥에서 쉬던 물고기가 헤엄치다가 작업이 끝나자 다시 바닥으로 내려가는 애니메이션](images/fish.gif) | ![서 있던 증기 기관차가 연기를 뿜으며 달리다가 작업이 끝나자 멈추는 애니메이션](images/train.gif) | ![직접 쓴 두 줄 문구가 아래, 위, 왼쪽, 오른쪽으로 지나가는 전광판 애니메이션](images/sign-ko.gif) |
 
 - [설치](#설치)
 - [설정](#설정)
@@ -109,7 +107,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | `추가 항목 모두 끄기` | 추가한 항목 모두 끄기 (기존 `statusLine` 출력은 남습니다) |
 | `기존 상태 줄 숨기기` / `기존 상태 줄 보이기` | 기존 `statusLine` 출력 숨기기 / 다시 보이기 |
 | `색: …` | 항목에 번갈아 칠할 두 색 조합 바꾸기 |
-| `불빛: …` | `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → emoji-fish → train → sign → scanner` 순서로 바꾸기 |
+| `불빛: …` | `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sign → scanner` 순서로 바꾸기 |
 | `완료 알림(1분 이상): …` | 긴 작업의 완료 알림 켜기 / 끄기 |
 | `언어: …` | `auto`(시스템 언어)와 9개 언어를 차례로 바꾸기 |
 
@@ -134,7 +132,6 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | `/zcar puppy` | 강아지로 바꾸기 |
 | `/zcar owl` | 부엉이로 바꾸기 |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | 커피잔 / 어항 / 기차로 바꾸기 |
-| `/zcar emoji-fish` | 이모지 어항으로 바꾸기 |
 | `/zcar sign 첫 줄 / 둘째 줄` | 직접 쓴 문구를 전광판으로 띄우기 |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | 불빛의 형상을 프롬프트 위로 불러내기 / 들여보내기 |
 | `/zcar color <색> <색>` | 항목에 번갈아 칠할 두 색 정하기 |
@@ -168,7 +165,6 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | 부엉이 `/zcar owl` | 나뭇가지에 앉아 잠 | 고개를 돌려 좌우를 살핌 | 눈을 크게 뜨고 날개를 퍼덕임 |
 | 커피잔 `/zcar coffee` | 식은 커피가 담겨 있음 | 김이 모락모락 남 | 거품이 끓어 넘침 |
 | 어항 `/zcar fish` | 물고기가 바닥에서 쉼 | 좌우로 헤엄침 | 더 빨리 헤엄치고 공기 방울이 많아짐 |
-| 이모지 어항 `/zcar emoji-fish` | 🐠🐟🐡가 바닥에서 쉼 | 왼쪽으로 헤엄쳐 지나감 | 더 빨리 헤엄치고 공기 방울이 많아짐 |
 | 기차 `/zcar train` | 역에 서 있음 | 연기를 뿜으며 달림 | 빨라지고 연기가 길어짐 |
 
 `/zcar sign 오늘도 화이팅 / 버그 없는 하루`처럼 입력하면 직접 쓴 문구가 전광판에 나옵니다. 작업 중에는 두 줄이 함께 아래, 위, 왼쪽, 오른쪽으로 차례로 지나가며 가운데에서 잠시 멈추고, 쉴 때는 가운데에 서 있습니다. 두 줄은 [항목 색](#항목-색)의 두 색으로 칠해지며, 다른 불빛과 달리 상태에 따라 색이 바뀌지 않습니다. 한 줄은 최대 30칸(한글은 15자)이고, 한 줄만 적어도 됩니다. `/zcar sign`은 저장된 문구를 다시 띄웁니다.
@@ -252,7 +248,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 
 ![색 없이 문자 선으로 그린 자동차와 농담으로 표시한 불빛이 나오는 상태 줄](images/no-color-snapshot.png)
 
-![색 없이 그린 자동차, 스캐너, 모닥불, 촛불, 파도, 로켓, 펭귄, 고양이, 강아지, 부엉이, 커피잔, 어항, 이모지 어항, 기차가 작업 중에 움직이다가 작업이 끝나면 멈추는 애니메이션](images/no-color-lights.gif)
+![색 없이 그린 자동차, 스캐너, 모닥불, 촛불, 파도, 로켓, 펭귄, 고양이, 강아지, 부엉이, 커피잔, 어항, 기차가 작업 중에 움직이다가 작업이 끝나면 멈추는 애니메이션](images/no-color-lights.gif)
 
 ### 스캐너 속도와 불의 세기
 
@@ -336,7 +332,7 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 | `version` | Codex 버전 |
 
 - 색상: `cyan teal amber blue purple pink` 중 서로 다른 두 가지 또는 `off`
-- 불빛(`light`): `scanner`(기본값), `kitt` / `car`(자동차), `fire`(모닥불), `candle`(촛불), `wave`(파도), `rocket`(로켓), `penguin`(펭귄), `cat`(고양이), `puppy`(강아지), `owl`(부엉이), `coffee`(커피잔), `fish`(어항), `emoji-fish`(이모지 어항), `train`(기차), `sign`(전광판)
+- 불빛(`light`): `scanner`(기본값), `kitt` / `car`(자동차), `fire`(모닥불), `candle`(촛불), `wave`(파도), `rocket`(로켓), `penguin`(펭귄), `cat`(고양이), `puppy`(강아지), `owl`(부엉이), `coffee`(커피잔), `fish`(어항), `train`(기차), `sign`(전광판)
 - `sign`: 전광판의 문구입니다. `"sign": ["첫 줄", "둘째 줄"]`처럼 한두 줄을 적으며, 한 줄은 최대 30칸(한글은 15자)입니다. `light`를 `sign`으로 해야 나옵니다.
 - 항목이나 색상 이름이 틀리면 두 번째 항목 줄 자리에 `zcar: Unknown item: …` 같은 안내가 나옵니다. 항목이 틀렸을 때는 추천 구성이 대신 표시됩니다.
 - Codex가 값을 보내지 않은 항목은 `0`이나 `--`로 표시됩니다.

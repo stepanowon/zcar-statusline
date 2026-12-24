@@ -4,7 +4,7 @@ import { type ColorPair, type Paint, paint } from '../shared/colors'
 import { type Figure, figureValue, toneColor } from '../shared/display'
 import type { Part } from '../shared/items'
 import { color, halo } from '../shared/scanner'
-import type { Cell, Emoji } from '../shared/scene'
+import type { Cell } from '../shared/scene'
 import type { Tint } from '../shared/tint'
 import { THEME_TONES } from './theme'
 
@@ -13,8 +13,8 @@ export type Band = {
   lit: number[]
   /** The lamps' colors, if a signal gives them its own. */
   tint: Tint
-  /** The scene's dots, two rows to a line, in place of the scanner, and what lies over them. */
-  fire: { dots: (string | undefined)[][]; emoji: Emoji[] } | undefined
+  /** The scene's dots, two rows to a line, in place of the scanner. */
+  fire: (string | undefined)[][] | undefined
   /** The sign's rows, in the scanner's place as well. */
   sign: Cell[][] | undefined
   colors: ColorPair | undefined
@@ -124,13 +124,8 @@ export function drawBand(
     <Box>
       <Box flexWrap="nowrap" gap={1} alignItems="flex-end">
         <Box flexDirection="column" flexShrink={0}>
-          {fire?.dots.map(row => (
+          {fire?.map(row => (
             <Box>{row.map(back => dot(0.5, back))}</Box>
-          ))}
-          {fire?.emoji.map(({ glyph, column, row }) => (
-            <Box position="absolute" top={row} left={column} width={2} height={1} overflow="hidden">
-              <Text wrap="clip">{glyph}</Text>
-            </Box>
           ))}
           {sign?.map(row => (
             <Box height={1} flexShrink={0} overflow="hidden">

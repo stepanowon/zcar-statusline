@@ -343,7 +343,7 @@ test('a campfire takes four rows, with the items and figures beside it', async (
   await pane.press({ key: 'light' })
   expect(await pane.find({ type: 'Button', text: /Light: candle/ })).toBeDefined()
   expect((await texts({})).filter(text => /^[ ▁-█▌▐▖-▟]{7}$/.test(text)).length).toBe(4)
-  for (const light of ['wave', 'rocket', 'penguin', 'cat', 'puppy', 'owl', 'coffee', 'fish', 'emoji-fish', 'train', 'sign', 'scanner']) {
+  for (const light of ['wave', 'rocket', 'penguin', 'cat', 'puppy', 'owl', 'coffee', 'fish', 'train', 'sign', 'scanner']) {
     await pane.press({ key: 'light' })
     expect(
       await pane.find({ type: 'Button', text: new RegExp(`Light: ${light}`) }),

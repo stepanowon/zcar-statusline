@@ -3,7 +3,6 @@ import { CANDLE } from './candle'
 import { CAT } from './cat'
 import { COFFEE_MUG } from './coffee'
 import { type ColorPair, isPair } from './colors'
-import { EMOJI_FISH_TANK } from './emojiFish'
 import { FISH_TANK } from './fish'
 import { ITEM_IDS, type ItemId } from './items'
 import { KITT } from './kitt'
@@ -38,21 +37,23 @@ export const LIGHTS = [
   'owl',
   'coffee',
   'fish',
-  'emoji-fish',
   'train',
   'sign',
 ] as const
 export type Light = (typeof LIGHTS)[number]
 
-/** The car's other names: a plain one, and the one it had at first, which is still saved. */
-const KITT_ALIASES = ['car', 'scanner2']
+/**
+ * Other names of the lights: a plain one for the car, and those still saved, of
+ * the car at first and of a tank of emoji fish that is gone.
+ */
+const ALIASES: Record<string, Light> = { car: 'kitt', scanner2: 'kitt', 'emoji-fish': 'fish' }
 
 /** The light of this name, in small letters or capitals; undefined if there is none. */
 export function readLight(value: unknown): Light | undefined {
   if (typeof value !== 'string') return undefined
   const name = value.toLowerCase()
 
-  return KITT_ALIASES.includes(name) ? 'kitt' : LIGHTS.find(light => light === name)
+  return LIGHTS.find(light => light === name) ?? (Object.hasOwn(ALIASES, name) ? ALIASES[name] : undefined)
 }
 
 /** What burns where settings name no light, as those of older versions. */
@@ -100,7 +101,6 @@ export const SCENES = {
   owl: OWL,
   coffee: COFFEE_MUG,
   fish: FISH_TANK,
-  'emoji-fish': EMOJI_FISH_TANK,
   train: TRAIN,
   sign: undefined,
 }

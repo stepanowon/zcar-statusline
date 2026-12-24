@@ -91,9 +91,6 @@ type Spark = { x: number; y: number; light: number; glyph?: string }
  */
 export type Alarm = { isOn: boolean } | undefined
 
-/** An emoji in front of a scene: its left column of two and its row, from the top left. */
-export type Emoji = { glyph: string; column: number; row: number; back: Rgb }
-
 /** What a scene is drawn from, besides its size. */
 export type Moment = {
   /** As `timeOf` has it for the scene. */
@@ -130,11 +127,6 @@ export type Scene = {
    * Sparks show at its spaces, but not at what is `SOLID`.
    */
   letters?: (moment: Moment, rows: number) => string[] | undefined
-  /**
-   * The emoji in front of it, in its own rows and columns: they cannot be
-   * shrunk, so with fewer rows they are left out.
-   */
-  emoji?: (moment: Moment) => Emoji[]
   /** Whether its time is the lamps passed, not the seconds burnt. */
   isSweeping?: boolean
   /** Drawn instead where its rows are enough, rather than shrinking this. */
@@ -314,13 +306,6 @@ function sparkCells(scene: Scene, rows: number, moment: Moment) {
   )
 }
 
-/** The emoji in front of the scene, which a screen lays over its dots. */
-export function placeEmoji(scene: Scene, rows: number, moment: Moment): Emoji[] {
-  const whole = fitting(scene, rows)
-
-  return rows === whole.rows ? (whole.emoji?.(moment) ?? []) : []
-}
-
 /** The scene as rows of square dots, two to a row of text, for a screen. */
 export function drawDots(scene: Scene, rows: number, moment: Moment) {
   return survey(fitting(scene, rows), moment, sceneColumns(scene, rows), rows * 2).map(line =>
@@ -377,20 +362,9 @@ export function drawCells(scene: Scene, rows: number, moment: Moment): Cell[][] 
   const columns = sceneColumns(scene, rows)
   const seen = survey(whole, moment, columns * ACROSS, rows * DOWN)
   const sparks = sparkCells(whole, rows, moment)
-  // The second cell of an emoji is empty, as the first takes both columns.
-  const emoji = new Map(
-    placeEmoji(scene, rows, moment).flatMap(({ glyph, column, row, back }) =>
-      [glyph, ''].map((part, i): [string, Cell] => [
-        `${row},${column + i}`,
-        { glyph: part, back: hex(back) },
-      ]),
-    ),
-  )
 
   return Array.from({ length: rows }, (_, row) =>
     Array.from({ length: columns }, (_, column) => {
-      const taken = emoji.get(`${row},${column}`)
-      if (taken) return taken
       const cell = fit(
         Array.from(
           { length: POINTS },

@@ -34,28 +34,12 @@ test('the desktop app draws the campfire in boxes', async ($, on) => {
   await ui.unmount()
 })
 
-test('the emoji fish lie over the dots of their tank', async ($, on) => {
-  richSession(on)
-  mock.store(on)
-  emptyBand(on)
-  await $.command.run(run('emoji-fish'))
-  for (const surface of ['desktop', 'vscode'] as const) {
-    const ui = await $.ui.mount({ ...BAND, surface, props: BAND_PROPS })
-    expect((await ui.findAll({ type: 'Text', text: /^(🐠|🐟|🐡)$/u })).length).toBe(3)
-    const over = (await ui.findAll({ type: 'Box' })).filter(
-      one => (one.props as { position?: string }).position === 'absolute',
-    )
-    expect(over.length).toBe(3)
-    await ui.unmount()
-  }
-})
-
 test('VS Code keeps the dots square and the items beside the fire', async ($, on) => {
   richSession(on)
   mock.store(on, { layout: { lines: [['model']] } })
   emptyBand(on)
 
-  for (const light of ['kitt', 'fire', 'candle', 'wave', 'rocket', 'penguin', 'cat', 'puppy', 'owl', 'coffee', 'fish', 'emoji-fish', 'train', 'scanner']) {
+  for (const light of ['kitt', 'fire', 'candle', 'wave', 'rocket', 'penguin', 'cat', 'puppy', 'owl', 'coffee', 'fish', 'train', 'scanner']) {
     await $.command.run(run(light))
     const ui = await $.ui.mount({ ...BAND, surface: 'vscode', props: BAND_PROPS })
     // Or the items drop below the fire.

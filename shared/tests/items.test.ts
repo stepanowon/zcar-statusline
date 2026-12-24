@@ -24,7 +24,7 @@ import {
   plain,
   shortPath,
 } from '../items'
-import { EMPTY, cycle, parseLines, readLayout, readLight, reorder } from '../layout'
+import { EMPTY, LIGHTS, cycle, parseLines, readLayout, readLight, reorder } from '../layout'
 
 const NONE: Facts = { now: 1, limits: [], tokens: {} }
 
@@ -231,6 +231,12 @@ test('the backgrounds of every offered pair stand apart', () => {
     const [one, other] = pair
     expect(contrast(COLORS[one].back, COLORS[other].back) >= 4.5).toBe(true)
   }
+})
+
+test('the fish tank takes the place of the emoji fish, which settings may still name', () => {
+  expect(LIGHTS.some(light => String(light) === 'emoji-fish')).toBe(false)
+  expect(readLayout({ light: 'emoji-fish' }).light).toBe('fish')
+  for (const none of ['constructor', 'tostring', '__proto__']) expect(readLight(none)).toBeUndefined()
 })
 
 test('the car answers to its other names, and names to capitals', () => {

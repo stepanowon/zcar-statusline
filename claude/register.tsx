@@ -16,7 +16,6 @@ import {
   drawCells,
   drawDots,
   drawShades,
-  placeEmoji,
   timeOf,
 } from '../shared/scene'
 import { drawSign } from '../shared/sign'
@@ -440,10 +439,7 @@ export const register: Register = on => {
     const { colors } = layout
 
     return drawBand($.ui.resolve(e), {
-      ...drawLight(layout, colors, e.props.maxRows, 0, (scene, rows, moment) => ({
-        dots: drawDots(scene, rows, moment),
-        emoji: placeEmoji(scene, rows, moment),
-      })),
+      ...drawLight(layout, colors, e.props.maxRows, 0, drawDots),
       surface: e.surface,
       colors,
     })

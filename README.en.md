@@ -19,12 +19,10 @@ You can also choose to show the model, context, Git, usage limits and more, so y
 | Campfire<br>`/zcar fire` | Candle<br>`/zcar candle` | Waves<br>`/zcar wave` | Rocket<br>`/zcar rocket` |
 | :---: | :---: | :---: | :---: |
 | ![Animation: a campfire blazes over its logs and dies down to embers when the work ends](images/campfire.gif) | ![Animation: a candle flickers and goes out when the work ends, leaving a red wick](images/candle.gif) | ![Animation: a calm sea rises into waves and settles when the work ends](images/wave.gif) | ![Animation: a rocket leaves its pad on a flame and lands when the work ends](images/rocket.gif) |
-| **Penguin**<br>`/zcar penguin` | **Cat**<br>`/zcar cat` | **Puppy**<br>`/zcar puppy` | **Coffee**<br>`/zcar coffee` |
-| ![Animation: a penguin waddles over the ice and stands in the middle when the work ends](images/penguin.gif) | ![Animation: a sleeping cat wakes to type on a keyboard and falls asleep again when the work ends](images/cat.gif) | ![Animation: a puppy asleep beside its ball wakes to run after it and falls asleep again when the work ends](images/puppy.gif) | ![Animation: cold coffee starts to steam, boils over and calms down when the work ends](images/coffee.gif) |
-| **Fish tank**<br>`/zcar fish` | **Emoji fish tank**<br>`/zcar emoji-fish` | **Train**<br>`/zcar train` | **Sign**<br>`/zcar sign` |
-| ![Animation: a fish leaves the sand to swim and sinks back when the work ends](images/fish.gif) | ![Animation: three emoji fish leave the sand to swim by to the left and sink back when the work ends](images/emoji-fish.gif) | ![Animation: a steam train sets off, puffing smoke, and stops when the work ends](images/train.gif) | ![Animation: two lines of your own words pass over a sign, down, up, left and right](images/sign.gif) |
-| **Owl**<br>`/zcar owl` | | | |
-| ![Animation: an owl asleep on its branch wakes to look about and falls asleep again when the work ends](images/owl.gif) | | | |
+| **Penguin**<br>`/zcar penguin` | **Cat**<br>`/zcar cat` | **Puppy**<br>`/zcar puppy` | **Owl**<br>`/zcar owl` |
+| ![Animation: a penguin waddles over the ice and stands in the middle when the work ends](images/penguin.gif) | ![Animation: a sleeping cat wakes to type on a keyboard and falls asleep again when the work ends](images/cat.gif) | ![Animation: a puppy asleep beside its ball wakes to run after it and falls asleep again when the work ends](images/puppy.gif) | ![Animation: an owl asleep on its branch wakes to look about and falls asleep again when the work ends](images/owl.gif) |
+| **Coffee**<br>`/zcar coffee` | **Fish tank**<br>`/zcar fish` | **Train**<br>`/zcar train` | **Sign**<br>`/zcar sign` |
+| ![Animation: cold coffee starts to steam, boils over and calms down when the work ends](images/coffee.gif) | ![Animation: a fish leaves the sand to swim and sinks back when the work ends](images/fish.gif) | ![Animation: a steam train sets off, puffing smoke, and stops when the work ends](images/train.gif) | ![Animation: two lines of your own words pass over a sign, down, up, left and right](images/sign.gif) |
 
 - [Install](#install)
 - [Configure](#configure)
@@ -109,7 +107,7 @@ Type `/zcar` in Claude Code to open the settings pane. Changes show in the statu
 | `Clear added items` | Turn all added items off; your own `statusLine` stays |
 | `Hide own status line` / `Show own status line` | Hide or show the output of your own `statusLine` setting |
 | `Colors: …` | Change the two colors the items take in turn |
-| `Light: …` | Step through `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → emoji-fish → train → sign → scanner` |
+| `Light: …` | Step through `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sign → scanner` |
 | `Notify when done (1m+): …` | Turn the notification at the end of long work on / off |
 | `Language: …` | Step through `auto` (the system language) and the nine languages |
 
@@ -134,7 +132,6 @@ Items are shown in the order you type them. A `/` starts a new line, up to four 
 | `/zcar puppy` | Switch to the puppy |
 | `/zcar owl` | Switch to the owl |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Switch to the coffee / the fish tank / the train |
-| `/zcar emoji-fish` | Switch to the emoji fish tank |
 | `/zcar sign one / two` | Show your own words on a sign |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Call the light's figure out above the prompt / send it back |
 | `/zcar color <color> <color>` | Set the two colors the items take in turn |
@@ -168,7 +165,6 @@ A new installation starts with the car, in the left four rows. `/zcar fire` burn
 | Owl `/zcar owl` | Sleeps on its branch | Turns its head to look about | Its eyes are wide, and it beats its wings |
 | Coffee `/zcar coffee` | Cold coffee in its glass | Steams | Boils over |
 | Fish tank `/zcar fish` | The fish rests on the sand | Swims to and fro | Swims faster, with more bubbles |
-| Emoji fish tank `/zcar emoji-fish` | 🐠🐟🐡 rest on the sand | Swim by to the left | Swim faster, with more bubbles |
 | Train `/zcar train` | Waits at the platform | Runs, puffing smoke | Runs faster, with a longer trail of smoke |
 
 `/zcar sign Ship it today / no bugs allowed` puts your own words on a sign. At work the two lines pass by together, down, up, left and right in turn, pausing in the middle; at rest they stay there. They take the two item colors, and unlike the other lights do not change color with what Claude is doing. A line holds up to 30 columns (East Asian letters take two), and one line alone will do. `/zcar sign` brings back the saved words.
@@ -252,7 +248,7 @@ In a terminal where the `NO_COLOR` environment variable turns color off, the sca
 
 ![A status line without color, the car drawn in lines and its light in shaded characters](images/no-color-snapshot.png)
 
-![An animation of the car, scanner, campfire, candle, wave, rocket, penguin, cat, puppy, owl, coffee, fish tank, emoji fish tank and train drawn without color, moving at work and coming to rest when it ends](images/no-color-lights.gif)
+![An animation of the car, scanner, campfire, candle, wave, rocket, penguin, cat, puppy, owl, coffee, fish tank and train drawn without color, moving at work and coming to rest when it ends](images/no-color-lights.gif)
 
 ### Scanner speed and heat of the fire
 
@@ -336,7 +332,7 @@ Choose the items in `~/.codex/zcar.json`. A `/` starts a new line, and a saved c
 | `version` | Codex version |
 
 - Colors: two different ones of `cyan teal amber blue purple pink`, or `off`
-- Light (`light`): `scanner` (the default), `kitt` / `car` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `puppy` (puppy), `owl` (owl), `coffee` (coffee), `fish` (fish tank), `emoji-fish` (emoji fish tank), `train` (train) or `sign`
+- Light (`light`): `scanner` (the default), `kitt` / `car` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `puppy` (puppy), `owl` (owl), `coffee` (coffee), `fish` (fish tank), `train` (train) or `sign`
 - `sign`: the words on the sign, one or two lines such as `"sign": ["line one", "line two"]`, each up to 30 columns (East Asian letters take two). They show when `light` is `sign`.
 - If an item or color name is wrong, a note such as `zcar: Unknown item: …` takes the place of the second line of items. With a wrong item, the suggested items are shown instead.
 - Items Codex sends no value for show `0` or `--`.

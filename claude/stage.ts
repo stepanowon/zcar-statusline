@@ -511,20 +511,6 @@ const swim: Play = (canvas, time) => {
   bubble(canvas, time)
 }
 
-const SCHOOL = ['🐠', '🐟', '🐡']
-const SCHOOL_COUNT = 6
-
-/** The emoji fish swim by to the left, the way they look. */
-const school: Play = (canvas, time) => {
-  const lap = canvas.columns + 6
-  for (let i = 0; i < SCHOOL_COUNT; i++) {
-    const gone = time * (6 + 6 * hash(i, 2)) + (i * lap) / SCHOOL_COUNT
-    const up = (canvas.rows - 1) * (0.5 + 0.5 * Math.sin(time * 0.9 + i * 1.9))
-    canvas.glyph(canvas.columns - (gone % lap), Math.round(up), SCHOOL[i % 3]!, 2)
-  }
-  bubble(canvas, time)
-}
-
 /** The scanner's light sweeps the whole stage in its housing, its glow behind it. */
 const sweep: Play = (canvas, time) => {
   const { columns, rows } = canvas
@@ -576,7 +562,6 @@ const PLAYS: Record<Light, Play> = {
   owl: perch,
   coffee: serve,
   fish: swim,
-  'emoji-fish': school,
   train: haul,
   sign: dance,
 }

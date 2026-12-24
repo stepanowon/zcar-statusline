@@ -423,6 +423,7 @@ for (const [light, columns, isLow] of [
   ['owl', 14, false],
   ['coffee', 13, true],
   ['fish', 16, false],
+  // Gone, but still in settings: the fish tank takes its place.
   ['emoji-fish', 16, false],
   ['train', 19, false],
 ]) {

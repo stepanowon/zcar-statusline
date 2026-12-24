@@ -19,12 +19,10 @@
 | 篝火<br>`/zcar fire` | 蜡烛<br>`/zcar candle` | 海浪<br>`/zcar wave` | 火箭<br>`/zcar rocket` |
 | :---: | :---: | :---: | :---: |
 | ![动画：篝火在木柴上燃烧，工作结束后渐渐变成余烬](images/campfire.gif) | ![动画：烛火摇曳，工作结束后熄灭，只留下发红的烛芯](images/candle.gif) | ![动画：平静的海面涌起波浪，工作结束后恢复平静](images/wave.gif) | ![动画：火箭喷着火焰离开发射台，工作结束后落回](images/rocket.gif) |
-| **企鹅**<br>`/zcar penguin` | **猫**<br>`/zcar cat` | **小狗**<br>`/zcar puppy` | **咖啡**<br>`/zcar coffee` |
-| ![动画：企鹅在冰面上摇摇摆摆地走，工作结束后站在中间](images/penguin.gif) | ![动画：睡着的猫醒来敲键盘，工作结束后又睡着](images/cat.gif) | ![动画：在球旁睡觉的小狗醒来追着弹跳的球跑，工作结束后又睡着](images/puppy.gif) | ![动画：凉咖啡冒出热气，沸腾溢出，工作结束后平静下来](images/coffee.gif) |
-| **鱼缸**<br>`/zcar fish` | **表情鱼缸**<br>`/zcar emoji-fish` | **火车**<br>`/zcar train` | **电子屏**<br>`/zcar sign` |
-| ![动画：在缸底休息的鱼游动起来，工作结束后又沉到缸底](images/fish.gif) | ![动画：在缸底休息的三条表情鱼向左游过，工作结束后又沉到缸底](images/emoji-fish.gif) | ![动画：停着的蒸汽火车冒着烟行驶，工作结束后停下](images/train.gif) | ![动画：电子屏上你自己写的两行文字依次向下、上、左、右移动](images/sign.gif) |
-| **猫头鹰**<br>`/zcar owl` | | | |
-| ![动画：在树枝上睡觉的猫头鹰醒来四处张望，工作结束后又睡着](images/owl.gif) | | | |
+| **企鹅**<br>`/zcar penguin` | **猫**<br>`/zcar cat` | **小狗**<br>`/zcar puppy` | **猫头鹰**<br>`/zcar owl` |
+| ![动画：企鹅在冰面上摇摇摆摆地走，工作结束后站在中间](images/penguin.gif) | ![动画：睡着的猫醒来敲键盘，工作结束后又睡着](images/cat.gif) | ![动画：在球旁睡觉的小狗醒来追着弹跳的球跑，工作结束后又睡着](images/puppy.gif) | ![动画：在树枝上睡觉的猫头鹰醒来四处张望，工作结束后又睡着](images/owl.gif) |
+| **咖啡**<br>`/zcar coffee` | **鱼缸**<br>`/zcar fish` | **火车**<br>`/zcar train` | **电子屏**<br>`/zcar sign` |
+| ![动画：凉咖啡冒出热气，沸腾溢出，工作结束后平静下来](images/coffee.gif) | ![动画：在缸底休息的鱼游动起来，工作结束后又沉到缸底](images/fish.gif) | ![动画：停着的蒸汽火车冒着烟行驶，工作结束后停下](images/train.gif) | ![动画：电子屏上你自己写的两行文字依次向下、上、左、右移动](images/sign.gif) |
 
 - [安装](#安装)
 - [设置](#设置)
@@ -109,7 +107,7 @@ claude plugin list
 | `关闭所有添加项` | 关闭所有已添加的项目（你自己的 `statusLine` 输出会保留） |
 | `隐藏原有状态栏` / `显示原有状态栏` | 隐藏 / 重新显示你自己的 `statusLine` 输出 |
 | `颜色: …` | 更换项目交替使用的两种颜色 |
-| `灯光: …` | 按 `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → emoji-fish → train → sign → scanner` 的顺序切换 |
+| `灯光: …` | 按 `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sign → scanner` 的顺序切换 |
 | `完成通知（1 分钟以上）: …` | 开启 / 关闭长时间任务的完成通知 |
 | `语言: …` | 在 `auto`（系统语言）和九种语言之间依次切换 |
 
@@ -134,7 +132,6 @@ claude plugin list
 | `/zcar puppy` | 切换为小狗 |
 | `/zcar owl` | 切换为猫头鹰 |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | 切换为咖啡 / 鱼缸 / 火车 |
-| `/zcar emoji-fish` | 切换为表情鱼缸 |
 | `/zcar sign 第一行 / 第二行` | 在电子屏上显示自己的文字 |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | 让灯光的形象出现在提示符上方 / 收回 |
 | `/zcar color <颜色> <颜色>` | 设置项目交替使用的两种颜色 |
@@ -168,7 +165,6 @@ claude plugin list
 | 猫头鹰 `/zcar owl` | 在树枝上睡觉 | 转头四处张望 | 睁大眼睛，拍打翅膀 |
 | 咖啡 `/zcar coffee` | 凉掉的咖啡 | 冒出热气 | 沸腾溢出 |
 | 鱼缸 `/zcar fish` | 鱼在缸底休息 | 左右游动 | 游得更快，气泡更多 |
-| 表情鱼缸 `/zcar emoji-fish` | 🐠🐟🐡 在缸底休息 | 向左游过 | 游得更快，气泡更多 |
 | 火车 `/zcar train` | 停在站台 | 冒着烟行驶 | 开得更快，烟拖得更长 |
 
 输入 `/zcar sign 今天也加油 / 没有 bug 的一天`，电子屏上就会显示你自己的文字。工作时两行一起依次向下、上、左、右移动，并在中间短暂停留；空闲时停在中间。两行使用项目的两种颜色，与其他灯光不同，不随状态变色。每行最多 30 列（15 个汉字），只写一行也可以。`/zcar sign` 会重新显示已保存的文字。
@@ -252,7 +248,7 @@ claude plugin list
 
 ![无彩色状态栏：汽车用线条绘制，灯光用深浅不同的字符表示](images/no-color-snapshot.png)
 
-![不使用颜色绘制的汽车、扫描灯、篝火、蜡烛、波浪、火箭、企鹅、猫、小狗、猫头鹰、咖啡、鱼缸、表情鱼缸和火车在工作时活动、工作结束后静止的动画](images/no-color-lights.gif)
+![不使用颜色绘制的汽车、扫描灯、篝火、蜡烛、波浪、火箭、企鹅、猫、小狗、猫头鹰、咖啡、鱼缸和火车在工作时活动、工作结束后静止的动画](images/no-color-lights.gif)
 
 ### 扫描灯速度与火势
 
@@ -336,7 +332,7 @@ codex plugin add zcar-statusline@zcar-statusline
 | `version` | Codex 版本 |
 
 - 颜色：从 `cyan teal amber blue purple pink` 中选两种不同的颜色，或 `off`
-- 灯光（`light`）：`scanner`（默认）、`kitt` / `car`（汽车）、`fire`、`candle`、`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）、`puppy`（小狗）、`owl`（猫头鹰）、`coffee`（咖啡）、`fish`（鱼缸）、`emoji-fish`（表情鱼缸）、`train`（火车）或 `sign`（电子屏）
+- 灯光（`light`）：`scanner`（默认）、`kitt` / `car`（汽车）、`fire`、`candle`、`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）、`puppy`（小狗）、`owl`（猫头鹰）、`coffee`（咖啡）、`fish`（鱼缸）、`train`（火车）或 `sign`（电子屏）
 - `sign`: 电子屏上的文字，一行或两行，如 `"sign": ["第一行", "第二行"]`，每行最多 30 列（15 个汉字）。`light` 为 `sign` 时显示。
 - 如果项目或颜色名称有误，第二行项目的位置会显示 `zcar: Unknown item: …` 之类的提示。项目名称有误时，会改为显示推荐配置。
 - Codex 没有提供值的项目会显示 `0` 或 `--`。

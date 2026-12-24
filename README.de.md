@@ -19,12 +19,10 @@ Auf Wunsch zeigt es auch Modell, Kontext, Git, Nutzungslimits und mehr an, sodas
 | Lagerfeuer<br>`/zcar fire` | Kerze<br>`/zcar candle` | Wellen<br>`/zcar wave` | Rakete<br>`/zcar rocket` |
 | :---: | :---: | :---: | :---: |
 | ![Animation: Ein Lagerfeuer lodert über den Holzscheiten und brennt zu Glut herunter, wenn die Arbeit endet](images/campfire.gif) | ![Animation: Eine Kerze flackert und erlischt, wenn die Arbeit endet; nur der Docht glüht rot nach](images/candle.gif) | ![Animation: Auf stiller See türmen sich Wellen auf und legen sich, wenn die Arbeit endet](images/wave.gif) | ![Animation: Eine Rakete hebt auf einer Flamme von der Rampe ab und landet, wenn die Arbeit endet](images/rocket.gif) |
-| **Pinguin**<br>`/zcar penguin` | **Katze**<br>`/zcar cat` | **Welpe**<br>`/zcar puppy` | **Kaffee**<br>`/zcar coffee` |
-| ![Animation: Ein Pinguin watschelt über das Eis und bleibt in der Mitte stehen, wenn die Arbeit endet](images/penguin.gif) | ![Animation: Eine schlafende Katze wacht auf, tippt auf der Tastatur und schläft wieder ein, wenn die Arbeit endet](images/cat.gif) | ![Animation: Ein Welpe schläft neben seinem Ball, läuft ihm dann nach und schläft wieder ein, wenn die Arbeit endet](images/puppy.gif) | ![Animation: Kalter Kaffee beginnt zu dampfen, kocht über und beruhigt sich, wenn die Arbeit endet](images/coffee.gif) |
-| **Aquarium**<br>`/zcar fish` | **Emoji-Aquarium**<br>`/zcar emoji-fish` | **Zug**<br>`/zcar train` | **Anzeigetafel**<br>`/zcar sign` |
-| ![Animation: Ein Fisch schwimmt vom Sand los und sinkt zurück, wenn die Arbeit endet](images/fish.gif) | ![Animation: Drei Emoji-Fische schwimmen vom Sand los, ziehen nach links vorbei und sinken zurück, wenn die Arbeit endet](images/emoji-fish.gif) | ![Animation: Ein Dampfzug fährt rauchend los und hält an, wenn die Arbeit endet](images/train.gif) | ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) |
-| **Eule**<br>`/zcar owl` | | | |
-| ![Animation: Eine schlafende Eule wacht auf ihrem Ast auf, schaut sich um und schläft wieder ein, wenn die Arbeit endet](images/owl.gif) | | | |
+| **Pinguin**<br>`/zcar penguin` | **Katze**<br>`/zcar cat` | **Welpe**<br>`/zcar puppy` | **Eule**<br>`/zcar owl` |
+| ![Animation: Ein Pinguin watschelt über das Eis und bleibt in der Mitte stehen, wenn die Arbeit endet](images/penguin.gif) | ![Animation: Eine schlafende Katze wacht auf, tippt auf der Tastatur und schläft wieder ein, wenn die Arbeit endet](images/cat.gif) | ![Animation: Ein Welpe schläft neben seinem Ball, läuft ihm dann nach und schläft wieder ein, wenn die Arbeit endet](images/puppy.gif) | ![Animation: Eine schlafende Eule wacht auf ihrem Ast auf, schaut sich um und schläft wieder ein, wenn die Arbeit endet](images/owl.gif) |
+| **Kaffee**<br>`/zcar coffee` | **Aquarium**<br>`/zcar fish` | **Zug**<br>`/zcar train` | **Anzeigetafel**<br>`/zcar sign` |
+| ![Animation: Kalter Kaffee beginnt zu dampfen, kocht über und beruhigt sich, wenn die Arbeit endet](images/coffee.gif) | ![Animation: Ein Fisch schwimmt vom Sand los und sinkt zurück, wenn die Arbeit endet](images/fish.gif) | ![Animation: Ein Dampfzug fährt rauchend los und hält an, wenn die Arbeit endet](images/train.gif) | ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) |
 
 - [Installation](#installation)
 - [Einstellungen](#einstellungen)
@@ -109,7 +107,7 @@ Gib in Claude Code `/zcar` ein, um das Einstellungsfenster zu öffnen. Änderung
 | `Hinzugefügte aus` | Alle hinzugefügten Elemente ausschalten (deine eigene `statusLine` bleibt) |
 | `Eigene Statuszeile ausblenden` / `Eigene Statuszeile einblenden` | Die Ausgabe deiner eigenen `statusLine`-Einstellung aus- oder einblenden |
 | `Farben: …` | Die beiden Farben ändern, die sich bei den Elementen abwechseln |
-| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → emoji-fish → train → sign → scanner` |
+| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sign → scanner` |
 | `Bei Abschluss melden (ab 1 min): …` | Die Meldung am Ende langer Arbeiten ein- / ausschalten |
 | `Sprache: …` | Der Reihe nach umschalten: `auto` (die Systemsprache) und die neun Sprachen |
 
@@ -134,7 +132,6 @@ Die Elemente erscheinen in der Reihenfolge, in der du sie eingibst. Ein `/` begi
 | `/zcar puppy` | Zum Welpen wechseln |
 | `/zcar owl` | Zur Eule wechseln |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Zum Kaffee / zum Aquarium / zum Zug wechseln |
-| `/zcar emoji-fish` | Zum Emoji-Aquarium wechseln |
 | `/zcar sign eins / zwei` | Eigenen Text auf einer Anzeigetafel zeigen |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Die Figur des Lichts über den Prompt holen / zurückschicken |
 | `/zcar color <Farbe> <Farbe>` | Die beiden Farben festlegen, die sich bei den Elementen abwechseln |
@@ -168,7 +165,6 @@ Nach der Installation erscheint zunächst das Auto links über vier Zeilen. `/zc
 | Eule `/zcar owl` | Schläft auf ihrem Ast | Dreht den Kopf und schaut sich um | Reißt die Augen auf und schlägt mit den Flügeln |
 | Kaffee `/zcar coffee` | Kalter Kaffee im Glas | Dampft | Kocht über |
 | Aquarium `/zcar fish` | Der Fisch ruht auf dem Sand | Schwimmt hin und her | Schwimmt schneller, mit mehr Blasen |
-| Emoji-Aquarium `/zcar emoji-fish` | 🐠🐟🐡 ruhen auf dem Sand | Schwimmen nach links vorbei | Schwimmen schneller, mit mehr Blasen |
 | Zug `/zcar train` | Wartet am Bahnsteig | Fährt und stößt Rauch aus | Fährt schneller, mit einer längeren Rauchfahne |
 
 `/zcar sign Heute wird geliefert / ganz ohne Bugs` zeigt deinen eigenen Text auf einer Anzeigetafel. Bei der Arbeit ziehen beide Zeilen gemeinsam nacheinander nach unten, oben, links und rechts durch und halten in der Mitte kurz an; in Ruhe bleiben sie dort stehen. Sie nehmen die beiden Farben der Elemente an und wechseln, anders als die übrigen Lichter, die Farbe nicht je nach Zustand. Eine Zeile fasst bis zu 30 Spalten, und eine einzige genügt. `/zcar sign` zeigt den gespeicherten Text wieder an.
@@ -252,7 +248,7 @@ In einem Terminal, in dem die Umgebungsvariable `NO_COLOR` die Farben abschaltet
 
 ![Eine Statuszeile ohne Farbe, das Auto mit Linien und sein Licht mit schattierten Zeichen gezeichnet](images/no-color-snapshot.png)
 
-![Animation von Auto, Scanner, Lagerfeuer, Kerze, Welle, Rakete, Pinguin, Katze, Welpe, Eule, Kaffee, Aquarium, Emoji-Aquarium und Zug ohne Farbe, die sich während der Arbeit bewegen und danach zur Ruhe kommen](images/no-color-lights.gif)
+![Animation von Auto, Scanner, Lagerfeuer, Kerze, Welle, Rakete, Pinguin, Katze, Welpe, Eule, Kaffee, Aquarium und Zug ohne Farbe, die sich während der Arbeit bewegen und danach zur Ruhe kommen](images/no-color-lights.gif)
 
 ### Geschwindigkeit des Scanners und Stärke des Feuers
 
@@ -336,7 +332,7 @@ Die Elemente legst du in `~/.codex/zcar.json` fest. Ein `/` beginnt eine neue Ze
 | `version` | Version von Codex |
 
 - Farben: zwei verschiedene aus `cyan teal amber blue purple pink` oder `off`
-- Licht (`light`): `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `puppy` (Welpe), `owl` (Eule), `coffee` (Kaffee), `fish` (Aquarium), `emoji-fish` (Emoji-Aquarium), `train` (Zug) oder `sign` (Anzeigetafel)
+- Licht (`light`): `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `puppy` (Welpe), `owl` (Eule), `coffee` (Kaffee), `fish` (Aquarium), `train` (Zug) oder `sign` (Anzeigetafel)
 - `sign`: der Text der Anzeigetafel, eine oder zwei Zeilen wie `"sign": ["Zeile eins", "Zeile zwei"]` mit je höchstens 30 Spalten. Er erscheint, wenn `light` auf `sign` steht.
 - Ist der Name eines Elements oder einer Farbe falsch, erscheint anstelle der zweiten Elementzeile ein Hinweis wie `zcar: Unknown item: …`. Bei einem falschen Element werden stattdessen die vorgeschlagenen Elemente angezeigt.
 - Elemente, für die Codex keinen Wert sendet, zeigen `0` oder `--`.

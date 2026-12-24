@@ -19,12 +19,10 @@ Vous pouvez aussi afficher le modèle, le contexte, Git, les limites d'utilisati
 | Feu de camp<br>`/zcar fire` | Bougie<br>`/zcar candle` | Vagues<br>`/zcar wave` | Fusée<br>`/zcar rocket` |
 | :---: | :---: | :---: | :---: |
 | ![Animation : un feu de camp flambe sur ses bûches et se réduit à des braises à la fin du travail](images/campfire.gif) | ![Animation : une bougie vacille puis s'éteint à la fin du travail, ne laissant qu'une mèche rougeoyante](images/candle.gif) | ![Animation : une mer calme se soulève en vagues et s'apaise à la fin du travail](images/wave.gif) | ![Animation : une fusée quitte son pas de tir sur une flamme et se pose à la fin du travail](images/rocket.gif) |
-| **Manchot**<br>`/zcar penguin` | **Chat**<br>`/zcar cat` | **Chiot**<br>`/zcar puppy` | **Café**<br>`/zcar coffee` |
-| ![Animation : un manchot se dandine sur la glace et s'arrête au centre à la fin du travail](images/penguin.gif) | ![Animation : un chat endormi se réveille pour taper au clavier et se rendort à la fin du travail](images/cat.gif) | ![Animation : un chiot endormi à côté de sa balle se réveille pour courir après elle et se rendort à la fin du travail](images/puppy.gif) | ![Animation : un café froid se met à fumer, déborde et se calme à la fin du travail](images/coffee.gif) |
-| **Aquarium**<br>`/zcar fish` | **Aquarium d'emojis**<br>`/zcar emoji-fish` | **Train**<br>`/zcar train` | **Panneau**<br>`/zcar sign` |
-| ![Animation : un poisson quitte le sable pour nager et y redescend à la fin du travail](images/fish.gif) | ![Animation : trois poissons emoji quittent le sable pour nager vers la gauche et y redescendent à la fin du travail](images/emoji-fish.gif) | ![Animation : un train à vapeur démarre en fumant et s'arrête à la fin du travail](images/train.gif) | ![Animation : deux lignes de votre propre texte défilent sur un panneau vers le bas, le haut, la gauche et la droite](images/sign.gif) |
-| **Hibou**<br>`/zcar owl` | | | |
-| ![Animation : un hibou endormi sur sa branche se réveille pour regarder autour de lui et se rendort à la fin du travail](images/owl.gif) | | | |
+| **Manchot**<br>`/zcar penguin` | **Chat**<br>`/zcar cat` | **Chiot**<br>`/zcar puppy` | **Hibou**<br>`/zcar owl` |
+| ![Animation : un manchot se dandine sur la glace et s'arrête au centre à la fin du travail](images/penguin.gif) | ![Animation : un chat endormi se réveille pour taper au clavier et se rendort à la fin du travail](images/cat.gif) | ![Animation : un chiot endormi à côté de sa balle se réveille pour courir après elle et se rendort à la fin du travail](images/puppy.gif) | ![Animation : un hibou endormi sur sa branche se réveille pour regarder autour de lui et se rendort à la fin du travail](images/owl.gif) |
+| **Café**<br>`/zcar coffee` | **Aquarium**<br>`/zcar fish` | **Train**<br>`/zcar train` | **Panneau**<br>`/zcar sign` |
+| ![Animation : un café froid se met à fumer, déborde et se calme à la fin du travail](images/coffee.gif) | ![Animation : un poisson quitte le sable pour nager et y redescend à la fin du travail](images/fish.gif) | ![Animation : un train à vapeur démarre en fumant et s'arrête à la fin du travail](images/train.gif) | ![Animation : deux lignes de votre propre texte défilent sur un panneau vers le bas, le haut, la gauche et la droite](images/sign.gif) |
 
 - [Installation](#installation)
 - [Configuration](#configuration)
@@ -109,7 +107,7 @@ Saisissez `/zcar` dans Claude Code pour ouvrir le panneau de configuration. Les 
 | `Désactiver les ajouts` | Désactiver tous les éléments ajoutés (votre propre `statusLine` reste affiché) |
 | `Masquer votre ligne d'état` / `Afficher votre ligne d'état` | Masquer ou afficher la sortie de votre propre `statusLine` |
 | `Couleurs: …` | Changer les deux couleurs qui alternent sur les éléments |
-| `Lumière: …` | Parcourir `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → emoji-fish → train → sign → scanner` |
+| `Lumière: …` | Parcourir `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sign → scanner` |
 | `Notifier à la fin (1 min+): …` | Activer / désactiver la notification à la fin d'un long travail |
 | `Langue : …` | Parcourir `auto` (la langue du système) et les neuf langues |
 
@@ -134,7 +132,6 @@ Les éléments s'affichent dans l'ordre où vous les saisissez. Un `/` commence 
 | `/zcar puppy` | Passer au chiot |
 | `/zcar owl` | Passer au hibou |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Passer au café / à l'aquarium / au train |
-| `/zcar emoji-fish` | Passer à l'aquarium d'emojis |
 | `/zcar sign un / deux` | Afficher votre propre texte sur un panneau |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Faire sortir la figure de la lumière au-dessus du prompt / la ranger |
 | `/zcar color <couleur> <couleur>` | Définir les deux couleurs qui alternent sur les éléments |
@@ -168,7 +165,6 @@ Juste après l'installation, la voiture s'affiche sur les quatre rangées de gau
 | Hibou `/zcar owl` | Dort sur sa branche | Tourne la tête et regarde autour de lui | Écarquille les yeux et bat des ailes |
 | Café `/zcar coffee` | Un café froid dans son verre | Fume | Bout et déborde |
 | Aquarium `/zcar fish` | Le poisson se repose sur le sable | Nage de long en large | Nage plus vite, avec plus de bulles |
-| Aquarium d'emojis `/zcar emoji-fish` | 🐠🐟🐡 se reposent sur le sable | Passent en nageant vers la gauche | Nagent plus vite, avec plus de bulles |
 | Train `/zcar train` | Attend à quai | Roule en crachant de la fumée | Roule plus vite, avec une plus longue traînée de fumée |
 
 `/zcar sign On livre ce soir / sans aucun bug` affiche votre propre texte sur un panneau. Pendant le travail, les deux lignes défilent ensemble vers le bas, le haut, la gauche puis la droite, avec une pause au centre ; au repos, elles y restent. Elles prennent les deux couleurs des éléments et, contrairement aux autres lumières, ne changent pas de couleur selon l'état. Une ligne compte 30 colonnes au plus, et une seule suffit. `/zcar sign` réaffiche le texte enregistré.
@@ -252,7 +248,7 @@ Dans un terminal où la variable d'environnement `NO_COLOR` désactive la couleu
 
 ![Une ligne d'état sans couleur, la voiture dessinée au trait et sa lumière en caractères ombrés](images/no-color-snapshot.png)
 
-![Animation de la voiture, du scanner, du feu de camp, de la bougie, de la vague, de la fusée, du pingouin, du chat, du chiot, du hibou, du café, de l'aquarium, de l'aquarium d'emojis et du train dessinés sans couleur, qui bougent pendant le travail et s'arrêtent à la fin](images/no-color-lights.gif)
+![Animation de la voiture, du scanner, du feu de camp, de la bougie, de la vague, de la fusée, du pingouin, du chat, du chiot, du hibou, du café, de l'aquarium et du train dessinés sans couleur, qui bougent pendant le travail et s'arrêtent à la fin](images/no-color-lights.gif)
 
 ### Vitesse du scanner et intensité du feu
 
@@ -336,7 +332,7 @@ Choisissez les éléments dans `~/.codex/zcar.json`. Un `/` commence une nouvell
 | `version` | Version de Codex |
 
 - Couleurs : deux couleurs différentes parmi `cyan teal amber blue purple pink`, ou `off`
-- Lumière (`light`) : `scanner` (par défaut), `kitt` / `car` (voiture), `fire` (feu de camp), `candle` (bougie), `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat), `puppy` (chiot), `owl` (hibou), `coffee` (café), `fish` (aquarium), `emoji-fish` (aquarium d'emojis), `train` (train) ou `sign` (panneau)
+- Lumière (`light`) : `scanner` (par défaut), `kitt` / `car` (voiture), `fire` (feu de camp), `candle` (bougie), `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat), `puppy` (chiot), `owl` (hibou), `coffee` (café), `fish` (aquarium), `train` (train) ou `sign` (panneau)
 - `sign`: le texte du panneau, une ou deux lignes comme `"sign": ["ligne un", "ligne deux"]`, de 30 colonnes au plus chacune. Il s'affiche quand `light` vaut `sign`.
 - Si un nom d'élément ou de couleur est erroné, un message comme `zcar: Unknown item: …` remplace la deuxième ligne d'éléments. Si c'est un élément qui est erroné, les éléments suggérés s'affichent à la place.
 - Les éléments pour lesquels Codex n'envoie pas de valeur affichent `0` ou `--`.

@@ -4,7 +4,6 @@ import { CAMPFIRE } from '../campfire'
 import { CANDLE } from '../candle'
 import { CAT } from '../cat'
 import { COFFEE_MUG } from '../coffee'
-import { EMOJI_FISH_TANK } from '../emojiFish'
 import { FISH_TANK } from '../fish'
 import { SCENES } from '../layout'
 import { OWL } from '../owl'
@@ -19,7 +18,6 @@ import {
   drawCells,
   drawShades,
   heatFor,
-  placeEmoji,
   sceneColumns,
   timeOf,
 } from '../scene'
@@ -109,7 +107,6 @@ for (const [name, scene] of Object.entries({
   KITT,
   COFFEE_MUG,
   FISH_TANK,
-  EMOJI_FISH_TANK,
   TRAIN,
 })) {
   test(`${name} moves at work and shows a signal, at rest as well`, () => {
@@ -283,7 +280,7 @@ test('without color the car is drawn in lines, its light in shades', () => {
 })
 
 test('some scenes warn in their pictures, at rest as well', () => {
-  for (const scene of [KITT, CANDLE, ROCKET, COFFEE_MUG, FISH_TANK, EMOJI_FISH_TANK, TRAIN]) {
+  for (const scene of [KITT, CANDLE, ROCKET, COFFEE_MUG, FISH_TANK, TRAIN]) {
     for (const rows of [3, FIRE_ROWS]) {
       for (const heat of [0, 1]) {
         for (const draw of [drawCells, drawShades]) {
@@ -297,7 +294,7 @@ test('some scenes warn in their pictures, at rest as well', () => {
           expect(frame({ isOn: true })).not.toBe(frame())
           // What is used up is low, and does not blink.
           expect(frame({ isOn: true }) === frame({ isOn: false })).toBe(
-            scene === CANDLE || scene === COFFEE_MUG || scene === FISH_TANK || scene === EMOJI_FISH_TANK,
+            scene === CANDLE || scene === COFFEE_MUG || scene === FISH_TANK,
           )
         }
       }
@@ -306,7 +303,7 @@ test('some scenes warn in their pictures, at rest as well', () => {
 })
 
 test('the puppy, the owl, the coffee, the fish and the train stand still at rest', () => {
-  for (const scene of [PUPPY, OWL, COFFEE_MUG, FISH_TANK, EMOJI_FISH_TANK, TRAIN]) {
+  for (const scene of [PUPPY, OWL, COFFEE_MUG, FISH_TANK, TRAIN]) {
     for (const draw of [drawCells, drawShades]) {
       for (const rows of [3, FIRE_ROWS]) {
         const asleep = JSON.stringify(draw(scene, rows, { time: 0, heat: 0 }))
@@ -329,32 +326,6 @@ test('the fish stays whole in the water, however little there is', () => {
             }
           }
           expect(white).toBe(3)
-        }
-      }
-    }
-  }
-})
-
-test('the emoji fish stay whole, apart and in the water, two columns each', () => {
-  for (const rows of [3, FIRE_ROWS]) {
-    for (const alarm of [undefined, { isOn: true }]) {
-      for (const heat of [0, 0.05, 0.4, 0.75, 1]) {
-        for (const time of TIMES) {
-          const moment = { time, heat, alarm }
-          const fish = placeEmoji(EMOJI_FISH_TANK, rows, moment)
-          expect(fish.length >= (heat === 0 ? 3 : 2)).toBe(true)
-          const taken = fish.flatMap(({ row, column }) => [`${row},${column}`, `${row},${column + 1}`])
-          expect(new Set(taken).size).toBe(taken.length)
-          for (const { row, column } of fish) {
-            expect(row >= (alarm ? rows - 2 : 0) && row < rows - 1).toBe(true)
-            expect(column >= 1 && column + 1 < EMOJI_FISH_TANK.columns - 1).toBe(true)
-          }
-          // Drawing takes long, and where the fish are is told above.
-          if (!TIMES.slice(0, 5).includes(time)) continue
-          // An emoji is two columns wide, and as many units of a string.
-          const drawn = drawCells(EMOJI_FISH_TANK, rows, moment).map(row => row.map(({ glyph }) => glyph).join(''))
-          expect(drawn.every(row => row.length === EMOJI_FISH_TANK.columns)).toBe(true)
-          expect(drawn.join('').match(/[🐠🐟🐡]/gu)?.length).toBe(fish.length)
         }
       }
     }
@@ -408,13 +379,11 @@ test('the wisps of steam do not meet', () => {
   }
 })
 
-test('without color no bubble touches a fish', () => {
-  for (const tank of [FISH_TANK, EMOJI_FISH_TANK]) {
-    for (const rows of [3, FIRE_ROWS]) {
-      for (const time of TIMES) {
-        const text = drawShades(tank, rows, { time, heat: 1 }).map(row => row.map(({ glyph }) => glyph).join(''))
-        expect(text.some(row => /o[<>]|[<>]o/.test(row))).toBe(false)
-      }
+test('without color no bubble touches the fish', () => {
+  for (const rows of [3, FIRE_ROWS]) {
+    for (const time of TIMES) {
+      const text = drawShades(FISH_TANK, rows, { time, heat: 1 }).map(row => row.map(({ glyph }) => glyph).join(''))
+      expect(text.some(row => /o[<>]|[<>]o/.test(row))).toBe(false)
     }
   }
 })
@@ -459,12 +428,6 @@ test('the owl sleeps at rest, looks about at work, and beats its wings with many
     expect(all(1).some(one => one.includes('\\)___(/'))).toBe(true)
     expect(all(1).some(one => one.includes('@,@'))).toBe(true)
   }
-})
-
-test('the emoji fish swim to the left, the way they look', () => {
-  const at = (time: number) =>
-    placeEmoji(EMOJI_FISH_TANK, FIRE_ROWS, { time, heat: 1 }).find(({ glyph }) => glyph === '🐡')!.column
-  expect([0, 0.4, 0.7, 1.1].map(at)).toEqual([13, 12, 11, 10])
 })
 
 test('the train passes more sleepers with more tokens, under a dot a frame', () => {

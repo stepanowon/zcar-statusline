@@ -36,8 +36,8 @@ for (const light of LIGHTS) {
     expect(seen.size > 30).toBe(true)
     // It is out there most of the time.
     expect([...seen].filter(text => inked(text) > 2).length > seen.size * 0.7).toBe(true)
-    // Only the words of the sign and the emoji fish are more than ASCII.
-    if (light !== 'sign' && light !== 'emoji-fish') {
+    // Only the words of the sign are more than ASCII.
+    if (light !== 'sign') {
       expect([...seen].every(text => /^[\n -~]*$/.test(text))).toBe(true)
     }
   })
