@@ -152,15 +152,17 @@ const drive: Play = (canvas, time) => {
   }
 }
 
-/** As in the status line: its ears stand at the corners of its head, and its paws are right below. */
+/** As in the status line: its ears stand at the corners of its head, and its front legs are right below. */
 const CAT = [
-  ' _        |\\__v__/|',
-  '( \\       | o   o |',
-  ' \\ \\______(  =^=  )',
-  '  (        \\_____/ ',
+  ' _          |\\_v_/|',
+  '( \\         | o o |',
+  ' \\ \\________(_=^=_)',
 ]
-const CAT_WAITS = '  (")(")---(") (") '
-const CAT_RUNS = ['(")(")-------(")(")', '    (")(")-(")(")  ']
+const CAT_WAITS = ['  | |-------| || | ', '  (")       (")(") ']
+const CAT_RUNS = [
+  [' / /--------\\ \\\\ \\ ', '(")          (")(")'],
+  ['   \\ \\-----/ // /  ', '    (")   (")(")   '],
+]
 /** A ball two rows high. */
 const BALL = [' _ ', '(@)']
 
@@ -175,7 +177,7 @@ const hunt: Play = (canvas, time) => {
   // The tail sways as the cat waits.
   const isSwaying = speed < 0.3 && turnOf(time * 4, 2) === 1
   const body = isSwaying ? ['_ ' + CAT[0]!.slice(2), ...CAT.slice(1)] : CAT
-  canvas.picture([...body, legs], isBack ? x + 11 : x, up, {
+  canvas.picture([...body, ...legs], isBack ? x + 11 : x, up, {
     color: ORANGE,
     paints: { '^': PINK, o: LIME, v: COFFEE, '=': CREAM, '"': CREAM },
     isBack,
