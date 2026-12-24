@@ -1,5 +1,6 @@
 {
   "name": "zcar-statusline",
+  "description": "The zcar status line for Claude Code: a car, a campfire, an owl and other figures that move while tokens are used, beside the model, context, usage limits and Git",
   "owner": { "name": "stepanowon" },
   "plugins": [
     {
