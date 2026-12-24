@@ -2,7 +2,7 @@ import type { Rgb } from './rgb'
 import { BUSY_HEAT, type Moment, type Scene, clamp, columnAt } from './scene'
 import { tintRgb } from './tint'
 
-const COFFEE: Rgb = [0x86, 0x4a, 0x20]
+export const COFFEE: Rgb = [0x86, 0x4a, 0x20]
 const CREMA: Rgb = [0xd8, 0x9c, 0x50]
 const GLASS: Rgb = [0xd4, 0xdc, 0xe8]
 const SAUCER: Rgb = [0x8c, 0x96, 0xaa]

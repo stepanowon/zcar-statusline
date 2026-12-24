@@ -1,7 +1,7 @@
 import { CAMPFIRE } from '../shared/campfire'
 import { CANDLE } from '../shared/candle'
 import { PAINTS as FUR } from '../shared/cat'
-import { COFFEE_MUG } from '../shared/coffee'
+import { COFFEE, COFFEE_MUG } from '../shared/coffee'
 import { BUBBLE, PAINTS as SCALES, SAND, SURFACE, WATER, WEED } from '../shared/fish'
 import { PAINTS as BODY } from '../shared/kitt'
 import type { Light } from '../shared/layout'
@@ -23,24 +23,6 @@ type Paints = Record<string, Rgb>
 /** The heat of a scene of the status line as it plays here: that of plain work. */
 const HEAT = 0.8
 
-/** How bright a color is, 0 to 255. */
-const lightOf = ([r, g, b]: Rgb) => 0.299 * r + 0.587 * g + 0.114 * b
-/** Below the first a dot is left dark where there is no color, and from the second on it is bright. */
-const DARK = 60
-const BRIGHT = 114
-/** Two dots without color, by how bright the upper and the lower one are: dark, dim or bright. */
-const SHADES = [
-  [' ', '░', '▄'],
-  ['░', '▒', '▓'],
-  ['▀', '▓', '█'],
-] as const
-
-const shadeOf = (rgb: Rgb | undefined) => {
-  const light = rgb ? lightOf(rgb) : 0
-
-  return light < DARK ? 0 : light < BRIGHT ? 1 : 2
-}
-
 /** A stage of square dots, two rows of them to a row of text; `up` counts them from the ground. */
 class Dots {
   private readonly dots: (Rgb | undefined)[][]
@@ -49,9 +31,15 @@ class Dots {
   constructor(
     readonly columns: number,
     rows: number,
+    /** The colors left open where there is no color to show; undefined where there is. */
+    private readonly holes?: ReadonlySet<Rgb>,
   ) {
     this.height = rows * 2
     this.dots = Array.from({ length: this.height }, () => [])
+  }
+
+  get isColorless() {
+    return this.holes !== undefined
   }
 
   put(x: number, up: number, color: Rgb | undefined) {
@@ -84,23 +72,21 @@ class Dots {
     })
   }
 
-  /** In characters, each with two dots; without color, in shades. */
-  runs(isColorless: boolean): Run[][] {
+  /** In characters, each with two dots; without color a dot is there or it is not. */
+  runs(): Run[][] {
+    const inkOf = (rgb: Rgb | undefined) => {
+      if (!this.holes) return rgb && hex(rgb)
+
+      return rgb && !this.holes.has(rgb) ? 'ink' : undefined
+    }
+
     return Array.from({ length: this.height / 2 }, (_, row) => {
       const [upper, lower] = [this.dots[this.height - 1 - 2 * row]!, this.dots[this.height - 2 - 2 * row]!]
-      if (isColorless) {
-        const shades = Array.from(
-          { length: this.columns },
-          (_, column) => SHADES[shadeOf(upper[column])]![shadeOf(lower[column])]!,
-        )
-
-        return [{ text: shades.join('') }]
-      }
       const runs: Run[] = []
       for (let column = 0; column < this.columns; column++) {
-        const [top, bottom] = [upper[column], lower[column]].map(rgb => rgb && hex(rgb))
+        const [top, bottom] = [inkOf(upper[column]), inkOf(lower[column])]
         const text = !top && !bottom ? ' ' : top === bottom ? '█' : top ? '▀' : '▄'
-        const color = top ?? bottom
+        const color = this.isColorless ? undefined : (top ?? bottom)
         const back = text === '▀' ? bottom : undefined
         const last = runs[runs.length - 1]
         if (last && last.color === color && last.back === back) last.text += text
@@ -156,7 +142,11 @@ const drive: Play = (stage, time) => {
   const hubs = { X: isTurned ? HULL : BODY.B!, O: isTurned ? BODY.B! : HULL }
   stage.sprite(CAR, x, up, { ...BODY, R: RED, ...hubs }, isBack)
   // The scanner in its nose goes to and fro.
-  glow(time * 14, 14, NOSE_LAMPS).forEach((level, i) => stage.put(ahead(-1 - i), up + 3, ramp(LAMP, level)))
+  glow(time * 14, 14, NOSE_LAMPS).forEach((level, i) => {
+    // Without color it is a gap that goes to and fro.
+    const lamp = stage.isColorless && level > 0.6 ? BODY.G : ramp(LAMP, level)
+    stage.put(ahead(-1 - i), up + 3, lamp)
+  })
   for (let i = 0; i < 10; i++) {
     if (up > 0) {
       for (const high of i < 5 ? [2, 3] : [2]) stage.put(behind(1 + i), up + high, flameColor(0.95 - 0.08 * i))
@@ -589,6 +579,10 @@ const sweep: Play = (stage, time) => {
       if (column === 0 || column === columns - 1) return BODY.H
       const [lamp, over] = [Math.floor((column - left) / LAMP_COLUMNS), turnOf(column - left, LAMP_COLUMNS)]
       const level = lit[lamp] ?? 0
+      // Without color a lamp is as tall as it is bright.
+      if (stage.isColorless) {
+        return over < LAMP_COLUMNS - 1 && up <= Math.round(level * 6) ? ramp(LAMP, level) : undefined
+      }
       // The housing around the lamps catches some of their light.
       if (up === 1 || up === 6 || over === LAMP_COLUMNS - 1 || lit[lamp] === undefined) return ramp(LAMP, level * 0.3)
 
@@ -616,10 +610,33 @@ const PLAYS: Record<Figure, Play> = {
   train: haul,
 }
 
+/**
+ * What is left open in each figure without color, so that its shape shows and
+ * not its shades: eyes, windows and stripes, and what is behind it.
+ */
+const HOLES: Record<Figure, readonly (Rgb | undefined)[]> = {
+  scanner: [],
+  kitt: [BODY.G, BODY.D, HULL],
+  fire: [],
+  candle: [],
+  wave: [DOLPHIN_PAINTS.K, DOLPHIN_PAINTS.S],
+  rocket: [PORTHOLE],
+  // Its eyes are seen on its white face.
+  penguin: [TUXEDO.W],
+  cat: [FUR.K, FUR.D, YARN.X],
+  puppy: [COAT.K, COAT.D, COAT.C, HULL, GRASS],
+  // As are the owl's pupils in its yellow eyes.
+  owl: [PLUMAGE.G, PLUMAGE.D],
+  coffee: [COFFEE],
+  fish: [SCALES.K, SCALES.W, WATER],
+  train: [LIVERY.G, RAIL],
+}
+
 /** The light at play in dots, as it is drawn in the status line. */
 export function drawDotStage(light: Figure, isColorless: boolean, time: number, columns: number, rows: number): Run[][] {
-  const stage = new Dots(columns, rows)
+  const holes = isColorless ? new Set(HOLES[light].filter(rgb => rgb !== undefined)) : undefined
+  const stage = new Dots(columns, rows, holes)
   PLAYS[light](stage, time)
 
-  return stage.runs(isColorless)
+  return stage.runs()
 }

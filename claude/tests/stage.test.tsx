@@ -60,8 +60,8 @@ for (const light of LIGHTS) {
         const lines = textOf(light, time, { columns, rows, isColorless: true }).split('\n')
         expect(lines.length).toBe(rows)
         expect(lines.every(line => widthOf(line) === columns)).toBe(true)
-        // In shades of the same dots: no light is ASCII art.
-        if (light !== 'sign') expect(lines.every(line => /^[ ░▒▓▀▄█]*$/.test(line))).toBe(true)
+        // The same dots, there or not: neither shades nor ASCII art.
+        if (light !== 'sign') expect(lines.every(line => /^[ ▀▄█]*$/.test(line))).toBe(true)
       }
     }
     const runs = draw(light, 2.5, { isColorless: true }).flat()
