@@ -185,6 +185,8 @@ Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hì
 
 ![Ảnh động ô tô ASCII chạy qua lại phía trên ô nhập và nhảy lên, bên dưới góc phải là dòng Toggle Effect : /zcar effect](images/effect.gif)
 
+![Ảnh động cú mèo ASCII bay đến phía trên ô nhập, đậu trên cành ngó quanh rồi lại bay đi](images/effect-owl.gif)
+
 ### Màu của các mục
 
 Chọn hai màu thì các mục được tô xen kẽ, mỗi mục có màu nền và màu chữ phù hợp với nền đó, thay cho dấu phân cách `|`. `tok/s`, `total` và chi phí ở dòng cuối cũng được tô như vậy. Mặc định là `amber + blue`; thiết lập không có màu được lưu từ phiên bản trước vẫn giữ trạng thái tắt màu. Mỗi lần nhấn nút `Màu` trong bảng sẽ chuyển sang cặp tiếp theo:

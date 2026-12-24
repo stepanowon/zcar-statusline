@@ -185,6 +185,8 @@ Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihr
 
 ![Animation eines ASCII-Art-Autos, das über dem Prompt hin und her fährt und springt, rechts darunter Toggle Effect : /zcar effect](images/effect.gif)
 
+![Animation einer ASCII-Art-Eule, die über dem Prompt herbeifliegt, sich auf einem Ast umschaut und wieder davonfliegt](images/effect-owl.gif)
+
 ### Farben der Elemente
 
 Wähle zwei Farben, und die Elemente erhalten sie abwechselnd, jeweils als Hintergrund mit passender Textfarbe; die Trennzeichen `|` entfallen. Das gilt auch für `tok/s`, `total` und die Kosten in der letzten Zeile. Voreingestellt ist `amber + blue`; Einstellungen, die eine frühere Version ohne Farben gespeichert hat, bleiben ohne Farben. Jeder Druck auf die Schaltfläche `Farben` im Fenster wechselt zum nächsten Paar:

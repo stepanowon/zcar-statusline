@@ -185,6 +185,8 @@ claude plugin list
 
 ![ASCII 字符画汽车在提示符上方来回行驶并跃起，右下方显示 Toggle Effect : /zcar effect 的动画](images/effect.gif)
 
+![ASCII 字符画猫头鹰飞到提示符上方，落在树枝上四处张望后又飞走的动画](images/effect-owl.gif)
+
 ### 项目颜色
 
 选择两种颜色后，各项目会交替使用它们作为背景色，并配上与之相称的文字颜色，分隔符 `|` 则不再显示。最后一行的 `tok/s`、`total` 和费用也是如此。默认值为 `amber + blue`；如果旧版本保存的设置中没有颜色，则保持关闭。每按一次面板中的 `颜色` 按钮，就会切换到下一组：

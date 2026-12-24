@@ -185,6 +185,8 @@ La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El c
 
 ![Animación de un coche en arte ASCII que va y viene encima del prompt y salta, con Toggle Effect : /zcar effect debajo a la derecha](images/effect.gif)
 
+![Animación de un búho en arte ASCII que llega volando encima del prompt, mira a su alrededor desde una rama y se va volando](images/effect-owl.gif)
+
 ### Colores de los elementos
 
 Elige dos colores y los elementos los alternan como fondo, cada uno con un color de texto adecuado, en lugar de los separadores `|`. Los `tok/s`, el `total` y el coste de la última línea también los usan. El valor predeterminado es `amber + blue`; las configuraciones sin colores guardadas por una versión anterior los mantienen desactivados. Cada pulsación del botón `Colores` del panel pasa a la siguiente pareja:

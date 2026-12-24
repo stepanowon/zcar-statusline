@@ -185,6 +185,8 @@ A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O 
 
 ![Animação de um carro em arte ASCII que vai e volta acima do prompt e salta, com Toggle Effect : /zcar effect abaixo à direita](images/effect.gif)
 
+![Animação de uma coruja em arte ASCII que chega voando acima do prompt, olha ao redor de um galho e vai embora voando](images/effect-owl.gif)
+
 ### Cores dos itens
 
 Escolha duas cores e os itens as alternam como fundo, cada um com uma cor de texto adequada, no lugar dos separadores `|`. Os `tok/s`, o `total` e o custo na última linha também as usam. O padrão é `amber + blue`; configurações sem cores salvas por uma versão anterior continuam com elas desativadas. Cada vez que você aciona o botão `Cores` do painel, ele passa para o próximo par:

@@ -185,6 +185,8 @@ La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa fa�
 
 ![Animation d'une voiture en art ASCII qui va et vient au-dessus du prompt et bondit, avec Toggle Effect : /zcar effect en dessous à droite](images/effect.gif)
 
+![Animation d'un hibou en art ASCII qui arrive en volant au-dessus du prompt, regarde autour de lui depuis une branche, puis repart](images/effect-owl.gif)
+
 ### Couleurs des éléments
 
 Choisissez deux couleurs et elles alternent d'un élément à l'autre, chacune avec son arrière-plan et une couleur de texte assortie, à la place des séparateurs `|`. `tok/s`, `total` et le coût, sur la dernière ligne, les prennent aussi. La valeur par défaut est `amber + blue` ; les réglages enregistrés sans couleurs par une version antérieure restent sans couleurs. Chaque appui sur le bouton `Couleurs` du panneau passe à la paire suivante :

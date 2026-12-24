@@ -185,6 +185,8 @@ The figure of your light plays above the prompt, and each moves in its own way. 
 
 ![Animation of an ASCII art car that drives to and fro above the prompt and leaps, with Toggle Effect : /zcar effect below it on the right](images/effect.gif)
 
+![Animation of an ASCII art owl that flies in above the prompt, looks about from a branch and flies off again](images/effect-owl.gif)
+
 ### Item colors
 
 Pick two colors and the items take them in turn, each with its own background and a text color chosen for it, in place of the `|` separators. The `tok/s`, `total` and cost on the last line take them too. The default is `amber + blue`; settings saved by an earlier version without colors keep them off. Each press of the `Colors` button in the pane moves on to the next pair:
