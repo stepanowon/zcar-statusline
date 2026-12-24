@@ -1,10 +1,8 @@
 import type { ClientModule } from 'claude-code'
 
-import { type ViewProps, drawStage } from './stage'
+import { type StageProps, drawStage } from './stage'
 
 const FRAME_MS = 100
-/** A time of play, in seconds, at which every figure is out on the stage. */
-const STILL_TIME = 2
 
 /** One object for as long as the stage is shown, for its timer to find. */
 type Show = { light: string; time: number; isResting: boolean; owner?: object }
@@ -13,13 +11,11 @@ type Show = { light: string; time: number; isResting: boolean; owner?: object }
 const OWNER = {}
 
 /** The light's figures at play, drawn apart from the hooks so that they move on their own. */
-const StageView: ClientModule<ViewProps, { show: Show }> = (props, surface) => {
+const StageView: ClientModule<StageProps, { show: Show }> = (props, surface) => {
   const { Box, Text } = surface.elements
   const { columns, rows } = surface
-  const { light, isPlaying } = props
-  // A figure makes its entrance, but at rest it stands there already.
-  const start = isPlaying ? 0 : STILL_TIME
-  const show = surface.state?.show ?? { light, time: start, isResting: false }
+  const { light } = props
+  const show = surface.state?.show ?? { light, time: 0, isResting: false }
 
   if (show.owner !== OWNER) {
     show.owner = OWNER
@@ -34,15 +30,15 @@ const StageView: ClientModule<ViewProps, { show: Show }> = (props, surface) => {
   }
   if (show.light !== light) {
     show.light = light
-    show.time = start
+    // The new figure makes its entrance.
+    show.time = 0
   }
-  // No work is done, nobody is looking, or they asked for less motion: it stands still.
-  show.isResting =
-    !isPlaying || !surface.isWindowFocused || surface.isMotionReduced || columns === 0
+  // Nobody is looking, or they asked for less motion: it stands still.
+  show.isResting = !surface.isWindowFocused || surface.isMotionReduced || columns === 0
   if (columns === 0 || rows === 0) return <Box />
 
   // Still, it shows them on the stage, not before their entrance.
-  const time = surface.isMotionReduced ? STILL_TIME : show.time
+  const time = surface.isMotionReduced ? 2 : show.time
 
   return (
     <Box flexDirection="column" width={columns} height={rows}>

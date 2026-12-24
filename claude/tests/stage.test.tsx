@@ -64,8 +64,7 @@ for (const light of LIGHTS) {
         if (light !== 'sign') expect(lines.every(line => /^[ ▀▄█]*$/.test(line))).toBe(true)
       }
     }
-    // It stands at this time while nothing runs.
-    const runs = draw(light, 2, { isColorless: true }).flat()
+    const runs = draw(light, 2.5, { isColorless: true }).flat()
     expect(runs.every(({ color }) => color === undefined)).toBe(true)
     expect(runs.some(({ text }) => text.trim() !== '')).toBe(true)
   })
@@ -152,39 +151,19 @@ test('the effect is on at first, tells how to turn it off, and stays off', async
   expect(await heightOf()).toBe(7)
 })
 
-test('the stage moves on its own, but only while the session works', async ($, on) => {
-  const { clock } = richSession(on)
-  on('session.state', (_, e) => ({ status: e.status }))
+test('the stage moves on its own', async ($, on) => {
+  richSession(on)
   mock.store(on, { layout: { lines: [['model']], light: 'puppy' } })
   emptyBand(on)
   const ui = await $.ui.mount({ ...TERMINAL, props: BAND_PROPS })
   await ui.resize({ columns: 80, rows: 7, in: 'effect' })
   const read = async () =>
     (await ui.findAll({ type: 'Text', in: 'effect' })).map(({ text }) => text).join('\n')
-  const isMoving = async () => {
-    const before = await read()
-    await ui.advance(500)
-
-    return (await read()) !== before
-  }
-  const turn = async (status: 'busy' | 'waiting' | 'idle') => {
-    await $.session.state({ status })
-    // The light's next frame tells the stage.
-    await clock.advance(300)
-    await ui.advance(300)
-  }
-
-  // At rest from the start, the figure is there already.
-  expect(await read()).toMatch(/\S/)
-  expect(await isMoving()).toBe(false)
-  await turn('busy')
-  expect(await isMoving()).toBe(true)
-  await turn('waiting')
-  expect(await isMoving()).toBe(false)
-  await turn('busy')
-  expect(await isMoving()).toBe(true)
-  await turn('idle')
-  expect(await isMoving()).toBe(false)
+  await ui.advance(3000)
+  const before = await read()
+  expect(before).toMatch(/\S/)
+  await ui.advance(500)
+  expect((await read()) === before).toBe(false)
   await ui.unmount()
 })
 
@@ -210,7 +189,7 @@ test('the timer ends once a reloaded copy of the module takes over', () => {
     },
   }
   const draw = () =>
-    StageView({ light: 'cat', words: WORDS, isColorless: true, isPlaying: true }, surface as never)
+    StageView({ light: 'cat', words: WORDS, isColorless: true }, surface as never)
   const tick = () => [...timers].forEach(fn => fn())
 
   draw()

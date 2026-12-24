@@ -46,9 +46,6 @@ export function setStatus(next: Status, now: number): number | undefined {
   return took
 }
 
-/** Whether a turn or a subagent runs, and not a prompt that waits on the person. */
-export const isAtWork = () => status === 'busy'
-
 export function beginTool() {
   openTools++
 }

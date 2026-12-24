@@ -17,9 +17,6 @@ export type StageProps = {
   isColorless: boolean
 }
 
-/** What the module is told besides: the figure moves only while the session works. */
-export type ViewProps = StageProps & { isPlaying: boolean }
-
 const PARTY: readonly Rgb[] = [
   [0xe6, 0x49, 0x80],
   [0x2f, 0x9e, 0x44],

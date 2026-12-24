@@ -59,8 +59,8 @@ import {
   takeKey,
 } from './pane'
 import { changeLayout, currentLayout } from './settings'
-import { beginTool, endTool, isAtWork, setStatus } from './signal'
-import { EFFECT_ROWS, HINT_ROWS, MIN_EFFECT_ROWS, type ViewProps } from './stage'
+import { beginTool, endTool, setStatus } from './signal'
+import { EFFECT_ROWS, HINT_ROWS, MIN_EFFECT_ROWS, type StageProps } from './stage'
 import { addStar, currentStar, lookUpStar } from './star'
 import { drawStatusLine } from './statusline'
 import { addResponse, countSession, readTotals } from './totals'
@@ -276,16 +276,11 @@ function drawLight<T>(
 }
 
 /** What the light's figure is drawn from now, or undefined while it is off. */
-async function readStage($: EngineInterface): Promise<ViewProps | undefined> {
+async function readStage($: EngineInterface): Promise<StageProps | undefined> {
   const { hasEffect, light, sign = SAMPLE_SIGN } = await currentLayout($)
   if (hasEffect === false) return undefined
 
-  return {
-    light,
-    words: sign.join('  '),
-    isColorless: await readColorless($),
-    isPlaying: isAtWork(),
-  }
+  return { light, words: sign.join('  '), isColorless: await readColorless($) }
 }
 
 export const register: Register = on => {
