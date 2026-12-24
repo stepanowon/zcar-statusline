@@ -7,7 +7,7 @@ const PAINTS: Record<string, Rgb> = {
   // The fur and its stripes, which take the tint.
   O: [0xf2, 0x9a, 0x3e],
   D: [0xb8, 0x5e, 0x1c],
-  // Its back as it sleeps, so that the head stands out before it.
+  // Its body, so that the head and the paws stand out before it.
   S: [0xd9, 0x80, 0x2c],
   W: [0xff, 0xf4, 0xe4],
   // The eyes.
@@ -30,7 +30,7 @@ const COLUMNS = 14
 /** A cat in dots, a letter to each: two, one above the other, a character. */
 type Pictures = {
   asleep: string[]
-  /** From its ears down to its chest; the paws and the keyboard go below. */
+  /** From its ears down to its body; the paws go over it, the keyboard below. */
   awake: string[]
 }
 
@@ -47,11 +47,12 @@ const WHOLE: Pictures = {
   ],
   awake: [
     ' O     O      ',
-    ' OO   OO      ',
     ' OOODOOO      ',
     ' OKOOOKO      ',
     ' OWWPWWO      ',
-    '  OWWWOOOO    ',
+    '  SSSSSSS     ',
+    '  SSSSSSSS    ',
+    '  SSSSSSSSS   ',
   ],
 }
 const LOW: Pictures = {
@@ -67,7 +68,8 @@ const LOW: Pictures = {
     ' O     O      ',
     ' OOODOOO      ',
     ' OKOOOKO      ',
-    ' OWWPWWOOO    ',
+    ' OOWPWOOSS    ',
+    '  SSSSSSSSS   ',
   ],
 }
 
@@ -141,11 +143,12 @@ const scene = (rows: number, { asleep, awake }: Pictures): Scene => ({
 
         return column === PAWS[tap] ? 'L' : 'G'
       }
-      // One paw is on its key while the other is raised.
-      if (column === PAWS[tap] && row === last - 1) return 'W'
-      if (column === PAWS[1 - tap] && row === last - 2) return 'W'
-      if (row === last - 1) {
-        return column > PAWS[0]! && column <= TAIL ? 'O' : undefined
+      // One paw is on its key, at the end of its leg, while the other is raised;
+      // under a head that leaves no row for that, it is tucked in instead.
+      if (row === last - 1 && column === PAWS[tap]) return 'W'
+      if (row === last - 1 && column === PAWS[1 - tap] && rows === 3) return 'O'
+      if (row === last - 2 && PAWS.includes(column) && rows > 3) {
+        return column === PAWS[tap] ? 'O' : 'W'
       }
       if (row >= tip && column === TAIL + (row === tip ? 2 * sway : 1)) {
         return row % 2 === 0 ? 'D' : 'O'
