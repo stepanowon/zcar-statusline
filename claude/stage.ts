@@ -152,16 +152,15 @@ const drive: Play = (canvas, time) => {
   }
 }
 
+/** As in the status line: its ears stand at the corners of its head, and its paws are right below. */
 const CAT = [
-  ' _           /\\_/\\ ',
-  '( \\_________( o.o )',
-  ' \\           > ^ < ',
+  ' _        |\\__v__/|',
+  '( \\       | o   o |',
+  ' \\ \\______(  =^=  )',
+  '  (        \\_____/ ',
 ]
-const CAT_WAITS = ['  | |-----| |', '  |_|     |_|']
-const CAT_RUNS = [
-  [' _/ /-----\\ \\_', '/__/       \\__>'],
-  ['   \\ \\---/ /', '    \\_\\ /_/'],
-]
+const CAT_WAITS = '  (")(")---(") (") '
+const CAT_RUNS = ['(")(")-------(")(")', '    (")(")-(")(")  ']
 /** A ball two rows high. */
 const BALL = [' _ ', '(@)']
 
@@ -175,10 +174,10 @@ const hunt: Play = (canvas, time) => {
   const legs = speed < 0.15 ? CAT_WAITS : CAT_RUNS[turnOf(gone / 4, 2)]!
   // The tail sways as the cat waits.
   const isSwaying = speed < 0.3 && turnOf(time * 4, 2) === 1
-  const body = isSwaying ? ['_ '.padEnd(13) + CAT[0]!.slice(13), ...CAT.slice(1)] : CAT
-  canvas.picture([...body, ...legs], isBack ? x + 11 : x, up, {
+  const body = isSwaying ? ['_ ' + CAT[0]!.slice(2), ...CAT.slice(1)] : CAT
+  canvas.picture([...body, legs], isBack ? x + 11 : x, up, {
     color: ORANGE,
-    paints: { '^': PINK, o: LIME },
+    paints: { '^': PINK, o: LIME, v: COFFEE, '=': CREAM, '"': CREAM },
     isBack,
   })
   canvas.picture(spun(BALL, gone), isBack ? x : x + 27, 0, { color: PINK, isBack })
