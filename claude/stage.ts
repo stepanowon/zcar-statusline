@@ -283,36 +283,50 @@ const OWL = [
   ['  /\\_____/\\  ', ' (  (O) (O)) ', ' (     V   ) ', ' /(  ~~~  )\\ ', '  `--"-"--\'  '],
 ]
 /**
- * On the wing, seen from the side with its face to us: a round head, a fan of a
- * tail and broad wings in rows of feathers, up, level and down. A small head with
- * ears between two pointed wings would be a bat.
+ * Its left wing, up, level and down, beside its face from a row above the ears to
+ * one below the feet. The face has to stay as large as it is on the branch, and
+ * the wings round and full of feathers: with a small head it is a bat or a pigeon.
  */
-const OWL_FLIES = [
+const OWL_WINGS = [
   [
-    '    .-======.          ',
-    '     \\\\\\:::::\\ .-"""-. ',
-    ' ___..\\\\\\:::::(( O,O ))',
-    "<_=_=_~~~~~~~~~'-.V.-' ",
+    '  .--.    ',
+    " (::::'-. ",
+    "  \\::::::'",
+    "   '-.::::",
+    "      '-._",
+    '          ',
   ],
   [
-    '               .-"""-. ',
-    " ___..-=======(( O,O ))",
-    "<_=_=///::::::~'-.V.-' ",
-    "    '-======-'         ",
+    '          ',
+    '          ',
+    ' .--------',
+    '(:::::::::',
+    " '-'-'-'-'",
+    '          ',
   ],
   [
-    ' ___...------- .-"""-. ',
-    '<_=_=_/:::::::(( O,O ))',
-    "     ///::::::/'-.V.-' ",
-    "    '-======-'         ",
+    '          ',
+    '          ',
+    '     .----',
+    "  .-':::::",
+    ' (:::::.-\'',
+    "  '-'-'   ",
   ],
 ]
-/** Slow strokes, as an owl's are: up, level, down and level again. */
-const STROKES = [0, 1, 2, 1]
+const mirrored = (row: string) => Array.from(row, letter => MIRRORED[letter] ?? letter).reverse().join('')
+/** On the wing with its face to us, looking to the right, where it goes. */
+const OWL_FLIES = OWL_WINGS.map(wing => {
+  const [ears, eyes, beak, , feet] = OWL[2]!.map(row => row.slice(1, -1))
+
+  return ['', ears, eyes, beak, feet, ''].map((face = '', at) =>
+    `${wing[at]}${face.padEnd(11)}${mirrored(wing[at]!)}`,
+  )
+})
+/** A slow stroke, up, level and down, and a glide after it. */
+const STROKES = [0, 1, 2, 1, 1, 1]
 const STROKE_PACE = 6
-/** The columns of the picture, and the middle of its head. */
-const OWL_WIDTH = 23
-const OWL_HEAD = 18
+/** The columns to each side of its middle, wings out. */
+const OWL_REACH = 15
 /** Where it looks while it sits, one after the other, and for how long each. */
 const GLANCES = [1, 0, 0, 1, 2, 2, 1]
 const GLANCE_SECONDS = 0.7
@@ -326,7 +340,7 @@ const perch: Play = (canvas, time) => {
 
   const speed = 24
   // From out of sight to the branch.
-  const way = middle + OWL_HEAD + 1
+  const way = middle + OWL_REACH + 1
   const flight = way / speed
   const stay = GLANCES.length * GLANCE_SECONDS
   const lap = 2 * flight + stay
@@ -344,12 +358,11 @@ const perch: Play = (canvas, time) => {
   // How far from the branch it is: before it, then past it.
   const off = (sat < 0 ? sat : sat - stay) * speed
   const isBack = Math.floor(time / lap) % 2 === 1
-  const up = 1 + Math.round((rows - 5) * Math.sin((Math.min(1, Math.abs(off) / way) * Math.PI) / 2))
-  // Its head comes to where it is once it sits.
-  const x = isBack ? middle - off - (OWL_WIDTH - 1 - OWL_HEAD) : middle + off - OWL_HEAD
+  const up = Math.round(Math.max(0, rows - 6) * Math.sin((Math.min(1, Math.abs(off) / way) * Math.PI) / 2))
+  const x = middle + (isBack ? -off : off) - OWL_REACH
   canvas.picture(OWL_FLIES[STROKES[turnOf(time * STROKE_PACE, STROKES.length)]!]!, x, up, {
     ...look,
-    paints: { ...look.paints, '"': BROWN, ':': CREAM },
+    paints: { ...look.paints, ':': CREAM },
     isBack,
   })
   twinkle(canvas, time, 0)
