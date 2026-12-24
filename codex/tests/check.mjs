@@ -12,6 +12,8 @@ import { fileURLToPath } from 'node:url'
 import '../resolve.mjs'
 
 const { createProvider } = await import('../provider.ts')
+const { createMeter } = await import('../motion.ts')
+const { KEPT, keep } = await import('../recent.ts')
 
 const home = mkdtempSync(join(tmpdir(), 'zcar-'))
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -363,6 +365,33 @@ test('a clock set back neither stops the light nor holds the rate', () => {
     }
   }
   configure({})
+})
+
+test('only the threads used last are remembered', () => {
+  const measure = createMeter()
+  const read = (id, output_tokens) => measure(id, { output_tokens }, 0, true)
+  read('left', 1000)
+  read('used', 1000)
+  for (let i = 0; i < KEPT * 2; i++) {
+    read(`thread ${i}`, 1000)
+    read('used', 1000)
+  }
+  // Read all along, it is still known, so what it used since counts.
+  assert.equal(read('used', 6000), 1000)
+  // Forgotten, it is as one first read now.
+  assert.equal(read('left', 6000), 0)
+  assert.equal(read('left', 11000), 1000)
+})
+
+test('what is remembered stays within its limit, the latest used last', () => {
+  const known = new Map()
+  for (let i = 0; i < KEPT; i++) keep(known, `${i}`, i)
+  keep(known, '0', 'again')
+  keep(known, 'new', 'new')
+  assert.equal(known.size, KEPT)
+  assert.equal(known.get('0'), 'again')
+  assert.equal(known.has('1'), false)
+  assert.deepEqual([...known.keys()].slice(-2), ['0', 'new'])
 })
 
 test('keeps threads apart and goes idle', async () => {

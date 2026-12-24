@@ -2,6 +2,7 @@ import { createRate } from '../shared/rate'
 import { TRACK_CELLS, glow } from '../shared/scanner'
 import { type Burning, burn } from '../shared/scene'
 import { type Usage, freshTokens } from '../shared/usage'
+import { keep } from './recent'
 
 /**
  * Codex reads once a second and offers no way to draw more often, so each step
@@ -68,14 +69,15 @@ export function createMeter() {
   ): number => {
     const seen = usage && freshTokens(usage)
     const before = threads.get(id)
+    if (before) keep(threads, id, before)
     if (seen === undefined) {
       // A new thread has no totals until its first response, which counts whole.
-      if (isBusy && !before) threads.set(id, { seen: 0, recent: createRate() })
+      if (isBusy && !before) keep(threads, id, { seen: 0, recent: createRate() })
       return 0
     }
     if (!before) {
       // What was used before the first read says nothing about speed.
-      threads.set(id, { seen, recent: createRate() })
+      keep(threads, id, { seen, recent: createRate() })
       return 0
     }
     if (seen > before.seen) before.recent.add(now, seen - before.seen)

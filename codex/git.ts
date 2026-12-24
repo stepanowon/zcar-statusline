@@ -2,6 +2,7 @@ import { execFile } from 'node:child_process'
 
 import { GIT_ENV, GIT_MS, type RunGit, readBranch, readDiff } from '../shared/git'
 import type { Facts } from '../shared/items'
+import { keep } from './recent'
 
 /** How often git is asked again. */
 const GIT_EVERY_MS = 5000
@@ -37,11 +38,11 @@ export function createGit() {
     const last = known.get(cwd)
     // Either way, or a clock set back would hold it up until it caught up.
     if (!last || Math.abs(now - last.at) >= GIT_EVERY_MS) {
-      known.set(cwd, { ...last, at: now })
+      keep(known, cwd, { ...last, at: now })
       void (async () => {
         const run = runIn(cwd)
         const [branch, diff] = await Promise.all([readBranch(run), readDiff(run)])
-        known.set(cwd, { at: now, branch, diff })
+        keep(known, cwd, { at: now, branch, diff })
       })()
     }
 

@@ -7,7 +7,7 @@ const FRAME_MS = 100
 /** One object for as long as the stage is shown, for its timer to find. */
 type Show = { light: string; time: number; isResting: boolean; owner?: object }
 
-/** This copy of the module: after a reload, a new copy takes the timer over. */
+/** This copy of the module: after a reload, a new copy starts a timer of its own. */
 const OWNER = {}
 
 /** The light's figures at play, drawn apart from the hooks so that they move on their own. */
@@ -20,8 +20,10 @@ const StageView: ClientModule<StageProps, { show: Show }> = (props, surface) => 
   if (show.owner !== OWNER) {
     show.owner = OWNER
     surface.setState({ show })
-    surface.every(FRAME_MS, () => {
-      if (show.isResting || show.owner !== OWNER) return
+    const stop = surface.every(FRAME_MS, () => {
+      // A new copy has taken over, and this timer would run on beside its own.
+      if (show.owner !== OWNER) return stop()
+      if (show.isResting) return
       show.time += FRAME_MS / 1000
       surface.setState({ show })
     })

@@ -2,6 +2,7 @@ import { expect, mock, test } from 'claude-code/testing'
 
 import { type Light, LIGHTS } from '../../shared/layout'
 import { drawStage } from '../stage'
+import StageView from '../stage-view'
 import { BAND, BAND_PROPS, emptyBand, richSession, run } from './kit'
 
 const WORDS = 'one 안녕'
@@ -98,4 +99,43 @@ test('the stage moves on its own', async ($, on) => {
   await ui.advance(500)
   expect((await read()) === before).toBe(false)
   await ui.unmount()
+})
+
+test('the timer ends once a reloaded copy of the module takes over', () => {
+  const timers = new Set<() => void>()
+  let state: { show: { owner?: object; time: number } } | undefined
+  const surface = {
+    elements: { Box: 'Box', Text: 'Text' },
+    columns: 80,
+    rows: 7,
+    isWindowFocused: true,
+    isMotionReduced: false,
+    get state() {
+      return state
+    },
+    setState: (next: typeof state) => {
+      state = next
+    },
+    every: (_: number, fn: () => void) => {
+      timers.add(fn)
+
+      return () => void timers.delete(fn)
+    },
+  }
+  const draw = () =>
+    StageView({ light: 'cat', words: WORDS, isColorless: true }, surface as never)
+  const tick = () => [...timers].forEach(fn => fn())
+
+  draw()
+  draw()
+  tick()
+  expect(timers.size).toBe(1)
+  expect(state!.show.time > 0).toBe(true)
+
+  // What another copy does on its first draw, before it starts its own timer.
+  state!.show.owner = {}
+  const { time } = state!.show
+  tick()
+  expect(timers.size).toBe(0)
+  expect(state!.show.time).toBe(time)
 })
