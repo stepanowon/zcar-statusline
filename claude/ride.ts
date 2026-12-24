@@ -47,3 +47,22 @@ export const burstAt = (time: number, beat: number) => (1 + Math.cos(time * beat
 
 /** Which of `many` drawings is shown after `steps`, which is below 0 before the entrance. */
 export const turnOf = (steps: number, many: number) => ((Math.floor(steps) % many) + many) % many
+
+/** A figure that comes from one side, stays in the middle for `stay` seconds, and goes on: now from the left, now from the right. */
+export function visit(time: number, speed: number, way: number, stay: number) {
+  const flight = way / speed
+  const lap = 2 * flight + stay
+  const since = (time % lap) - flight
+  const isBack = Math.floor(time / lap) % 2 === 1
+  // How far from the middle it is: before it, then past it.
+  const off = since < 0 ? since * speed : Math.max(0, since - stay) * speed
+
+  return {
+    /** The seconds it has stayed; undefined while it is on its way. */
+    sat: since >= 0 && since < stay ? since : undefined,
+    off: isBack ? -off : off,
+    /** The share of its way that is, 0 to 1. */
+    share: Math.min(1, Math.abs(off) / way),
+    isBack,
+  }
+}

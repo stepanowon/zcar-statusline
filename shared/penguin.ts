@@ -3,7 +3,7 @@ import { BUSY_HEAT, MOVING_HEAT, type Moment, type Scene, SOLID, columnAt, hash,
 import { tintRgb } from './tint'
 
 /** What each letter of the pictures below is painted in. */
-const PAINTS: Record<string, Rgb> = {
+export const PAINTS: Record<string, Rgb> = {
   // Not black, which a dark terminal would swallow.
   B: [0x34, 0x46, 0x78],
   W: [0xfa, 0xfa, 0xff],
@@ -13,7 +13,7 @@ const PAINTS: Record<string, Rgb> = {
   P: [0xff, 0xa0, 0xb4],
   O: [0xff, 0xa6, 0x30],
 }
-const ICE: Rgb = [0x8c, 0xc8, 0xec]
+export const ICE: Rgb = [0x8c, 0xc8, 0xec]
 const SNOW: Rgb = [0xf0, 0xf6, 0xff]
 
 /**
@@ -21,7 +21,7 @@ const SNOW: Rgb = [0xf0, 0xf6, 0xff]
  * dot, so that its colors stay clear of each other: two dots, one above the
  * other, make one character.
  */
-const WHOLE = [
+export const WHOLE = [
   ' BBBBB ',
   'BBWBWBB',
   'BWKWKWB',

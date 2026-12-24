@@ -1,0 +1,599 @@
+import { CAMPFIRE } from '../shared/campfire'
+import { CANDLE } from '../shared/candle'
+import { PAINTS as FUR } from '../shared/cat'
+import { COFFEE_MUG } from '../shared/coffee'
+import { BUBBLE, PAINTS as SCALES, SAND, SURFACE, WATER, WEED } from '../shared/fish'
+import { PAINTS as BODY } from '../shared/kitt'
+import type { Light } from '../shared/layout'
+import { WHOLE as OWL, PAINTS as PLUMAGE } from '../shared/owl'
+import { ICE, WHOLE as PENGUIN, PAINTS as TUXEDO } from '../shared/penguin'
+import { BALL, GRASS, PAINTS as COAT, TUFT } from '../shared/puppy'
+import { type Rgb, hex, ramp } from '../shared/rgb'
+import { HULL, PORTHOLE, RED, SHADED_HULL } from '../shared/rocket'
+import { LAMP, glow } from '../shared/scanner'
+import { clamp, flameColor, hash, noise } from '../shared/scene'
+import { DARK_WHEEL, PAINTS as LIVERY, RAIL, SLEEPER, SMOKE, WHEEL } from '../shared/train'
+import { WAVE } from '../shared/wave'
+import { burstAt, inBursts, ride, turnOf, visit } from './ride'
+
+export type Run = { text: string; color?: string; back?: string }
+
+type Paints = Record<string, Rgb>
+
+/** The heat of a scene of the status line as it plays here: that of plain work. */
+const HEAT = 0.8
+
+/** A stage of square dots, two rows of them to a row of text; `up` counts them from the ground. */
+class Dots {
+  private readonly dots: (Rgb | undefined)[][]
+  readonly height: number
+
+  constructor(
+    readonly columns: number,
+    rows: number,
+  ) {
+    this.height = rows * 2
+    this.dots = Array.from({ length: this.height }, () => [])
+  }
+
+  put(x: number, up: number, color: Rgb | undefined) {
+    const column = Math.floor(x)
+    const row = this.dots[Math.floor(up)]
+    if (row && color && column >= 0 && column < this.columns) row[column] = color
+  }
+
+  /** A dot of the background, where it touches nothing. */
+  speck(x: number, up: number, color: Rgb) {
+    const [column, low] = [Math.floor(x), Math.floor(up)]
+    const isFree = [-1, 0, 1].every(by =>
+      [-1, 0, 1].every(over => !this.dots[low + by]?.[column + over]),
+    )
+    if (isFree) this.put(column, low, color)
+  }
+
+  /** The whole width of the ground, or of something above it. */
+  line(up: number, colorAt: (column: number) => Rgb | undefined) {
+    for (let column = 0; column < this.columns; column++) this.put(column, up, colorAt(column))
+  }
+
+  /** A picture, a letter to a dot, whose lowest row is at `low`; the pictures look to the right. */
+  sprite(picture: readonly string[], x: number, low: number, paints: Paints, isBack = false) {
+    const wide = Math.max(...picture.map(row => row.length))
+    picture.forEach((row, at) => {
+      for (let i = 0; i < row.length; i++) {
+        this.put(x + (isBack ? wide - 1 - i : i), low + picture.length - 1 - at, paints[row[i]!])
+      }
+    })
+  }
+
+  /** In characters, each with two dots. */
+  runs(): Run[][] {
+    return Array.from({ length: this.height / 2 }, (_, row) => {
+      const [upper, lower] = [this.dots[this.height - 1 - 2 * row]!, this.dots[this.height - 2 - 2 * row]!]
+      const runs: Run[] = []
+      for (let column = 0; column < this.columns; column++) {
+        const [top, bottom] = [upper[column], lower[column]].map(rgb => rgb && hex(rgb))
+        const text = !top && !bottom ? ' ' : top === bottom ? '█' : top ? '▀' : '▄'
+        const color = top ?? bottom
+        const back = text === '▀' ? bottom : undefined
+        const last = runs[runs.length - 1]
+        if (last && last.color === color && last.back === back) last.text += text
+        else runs.push({ text, ...(color && { color }), ...(back && { back }) })
+      }
+
+      return runs
+    })
+  }
+}
+
+type Play = (stage: Dots, time: number) => void
+
+const STAR: Rgb = [0xd9, 0xa0, 0x30]
+const DIM_STAR: Rgb = [0x7a, 0x5c, 0x24]
+
+/** Stars that twinkle behind what is there already, and pass by to the left at this pace. */
+function twinkle(stage: Dots, time: number, pace: number) {
+  const { columns, height } = stage
+  for (let i = 0; i < columns / 7; i++) {
+    const x = turnOf(hash(i, 5) * columns - time * pace * (3 + 5 * hash(i, 6)), columns)
+    stage.speck(x, hash(i, 7) * height, Math.sin(time * 3 + i * 2) > 0 ? STAR : DIM_STAR)
+  }
+}
+
+/** A ball that rolls: two drawings of it, one after the other. */
+const ROUND = [
+  [' OO ', 'OXOO', 'OOXO', ' OO '],
+  [' OO ', 'OOXO', 'OXOO', ' OO '],
+]
+const BALL_SIZE = 4
+
+const CAR = [
+  '          HHHHHHHHHHH         ',
+  '        HGGGGGHGGGGGGH        ',
+  '      HHGGGGGGHGGGGGGGHH      ',
+  ' HHHHHHHHHHHHHHHHHHHHHHHHHHH  ',
+  'HHHHHHHHHHHHHHHHHHHHHHHHHHHHH ',
+  'RRBBBBBBBBBBBBBBBBBBBBBBBBBBBB',
+  'BBBTTTTBBBBBBBBBBBBBTTTTBBBFFB',
+  ' DDTXOTDDDDDDDDDDDDDTXOTDDDDD ',
+  '   TTTT             TTTT      ',
+]
+const NOSE_LAMPS = 6
+
+/** The car races by, and leaps in the middle of the stage. */
+const drive: Play = (stage, time) => {
+  const width = 30
+  const { x, isBack, gone, behind, ahead } = ride(stage.columns, time * 26, width)
+  const leap = (gone - width / 2 - stage.columns / 2) / 18
+  const up = Math.abs(leap) < 1 ? Math.round((stage.height - CAR.length) * (1 - leap * leap)) : 0
+  const isTurned = turnOf(gone / 2, 2) === 1
+  const hubs = { X: isTurned ? HULL : BODY.B!, O: isTurned ? BODY.B! : HULL }
+  stage.sprite(CAR, x, up, { ...BODY, R: RED, ...hubs }, isBack)
+  // The scanner in its nose goes to and fro.
+  glow(time * 14, 14, NOSE_LAMPS).forEach((level, i) => stage.put(ahead(-1 - i), up + 3, ramp(LAMP, level)))
+  for (let i = 0; i < 10; i++) {
+    if (up > 0) {
+      for (const high of i < 5 ? [2, 3] : [2]) stage.put(behind(1 + i), up + high, flameColor(0.95 - 0.08 * i))
+    } else if (hash(Math.floor(gone / 2), i) > 0.5) stage.put(behind(1 + i * 2), hash(i, Math.floor(gone / 2)) * 3, SMOKE)
+  }
+}
+
+/** The cat of the status line, on its feet; its legs go below. */
+const CAT = [
+  '            O     O',
+  ' O          OO   OO',
+  'O           OOODOOO',
+  'D           OKOOOKO',
+  'O OODOODOOOOOWWPWWO',
+  'DOOODOODOOOOOWWWWW ',
+  ' OOOOOOOOOOOOOOOOO ',
+  '  OOOOOOOOOOOOOOO  ',
+]
+const CAT_WAITS = ['  OO OO     OO OO  ', '  WW WW     WW WW  ']
+const CAT_RUNS = [
+  [' OO OO       OO OO ', 'WW WW         WW WW'],
+  ['    OO OO OO OO    ', '     WW WW WW WW   '],
+]
+const YARN: Paints = { O: [0xe6, 0x49, 0x80], X: [0xff, 0x9c, 0xbc] }
+
+/** The cat stalks a ball of yarn, stops short, and leaps after it. */
+const hunt: Play = (stage, time) => {
+  const beat = 1.6
+  const speed = burstAt(time, beat)
+  const width = 30
+  const { x, isBack, gone } = ride(stage.columns, inBursts(time, beat) * 13, width)
+  const up = speed > 0.6 ? Math.round(((speed - 0.6) / 0.4) * (stage.height - 10)) : 0
+  const legs = speed < 0.15 ? CAT_WAITS : CAT_RUNS[turnOf(gone / 4, 2)]!
+  // The tail sways as the cat waits.
+  const isSwaying = speed < 0.3 && turnOf(time * 4, 2) === 1
+  const body = CAT.map((row, at) => (at === 1 && isSwaying ? `O ${row.slice(2)}` : row))
+  stage.sprite([...body, ...legs], isBack ? x + 11 : x, up, FUR, isBack)
+  stage.sprite(ROUND[turnOf(gone / 3, 2)]!, isBack ? x : x + 26, 0, YARN, isBack)
+  // The thread it leaves behind.
+  for (let i = 0; i < 5; i++) stage.put(isBack ? x + 4 + i : x + 25 - i, i % 4 === 2 ? 1 : 0, YARN.O)
+}
+
+const PUPPY = [
+  '           OOOOO   ',
+  '          DOOOOOO  ',
+  '          DDOOKOO  ',
+  '          DDOOOOOON',
+  '   OOOOOOODDWWWWWW ',
+  '  OOOOOOOOCCWWWWW  ',
+  '  OOOOOOOOOOOWP    ',
+  '  OWWWWWWWWOO      ',
+]
+const PUPPY_RUNS = [
+  [' OO OO    OO OO    ', 'WW WW      WW WW   '],
+  ['   OO OO OO OO     ', '    WW WW WW WW    '],
+]
+/** Its tail, up and to the back, by the dots it takes from its left and from its feet. */
+const TAILS = [
+  [[1, 5], [0, 6], [0, 7]],
+  [[1, 5], [1, 6], [2, 7]],
+] as const
+
+/** The puppy runs over the grass after a ball that bounces ever ahead of it. */
+const chase: Play = (stage, time) => {
+  const width = 30
+  const { x, isBack, gone } = ride(stage.columns, time * 18, width)
+  const step = turnOf(gone / 4, 2)
+  const left = isBack ? x + 11 : x
+  // On the grass, where there is room above it.
+  const low = Math.min(1 + step, stage.height - 10)
+  stage.line(0, column => (hash(column, 7) > 0.7 ? TUFT : GRASS))
+  stage.sprite([...PUPPY, ...PUPPY_RUNS[step]!], left, low, COAT, isBack)
+  for (const [over, up] of TAILS[turnOf(time * 6, 2)]!) stage.put(isBack ? left + 18 - over : left + over, low + up, COAT.O)
+  const bounce = 1 + Math.round(Math.abs(Math.sin(time * 3.1)) * (stage.height - BALL_SIZE - 1))
+  stage.sprite(ROUND[turnOf(gone / 3, 2)]!, isBack ? x : x + 26, bounce, { O: BALL, X: HULL }, isBack)
+}
+
+const SLIDING = [
+  '            BBBBB  ',
+  '     BBBBBBBBBWWBB ',
+  '  BBBBBBBBBBBBWKWB ',
+  ' BBBBBBBBBBBBBWWWOO',
+  'OBBWWWWWWWWBBWPWW  ',
+  'OO WWWWWWWWWWWWW   ',
+]
+const SNOW: Rgb = [0xd4, 0xe4, 0xf8]
+
+/** The penguin waddles in over the ice, throws itself on its belly and slides away. */
+const slide: Play = (stage, time) => {
+  const width = 19
+  const middle = Math.floor(stage.columns * 0.3) + width
+  const boost = 2.5
+  const { x, isBack, gone, behind } = ride(stage.columns, time * 11, width, {
+    path: along => (along < middle ? along : middle + (along - middle) * boost),
+    length: middle + (stage.columns + width - middle) / boost,
+  })
+  stage.line(0, () => ICE)
+  if (gone >= middle) {
+    stage.sprite(SLIDING, x, 1, TUXEDO, isBack)
+    for (let i = 0; i < 8; i++) {
+      stage.put(behind(1 + i * 2), 1 + hash(Math.floor(gone), i) * (6 - i / 2), i % 2 ? ICE : SNOW)
+    }
+  } else {
+    // It leans from one foot to the other, and lifts the wing on that side.
+    const lean = turnOf(gone / 2, 2) === 0 ? -1 : 1
+    const center = x + 9
+    stage.sprite(PENGUIN, center - 3, 2, TUXEDO)
+    for (const side of [-1, 1]) {
+      stage.put(center + 4 * side, lean === side ? 4 : 3, TUXEDO.B)
+      if (lean === side) for (const far of [1, 2]) stage.put(center + far * side, 1, TUXEDO.O)
+    }
+  }
+  for (let i = 0; i < stage.columns / 9; i++) {
+    const fall = time * (0.25 + 0.05 * (i % 4)) + hash(i, 8)
+    stage.speck(hash(Math.floor(fall), i + 60) * stage.columns, 1 + (1 - (fall % 1)) * (stage.height - 1), SNOW)
+  }
+}
+
+const ROCKET = [
+  'RRR              ',
+  ' RRR             ',
+  ' HHHHHHHHHHHRR   ',
+  ' HHHPPHHPPHHRRRR ',
+  ' SSSPPSSPPSSRRRRR',
+  ' SSSSSSSSSSSRR   ',
+  ' RRR             ',
+  'RRR              ',
+]
+const ROCKET_PAINTS: Paints = { R: RED, H: HULL, S: SHADED_HULL, P: PORTHOLE }
+
+/** The rocket weaves among the stars on its flame. */
+const fly: Play = (stage, time) => {
+  const { x, isBack, gone, behind } = ride(stage.columns, time * 24, 17)
+  const up = Math.round(((stage.height - ROCKET.length) / 2) * (1 + Math.sin(gone / 11)))
+  stage.sprite(ROCKET, x, up, ROCKET_PAINTS, isBack)
+  ;[0.35, 1, 1, 0.35].forEach((share, i) => {
+    const long = share * (10 + 5 * noise(time * 9, i))
+    for (let far = 0; far < long; far++) stage.put(behind(far), up + 2 + i, flameColor(clamp(1.1 - far / long)))
+  })
+  twinkle(stage, time, 1)
+}
+
+/**
+ * The owl's left wing, up, level and down, from the row of its ears. The face
+ * is the one it has on the branch, and the wings are round and full of
+ * feathers: with a small head it is a bat or a pigeon.
+ */
+const OWL_WINGS = [
+  [
+    ' OOO      ',
+    'OOOOOO    ',
+    'DOOOOOOO  ',
+    ' DOWOOOOOO',
+    '  D DOWOOO',
+    '     D DOO',
+  ],
+  [
+    '          ',
+    '          ',
+    '  OOOOOOOO',
+    'OOOOOOOOOO',
+    'DOWOOWOOWO',
+    ' D DD DDOD',
+  ],
+  [
+    '          ',
+    '          ',
+    '      OOOO',
+    '    OOOOOO',
+    '  OOOOWOOO',
+    ' OOWOOWOOD',
+    'OOOWOODD  ',
+    'DD DDD    ',
+  ],
+]
+/** A slow stroke, up, level and down, and a glide after it. */
+const STROKES = [0, 1, 2, 1, 1, 1]
+const STROKE_PACE = 6
+/** The columns to each side of its middle, wings out, and without them. */
+const WINGSPAN = 14
+const OWL_HALF = 4
+/** The column of its middle in the picture the status line has. */
+const OWL_MIDDLE = 5
+/** Where it looks while it sits, one after the other, and for how long each. */
+const GLANCES = [0, -1, -1, 0, 1, 1, 0]
+const GLANCE_SECONDS = 0.7
+const BRANCH_HALF = 16
+
+/** The owl flies in under the stars, looks about from a branch, and flies off. */
+const perch: Play = (stage, time) => {
+  const middle = Math.floor(stage.columns / 2)
+  for (let over = -BRANCH_HALF; over <= BRANCH_HALF; over++) stage.put(middle + over, 0, PLUMAGE.B)
+  stage.sprite([' L ', 'LL '], middle + BRANCH_HALF - 4, 1, PLUMAGE)
+
+  const { sat, off, share, isBack } = visit(time, 24, middle + WINGSPAN + 2, GLANCES.length * GLANCE_SECONDS)
+  const isSitting = sat !== undefined
+  const center = middle + off
+  const low = isSitting ? 0 : Math.round(Math.max(0, stage.height - 9) * Math.sin((share * Math.PI) / 2))
+  const isBlinking = isSitting && sat % (3 * GLANCE_SECONDS) > 3 * GLANCE_SECONDS - 0.2
+  stage.sprite(OWL.map(row => row.slice(0, 11)), center - OWL_MIDDLE, low + 1, isBlinking ? { ...PLUMAGE, G: PLUMAGE.E! } : PLUMAGE)
+  const look = isSitting ? GLANCES[Math.floor(sat / GLANCE_SECONDS)]! : isBack ? -1 : 1
+  if (!isBlinking) for (const eye of [-2, 2]) stage.put(center + eye + look, low + 4, PLUMAGE.K)
+  for (const foot of [-1, 1]) stage.put(center + foot, low, PLUMAGE.P)
+  if (!isSitting) {
+    const wing = OWL_WINGS[STROKES[turnOf(time * STROKE_PACE, STROKES.length)]!]!
+    // The wings start at its ears, seven dots above its feet.
+    const wingLow = low + 8 - wing.length
+    stage.sprite(wing, center - WINGSPAN, wingLow, PLUMAGE)
+    stage.sprite(wing, center + OWL_HALF + 1, wingLow, PLUMAGE, true)
+  }
+  twinkle(stage, time, 0)
+}
+
+const COACH = [
+  'KKKKKKKKKKKKKKK ',
+  'RRRRRRRRRRRRRRR ',
+  'RGGGRRGGGRRGGGR ',
+  'RGGGRRGGGRRGGGR ',
+  'RRRRRRRRRRRRRRR ',
+  'RRRRRRRRRRRRRRRK',
+  ' XOX       XOX  ',
+  ' OXO       OXO  ',
+]
+const ENGINE = [
+  'KKKKKKKK    KKK    ',
+  ' RRRRRR  Y   K     ',
+  ' RGGGGR YYY  K     ',
+  ' RGGGGRRRRRRRRRRR  ',
+  ' RRRRRRRRRRRRRRRRR ',
+  'KRRRRRRRRRRRRRRRRRL',
+  '  XOX XOX XOX XOX K',
+  '  OXO OXO OXO OXO K',
+]
+const TRAIN = ENGINE.map((row, at) => COACH[at]!.repeat(2) + row)
+/** The columns from its lamp back to the chimney. */
+const CHIMNEY = 5
+
+/** The train passes on its track, under its smoke. */
+const haul: Play = (stage, time) => {
+  const width = TRAIN[0]!.length
+  const { x, isBack, gone, ahead } = ride(stage.columns, time * 18, width)
+  stage.line(0, column => (column % 4 === 0 ? SLEEPER : RAIL))
+  const isTurned = turnOf(gone / 2, 2) === 1
+  const wheels = { X: isTurned ? WHEEL : DARK_WHEEL, O: isTurned ? DARK_WHEEL : WHEEL }
+  // The puffs stay where they left the chimney, rise and thin out.
+  const steps = isBack ? Math.ceil(gone) : Math.floor(gone)
+  for (let i = 0; i < 7; i++) {
+    const far = i * 6 + (steps % 6)
+    const up = 9 + Math.min(4, far / 7)
+    const size = far < 6 ? 2 : far < 28 ? 3 : 1
+    for (let over = 0; over < size; over++) {
+      stage.put(ahead(-CHIMNEY - far - over), up, SMOKE)
+      if (over > 0) stage.put(ahead(-CHIMNEY - far - over), up + 1, SMOKE)
+    }
+  }
+  stage.sprite(TRAIN, x, 1, { ...LIVERY, ...wheels }, isBack)
+}
+
+const DOLPHIN = [
+  '       HH           ',
+  '       HHH          ',
+  '     HHHHHHHHH      ',
+  '   HHHHHHHHHHHHH    ',
+  '  HHHHHHHHHHHKHHH   ',
+  ' HHHHHHWWWWWWWHHHHHH',
+  ' HHH  SSWWWWWWWW    ',
+  'HHHH   SS           ',
+  'H  H                ',
+]
+const DOLPHIN_PAINTS: Paints = {
+  H: [0x8c, 0xa4, 0xc4],
+  S: [0x6c, 0x84, 0xa8],
+  W: [0xec, 0xf4, 0xff],
+  K: [0x1c, 0x22, 0x38],
+}
+
+/** The sea of the status line rolls along, and a dolphin leaps out of it. */
+const surf: Play = (stage, time) => {
+  const { columns, height } = stage
+  const beat = time * 0.4
+  const age = beat % 1
+  const isBack = Math.floor(beat) % 2 === 1
+  const start = hash(Math.floor(beat), 3) * Math.max(1, columns - 50)
+  const x = Math.floor(start + 30 * (isBack ? 1 - age : age))
+  stage.sprite(DOLPHIN, x, Math.round(-DOLPHIN.length + height * Math.sin(age * Math.PI)), DOLPHIN_PAINTS, isBack)
+  const sea = WAVE.at({ time, heat: HEAT })
+  // A longer swell than there, on so wide a sea.
+  for (let up = 0; up < Math.min(height, 7); up++) stage.line(up, column => sea(column * 0.6, up + 0.5))
+}
+
+/** The columns from one pile of logs to the next. */
+const PILES = 25
+
+/** A fire runs to and fro along piles of logs: they blaze up, and die down to their embers. */
+const blaze: Play = (stage, time) => {
+  const { columns, height } = stage
+  const piles = Math.max(1, Math.floor(columns / PILES))
+  const size = Math.min(1.5, height / 9)
+  const place = (piles - 1) * (0.5 + 0.5 * Math.sin(time * 0.8))
+  const unit = CAMPFIRE.width / CAMPFIRE.columns / size
+  for (let i = 0; i < piles; i++) {
+    const heat = 0.12 + 0.88 * clamp(1.25 - Math.abs(place - i))
+    // Each burns in its own way.
+    const moment = { time: time + i * 7, heat }
+    const fire = CAMPFIRE.at(moment)
+    const middle = Math.floor((columns * (i + 0.5)) / piles)
+    for (let over = -PILES >> 1; over <= PILES >> 1; over++) {
+      for (let up = 0; up < height; up++) stage.put(middle + over, up, fire(over * unit, (up + 0.5) / size))
+    }
+    for (const { x, y, light } of CAMPFIRE.sparks!(moment)) {
+      stage.speck(middle + x / unit, y * size, flameColor(0.25 + 0.6 * light))
+    }
+  }
+}
+
+/** Where the wax of a candle ends in its own picture. */
+const WAX = 3
+
+/** One flame hops along a row of candles: it lights them, and on its way back puts them out. */
+const kindle: Play = (stage, time) => {
+  const { columns, height } = stage
+  const spacing = 13
+  const candles = Math.max(2, Math.floor(columns / spacing))
+  const margin = Math.floor((columns - (candles - 1) * spacing) / 2)
+  const hops = candles - 1
+  const along = (time * 1.7) % (2 * hops)
+  const place = along >= hops ? 2 * hops - along : along
+  // As large as leaves room for the flame to hop over it.
+  const size = Math.min(1.6, height / 8.5)
+  const wide = Math.ceil(3 * size)
+  for (let i = 0; i < candles; i++) {
+    const candle = CANDLE.at({ time: time + i * 5, heat: i <= place - 0.5 ? HEAT : 0 })
+    for (let over = -wide; over <= wide; over++) {
+      for (let up = 0; up < height; up++) stage.put(margin + i * spacing + over, up, candle(over / size, (up + 0.5) / size))
+    }
+  }
+  const foot = Math.ceil(WAX * size)
+  const lift = Math.round(Math.max(2, height - foot - 5) * Math.sin((place % 1) * Math.PI))
+  const flame = CANDLE.at({ time, heat: HEAT })
+  for (let over = -wide; over <= wide; over++) {
+    for (let up = foot; up < height; up++) {
+      stage.put(margin + place * spacing + over, up + lift, flame(over / size, (up + 0.5) / size))
+    }
+  }
+}
+
+/** The dots from the ground up to the coffee's brim. */
+const BRIM = 5
+
+/** The coffee is slid along the bar: it stops, steams, and is slid on. */
+const serve: Play = (stage, time) => {
+  const beat = 1.3
+  const speed = burstAt(time, beat)
+  const { columns } = COFFEE_MUG
+  const { x, isBack, behind } = ride(stage.columns, inBursts(time, beat) * 15, columns)
+  const mug = COFFEE_MUG.at({ time, heat: HEAT })
+  for (let up = 0; up < stage.height; up++) {
+    // The steam trails behind.
+    const drift = Math.round(speed * Math.max(0, up - BRIM) * (isBack ? 1 : -1))
+    for (let column = 0; column < columns; column++) {
+      stage.put(x + column + drift, up, mug(column + 0.5 - columns / 2, up + 0.5))
+    }
+  }
+  if (speed > 0.5) {
+    for (let far = 1; far < 13; far++) if (far % 4 !== 0) stage.put(behind(far), 1 + 2 * (far >> 2), SHADED_HULL)
+  }
+}
+
+const FISH = [
+  [
+    'OO   OOOO   ',
+    'OOO OOWWOOO ',
+    ' OOOOOWWOOKO',
+    ' OOOOOWWOOOO',
+    'OOO OOWWOOO ',
+    'OO   OOOO   ',
+  ],
+  [
+    '     OOOO   ',
+    ' OO OOWWOOO ',
+    ' OOOOOWWOOKO',
+    ' OOOOOWWOOOO',
+    ' OO OOWWOOO ',
+    '     OOOO   ',
+  ],
+]
+const FISH_COLORS: readonly Rgb[] = [SCALES.O!, [0xff, 0xcc, 0x3c], [0xff, 0x6c, 0x98]]
+/** The columns from one weed to the next. */
+const WEEDS = 17
+
+/** Fish swim past each other in a tank as wide as the stage, up and down as they go. */
+const swim: Play = (stage, time) => {
+  const { columns, height } = stage
+  const surface = height - 1
+  stage.line(0, () => SAND)
+  for (let up = 1; up < surface; up++) stage.line(up, () => WATER)
+  stage.line(surface, () => SURFACE)
+  for (let at = 6; at < columns; at += WEEDS) {
+    for (let up = 1; up < 4 + 3 * hash(at, 1); up++) stage.put(at + ((up + Math.floor(time * 1.5)) % 2), up, WEED)
+  }
+  for (let i = 0; i < 9; i++) {
+    const beat = time * (0.25 + 0.1 * hash(i, 11)) + hash(i, 12)
+    const x = hash(Math.floor(beat), i + 20) * columns + Math.sin(time * 2 + i)
+    stage.put(x, 1 + (beat % 1) * (surface - 1), BUBBLE)
+  }
+  FISH_COLORS.forEach((color, i) => {
+    const lap = columns + 14
+    const gone = time * (9 + 4 * hash(i, 2)) + (i * lap) / FISH_COLORS.length
+    const isBack = i % 2 === 1
+    const along = Math.floor(gone % lap) - 12
+    const low = 1 + Math.round((surface - 7) * (0.5 + 0.5 * Math.sin(time * 0.9 + i * 2.3)))
+    stage.sprite(FISH[turnOf(gone / 3, 2)]!, isBack ? columns - 12 - along : along, low, { ...SCALES, O: color }, isBack)
+  })
+}
+
+/** The columns of a lamp, with the gap after it. */
+const LAMP_COLUMNS = 4
+
+/** The scanner's light sweeps the whole stage in its housing, its glow behind it. */
+const sweep: Play = (stage, time) => {
+  const { columns, height } = stage
+  const low = Math.floor((height - 8) / 2)
+  const lamps = Math.max(2, Math.floor((columns - 3) / LAMP_COLUMNS))
+  const left = Math.floor((columns - lamps * LAMP_COLUMNS + 1) / 2)
+  const lit = glow(time * 14, 14, lamps)
+  for (let up = 0; up < 8; up++) {
+    const isEdge = up === 0 || up === 7
+    stage.line(low + up, column => {
+      if (isEdge) return column === 0 || column === columns - 1 ? undefined : BODY.H
+      if (column === 0 || column === columns - 1) return BODY.H
+      const [lamp, over] = [Math.floor((column - left) / LAMP_COLUMNS), turnOf(column - left, LAMP_COLUMNS)]
+      const level = lit[lamp] ?? 0
+      // The housing around the lamps catches some of their light.
+      if (up === 1 || up === 6 || over === LAMP_COLUMNS - 1 || lit[lamp] === undefined) return ramp(LAMP, level * 0.3)
+
+      return ramp(LAMP, level)
+    })
+  }
+}
+
+/** The lights that play in dots, as they are drawn in the status line; the sign's words stay letters. */
+const PLAYS: Partial<Record<Light, Play>> = {
+  scanner: sweep,
+  kitt: drive,
+  fire: blaze,
+  candle: kindle,
+  wave: surf,
+  rocket: fly,
+  penguin: slide,
+  cat: hunt,
+  puppy: chase,
+  owl: perch,
+  coffee: serve,
+  fish: swim,
+  train: haul,
+}
+
+/** The light at play in dots, or undefined if it has none. */
+export function drawDotStage(light: Light, time: number, columns: number, rows: number): Run[][] | undefined {
+  const play = PLAYS[light]
+  if (!play) return undefined
+  const stage = new Dots(columns, rows)
+  play(stage, time)
+
+  return stage.runs()
+}

@@ -3,18 +3,18 @@ import { BUSY_HEAT, MOVING_HEAT, type Moment, type Scene, columnAt, hash, roamFo
 import { tintRgb } from './tint'
 
 /** What each letter of the fish below is painted in. */
-const PAINTS: Record<string, Rgb> = {
+export const PAINTS: Record<string, Rgb> = {
   O: [0xff, 0x8a, 0x24],
   W: [0xff, 0xf4, 0xe6],
   // The eye.
   K: [0x1c, 0x1c, 0x2c],
 }
-const WATER: Rgb = [0x24, 0x54, 0xa8]
-const SURFACE: Rgb = [0x5c, 0x94, 0xe0]
-const BUBBLE: Rgb = [0xcc, 0xe8, 0xff]
+export const WATER: Rgb = [0x24, 0x54, 0xa8]
+export const SURFACE: Rgb = [0x5c, 0x94, 0xe0]
+export const BUBBLE: Rgb = [0xcc, 0xe8, 0xff]
 const GLASS: Rgb = [0x9c, 0xac, 0xbc]
-const SAND: Rgb = [0xd0, 0xb0, 0x78]
-const WEED: Rgb = [0x3c, 0xa8, 0x58]
+export const SAND: Rgb = [0xd0, 0xb0, 0x78]
+export const WEED: Rgb = [0x3c, 0xa8, 0x58]
 
 /**
  * The fish on its way to the right, a letter to a square dot, from the top. Its

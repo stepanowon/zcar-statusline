@@ -181,11 +181,11 @@ La coma no separa las líneas, sino que aparece en el texto, y no hacen falta co
 - Si hay menos de cuatro filas libres, el dibujo se hace más pequeño.
 - En Codex CLI se elige con `light` en `~/.codex/zcar.json`. Codex muestra como máximo tres filas de la línea de estado, así que allí el dibujo mide tres filas de alto.
 
-La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El coche pasa a toda velocidad y salta, el gato acecha un ovillo, el cachorro corre tras una pelota que bota y el pingüino entra balanceándose y se desliza sobre la barriga. El cohete vuela entre las estrellas, el tren pasa echando humo, los delfines saltan de las olas y una llama enciende las velas una a una. El búho llega volando, mira a su alrededor desde una rama y se va volando. Se mueven a velocidad constante, sin importar cuántos tokens se usen, y cambian junto con la luz. Al principio está activado; `/zcar effect` lo desactiva, como indica también la línea bajo la figura. Las figuras son arte ASCII. Ocupan hasta ocho filas, incluida esa línea, y no aparecen con menos de seis. Solo aparece en una terminal y no tiene botón en el panel.
+La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El coche pasa a toda velocidad y salta, el gato acecha un ovillo, el cachorro corre tras una pelota que bota y el pingüino entra balanceándose y se desliza sobre la barriga. El cohete vuela entre las estrellas, el tren pasa echando humo, los delfines saltan de las olas y una llama enciende las velas una a una. El búho llega volando, mira a su alrededor desde una rama y se va volando. Se mueven a velocidad constante, sin importar cuántos tokens se usen, y cambian junto con la luz. Al principio está activado; `/zcar effect` lo desactiva, como indica también la línea bajo la figura. Las figuras se dibujan con puntos, como las luces de la línea de estado, o como arte ASCII en una terminal sin color. Ocupan hasta ocho filas, incluida esa línea, y no aparecen con menos de seis. Solo aparece en una terminal y no tiene botón en el panel.
 
-![Animación de un coche en arte ASCII que va y viene encima del prompt y salta, con Toggle Effect : /zcar effect debajo a la derecha](images/effect.gif)
+![Animación de un coche dibujado con puntos que va y viene encima del prompt y salta, con Toggle Effect : /zcar effect debajo a la derecha](images/effect.gif)
 
-![Animación de un búho en arte ASCII que llega volando encima del prompt, mira a su alrededor desde una rama y se va volando](images/effect-owl.gif)
+![Animación de un búho dibujado con puntos que llega volando encima del prompt, mira a su alrededor desde una rama y se va volando](images/effect-owl.gif)
 
 ### Colores de los elementos
 

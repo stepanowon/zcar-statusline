@@ -181,11 +181,11 @@ Dấu phẩy không tách dòng mà hiện nguyên trong chữ, và không cần
 - Nếu còn chưa đến bốn hàng trống, hình được vẽ nhỏ hơn.
 - Trong Codex CLI, hãy chọn bằng `light` trong `~/.codex/zcar.json`. Codex chỉ hiện tối đa ba hàng của dòng trạng thái nên ở đó hình cao ba hàng.
 
-Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hình chuyển động theo cách riêng. Ô tô lao qua và nhảy vọt, mèo rình cuộn len, cún con chạy theo quả bóng nảy, chim cánh cụt lạch bạch đi vào rồi trượt bằng bụng. Tên lửa bay giữa các vì sao, tàu hỏa nhả khói chạy qua, cá heo nhảy khỏi sóng, và một ngọn lửa lần lượt thắp các cây nến. Cú mèo bay đến, đậu trên cành ngó quanh rồi lại bay đi. Hình chuyển động với tốc độ đều, dù dùng bao nhiêu token, và đổi theo ánh sáng. Ban đầu tính năng này bật; dùng `/zcar effect` để tắt, như dòng ngay dưới hình cũng nhắc. Hình được vẽ bằng ASCII, chiếm tối đa tám dòng, kể cả dòng nhắc đó, và không hiện nếu còn dưới sáu dòng. Hiệu ứng chỉ hiện trong terminal và không có nút trong bảng cài đặt.
+Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hình chuyển động theo cách riêng. Ô tô lao qua và nhảy vọt, mèo rình cuộn len, cún con chạy theo quả bóng nảy, chim cánh cụt lạch bạch đi vào rồi trượt bằng bụng. Tên lửa bay giữa các vì sao, tàu hỏa nhả khói chạy qua, cá heo nhảy khỏi sóng, và một ngọn lửa lần lượt thắp các cây nến. Cú mèo bay đến, đậu trên cành ngó quanh rồi lại bay đi. Hình chuyển động với tốc độ đều, dù dùng bao nhiêu token, và đổi theo ánh sáng. Ban đầu tính năng này bật; dùng `/zcar effect` để tắt, như dòng ngay dưới hình cũng nhắc. Hình được vẽ bằng các chấm như ánh sáng trên dòng trạng thái, hoặc bằng ASCII art trong terminal không có màu. Hình chiếm tối đa tám dòng, kể cả dòng nhắc đó, và không hiện nếu còn dưới sáu dòng. Hiệu ứng chỉ hiện trong terminal và không có nút trong bảng cài đặt.
 
-![Ảnh động ô tô ASCII chạy qua lại phía trên ô nhập và nhảy lên, bên dưới góc phải là dòng Toggle Effect : /zcar effect](images/effect.gif)
+![Ảnh động ô tô vẽ bằng chấm chạy qua lại phía trên ô nhập và nhảy lên, bên dưới góc phải là dòng Toggle Effect : /zcar effect](images/effect.gif)
 
-![Ảnh động cú mèo ASCII bay đến phía trên ô nhập, đậu trên cành ngó quanh rồi lại bay đi](images/effect-owl.gif)
+![Ảnh động cú mèo vẽ bằng chấm bay đến phía trên ô nhập, đậu trên cành ngó quanh rồi lại bay đi](images/effect-owl.gif)
 
 ### Màu của các mục
 

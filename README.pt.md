@@ -181,11 +181,11 @@ A vírgula não separa as linhas, ela aparece no texto, e não é preciso usar a
 - Com menos de quatro linhas livres, o desenho fica menor.
 - No Codex CLI, escolha com `light` em `~/.codex/zcar.json`. O Codex mostra no máximo três linhas na linha de status, então lá o desenho tem três linhas de altura.
 
-A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O carro passa correndo e salta, o gato persegue um novelo, o cachorrinho corre atrás de uma bola que quica e o pinguim entra gingando e desliza de barriga. O foguete voa entre as estrelas, o trem passa soltando fumaça, golfinhos saltam das ondas e uma chama acende as velas uma a uma. A coruja chega voando, olha ao redor de um galho e vai embora voando. Movem-se em velocidade constante, não importa quantos tokens sejam usados, e mudam junto com a luz. Começa ativado; `/zcar effect` o desativa, como diz também a linha abaixo da figura. As figuras são arte ASCII. Ocupam até oito linhas, incluindo essa, e não aparecem com menos de seis. Só aparece em um terminal e não tem botão no painel.
+A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O carro passa correndo e salta, o gato persegue um novelo, o cachorrinho corre atrás de uma bola que quica e o pinguim entra gingando e desliza de barriga. O foguete voa entre as estrelas, o trem passa soltando fumaça, golfinhos saltam das ondas e uma chama acende as velas uma a uma. A coruja chega voando, olha ao redor de um galho e vai embora voando. Movem-se em velocidade constante, não importa quantos tokens sejam usados, e mudam junto com a luz. Começa ativado; `/zcar effect` o desativa, como diz também a linha abaixo da figura. As figuras são desenhadas em pontos, como as luzes da linha de status, ou como arte ASCII em um terminal sem cores. Ocupam até oito linhas, incluindo essa, e não aparecem com menos de seis. Só aparece em um terminal e não tem botão no painel.
 
-![Animação de um carro em arte ASCII que vai e volta acima do prompt e salta, com Toggle Effect : /zcar effect abaixo à direita](images/effect.gif)
+![Animação de um carro desenhado em pontos que vai e volta acima do prompt e salta, com Toggle Effect : /zcar effect abaixo à direita](images/effect.gif)
 
-![Animação de uma coruja em arte ASCII que chega voando acima do prompt, olha ao redor de um galho e vai embora voando](images/effect-owl.gif)
+![Animação de uma coruja desenhada em pontos que chega voando acima do prompt, olha ao redor de um galho e vai embora voando](images/effect-owl.gif)
 
 ### Cores dos itens
 

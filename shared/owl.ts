@@ -3,7 +3,7 @@ import { BUSY_HEAT, MOVING_HEAT, type Moment, type Scene, SOLID, columnAt } from
 import { tintRgb } from './tint'
 
 /** What each letter of the pictures below is painted in. */
-const PAINTS: Record<string, Rgb> = {
+export const PAINTS: Record<string, Rgb> = {
   // The feathers and the wings, which take the tint.
   O: [0xa8, 0x78, 0x48],
   D: [0x78, 0x50, 0x2c],
@@ -31,7 +31,7 @@ const COLUMNS = 14
  * An owl in dots, a letter to each: two, one above the other, a character. Its
  * pupils and the branch it sits on are added to it.
  */
-const WHOLE = [
+export const WHOLE = [
   '  O     O     ',
   '  OOOOOOO     ',
   ' OGGGOGGGO    ',

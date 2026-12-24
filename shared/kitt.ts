@@ -4,7 +4,7 @@ import { type Scene, clamp, columnAt } from './scene'
 import { tintRamp } from './tint'
 
 /** What each letter of the pictures below is painted in. */
-const PAINTS: Record<string, Rgb> = {
+export const PAINTS: Record<string, Rgb> = {
   // A black car, but light enough to be seen on a black terminal.
   H: [0x6a, 0x76, 0x8c],
   B: [0x3c, 0x44, 0x54],

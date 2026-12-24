@@ -3,7 +3,7 @@ import { BUSY_HEAT, MOVING_HEAT, type Moment, type Scene, columnAt, hash } from 
 import { tintRgb } from './tint'
 
 /** What each letter of the pictures below is painted in. */
-const PAINTS: Record<string, Rgb> = {
+export const PAINTS: Record<string, Rgb> = {
   // The fur and the ear, which take the tint.
   O: [0xd2, 0x96, 0x5a],
   D: [0x8a, 0x50, 0x28],
@@ -20,9 +20,9 @@ const PAINTS: Record<string, Rgb> = {
   P: [0xff, 0x7c, 0x96],
 }
 const FUR = 'OD'
-const BALL: Rgb = [0xd8, 0xf0, 0x40]
-const GRASS: Rgb = [0x3c, 0x94, 0x48]
-const TUFT: Rgb = [0x68, 0xc0, 0x58]
+export const BALL: Rgb = [0xd8, 0xf0, 0x40]
+export const GRASS: Rgb = [0x3c, 0x94, 0x48]
+export const TUFT: Rgb = [0x68, 0xc0, 0x58]
 /** What it says in its sleep, above its head. */
 const SNORE = 'ZZZ'
 const SNORE_COLOR: Rgb = [0x9c, 0xc4, 0xf4]

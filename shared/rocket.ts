@@ -2,10 +2,10 @@ import { type Rgb, mix } from './rgb'
 import { BUSY_HEAT, type Moment, type Scene, clamp, flameColor, hash, noise } from './scene'
 import { type Tint, tintRgb } from './tint'
 
-const HULL: Rgb = [0xe4, 0xe8, 0xf0]
-const SHADED_HULL: Rgb = [0x8c, 0x94, 0xa8]
-const RED: Rgb = [0xd8, 0x30, 0x30]
-const PORTHOLE: Rgb = [0x3c, 0x9c, 0xe8]
+export const HULL: Rgb = [0xe4, 0xe8, 0xf0]
+export const SHADED_HULL: Rgb = [0x8c, 0x94, 0xa8]
+export const RED: Rgb = [0xd8, 0x30, 0x30]
+export const PORTHOLE: Rgb = [0x3c, 0x9c, 0xe8]
 const PAD: Rgb = [0x60, 0x66, 0x74]
 const STAR: Rgb = [0xe0, 0xe6, 0xff]
 

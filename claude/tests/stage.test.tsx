@@ -1,6 +1,13 @@
 import { expect, mock, test } from 'claude-code/testing'
 
+import { PAINTS as CAT } from '../../shared/cat'
+import { PAINTS as KITT } from '../../shared/kitt'
 import { type Light, LIGHTS } from '../../shared/layout'
+import { PAINTS as OWL } from '../../shared/owl'
+import { PAINTS as PENGUIN } from '../../shared/penguin'
+import { PAINTS as PUPPY } from '../../shared/puppy'
+import { hex } from '../../shared/rgb'
+import { PAINTS as TRAIN } from '../../shared/train'
 import { drawStage } from '../stage'
 import StageView from '../stage-view'
 import { BAND, BAND_PROPS, emptyBand, richSession, run } from './kit'
@@ -24,73 +31,70 @@ const inked = (text: string) => text.replace(/\s/g, '').length
 
 for (const light of LIGHTS) {
   test(`${light} plays on the stage, and its rows stay as wide as it`, () => {
-    const seen = new Set<string>()
+    const seen: string[] = []
+    // With their colors, which may be all that changes in dots.
+    const painted = new Set<string>()
     for (const [columns, rows] of [[80, 7], [81, 6], [80, 5], [20, 7]] as const) {
       for (let time = 0; time < 30; time += 0.7) {
         const lines = textOf(light, time, { columns, rows }).split('\n')
         expect(lines.length).toBe(rows)
         expect(lines.every(line => widthOf(line) === columns)).toBe(true)
-        if (columns === 80 && rows === 7) seen.add(lines.join('\n'))
+        if (columns === 80 && rows === 7) {
+          seen.push(lines.join('\n'))
+          painted.add(JSON.stringify(draw(light, time, { columns, rows })))
+        }
       }
     }
-    expect(seen.size > 30).toBe(true)
+    expect(painted.size > 30).toBe(true)
     // It is out there most of the time.
-    expect([...seen].filter(text => inked(text) > 2).length > seen.size * 0.7).toBe(true)
-    // Only the words of the sign, and the cat in its dots, are more than ASCII.
-    if (light !== 'sign' && light !== 'cat') {
-      expect([...seen].every(text => /^[\n -~]*$/.test(text))).toBe(true)
+    expect(seen.filter(text => inked(text) > 2).length > seen.length * 0.7).toBe(true)
+    // Dots, but for the words of the sign.
+    if (light !== 'sign') {
+      expect(seen.every(text => /^[\n ▀▄█]*$/.test(text))).toBe(true)
     }
   })
 
   test(`${light} is drawn without color as well`, () => {
+    for (const [columns, rows] of [[80, 7], [80, 5], [20, 7]] as const) {
+      for (let time = 0; time < 30; time += 0.7) {
+        const lines = textOf(light, time, { columns, rows, isColorless: true }).split('\n')
+        expect(lines.length).toBe(rows)
+        expect(lines.every(line => widthOf(line) === columns)).toBe(true)
+        // In letters, as dots would run together.
+        if (light !== 'sign') expect(lines.every(line => /^[ -~]*$/.test(line))).toBe(true)
+      }
+    }
     const runs = draw(light, 2.5, { isColorless: true }).flat()
     expect(runs.every(({ color }) => color === undefined)).toBe(true)
     expect(runs.some(({ text }) => text.trim() !== '')).toBe(true)
   })
 }
 
-test('the cat is in the dots of the status line, and in lines without color', () => {
-  const [dots, lines] = [false, true].map(isColorless =>
-    Array.from({ length: 300 }, (_, i) => textOf('cat', i / 10, { isColorless })),
-  )
-  expect(dots!.some(text => /[▀▄█]/.test(text))).toBe(true)
-  expect(dots!.some(text => text.includes('o o'))).toBe(false)
-  expect(lines!.every(text => /^[\n -~]*$/.test(text))).toBe(true)
-  expect(lines!.some(text => text.includes('o o'))).toBe(true)
-  // The nose is as pink as there, whichever way it goes.
-  const noses = new Set(
-    Array.from({ length: 300 }, (_, i) => draw('cat', i / 10).flat())
-      .flat()
-      .filter(({ color, back }) => [color, back].includes('#ff7c96'))
-      .map(({ text }) => text),
-  )
-  expect(noses.size).toBe(1)
-})
-
-test('the penguin keeps the color of its beak both ways, and its tail that of its body', () => {
-  const colors = { '<_o': new Set<string>(), 'o_>': new Set<string>() }
-  const tails = new Set<string>()
-  for (let time = 0; time < 30; time += 0.1) {
-    for (const runs of draw('penguin', time)) {
-      const cells = runs.flatMap(({ text, color }) => Array.from(text, letter => ({ letter, color })))
-      const text = cells.map(({ letter }) => letter).join('')
-      for (const beak of ['<_o', 'o_>'] as const) {
-        const at = text.indexOf(beak)
-        if (at >= 0) colors[beak].add(cells[at + beak.indexOf(beak === '<_o' ? '<' : '>')]!.color!)
-      }
-      const tail = /<_{9}|_{9}>/.exec(text)
-      if (tail) tails.add(cells[tail[0][0] === '<' ? tail.index : tail.index + 9]!.color!)
-    }
+test('the figures have the colors they have in the status line, whichever way they go', () => {
+  const colorsOf = (light: Light, from: number) =>
+    new Set(
+      Array.from({ length: 100 }, (_, i) => draw(light, from + i / 10))
+        .flat(2)
+        .flatMap(({ color, back }) => [color, back]),
+    )
+  for (const [light, paints] of [
+    ['cat', CAT],
+    ['puppy', PUPPY],
+    ['penguin', PENGUIN],
+    ['owl', OWL],
+    ['kitt', KITT],
+    ['train', TRAIN],
+  ] as const) {
+    const seen = colorsOf(light, 0)
+    // Not every part is out here, such as eyes shut in sleep.
+    const shared = Object.values(paints).filter(rgb => seen.has(hex(rgb)))
+    expect(shared.length >= Math.min(4, Object.keys(paints).length)).toBe(true)
   }
-  expect(colors['<_o'].size).toBe(1)
-  expect([...colors['<_o']]).toEqual([...colors['o_>']])
-  expect(tails.size).toBe(1)
-  expect(tails.has([...colors['o_>']][0]!)).toBe(false)
 })
 
 test('the stars do not touch the owl', () => {
   for (let time = 0; time < 30; time += 0.1) {
-    expect(/[^ ]\+|\+[^ ]/.test(textOf('owl', time))).toBe(false)
+    expect(/[^ ]\+|\+[^ ]/.test(textOf('owl', time, { isColorless: true }))).toBe(false)
   }
 })
 

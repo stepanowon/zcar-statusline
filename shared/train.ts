@@ -3,7 +3,7 @@ import { MOVING_HEAT, type Moment, type Scene, clamp, columnAt } from './scene'
 import { tintRgb } from './tint'
 
 /** What each letter of the pictures below is painted in. */
-const PAINTS: Record<string, Rgb> = {
+export const PAINTS: Record<string, Rgb> = {
   R: [0xd0, 0x34, 0x34],
   // The roofs, the chimney and the couplings: light enough for a black terminal.
   K: [0x5c, 0x66, 0x7c],
@@ -13,11 +13,11 @@ const PAINTS: Record<string, Rgb> = {
   Y: [0xe0, 0xa8, 0x38],
   L: [0xff, 0xf4, 0xc0],
 }
-const WHEEL: Rgb = [0xb4, 0xbc, 0xcc]
-const DARK_WHEEL: Rgb = [0x6c, 0x74, 0x88]
-const RAIL: Rgb = [0x78, 0x80, 0x90]
-const SLEEPER: Rgb = [0x8a, 0x5c, 0x34]
-const SMOKE: Rgb = [0xa8, 0xb0, 0xc0]
+export const WHEEL: Rgb = [0xb4, 0xbc, 0xcc]
+export const DARK_WHEEL: Rgb = [0x6c, 0x74, 0x88]
+export const RAIL: Rgb = [0x78, 0x80, 0x90]
+export const SLEEPER: Rgb = [0x8a, 0x5c, 0x34]
+export const SMOKE: Rgb = [0xa8, 0xb0, 0xc0]
 const TREE: Rgb = [0x3c, 0x98, 0x50]
 const POST: Rgb = [0x80, 0x88, 0x98]
 const STOP: Rgb = [0xff, 0x30, 0x20]
