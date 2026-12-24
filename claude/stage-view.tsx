@@ -44,9 +44,9 @@ const StageView: ClientModule<StageProps, { show: Show }> = (props, surface) => 
     <Box flexDirection="column" width={columns} height={rows}>
       {drawStage(props, time, columns, rows).map(runs => (
         <Text wrap="clip">
-          {runs.map(({ text, color }) =>
+          {runs.map(({ text, color, back }) =>
             color === undefined ? text : (
-              <Text color={color}>
+              <Text color={color} backgroundColor={back}>
                 {text}
               </Text>
             ),

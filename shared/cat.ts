@@ -3,7 +3,7 @@ import { BUSY_HEAT, MOVING_HEAT, type Moment, type Scene, columnAt } from './sce
 import { tintRgb } from './tint'
 
 /** What each letter of the pictures below is painted in. */
-const PAINTS: Record<string, Rgb> = {
+export const PAINTS: Record<string, Rgb> = {
   // The fur and its stripes, which take the tint.
   O: [0xf2, 0x9a, 0x3e],
   D: [0xb8, 0x5e, 0x1c],

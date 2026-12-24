@@ -36,8 +36,8 @@ for (const light of LIGHTS) {
     expect(seen.size > 30).toBe(true)
     // It is out there most of the time.
     expect([...seen].filter(text => inked(text) > 2).length > seen.size * 0.7).toBe(true)
-    // Only the words of the sign are more than ASCII.
-    if (light !== 'sign') {
+    // Only the words of the sign, and the cat in its dots, are more than ASCII.
+    if (light !== 'sign' && light !== 'cat') {
       expect([...seen].every(text => /^[\n -~]*$/.test(text))).toBe(true)
     }
   })
@@ -48,6 +48,24 @@ for (const light of LIGHTS) {
     expect(runs.some(({ text }) => text.trim() !== '')).toBe(true)
   })
 }
+
+test('the cat is in the dots of the status line, and in lines without color', () => {
+  const [dots, lines] = [false, true].map(isColorless =>
+    Array.from({ length: 300 }, (_, i) => textOf('cat', i / 10, { isColorless })),
+  )
+  expect(dots!.some(text => /[▀▄█]/.test(text))).toBe(true)
+  expect(dots!.some(text => text.includes('o o'))).toBe(false)
+  expect(lines!.every(text => /^[\n -~]*$/.test(text))).toBe(true)
+  expect(lines!.some(text => text.includes('o o'))).toBe(true)
+  // The nose is as pink as there, whichever way it goes.
+  const noses = new Set(
+    Array.from({ length: 300 }, (_, i) => draw('cat', i / 10).flat())
+      .flat()
+      .filter(({ color, back }) => [color, back].includes('#ff7c96'))
+      .map(({ text }) => text),
+  )
+  expect(noses.size).toBe(1)
+})
 
 test('the penguin keeps the color of its beak both ways, and its tail that of its body', () => {
   const colors = { '<_o': new Set<string>(), 'o_>': new Set<string>() }

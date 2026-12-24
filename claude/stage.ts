@@ -1,3 +1,4 @@
+import { PAINTS as FUR } from '../shared/cat'
 import type { Light } from '../shared/layout'
 import { type Rgb, hex, ramp } from '../shared/rgb'
 import { LAMP } from '../shared/scanner'
@@ -38,7 +39,7 @@ type Look = {
 }
 
 /** What stands in a cell; the second cell of a wide letter is covered by it. */
-type Cell = { text: string; color?: Rgb } | 'covered'
+type Cell = { text: string; color?: Rgb; back?: Rgb } | 'covered'
 
 /** A letter to a cell; `up` counts the rows from the ground. */
 class Canvas {
@@ -58,6 +59,25 @@ class Canvas {
       const column = Math.floor(x) + i
       if (column >= 0 && column < this.columns) row[column] = { text: letter, color }
     })
+  }
+
+  /** A picture in dots, two rows of them to a row of text, a letter to each; it shows what is behind its gaps. */
+  dots(picture: readonly string[], x: number, low: number, paints: Record<string, Rgb>, isBack: boolean) {
+    const seen = picture.map(row => (isBack ? Array.from(row).reverse() : Array.from(row)))
+    for (let at = 0; at < seen.length; at += 2) {
+      const row = this.cells[this.rows - Math.floor(low) - (seen.length - at) / 2]
+      if (!row) continue
+      seen[at]!.forEach((letter, i) => {
+        const column = Math.floor(x) + i
+        const [upper, lower] = [paints[letter], paints[seen[at + 1]![i]!]]
+        const color = upper ?? lower
+        if (!color || column < 0 || column >= this.columns) return
+        row[column] =
+          upper === lower
+            ? { text: '█', color }
+            : { text: upper ? '▀' : '▄', color, back: upper && lower }
+      })
+    }
   }
 
   /** A letter that may be two cells wide, where there is room for all of it. */
@@ -100,7 +120,7 @@ class Canvas {
   }
 }
 
-type Play = (canvas: Canvas, time: number, words: string) => void
+type Play = (canvas: Canvas, time: number, words: string, isColorless: boolean) => void
 
 const HULL: Rgb = [0x7c, 0x8c, 0xa8]
 const SILVER: Rgb = [0xa8, 0xb4, 0xc4]
@@ -152,7 +172,23 @@ const drive: Play = (canvas, time) => {
   }
 }
 
-/** As in the status line: its ears stand at the corners of its head, and its front legs are right below. */
+/** The cat of the status line in dots, on its feet; its legs go below. */
+const CAT_DOTS = [
+  '            O     O',
+  ' O          OO   OO',
+  'O           OOODOOO',
+  'D           OKOOOKO',
+  'O OODOODOOOOOWWPWWO',
+  'DOOODOODOOOOOWWWWW ',
+  ' OOOOOOOOOOOOOOOOO ',
+  '  OOOOOOOOOOOOOOO  ',
+]
+const WAITING_DOTS = ['  OO OO     OO OO  ', '  WW WW     WW WW  ']
+const RUNNING_DOTS = [
+  [' OO OO       OO OO ', 'WW WW         WW WW'],
+  ['    OO OO OO OO    ', '     WW WW WW WW   '],
+]
+/** The cat in lines, where dots would run together without color. As in the status line: its ears stand at the corners of its head, and its front legs are right below. */
 const CAT = [
   ' _          |\\_v_/|',
   '( \\         | o o |',
@@ -167,21 +203,24 @@ const CAT_RUNS = [
 const BALL = [' _ ', '(@)']
 
 /** The cat stalks a ball of yarn, stops short, and leaps after it. */
-const hunt: Play = (canvas, time) => {
+const hunt: Play = (canvas, time, _words, isColorless) => {
   const beat = 1.6
   const speed = burstAt(time, beat)
   const width = 30
   const { x, isBack, gone } = ride(canvas.columns, inBursts(time, beat) * 13, width)
   const up = speed > 0.6 ? Math.round(((speed - 0.6) / 0.4) * (canvas.rows - 5)) : 0
-  const legs = speed < 0.15 ? CAT_WAITS : CAT_RUNS[turnOf(gone / 4, 2)]!
+  const isWaiting = speed < 0.15
+  const step = turnOf(gone / 4, 2)
   // The tail sways as the cat waits.
   const isSwaying = speed < 0.3 && turnOf(time * 4, 2) === 1
-  const body = isSwaying ? ['_ ' + CAT[0]!.slice(2), ...CAT.slice(1)] : CAT
-  canvas.picture([...body, ...legs], isBack ? x + 11 : x, up, {
-    color: ORANGE,
-    paints: { '^': PINK, o: LIME, v: COFFEE, '=': CREAM, '"': CREAM },
-    isBack,
-  })
+  const place = isBack ? x + 11 : x
+  if (isColorless) {
+    const body = isSwaying ? ['_ ' + CAT[0]!.slice(2), ...CAT.slice(1)] : CAT
+    canvas.picture([...body, ...(isWaiting ? CAT_WAITS : CAT_RUNS[step]!)], place, up, { color: ORANGE, isBack })
+  } else {
+    const body = CAT_DOTS.map((row, at) => (at === 1 && isSwaying ? 'O ' + row.slice(2) : row))
+    canvas.dots([...body, ...(isWaiting ? WAITING_DOTS : RUNNING_DOTS[step]!)], place, up, FUR, isBack)
+  }
   canvas.picture(spun(BALL, gone), isBack ? x : x + 27, 0, { color: PINK, isBack })
   // The thread it leaves behind.
   canvas.put(isBack ? x + 3 : x + 23, 0, '~~~~', PINK)
@@ -580,7 +619,7 @@ const PLAYS: Record<Light, Play> = {
   sign: dance,
 }
 
-export type Run = { text: string; color?: string }
+export type Run = { text: string; color?: string; back?: string }
 
 /** The stage after `time` seconds of play: rows of runs, each as wide as it. */
 export function drawStage(
@@ -590,18 +629,19 @@ export function drawStage(
   rows: number,
 ): Run[][] {
   const canvas = new Canvas(columns, rows)
-  PLAYS[light](canvas, time, words)
+  PLAYS[light](canvas, time, words, isColorless)
 
   return canvas.cells.map(cells => {
     const runs: Run[] = []
     for (let column = 0; column < columns; column++) {
       const cell = cells[column]
       if (cell === 'covered') continue
-      const { text = ' ', color: rgb } = cell ?? {}
+      const { text = ' ', color: rgb, back: behind } = cell ?? {}
       const color = isColorless || !rgb ? undefined : hex(rgb)
+      const back = isColorless || !behind ? undefined : hex(behind)
       const last = runs[runs.length - 1]
-      if (last && last.color === color) last.text += text
-      else runs.push({ text, color })
+      if (last && last.color === color && last.back === back) last.text += text
+      else runs.push({ text, color, ...(back && { back }) })
     }
 
     return runs
