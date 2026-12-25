@@ -3,6 +3,12 @@ import type { ClientModule } from 'claude-code'
 import { type StageProps, drawStage } from './stage'
 
 const FRAME_MS = 100
+/**
+ * The fire is drawn at every second frame alone: nearly all of it changes each
+ * time, which costs the engine far more than the other figures do, and flames
+ * look as well at that rate.
+ */
+const FIRE_FRAMES = 2
 
 /** One object for as long as the stage is shown, for its timer to find. */
 type Show = { light: string; time: number; isResting: boolean; owner?: object }
@@ -25,6 +31,8 @@ const StageView: ClientModule<StageProps, { show: Show }> = (props, surface) => 
       if (show.owner !== OWNER) return stop()
       if (show.isResting) return
       show.time += FRAME_MS / 1000
+      const frame = Math.round((show.time * 1000) / FRAME_MS)
+      if (show.light === 'fire' && frame % FIRE_FRAMES !== 0) return
       surface.setState({ show })
     })
   }

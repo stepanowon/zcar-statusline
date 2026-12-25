@@ -205,3 +205,38 @@ test('the timer ends once a reloaded copy of the module takes over', () => {
   expect(timers.size).toBe(0)
   expect(state!.show.time).toBe(time)
 })
+
+test('the fire is drawn half as often as the others, at the same speed', () => {
+  const play = (light: Light) => {
+    let tick = () => {}
+    let state: { show: { time: number } } | undefined
+    let drawings = 0
+    const surface = {
+      elements: { Box: 'Box', Text: 'Text' },
+      columns: 80,
+      rows: 7,
+      isWindowFocused: true,
+      isMotionReduced: false,
+      get state() {
+        return state
+      },
+      setState: (next: typeof state) => {
+        state = next
+        drawings++
+      },
+      every: (_: number, fn: () => void) => {
+        tick = fn
+
+        return () => {}
+      },
+    }
+    StageView({ light, words: WORDS, isColorless: false }, surface as never)
+    drawings = 0
+    for (let i = 0; i < 100; i++) tick()
+
+    return { drawings, seconds: Math.round(state!.show.time) }
+  }
+
+  expect(play('fire')).toEqual({ drawings: 50, seconds: 10 })
+  expect(play('cat')).toEqual({ drawings: 100, seconds: 10 })
+})
