@@ -2,16 +2,18 @@ import type { ClientModule } from 'claude-code'
 
 import { type StageProps, drawStage } from './stage'
 
-const FRAME_MS = 100
 /**
- * The fire is drawn at every second frame alone: nearly all of it changes each
- * time, which costs the engine far more than the other figures do, and flames
- * look as well at that rate.
+ * The time from one drawing to the next: seven a second, as most of the CPU the
+ * effect takes goes into the engine's redraws. Nearly all of the fire changes
+ * each time, which costs the most, so it is drawn five times a second.
  */
-const FIRE_FRAMES = 2
+const frameMsOf = (light: string) => Math.round(1000 / (light === 'fire' ? 5 : 7))
+
+/** The timer that moves the figure: whose it is, and how often it runs. */
+type Owner = { copy: object; frameMs: number }
 
 /** One object for as long as the stage is shown, for its timer to find. */
-type Show = { light: string; time: number; isResting: boolean; owner?: object }
+type Show = { light: string; time: number; isResting: boolean; owner?: Owner }
 
 /** This copy of the module: after a reload, a new copy starts a timer of its own. */
 const OWNER = {}
@@ -23,16 +25,17 @@ const StageView: ClientModule<StageProps, { show: Show }> = (props, surface) => 
   const { light } = props
   const show = surface.state?.show ?? { light, time: 0, isResting: false }
 
-  if (show.owner !== OWNER) {
-    show.owner = OWNER
+  const frameMs = frameMsOf(light)
+  if (show.owner?.copy !== OWNER || show.owner.frameMs !== frameMs) {
+    const owner = { copy: OWNER, frameMs }
+    show.owner = owner
     surface.setState({ show })
-    const stop = surface.every(FRAME_MS, () => {
-      // A new copy has taken over, and this timer would run on beside its own.
-      if (show.owner !== OWNER) return stop()
+    const stop = surface.every(frameMs, () => {
+      // Another timer has taken over, of a new copy or for a figure drawn at
+      // another rate, and this one would run on beside it.
+      if (show.owner !== owner) return stop()
       if (show.isResting) return
-      show.time += FRAME_MS / 1000
-      const frame = Math.round((show.time * 1000) / FRAME_MS)
-      if (show.light === 'fire' && frame % FIRE_FRAMES !== 0) return
+      show.time += frameMs / 1000
       surface.setState({ show })
     })
   }

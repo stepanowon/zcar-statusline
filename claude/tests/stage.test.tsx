@@ -206,37 +206,54 @@ test('the timer ends once a reloaded copy of the module takes over', () => {
   expect(state!.show.time).toBe(time)
 })
 
-test('the fire is drawn half as often as the others, at the same speed', () => {
-  const play = (light: Light) => {
-    let tick = () => {}
-    let state: { show: { time: number } } | undefined
-    let drawings = 0
-    const surface = {
-      elements: { Box: 'Box', Text: 'Text' },
-      columns: 80,
-      rows: 7,
-      isWindowFocused: true,
-      isMotionReduced: false,
-      get state() {
-        return state
-      },
-      setState: (next: typeof state) => {
-        state = next
-        drawings++
-      },
-      every: (_: number, fn: () => void) => {
-        tick = fn
+test('the figures are drawn seven times a second and the fire five, at their own speed', () => {
+  const timers = new Set<{ ms: number; fn: () => void }>()
+  let state: { show: { time: number } } | undefined
+  let drawings = 0
+  const surface = {
+    elements: { Box: 'Box', Text: 'Text' },
+    columns: 80,
+    rows: 7,
+    isWindowFocused: true,
+    isMotionReduced: false,
+    get state() {
+      return state
+    },
+    setState: (next: typeof state) => {
+      state = next
+      drawings++
+    },
+    every: (ms: number, fn: () => void) => {
+      const timer = { ms, fn }
+      timers.add(timer)
 
-        return () => {}
-      },
-    }
+      return () => void timers.delete(timer)
+    },
+  }
+  const show = (light: Light) =>
     StageView({ light, words: WORDS, isColorless: false }, surface as never)
-    drawings = 0
-    for (let i = 0; i < 100; i++) tick()
+  const tick = () => [...timers].forEach(({ fn }) => fn())
 
-    return { drawings, seconds: Math.round(state!.show.time) }
+  for (const light of LIGHTS) {
+    show(light)
+    // The timer of a figure drawn at another rate finds that it is done.
+    tick()
+    expect(timers.size).toBe(1)
+
+    const rate = light === 'fire' ? 5 : 7
+    expect(Math.round(1000 / [...timers][0]!.ms)).toBe(rate)
+    const { time } = state!.show
+    drawings = 0
+    for (let i = 0; i < 10 * rate; i++) tick()
+    expect(drawings).toBe(10 * rate)
+    // The time of play keeps up with the clock.
+    expect(Math.round(state!.show.time - time)).toBe(10)
   }
 
-  expect(play('fire')).toEqual({ drawings: 50, seconds: 10 })
-  expect(play('cat')).toEqual({ drawings: 100, seconds: 10 })
+  // There and back between two ticks leaves one timer too.
+  show('fire')
+  show('cat')
+  show('fire')
+  tick()
+  expect(timers.size).toBe(1)
 })
