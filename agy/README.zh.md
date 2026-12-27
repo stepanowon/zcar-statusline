@@ -15,28 +15,36 @@
 
 需要 Antigravity CLI 1.6.2 或更高版本（已在 1.6.4 上确认）、Node.js 22.18 或更高版本，以及 Git。
 
-克隆仓库并安装 `/zcar` 技能。
+在终端中安装插件。
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
+
+然后重新启动 `agy` 并开启状态栏。插件无法自行设置状态栏，因此需要执行一次。
+
+```
+/zcar on
+```
+
+`/zcar on` 会在 `~/.gemini/antigravity-cli/settings.json` 中设置状态栏。如果你正在使用其他状态栏，它不会改动，而是先告诉你。如果没有显示，请重新启动 `agy`。
+
+要获取新版本，请再次运行 `agy plugin install`。设置会保留。
+
+### 不使用插件
 
 ```
 git clone https://github.com/stepanowon/zcar-statusline.git
 node zcar-statusline/agy/zcar.mjs install
 ```
 
-然后在 `agy` 中设置状态栏并重新加载技能。
-
-```
-/statusline node "<仓库的绝对路径>/agy/statusline.mjs"
-/skills reload
-```
-
-请写完整的绝对路径，不要使用 `~`。如果移动了仓库，请重新执行这两步。
-
-要获取新版本，请在仓库目录中运行 `git pull`，然后再次运行 `install`。
+也可以直接从克隆的仓库运行。先运行 `/skills reload`，再运行 `/zcar on`。如果移动了仓库，请重新执行这两步。请勿与插件同时安装。
 
 ## 设置
 
 | 输入 | 作用 |
 | --- | --- |
+| `/zcar on` | 开启状态栏 |
 | `/zcar` | 在新窗口中打开设置界面 |
 | `/zcar cat`, `/zcar kitt` … | 选择图案 |
 | `/zcar sign 第一行 / 第二行` | 在电子屏上显示自己的文字（一到两行） |
@@ -44,6 +52,7 @@ node zcar-statusline/agy/zcar.mjs install
 | `/zcar color amber blue`, `/zcar color off` | 选择项目的两种背景色，或关闭 |
 | `/zcar off` | 关闭所有项目 |
 | `/zcar default` | 全部恢复默认值 |
+| `/zcar remove` | 从设置中移除状态栏 |
 
 图案: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sign`. 默认为 `cat`。
 
@@ -68,7 +77,7 @@ node zcar-statusline/agy/zcar.mjs install
 直接从终端打开时不使用模型。只有 Windows 会自动打开新窗口，在 macOS 和 Linux 上请使用此命令。
 
 ```
-node "<仓库的绝对路径>/agy/zcar.mjs" ui
+node "$HOME/.gemini/config/plugins/zcar-statusline/agy/zcar.mjs" ui
 ```
 
 | 按键 | 作用 |
@@ -101,7 +110,13 @@ codex/node_modules/.bin/tsc -p agy
 
 ## 卸载
 
-在 `agy` 中运行 `/statusline delete`，然后删除：
+删除插件之前，请在 `agy` 中运行 `/zcar remove`，从设置中移除状态栏。然后在终端中运行：
+
+```
+agy plugin uninstall zcar-statusline
+```
+
+如需同时清除设置和记录，请删除以下内容。第一项仅在不使用插件安装时存在。
 
 - `~/.gemini/config/skills/zcar`
 - `~/.gemini/antigravity-cli/zcar.json`

@@ -15,28 +15,36 @@ Hiện một hình chuyển động khi token được dùng, tốc độ token 
 
 Cần Antigravity CLI 1.6.2 trở lên (đã thử trên 1.6.4), Node.js 22.18 trở lên và Git.
 
-Sao chép kho mã và cài skill `/zcar`.
+Cài plugin từ terminal.
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
+
+Sau đó khởi động lại `agy` và bật dòng trạng thái. Chỉ cần làm một lần, vì plugin không thể tự đặt dòng trạng thái.
+
+```
+/zcar on
+```
+
+`/zcar on` đặt dòng trạng thái trong `~/.gemini/antigravity-cli/settings.json`. Nếu bạn đang dùng dòng trạng thái khác, nó được giữ nguyên và bạn sẽ được báo trước. Nếu không thấy gì, hãy khởi động lại `agy`.
+
+Để có phiên bản mới, chạy lại `agy plugin install`. Cài đặt của bạn được giữ nguyên.
+
+### Không dùng plugin
 
 ```
 git clone https://github.com/stepanowon/zcar-statusline.git
 node zcar-statusline/agy/zcar.mjs install
 ```
 
-Sau đó, trong `agy`, đặt dòng trạng thái và tải lại các skill.
-
-```
-/statusline node "<đường dẫn tuyệt đối>/agy/statusline.mjs"
-/skills reload
-```
-
-Hãy viết đường dẫn đầy đủ, không dùng `~`. Nếu chuyển kho mã đi nơi khác, hãy làm lại cả hai bước.
-
-Để có phiên bản mới, chạy `git pull` trong kho mã rồi chạy lại `install`.
+Bạn cũng có thể chạy từ bản sao của kho mã. Chạy `/skills reload`, rồi `/zcar on`. Nếu chuyển bản sao đi nơi khác, hãy làm lại cả hai bước. Đừng cài cùng lúc với plugin.
 
 ## Cài đặt hiển thị
 
 | Nhập | Tác dụng |
 | --- | --- |
+| `/zcar on` | Bật dòng trạng thái |
 | `/zcar` | Mở màn hình cài đặt trong cửa sổ mới |
 | `/zcar cat`, `/zcar kitt` … | Chọn hình |
 | `/zcar sign một / hai` | Hiện chữ của riêng bạn trên bảng chữ, một hoặc hai dòng |
@@ -44,6 +52,7 @@ Hãy viết đường dẫn đầy đủ, không dùng `~`. Nếu chuyển kho m
 | `/zcar color amber blue`, `/zcar color off` | Chọn hai màu nền, hoặc tắt |
 | `/zcar off` | Tắt mọi mục |
 | `/zcar default` | Đưa tất cả về mặc định |
+| `/zcar remove` | Gỡ dòng trạng thái khỏi cài đặt |
 
 Các hình: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sign`. Mặc định là `cat`.
 
@@ -68,7 +77,7 @@ Các hình: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `
 Khi mở từ terminal, nó không dùng mô hình nào. Cửa sổ mới chỉ tự mở trên Windows, nên trên macOS và Linux hãy dùng lệnh này.
 
 ```
-node "<đường dẫn tuyệt đối>/agy/zcar.mjs" ui
+node "$HOME/.gemini/config/plugins/zcar-statusline/agy/zcar.mjs" ui
 ```
 
 | Phím | Tác dụng |
@@ -101,7 +110,13 @@ codex/node_modules/.bin/tsc -p agy
 
 ## Gỡ cài đặt
 
-Chạy `/statusline delete` trong `agy`, rồi xóa:
+Trước khi gỡ plugin, chạy `/zcar remove` trong `agy` để gỡ dòng trạng thái khỏi cài đặt. Sau đó, từ terminal:
+
+```
+agy plugin uninstall zcar-statusline
+```
+
+Để xóa cả cài đặt và dữ liệu đã lưu, hãy xóa các mục sau. Mục đầu tiên chỉ có nếu bạn cài không dùng plugin.
 
 - `~/.gemini/config/skills/zcar`
 - `~/.gemini/antigravity-cli/zcar.json`

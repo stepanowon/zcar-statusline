@@ -15,28 +15,36 @@ Shows a figure that moves while tokens are used, the token speed and session det
 
 It needs Antigravity CLI 1.6.2 or later (tested on 1.6.4), Node.js 22.18 or later, and Git.
 
-Clone the repository and install the `/zcar` skill.
+Install the plugin from a shell.
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
+
+Then start `agy` again and turn the status line on. This is needed once, as a plugin cannot set a status line by itself.
+
+```
+/zcar on
+```
+
+`/zcar on` sets the status line in `~/.gemini/antigravity-cli/settings.json`. If you use another one, it is left alone and you are told first. If nothing shows, restart `agy`.
+
+To get a new version, run `agy plugin install` again. Your settings are kept.
+
+### Without the plugin
 
 ```
 git clone https://github.com/stepanowon/zcar-statusline.git
 node zcar-statusline/agy/zcar.mjs install
 ```
 
-Then, in `agy`, set the status line and reload the skills.
-
-```
-/statusline node "<absolute path>/agy/statusline.mjs"
-/skills reload
-```
-
-Write the path in full, without `~`. If you move the clone, do both again.
-
-To get a new version, run `git pull` in the clone, then `install` again.
+You can also run it from a clone. Run `/skills reload`, then `/zcar on`. If you move the clone, do both again. Do not install it beside the plugin.
 
 ## Configure
 
 | Type | Does |
 | --- | --- |
+| `/zcar on` | Turns the status line on |
 | `/zcar` | Opens the settings screen in a new window |
 | `/zcar cat`, `/zcar kitt` … | Chooses the figure |
 | `/zcar sign one / two` | Shows your own words on the sign, one or two lines |
@@ -44,6 +52,7 @@ To get a new version, run `git pull` in the clone, then `install` again.
 | `/zcar color amber blue`, `/zcar color off` | Chooses the two background colors, or none |
 | `/zcar off` | Turns all items off |
 | `/zcar default` | Brings back every default |
+| `/zcar remove` | Takes the status line out of the settings |
 
 Figures: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sign`. The default is `cat`.
 
@@ -68,7 +77,7 @@ Figures: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat
 Opened from a terminal, it uses no model. The new window opens by itself on Windows only, so use this command on macOS and Linux.
 
 ```
-node "<absolute path>/agy/zcar.mjs" ui
+node "$HOME/.gemini/config/plugins/zcar-statusline/agy/zcar.mjs" ui
 ```
 
 | Key | Does |
@@ -101,7 +110,13 @@ codex/node_modules/.bin/tsc -p agy
 
 ## Uninstall
 
-Run `/statusline delete` in `agy`, then delete:
+Before removing the plugin, run `/zcar remove` in `agy` to take the status line out of its settings. Then, from a shell:
+
+```
+agy plugin uninstall zcar-statusline
+```
+
+To remove the settings and records too, delete these. The first is there only if you installed without the plugin.
 
 - `~/.gemini/config/skills/zcar`
 - `~/.gemini/antigravity-cli/zcar.json`

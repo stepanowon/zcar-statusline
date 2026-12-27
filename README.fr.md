@@ -353,19 +353,19 @@ Les mêmes figures et éléments peuvent s'afficher sur quatre rangées de la li
 
 Il faut Antigravity CLI 1.6.2 ou plus récent (testé avec 1.6.4), Node.js 22.18 ou plus récent et Git.
 
-```
-git clone https://github.com/stepanowon/zcar-statusline.git
-node zcar-statusline/agy/zcar.mjs install
-```
-
-Ensuite, dans `agy`, définissez la ligne d'état et rechargez les skills.
+Installez le plugin depuis un terminal.
 
 ```
-/statusline node "<chemin absolu>/agy/statusline.mjs"
-/skills reload
+agy plugin install https://github.com/stepanowon/zcar-statusline
 ```
 
-Écrivez le chemin complet, sans `~`. Si vous déplacez le dépôt, refaites les deux étapes.
+Relancez ensuite `agy` et activez la ligne d'état. Il faut le faire une fois, car un plugin ne peut pas définir lui-même une ligne d'état.
+
+```
+/zcar on
+```
+
+`/zcar on` définit la ligne d'état dans `~/.gemini/antigravity-cli/settings.json`. Si vous en utilisez une autre, elle n'est pas modifiée et vous êtes d'abord prévenu. Si rien n'apparaît, redémarrez `agy`.
 
 Changez la figure, les éléments et les couleurs avec `/zcar`. `agy` ne met à jour la ligne d'état que lorsque son état change : la figure ne bouge donc pas en continu, mais prend une nouvelle pose à chaque mise à jour. Les détails et la marche à suivre pour le supprimer se trouvent dans [agy/README.fr.md](agy/README.fr.md).
 

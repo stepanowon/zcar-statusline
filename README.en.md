@@ -353,19 +353,19 @@ The same figures and items can be shown in four rows of the Antigravity CLI (`ag
 
 It needs Antigravity CLI 1.6.2 or later (tested on 1.6.4), Node.js 22.18 or later, and Git.
 
-```
-git clone https://github.com/stepanowon/zcar-statusline.git
-node zcar-statusline/agy/zcar.mjs install
-```
-
-Then, in `agy`, set the status line and reload the skills.
+Install the plugin from a shell.
 
 ```
-/statusline node "<absolute path>/agy/statusline.mjs"
-/skills reload
+agy plugin install https://github.com/stepanowon/zcar-statusline
 ```
 
-Write the path in full, without `~`. If you move the clone, do both again.
+Then start `agy` again and turn the status line on. This is needed once, as a plugin cannot set a status line by itself.
+
+```
+/zcar on
+```
+
+`/zcar on` sets the status line in `~/.gemini/antigravity-cli/settings.json`. If you use another one, it is left alone and you are told first. If nothing shows, restart `agy`.
 
 Change the figure, items and colors with `/zcar`. `agy` updates the status line only when its state changes, so the figure does not move all the time but takes a new pose at each update. Details and how to remove it are in [agy/README.en.md](agy/README.en.md).
 

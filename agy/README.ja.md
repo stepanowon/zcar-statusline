@@ -15,28 +15,36 @@
 
 Antigravity CLI 1.6.2 以上（1.6.4 で確認）、Node.js 22.18 以上、Git が必要です。
 
-リポジトリをクローンし、`/zcar` スキルをインストールします。
+シェルでプラグインをインストールします。
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
+
+次に `agy` を起動し直し、ステータスラインをオンにします。プラグインは自分でステータスラインを登録できないため、一度だけ必要です。
+
+```
+/zcar on
+```
+
+`/zcar on` は `~/.gemini/antigravity-cli/settings.json` にステータスラインを登録します。別のステータスラインを使っている場合は変更せず、先に知らせます。表示されないときは `agy` を再起動してください。
+
+新しい版にするには `agy plugin install` をもう一度実行します。設定は残ります。
+
+### プラグインを使わない場合
 
 ```
 git clone https://github.com/stepanowon/zcar-statusline.git
 node zcar-statusline/agy/zcar.mjs install
 ```
 
-次に `agy` でステータスラインを設定し、スキルを読み込み直します。
-
-```
-/statusline node "<リポジトリの絶対パス>/agy/statusline.mjs"
-/skills reload
-```
-
-パスは `~` を使わず絶対パスで書きます。リポジトリを移動したら、両方をもう一度実行してください。
-
-新しい版にするには、リポジトリのフォルダーで `git pull` を実行し、`install` をもう一度実行します。
+クローンしたリポジトリから直接使うこともできます。`/skills reload` の後に `/zcar on` を実行します。リポジトリを移動したら両方をやり直してください。プラグインと併用しないでください。
 
 ## 設定
 
 | 入力 | 動作 |
 | --- | --- |
+| `/zcar on` | ステータスラインをオンにする |
 | `/zcar` | 設定画面を新しいウィンドウで開く |
 | `/zcar cat`, `/zcar kitt` … | 絵を選ぶ |
 | `/zcar sign 1行目 / 2行目` | 電光掲示板に自分の言葉を表示（1〜2 行） |
@@ -44,6 +52,7 @@ node zcar-statusline/agy/zcar.mjs install
 | `/zcar color amber blue`, `/zcar color off` | 項目の背景色を 2 色選ぶ、またはオフ |
 | `/zcar off` | 項目をすべてオフ |
 | `/zcar default` | すべて初期値に戻す |
+| `/zcar remove` | ステータスラインの登録を解除する |
 
 絵: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sign`. 初期値は `cat` です。
 
@@ -68,7 +77,7 @@ node zcar-statusline/agy/zcar.mjs install
 ターミナルから直接開けばモデルを使いません。新しいウィンドウが自動で開くのは Windows だけなので、macOS と Linux ではこのコマンドを使ってください。
 
 ```
-node "<リポジトリの絶対パス>/agy/zcar.mjs" ui
+node "$HOME/.gemini/config/plugins/zcar-statusline/agy/zcar.mjs" ui
 ```
 
 | キー | 動作 |
@@ -101,7 +110,13 @@ codex/node_modules/.bin/tsc -p agy
 
 ## 削除
 
-`agy` で `/statusline delete` を実行し、次を削除します。
+プラグインを削除する前に、`agy` で `/zcar remove` を実行してステータスラインの登録を解除します。その後、シェルで実行します。
+
+```
+agy plugin uninstall zcar-statusline
+```
+
+設定と記録も消すには次を削除します。最初のものは、プラグインを使わずにインストールした場合だけあります。
 
 - `~/.gemini/config/skills/zcar`
 - `~/.gemini/antigravity-cli/zcar.json`

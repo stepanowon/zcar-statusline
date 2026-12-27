@@ -353,19 +353,19 @@ Những hình và mục đó cũng có thể hiện trên bốn hàng của dòn
 
 Cần Antigravity CLI 1.6.2 trở lên (đã thử trên 1.6.4), Node.js 22.18 trở lên và Git.
 
-```
-git clone https://github.com/stepanowon/zcar-statusline.git
-node zcar-statusline/agy/zcar.mjs install
-```
-
-Sau đó, trong `agy`, đặt dòng trạng thái và tải lại các skill.
+Cài plugin từ terminal.
 
 ```
-/statusline node "<đường dẫn tuyệt đối>/agy/statusline.mjs"
-/skills reload
+agy plugin install https://github.com/stepanowon/zcar-statusline
 ```
 
-Hãy viết đường dẫn đầy đủ, không dùng `~`. Nếu chuyển kho mã đi nơi khác, hãy làm lại cả hai bước.
+Sau đó khởi động lại `agy` và bật dòng trạng thái. Chỉ cần làm một lần, vì plugin không thể tự đặt dòng trạng thái.
+
+```
+/zcar on
+```
+
+`/zcar on` đặt dòng trạng thái trong `~/.gemini/antigravity-cli/settings.json`. Nếu bạn đang dùng dòng trạng thái khác, nó được giữ nguyên và bạn sẽ được báo trước. Nếu không thấy gì, hãy khởi động lại `agy`.
 
 Đổi hình, các mục và màu bằng `/zcar`. `agy` chỉ cập nhật dòng trạng thái khi trạng thái của nó thay đổi, nên hình không chuyển động liên tục mà đổi tư thế ở mỗi lần cập nhật. Chi tiết và cách gỡ bỏ có trong [agy/README.vi.md](agy/README.vi.md).
 

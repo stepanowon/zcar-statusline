@@ -353,19 +353,19 @@ Dieselben Figuren und Elemente lassen sich auch in vier Zeilen der Statuszeile v
 
 Benötigt werden Antigravity CLI 1.6.2 oder neuer (getestet mit 1.6.4), Node.js 22.18 oder neuer und Git.
 
-```
-git clone https://github.com/stepanowon/zcar-statusline.git
-node zcar-statusline/agy/zcar.mjs install
-```
-
-Richte dann in `agy` die Statuszeile ein und lade die Skills neu.
+Installiere das Plugin in einem Terminal.
 
 ```
-/statusline node "<absoluter Pfad>/agy/statusline.mjs"
-/skills reload
+agy plugin install https://github.com/stepanowon/zcar-statusline
 ```
 
-Gib den vollständigen Pfad ohne `~` an. Wenn du das Repository verschiebst, wiederhole beide Schritte.
+Starte dann `agy` neu und schalte die Statuszeile ein. Das ist einmal nötig, weil ein Plugin eine Statuszeile nicht selbst einrichten kann.
+
+```
+/zcar on
+```
+
+`/zcar on` trägt die Statuszeile in `~/.gemini/antigravity-cli/settings.json` ein. Verwendest du eine andere, bleibt sie unverändert, und du wirst zuerst darauf hingewiesen. Falls nichts erscheint, starte `agy` neu.
 
 Figur, Elemente und Farben änderst du mit `/zcar`. `agy` aktualisiert die Statuszeile nur, wenn sich sein Zustand ändert. Die Figur bewegt sich deshalb nicht ständig, sondern nimmt bei jeder Aktualisierung eine neue Haltung ein. Einzelheiten und eine Anleitung zum Entfernen stehen in [agy/README.de.md](agy/README.de.md).
 

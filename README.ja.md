@@ -353,19 +353,19 @@ Codex はステータスラインを 1 秒に 1 回しか描き直さないた�
 
 Antigravity CLI 1.6.2 以上（1.6.4 で確認）、Node.js 22.18 以上、Git が必要です。
 
-```
-git clone https://github.com/stepanowon/zcar-statusline.git
-node zcar-statusline/agy/zcar.mjs install
-```
-
-次に `agy` でステータスラインを設定し、スキルを読み込み直します。
+シェルでプラグインをインストールします。
 
 ```
-/statusline node "<リポジトリの絶対パス>/agy/statusline.mjs"
-/skills reload
+agy plugin install https://github.com/stepanowon/zcar-statusline
 ```
 
-パスは `~` を使わず絶対パスで書きます。リポジトリを移動したら、両方をもう一度実行してください。
+次に `agy` を起動し直し、ステータスラインをオンにします。プラグインは自分でステータスラインを登録できないため、一度だけ必要です。
+
+```
+/zcar on
+```
+
+`/zcar on` は `~/.gemini/antigravity-cli/settings.json` にステータスラインを登録します。別のステータスラインを使っている場合は変更せず、先に知らせます。表示されないときは `agy` を再起動してください。
 
 絵、項目、色は `/zcar` で変更します。`agy` は状態が変わったときだけステータスラインを更新するため、絵は動き続けるのではなく、更新のたびにポーズを変えます。詳細と削除方法は [agy/README.ja.md](agy/README.ja.md) にあります。
 

@@ -15,28 +15,36 @@ Zeigt in vier Zeilen der Statuszeile von Antigravity CLI (`agy`) eine Figur, die
 
 Benötigt werden Antigravity CLI 1.6.2 oder neuer (getestet mit 1.6.4), Node.js 22.18 oder neuer und Git.
 
-Klone das Repository und installiere den Skill `/zcar`.
+Installiere das Plugin in einem Terminal.
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
+
+Starte dann `agy` neu und schalte die Statuszeile ein. Das ist einmal nötig, weil ein Plugin eine Statuszeile nicht selbst einrichten kann.
+
+```
+/zcar on
+```
+
+`/zcar on` trägt die Statuszeile in `~/.gemini/antigravity-cli/settings.json` ein. Verwendest du eine andere, bleibt sie unverändert, und du wirst zuerst darauf hingewiesen. Falls nichts erscheint, starte `agy` neu.
+
+Für eine neue Version führe `agy plugin install` erneut aus. Deine Einstellungen bleiben erhalten.
+
+### Ohne das Plugin
 
 ```
 git clone https://github.com/stepanowon/zcar-statusline.git
 node zcar-statusline/agy/zcar.mjs install
 ```
 
-Richte dann in `agy` die Statuszeile ein und lade die Skills neu.
-
-```
-/statusline node "<absoluter Pfad>/agy/statusline.mjs"
-/skills reload
-```
-
-Gib den vollständigen Pfad ohne `~` an. Wenn du das Repository verschiebst, wiederhole beide Schritte.
-
-Für eine neue Version führe im Repository `git pull` und danach erneut `install` aus.
+Du kannst es auch aus einem Klon verwenden. Führe `/skills reload` und dann `/zcar on` aus. Wenn du den Klon verschiebst, wiederhole beide Schritte. Installiere es nicht neben dem Plugin.
 
 ## Einstellungen
 
 | Eingabe | Wirkung |
 | --- | --- |
+| `/zcar on` | Schaltet die Statuszeile ein |
 | `/zcar` | Öffnet den Einstellungsbildschirm in einem neuen Fenster |
 | `/zcar cat`, `/zcar kitt` … | Wählt die Figur |
 | `/zcar sign eins / zwei` | Zeigt deine eigenen Worte auf der Anzeigetafel, eine oder zwei Zeilen |
@@ -44,6 +52,7 @@ Für eine neue Version führe im Repository `git pull` und danach erneut `instal
 | `/zcar color amber blue`, `/zcar color off` | Wählt die zwei Hintergrundfarben oder keine |
 | `/zcar off` | Schaltet alle Elemente aus |
 | `/zcar default` | Stellt alle Standardwerte wieder her |
+| `/zcar remove` | Nimmt die Statuszeile aus den Einstellungen |
 
 Figuren: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sign`. Standard ist `cat`.
 
@@ -68,7 +77,7 @@ Figuren: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat
 Aus einem Terminal geöffnet, verwendet er kein Modell. Das neue Fenster öffnet sich nur unter Windows von selbst; nutze unter macOS und Linux diesen Befehl.
 
 ```
-node "<absoluter Pfad>/agy/zcar.mjs" ui
+node "$HOME/.gemini/config/plugins/zcar-statusline/agy/zcar.mjs" ui
 ```
 
 | Taste | Wirkung |
@@ -101,7 +110,13 @@ codex/node_modules/.bin/tsc -p agy
 
 ## Deinstallation
 
-Führe in `agy` `/statusline delete` aus und lösche dann:
+Führe vor dem Entfernen des Plugins in `agy` `/zcar remove` aus, um die Statuszeile aus den Einstellungen zu nehmen. Danach in einem Terminal:
+
+```
+agy plugin uninstall zcar-statusline
+```
+
+Um auch Einstellungen und gespeicherte Daten zu entfernen, lösche Folgendes. Das Erste gibt es nur, wenn du ohne das Plugin installiert hast.
 
 - `~/.gemini/config/skills/zcar`
 - `~/.gemini/antigravity-cli/zcar.json`

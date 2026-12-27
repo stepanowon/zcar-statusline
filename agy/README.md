@@ -15,28 +15,36 @@
 
 Antigravity CLI 1.6.2 이상(1.6.4에서 확인), Node.js 22.18 이상, Git이 필요합니다.
 
-저장소를 내려받고 `/zcar` 스킬을 설치합니다.
+셸에서 플러그인을 설치합니다.
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
+
+그다음 `agy`를 새로 시작하고 상태 줄을 켭니다. 플러그인은 상태 줄을 스스로 등록할 수 없어 한 번 필요합니다.
+
+```
+/zcar on
+```
+
+`/zcar on`은 `~/.gemini/antigravity-cli/settings.json`에 상태 줄을 등록합니다. 다른 상태 줄을 쓰고 있으면 바꾸지 않고 먼저 알립니다. 켠 뒤에도 보이지 않으면 `agy`를 다시 시작하세요.
+
+새 버전을 받으려면 `agy plugin install`을 다시 실행합니다. 설정은 그대로 남습니다.
+
+### 플러그인 없이 설치하기
 
 ```
 git clone https://github.com/stepanowon/zcar-statusline.git
 node zcar-statusline/agy/zcar.mjs install
 ```
 
-그다음 `agy`에서 상태 줄을 등록하고 스킬을 다시 읽습니다.
-
-```
-/statusline node "<저장소 절대 경로>/agy/statusline.mjs"
-/skills reload
-```
-
-경로는 `~` 없이 절대 경로로 적습니다. 저장소를 옮기면 두 가지를 다시 실행하세요.
-
-새 버전을 받으려면 저장소 폴더에서 `git pull`을 실행하고 `install`을 다시 실행합니다.
+내려받은 저장소에서 바로 쓸 수도 있습니다. `/skills reload` 뒤에 `/zcar on`을 실행하세요. 저장소를 옮기면 두 가지를 다시 실행합니다. 플러그인과 함께 설치하지는 마세요.
 
 ## 설정
 
 | 입력 | 동작 |
 | --- | --- |
+| `/zcar on` | 상태 줄 켜기 |
 | `/zcar` | 설정 화면을 새 창으로 열기 |
 | `/zcar cat`, `/zcar kitt` … | 형상 선택 |
 | `/zcar sign 첫 줄 / 둘째 줄` | 전광판에 직접 쓴 문구 표시(한두 줄) |
@@ -44,6 +52,7 @@ node zcar-statusline/agy/zcar.mjs install
 | `/zcar color amber blue`, `/zcar color off` | 항목 배경색 두 가지 선택, 끄기 |
 | `/zcar off` | 항목 모두 끄기 |
 | `/zcar default` | 모두 기본값으로 |
+| `/zcar remove` | 상태 줄 끄기(등록 해제) |
 
 형상: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sign`. 기본값은 `cat`입니다.
 
@@ -68,7 +77,7 @@ node zcar-statusline/agy/zcar.mjs install
 터미널에서 직접 열면 모델을 쓰지 않습니다. 새 창은 Windows에서만 자동으로 열리므로 macOS와 Linux에서는 이 명령을 사용하세요.
 
 ```
-node "<저장소 절대 경로>/agy/zcar.mjs" ui
+node "$HOME/.gemini/config/plugins/zcar-statusline/agy/zcar.mjs" ui
 ```
 
 | 키 | 동작 |
@@ -101,7 +110,13 @@ codex/node_modules/.bin/tsc -p agy
 
 ## 삭제
 
-`agy`에서 `/statusline delete`를 실행한 뒤 다음을 지웁니다.
+플러그인을 지우기 전에 `agy`에서 `/zcar remove`를 실행해 상태 줄 등록을 해제합니다. 그다음 셸에서 실행합니다.
+
+```
+agy plugin uninstall zcar-statusline
+```
+
+설정과 기록까지 지우려면 다음을 삭제합니다. 첫 번째는 플러그인 없이 설치했을 때만 있습니다.
 
 - `~/.gemini/config/skills/zcar`
 - `~/.gemini/antigravity-cli/zcar.json`

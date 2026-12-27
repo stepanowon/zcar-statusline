@@ -353,19 +353,19 @@ Antigravity CLI(`agy`)의 상태 줄에도 같은 형상과 항목을 네 줄로
 
 Antigravity CLI 1.6.2 이상(1.6.4에서 확인), Node.js 22.18 이상, Git이 필요합니다.
 
-```
-git clone https://github.com/stepanowon/zcar-statusline.git
-node zcar-statusline/agy/zcar.mjs install
-```
-
-그다음 `agy`에서 상태 줄을 등록하고 스킬을 다시 읽습니다.
+셸에서 플러그인을 설치합니다.
 
 ```
-/statusline node "<저장소 절대 경로>/agy/statusline.mjs"
-/skills reload
+agy plugin install https://github.com/stepanowon/zcar-statusline
 ```
 
-경로는 `~` 없이 절대 경로로 적습니다. 저장소를 옮기면 두 가지를 다시 실행하세요.
+그다음 `agy`를 새로 시작하고 상태 줄을 켭니다. 플러그인은 상태 줄을 스스로 등록할 수 없어 한 번 필요합니다.
+
+```
+/zcar on
+```
+
+`/zcar on`은 `~/.gemini/antigravity-cli/settings.json`에 상태 줄을 등록합니다. 다른 상태 줄을 쓰고 있으면 바꾸지 않고 먼저 알립니다. 켠 뒤에도 보이지 않으면 `agy`를 다시 시작하세요.
 
 `/zcar`로 형상, 항목, 색을 바꿉니다. `agy`는 상태가 바뀔 때만 상태 줄을 갱신하므로 형상은 계속 움직이지 않고 그때마다 자세를 바꿉니다. 자세한 내용과 삭제 방법은 [agy/README.md](agy/README.md)에 있습니다.
 

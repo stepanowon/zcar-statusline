@@ -109,10 +109,11 @@ const describe = (config: Config) => {
   return `Figure: ${light}${sign ? `\nSign: ${sign.join(' / ')}` : ''}\nItems: ${items}\nColors: ${colors}`
 }
 
-const HELP = `Usage: /zcar [<figure> | sign one / two | <items> | color <two colors> | color off | off | default]
+const HELP = `Usage: /zcar [<figure> | sign one / two | <items> | color <two colors> | color off | off | default | on | remove]
 Figures: ${LIGHTS.join(' ')}
 Items: ${ITEMS.join(' ')} (a / starts a new line, up to 4; "off" shows none)
-Colors: ${Object.keys(COLORS).join(' ')}`
+Colors: ${Object.keys(COLORS).join(' ')}
+"on" puts the status line in agy's settings, "remove" takes it out`
 
 /** Does what was typed after `/zcar`: what to answer, and whether it was understood. */
 export function runCommand(typed: string): { text: string; isOk: boolean } {

@@ -1,7 +1,7 @@
 // Runs the command as agy does. Usage: node --test agy/tests/check.mjs
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, readdirSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, beforeEach, test } from 'node:test'
@@ -19,6 +19,7 @@ process.env.ZCAR_AGY_CACHE = cache
 // Never the person's own settings or skills.
 process.env.ZCAR_AGY_CONFIG = join(cache, 'config', 'zcar.json')
 process.env.ZCAR_AGY_SKILLS = join(cache, 'skills')
+process.env.ZCAR_AGY_SETTINGS = join(cache, 'settings.json')
 delete process.env.NO_COLOR
 
 beforeEach(() => readdirSync(cache).forEach(name => rmSync(join(cache, name), { recursive: true })))
@@ -167,6 +168,59 @@ test('install writes a skill that names this script', () => {
   const skill = readFileSync(join(cache, 'skills/zcar/SKILL.md'), 'utf8')
   assert.match(skill, /^---\nname: zcar\ndescription: /)
   assert.ok(skill.includes(`node "${join(root, 'agy/zcar.mjs').replaceAll('\\', '/')}"`))
+})
+
+const settings = process.env.ZCAR_AGY_SETTINGS
+const zcar = (...args) =>
+  spawnSync(process.execPath, [join(root, 'agy', 'zcar.mjs'), ...args], { encoding: 'utf8' })
+const saved = () => JSON.parse(readFileSync(settings, 'utf8'))
+
+test('on puts the command in the settings, and remove takes it out', () => {
+  rmSync(settings, { force: true })
+  assert.equal(zcar('on').status, 0)
+  const { type, command } = saved().statusLine
+  assert.equal(type, 'command')
+  assert.equal(readFileSync(/"(.+)"/.exec(command)[1], 'utf8').includes('stdin'), true)
+
+  // Another copy of this status line gives way; every other setting stays.
+  const kept = { trustedWorkspaces: ['C:\\a'], theme: 'dark' }
+  writeFileSync(
+    settings,
+    `\uFEFF${JSON.stringify({ ...kept, statusLine: { type: 'command', command: 'node "D:\\old\\agy\\statusline.mjs"' } })}`,
+  )
+  assert.equal(zcar('on').status, 0)
+  assert.deepEqual(saved(), { ...kept, statusLine: { type, command } })
+  assert.match(zcar('on').stdout, /already on/)
+  assert.equal(zcar('remove').status, 0)
+  assert.deepEqual(saved(), kept)
+})
+
+test("another status line, or settings that cannot be read, are not written over", () => {
+  const other = JSON.stringify({ statusLine: { type: 'command', command: '~/mine.sh' } })
+  writeFileSync(settings, other)
+  const refused = zcar('on')
+  assert.equal(refused.status, 1)
+  assert.match(refused.stdout, /~\/mine\.sh/)
+  assert.equal(zcar('remove').status, 0)
+  assert.equal(readFileSync(settings, 'utf8'), other)
+  assert.equal(zcar('on', 'replace').status, 0)
+  assert.match(saved().statusLine.command, /agy\/statusline\.mjs/)
+
+  for (const broken of ['{ // mine\n}', '[]']) {
+    writeFileSync(settings, broken)
+    assert.equal(zcar('on', 'replace').status, 1)
+    assert.equal(zcar('remove').status, 1)
+    assert.equal(readFileSync(settings, 'utf8'), broken)
+  }
+})
+
+test('the plugin has the skill, and its skill finds the script', () => {
+  const manifest = JSON.parse(readFileSync(join(root, '.antigravity-plugin', 'plugin.json'), 'utf8'))
+  const folder = join(root, manifest.skills, 'zcar')
+  const skill = readFileSync(join(folder, 'SKILL.md'), 'utf8')
+  assert.match(skill, /^---\r?\nname: zcar\r?\n/)
+  assert.ok(skill.includes('../../zcar.mjs'))
+  assert.ok(readFileSync(join(folder, '../../zcar.mjs')))
 })
 
 test('tells a tool and a waiting prompt', async () => {
