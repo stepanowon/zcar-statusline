@@ -6,7 +6,7 @@ Um servidor MCP que mostra uma luz em movimento, a velocidade de tokens e os dad
 No lugar do scanner, você também pode usar um carro com o scanner na frente, uma fogueira ou uma vela.
 Linhas de status personalizadas ainda são um recurso experimental do Codex, então a interface pode mudar.
 
-| Carro `"light": "car"` ou `"light": "kitt"` |
+| Carro `$zcar car` ou `$zcar kitt` |
 | :---: |
 | ![Linha de status de três linhas no Codex CLI com o carro e seu scanner](../images/codex-car.png) |
 
@@ -26,15 +26,19 @@ Para obter uma nova versão, execute `codex plugin marketplace upgrade zcar-stat
 
 ## Configuração
 
-Crie `~/.codex/zcar.json` (ou o mesmo arquivo na sua pasta `CODEX_HOME`) e a mudança vale em cerca de um segundo. Sem o arquivo, a configuração recomendada é usada.
+Digite `$zcar` no Codex, escolha a skill zcar na lista e escreva em seguida o que quer alterar. Sem nada depois, a tela de configuração abre em uma nova janela: mova-se com ↑/↓ e altere com Espaço e ←/→; cada alteração é salva na hora. A janela só abre no Windows; no macOS e no Linux você recebe o comando para executar em um terminal.
 
-```json
-{
-  "items": "model effort branch / context 5h week",
-  "colors": "amber blue",
-  "light": "car"
-}
 ```
+$zcar owl
+$zcar model effort branch / context 5h week
+$zcar color amber blue
+$zcar sign um / dois
+$zcar default
+```
+
+Uma `/` começa uma nova linha, e as mudanças aparecem em cerca de um segundo.
+
+É uma skill porque um plugin do Codex não pode adicionar um comando de barra como `/zcar`. O modelo executa o comando de configuração por você, o que gasta alguns tokens, e o Codex pode pedir aprovação para gravar seu arquivo de configuração fora do espaço de trabalho.
 
 | Item | Mostra |
 | --- | --- |
@@ -55,27 +59,13 @@ Crie `~/.codex/zcar.json` (ou o mesmo arquivo na sua pasta `CODEX_HOME`) e a mud
 | `duration` | Tempo desde que a conversa foi criada |
 | `version` | Versão do Codex |
 
-- `items`: uma `/` começa uma nova linha, até quatro linhas. O Codex mostra no máximo três linhas na linha de status, por isso os itens da terceira e da quarta linha vêm depois do custo. `off` mostra apenas a luz, os tokens e o custo.
-- `colors`: duas cores diferentes, ou `off`. `cyan teal amber blue purple pink`
-- `light`: `scanner` (padrão), `fire` (fogueira) ou `candle` (vela). A fogueira e a vela ocupam as três linhas da esquerda, os itens as linhas 1 e 2 da direita, e os tokens e o custo a linha 3. `wave` (ondas), `rocket` (foguete), `penguin` (pinguim), `cat` (gato), `puppy` (cachorrinho), `owl` (coruja), `coffee` (café), `fish` (aquário), `train` (trem): também ocupam as três linhas da esquerda. `kitt` / `car` (um carro com o scanner na frente) também ocupa as três linhas da esquerda.
-- `sign`: o texto do letreiro, uma ou duas linhas como `"sign": ["linha um", "linha dois"]`, de até 30 colunas cada. Aparece quando `light` é `sign`.
-- Se o nome de um item ou de uma cor estiver errado, um aviso como `zcar: Unknown item: …` aparece no lugar da segunda linha de itens. Com um item errado, os itens recomendados são mostrados no lugar.
+- Itens: uma `/` começa uma nova linha, até quatro linhas. O Codex mostra no máximo três linhas na linha de status, por isso os itens da terceira e da quarta linha vêm depois do custo. `off` mostra apenas a luz, os tokens e o custo.
+- Cores: duas cores diferentes, ou `off`. `cyan teal amber blue purple pink`
+- Luz: `scanner` (padrão), `fire` (fogueira) ou `candle` (vela). A fogueira e a vela ocupam as três linhas da esquerda, os itens as linhas 1 e 2 da direita, e os tokens e o custo a linha 3. `wave` (ondas), `rocket` (foguete), `penguin` (pinguim), `cat` (gato), `puppy` (cachorrinho), `owl` (coruja), `coffee` (café), `fish` (aquário), `train` (trem): também ocupam as três linhas da esquerda. `kitt` / `car` (um carro com o scanner na frente) também ocupa as três linhas da esquerda.
+- `$zcar sign um / dois`: mostra suas próprias palavras no letreiro, em uma ou duas linhas de até 30 colunas cada.
 - Itens para os quais o Codex não envia valor aparecem como `0` ou `--`.
 - Se o seu Git for anterior ao 2.26, `diff` não aparece: antes de lê-lo, o zcar lê a configuração do Git, o que exige Git 2.26 ou mais recente.
 - O Git não executa nada que uma pasta defina. `branch` e `diff` executam `git` na pasta de trabalho a cada poucos segundos. Uma pasta que chega com seu próprio `.git`, como uma extraída de um arquivo compactado, pode indicar na configuração comandos que o `git diff` executaria: `core.fsmonitor`, ou o `clean` ou `process` de um filtro. O zcar os desativa. Os filtros da sua própria configuração do Git, como os do Git LFS, continuam funcionando; as mudanças em arquivos sob um filtro definido pela pasta são contadas sem ele, e as mudanças dentro de submódulos não são contadas. Corrigido na 0.2.4. Desde a 0.3.1, o `git diff` também não busca mais objetos ausentes em um remoto indicado pela pasta, o que podia executar o `core.sshCommand` dela, e no Windows um `git.exe` que esteja na pasta não é mais executado no lugar do Git. Se estiver usando uma versão anterior, obtenha a nova como mostrado acima.
-
-### Alterar com `$zcar`
-
-Digite `$zcar` no Codex, escolha a skill zcar na lista e escreva em seguida o que quer alterar. Sem nada depois, a tela de configuração abre em uma nova janela: mova-se com ↑/↓ e altere com Espaço e ←/→; cada alteração é salva na hora. A janela só abre no Windows; no macOS e no Linux você recebe o comando para executar em um terminal.
-
-```
-$zcar cat
-$zcar model effort / context 5h
-$zcar color amber blue
-$zcar sign one / two
-```
-
-É uma skill porque um plugin do Codex não pode adicionar um comando de barra como `/zcar`. O modelo executa o comando de configuração por você, o que gasta alguns tokens, e o Codex pode pedir aprovação para gravar `zcar.json` fora do espaço de trabalho.
 
 ### Sem cor
 

@@ -180,7 +180,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 
 - 기존 `statusLine` 출력이 함께 나오면 그림 오른쪽 맨 위에 놓이고, 남은 줄에 항목이 들어갑니다.
 - 쓸 수 있는 줄이 4줄보다 적으면 그림도 작아집니다.
-- Codex CLI에서는 `~/.codex/zcar.json`의 `light`로 고릅니다. Codex가 상태 줄을 세 줄까지만 보여 주어 세 줄 크기로 나옵니다.
+- Codex CLI에서는 `$zcar`로 고릅니다. Codex가 상태 줄을 세 줄까지만 보여 주어 세 줄 크기로 나옵니다.
 - Antigravity CLI에서는 `/zcar`로 고릅니다. Claude Code와 같은 네 줄 크기로 나옵니다.
 
 고른 불빛의 형상이 프롬프트 위로 나와 저마다 다르게 움직입니다. 자동차는 달리다 터보 점프를 하고, 고양이는 멈췄다 뛰었다 하며 털실을 쫓고, 강아지는 튀는 공을 따라 달리고, 펭귄은 뒤뚱뒤뚱 걷다가 배로 미끄러집니다. 로켓은 별 사이를 날고, 기차는 연기를 뿜으며 지나가고, 돌고래는 파도에서 뛰어오르고, 불꽃은 촛불을 차례로 켭니다. 부엉이는 날아와 나뭇가지에 앉아 좌우를 살핀 뒤 다시 날아갑니다. 토큰 사용량과 상관없이 일정한 속도로 움직이고, 불빛을 바꾸면 형상도 바뀝니다. 처음부터 켜져 있으며, `/zcar effect`로 끕니다. 끄는 방법은 형상 바로 아래에도 나옵니다. 그림은 상태 줄의 불빛과 같은 점 그림이고, 색을 끈 터미널에서는 눈과 창문 등을 비워 둔 실루엣으로 그립니다. 안내 한 줄을 포함해 최대 여덟 줄을 쓰고, 여섯 줄이 안 되면 나오지 않습니다. 터미널에서만 나오고 패널에는 버튼이 없습니다.
@@ -308,15 +308,17 @@ codex plugin add zcar-statusline@zcar-statusline
 
 Codex를 다시 시작하고 `/statusline` → **Choose a status line provider** → **zcar statusline**을 선택합니다.
 
-표시할 항목은 `~/.codex/zcar.json`에서 바꿉니다. `/`로 줄을 나누며, 저장하면 1초쯤 뒤에 반영됩니다.
+`$zcar`만 보내면 설정 화면이 새 창으로 열리고(Windows), `$zcar owl`처럼 바꿀 내용을 바로 적을 수도 있습니다.
 
-```json
-{
-  "items": "model effort branch / context 5h week",
-  "colors": "amber blue",
-  "light": "car"
-}
 ```
+$zcar owl
+$zcar model effort branch / context 5h week
+$zcar color amber blue
+$zcar sign 첫 줄 / 둘째 줄
+$zcar default
+```
+
+`/`로 줄을 나누며, 바꾼 내용은 1초쯤 뒤에 반영됩니다.
 
 | 항목 | 표시 내용 |
 | --- | --- |
@@ -336,16 +338,15 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 | `version` | Codex 버전 |
 
 - 색상: `cyan teal amber blue purple pink` 중 서로 다른 두 가지 또는 `off`
-- 불빛(`light`): `scanner`(기본값), `kitt` / `car`(자동차), `fire`(모닥불), `candle`(촛불), `wave`(파도), `rocket`(로켓), `penguin`(펭귄), `cat`(고양이), `puppy`(강아지), `owl`(부엉이), `coffee`(커피잔), `fish`(어항), `train`(기차), `sign`(전광판)
-- `sign`: 전광판의 문구입니다. `"sign": ["첫 줄", "둘째 줄"]`처럼 한두 줄을 적으며, 한 줄은 최대 30칸(한글은 15자)입니다. `light`를 `sign`으로 해야 나옵니다.
-- 항목이나 색상 이름이 틀리면 두 번째 항목 줄 자리에 `zcar: Unknown item: …` 같은 안내가 나옵니다. 항목이 틀렸을 때는 추천 구성이 대신 표시됩니다.
+- 불빛: `scanner`(기본값), `kitt` / `car`(자동차), `fire`(모닥불), `candle`(촛불), `wave`(파도), `rocket`(로켓), `penguin`(펭귄), `cat`(고양이), `puppy`(강아지), `owl`(부엉이), `coffee`(커피잔), `fish`(어항), `train`(기차), `sign`(전광판)
+- `$zcar sign 첫 줄 / 둘째 줄`: 전광판에 직접 쓴 문구를 한두 줄로 보여 줍니다. 한 줄은 최대 30칸(한글은 15자)입니다.
 - Codex가 값을 보내지 않은 항목은 `0`이나 `--`로 표시됩니다.
 
-| 자동차 `"light": "car"` 또는 `"light": "kitt"` |
+| 자동차 `$zcar car` 또는 `$zcar kitt` |
 | :---: |
 | ![Codex CLI에서 스캐너를 단 자동차가 나오는 세 줄짜리 상태 줄](images/codex-car.png) |
 
-Codex가 상태 줄을 1초에 한 번만 다시 그려서, 스캐너의 불빛은 토큰을 쓰는 동안 일정한 속도로 끊어지듯 움직이고 모닥불과 촛불은 1초마다 모양이 바뀝니다. 상태 줄은 세 줄까지만 보이므로 세 번째와 네 번째 줄의 항목은 비용 뒤에 이어집니다. `$zcar`만 보내면 설정 화면이 새 창으로 열리고(Windows), `$zcar owl`처럼 바꿀 내용을 바로 적을 수도 있습니다. 자세한 내용과 삭제 방법은 [codex/README.md](codex/README.md)에 있습니다.
+Codex가 상태 줄을 1초에 한 번만 다시 그려서, 스캐너의 불빛은 토큰을 쓰는 동안 일정한 속도로 끊어지듯 움직이고 모닥불과 촛불은 1초마다 모양이 바뀝니다. 상태 줄은 세 줄까지만 보이므로 세 번째와 네 번째 줄의 항목은 비용 뒤에 이어집니다. 자세한 내용과 삭제 방법은 [codex/README.md](codex/README.md)에 있습니다.
 
 ## Antigravity CLI에서 쓰기 (실험)
 

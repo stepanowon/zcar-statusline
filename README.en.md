@@ -180,7 +180,7 @@ A comma does not break the line but shows as part of the words, and no quotes ar
 
 - The output of a `statusLine` of your own goes at the top, right of the picture, and the items take the rows that are left.
 - With fewer than four rows to spare, the picture is drawn smaller.
-- In Codex CLI, choose it with `light` in `~/.codex/zcar.json`. Codex shows three rows of a status line at most, so the picture is three rows tall there.
+- In Codex CLI, choose it with `$zcar`. Codex shows three rows of a status line at most, so the picture is three rows tall there.
 - In Antigravity CLI, choose it with `/zcar`. It is four rows tall, as in Claude Code.
 
 The figure of your light plays above the prompt, and each moves in its own way. The car races by and leaps, the cat stalks a ball of yarn, the puppy runs after a bouncing ball, and the penguin waddles in and slides off on its belly. The rocket weaves among the stars, the train passes under its smoke, dolphins leap out of the waves, and a flame hops from candle to candle and lights them. The owl flies in, looks about from a branch and flies off again. They move at a steady speed, however many tokens are used, and change along with the light. This is on at first; `/zcar effect` turns it off, as the line below the figure says too. The figures are drawn in dots, as the lights in the status line are, and in a terminal without color as silhouettes, with eyes, windows and the like left open. They take up to eight rows, that line included, and do not show with fewer than six. The effect shows only in a terminal, and has no button in the pane.
@@ -308,15 +308,17 @@ codex plugin add zcar-statusline@zcar-statusline
 
 Restart Codex, then choose `/statusline` → **Choose a status line provider** → **zcar statusline**.
 
-Choose the items in `~/.codex/zcar.json`. A `/` starts a new line, and a saved change shows in about a second.
+Send `$zcar` alone to open the settings screen in a new window (Windows), or write the change after it, such as `$zcar owl`.
 
-```json
-{
-  "items": "model effort branch / context 5h week",
-  "colors": "amber blue",
-  "light": "car"
-}
 ```
+$zcar owl
+$zcar model effort branch / context 5h week
+$zcar color amber blue
+$zcar sign one / two
+$zcar default
+```
+
+A `/` starts a new line, and a change shows in about a second.
 
 | Item | Shows |
 | --- | --- |
@@ -336,16 +338,15 @@ Choose the items in `~/.codex/zcar.json`. A `/` starts a new line, and a saved c
 | `version` | Codex version |
 
 - Colors: two different ones of `cyan teal amber blue purple pink`, or `off`
-- Light (`light`): `scanner` (the default), `kitt` / `car` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `puppy` (puppy), `owl` (owl), `coffee` (coffee), `fish` (fish tank), `train` (train) or `sign`
-- `sign`: the words on the sign, one or two lines such as `"sign": ["line one", "line two"]`, each up to 30 columns (East Asian letters take two). They show when `light` is `sign`.
-- If an item or color name is wrong, a note such as `zcar: Unknown item: …` takes the place of the second line of items. With a wrong item, the suggested items are shown instead.
+- Light: `scanner` (the default), `kitt` / `car` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `puppy` (puppy), `owl` (owl), `coffee` (coffee), `fish` (fish tank), `train` (train) or `sign`
+- `$zcar sign one / two`: shows your own words on the sign, one or two lines of up to 30 columns each (East Asian letters take two).
 - Items Codex sends no value for show `0` or `--`.
 
-| Car `"light": "car"` or `"light": "kitt"` |
+| Car `$zcar car` or `$zcar kitt` |
 | :---: |
 | ![A three-row status line in Codex CLI with the car and its scanner](images/codex-car.png) |
 
-Codex redraws the status line only once a second, so the scanner's light moves in steps, at one speed, while tokens are used, and the campfire and candle change shape once a second. Only three rows are shown, so items on the third and fourth lines follow the cost. Send `$zcar` alone to open the settings screen in a new window (Windows), or write the change after it, such as `$zcar owl`. Details and how to remove it are in [codex/README.en.md](codex/README.en.md).
+Codex redraws the status line only once a second, so the scanner's light moves in steps, at one speed, while tokens are used, and the campfire and candle change shape once a second. Only three rows are shown, so items on the third and fourth lines follow the cost. Details and how to remove it are in [codex/README.en.md](codex/README.en.md).
 
 ## Use it in Antigravity CLI (experimental)
 

@@ -6,7 +6,7 @@ An MCP server that shows a moving light, token speed and session details in Code
 You can have a car with the scanner in its nose, a campfire or a candle in place of the scanner.
 Custom status lines are still an experimental Codex feature, so the interface may change.
 
-| Car `"light": "car"` or `"light": "kitt"` |
+| Car `$zcar car` or `$zcar kitt` |
 | :---: |
 | ![A three-row status line in Codex CLI with the car and its scanner](../images/codex-car.png) |
 
@@ -26,15 +26,19 @@ To get a new version, run `codex plugin marketplace upgrade zcar-statusline`, th
 
 ## Configure
 
-Create `~/.codex/zcar.json` (or the same file in your `CODEX_HOME` folder) and it takes effect in about a second. Without the file, the suggested setup is used.
+Type `$zcar` in Codex, pick the zcar skill from the list, then write what to change after it. With nothing after it, the settings screen opens in a new window: move with ↑/↓, change with Space and ←/→, and each change is saved at once. The window opens on Windows only; on macOS and Linux you are given the command to run in a terminal.
 
-```json
-{
-  "items": "model effort branch / context 5h week",
-  "colors": "amber blue",
-  "light": "car"
-}
 ```
+$zcar owl
+$zcar model effort branch / context 5h week
+$zcar color amber blue
+$zcar sign one / two
+$zcar default
+```
+
+A `/` starts a new line, and a change shows in about a second.
+
+It is a skill because a Codex plugin cannot add a slash command such as `/zcar`. The model runs the settings command for you, so it uses a few tokens, and Codex may ask for approval to write its settings file outside the workspace.
 
 | Item | Shows |
 | --- | --- |
@@ -55,27 +59,13 @@ Create `~/.codex/zcar.json` (or the same file in your `CODEX_HOME` folder) and i
 | `duration` | Time since the conversation was created |
 | `version` | Codex version |
 
-- `items`: a `/` starts a new line, up to four lines. Codex shows three rows of a status line at most, so items on the third and fourth lines follow the cost. `off` shows only the light, the tokens and the cost.
-- `colors`: two different colors, or `off`. `cyan teal amber blue purple pink`
-- `light`: `scanner` (the default), `fire` (campfire) or `candle`. The campfire and the candle take the left three rows, the items rows 1 and 2 on the right, and the tokens and cost row 3. `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `puppy` (puppy), `owl` (owl), `coffee` (coffee), `fish` (fish tank), `train` (train): they take the left three rows too. `kitt` / `car` (a car with the scanner in its nose) takes the left three rows too.
-- `sign`: the words on the sign, one or two lines such as `"sign": ["line one", "line two"]`, each up to 30 columns (East Asian letters take two). They show when `light` is `sign`.
-- If an item or color name is wrong, a note such as `zcar: Unknown item: …` takes the place of the second line of items. With a wrong item, the suggested items are shown instead.
+- Items: a `/` starts a new line, up to four lines. Codex shows three rows of a status line at most, so items on the third and fourth lines follow the cost. `off` shows only the light, the tokens and the cost.
+- Colors: two different colors, or `off`. `cyan teal amber blue purple pink`
+- Light: `scanner` (the default), `fire` (campfire) or `candle`. The campfire and the candle take the left three rows, the items rows 1 and 2 on the right, and the tokens and cost row 3. `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `puppy` (puppy), `owl` (owl), `coffee` (coffee), `fish` (fish tank), `train` (train): they take the left three rows too. `kitt` / `car` (a car with the scanner in its nose) takes the left three rows too.
+- `$zcar sign one / two`: shows your own words on the sign, one or two lines of up to 30 columns each (East Asian letters take two).
 - Items Codex sends no value for show `0` or `--`.
 - `diff` is not shown if Git is older than 2.26: before reading it, zcar reads the Git config, which needs Git 2.26 or later.
 - Git runs nothing a folder sets. `branch` and `diff` run `git` in the working folder every few seconds. A folder that arrives with its own `.git`, such as one unpacked from an archive, can name commands in its config that `git diff` would run: `core.fsmonitor`, or a filter's `clean` or `process`. zcar turns them off. Filters in your own Git config, such as Git LFS's, still run; changes to files under a filter the folder sets are counted without it, and changes inside submodules are not counted. Fixed in 0.2.4. Since 0.3.1 `git diff` also no longer fetches missing objects from a remote the folder names, which could run its `core.sshCommand`, and a `git.exe` lying in the folder is no longer run in Git's place on Windows. Get the new version as shown above if you run an earlier one.
-
-### Change it with `$zcar`
-
-Type `$zcar` in Codex, pick the zcar skill from the list, then write what to change after it. With nothing after it, the settings screen opens in a new window: move with ↑/↓, change with Space and ←/→, and each change is saved at once. The window opens on Windows only; on macOS and Linux you are given the command to run in a terminal.
-
-```
-$zcar cat
-$zcar model effort / context 5h
-$zcar color amber blue
-$zcar sign one / two
-```
-
-It is a skill because a Codex plugin cannot add a slash command such as `/zcar`. The model runs the settings command for you, so it uses a few tokens, and Codex may ask for approval to write `zcar.json` outside the workspace.
 
 ### Without color
 

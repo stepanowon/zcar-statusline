@@ -6,7 +6,7 @@ Codex CLI의 사용자 지정 상태 줄에 움직이는 불빛, 토큰 속도�
 스캐너만 띄우는 대신 자동차, 모닥불, 촛불을 켤 수도 있습니다.
 Codex의 해당 기능이 아직 실험 단계라 규격이 바뀔 수 있습니다.
 
-| 자동차 `"light": "car"` 또는 `"light": "kitt"` |
+| 자동차 `$zcar car` 또는 `$zcar kitt` |
 | :---: |
 | ![Codex CLI에서 스캐너를 단 자동차가 나오는 세 줄짜리 상태 줄](../images/codex-car.png) |
 
@@ -26,15 +26,19 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 
 ## 설정
 
-`~/.codex/zcar.json`(`CODEX_HOME`을 쓰면 그 폴더)을 만들면 1초쯤 뒤에 반영됩니다. 파일이 없으면 추천 구성을 씁니다.
+Codex에서 `$zcar`를 입력하고 목록에서 zcar 스킬을 고른 뒤, 바꿀 내용을 이어서 적습니다. 내용 없이 보내면 설정 화면이 새 창으로 열립니다. ↑/↓로 이동하고 Space와 ←/→로 바꾸며, 바꾸면 바로 저장됩니다. 새 창은 Windows에서만 열리고, macOS와 Linux에서는 터미널에서 실행할 명령을 알려 줍니다.
 
-```json
-{
-  "items": "model effort branch / context 5h week",
-  "colors": "amber blue",
-  "light": "car"
-}
 ```
+$zcar owl
+$zcar model effort branch / context 5h week
+$zcar color amber blue
+$zcar sign 첫 줄 / 둘째 줄
+$zcar default
+```
+
+`/`로 줄을 나누며, 바꾼 내용은 1초쯤 뒤에 반영됩니다.
+
+Codex는 플러그인이 `/zcar` 같은 슬래시 명령을 추가할 수 없어 스킬로 제공합니다. 모델이 설정 명령을 대신 실행하므로 사용량이 조금 들고, 작업 폴더 밖의 설정 파일에 쓰기 위해 승인을 물을 수 있습니다.
 
 | 항목 | 표시 내용 |
 | --- | --- |
@@ -55,27 +59,13 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 | `duration` | 대화를 만든 뒤 지난 시간 |
 | `version` | Codex 버전 |
 
-- `items`: `/`로 줄을 나누며 최대 네 줄입니다. Codex가 상태 줄을 세 줄까지만 보여 주므로, 세 번째와 네 번째 줄의 항목은 비용 뒤에 이어집니다. `off`면 불빛과 토큰, 비용만 표시합니다.
-- `colors`: 서로 다른 두 색 또는 `off`. `cyan teal amber blue purple pink`
-- `light`: `scanner`(기본값), `fire`(모닥불), `candle`(촛불). 모닥불과 촛불은 왼쪽 세 줄에, 항목은 오른쪽 1~2번째 줄에, 토큰과 비용은 3번째 줄에 나옵니다. `wave`(파도), `rocket`(로켓), `penguin`(펭귄), `cat`(고양이), `puppy`(강아지), `owl`(부엉이), `coffee`(커피잔), `fish`(어항), `train`(기차): 이들도 왼쪽 세 줄에 나옵니다. `kitt` / `car`(스캐너를 단 자동차)도 왼쪽 세 줄에 나옵니다.
-- `sign`: 전광판의 문구입니다. `"sign": ["첫 줄", "둘째 줄"]`처럼 한두 줄을 적으며, 한 줄은 최대 30칸(한글은 15자)입니다. `light`를 `sign`으로 해야 나옵니다.
-- 항목이나 색상 이름이 틀리면 상태 줄의 두 번째 항목 줄 자리에 `zcar: Unknown item: …` 같은 안내가 나옵니다. 항목이 틀렸을 때는 추천 구성이 대신 표시됩니다.
+- 항목: `/`로 줄을 나누며 최대 네 줄입니다. Codex가 상태 줄을 세 줄까지만 보여 주므로, 세 번째와 네 번째 줄의 항목은 비용 뒤에 이어집니다. `off`면 불빛과 토큰, 비용만 표시합니다.
+- 색상: 서로 다른 두 색 또는 `off`. `cyan teal amber blue purple pink`
+- 불빛: `scanner`(기본값), `fire`(모닥불), `candle`(촛불). 모닥불과 촛불은 왼쪽 세 줄에, 항목은 오른쪽 1~2번째 줄에, 토큰과 비용은 3번째 줄에 나옵니다. `wave`(파도), `rocket`(로켓), `penguin`(펭귄), `cat`(고양이), `puppy`(강아지), `owl`(부엉이), `coffee`(커피잔), `fish`(어항), `train`(기차): 이들도 왼쪽 세 줄에 나옵니다. `kitt` / `car`(스캐너를 단 자동차)도 왼쪽 세 줄에 나옵니다.
+- `$zcar sign 첫 줄 / 둘째 줄`: 전광판에 직접 쓴 문구를 한두 줄로 보여 줍니다. 한 줄은 최대 30칸(한글은 15자)입니다.
 - Codex가 값을 보내지 않은 항목은 `0`이나 `--`로 표시됩니다.
 - Git이 2.26보다 오래되면 `diff`가 표시되지 않습니다. diff를 읽기 전에 Git 설정을 먼저 읽는데, 여기에 Git 2.26 이상이 필요합니다.
 - 폴더에 들어 있는 Git 설정의 명령은 실행되지 않습니다. `branch`와 `diff`는 몇 초마다 작업 폴더에서 `git`을 실행합니다. 압축 파일을 푼 폴더처럼 `.git`째로 받은 폴더는 설정에 `git diff`가 실행할 명령(`core.fsmonitor`, 필터의 `clean`·`process`)을 넣어 둘 수 있는데, zcar는 이를 끄고 실행합니다. Git LFS처럼 본인의 Git 설정에 있는 필터는 그대로 동작합니다. 폴더가 지정한 필터가 걸린 파일의 변경은 필터 없이 세고, 서브모듈 안의 변경은 세지 않습니다. 0.2.4에서 고쳐졌습니다. 0.3.1부터는 `git diff`가 폴더에 지정된 원격 저장소에서 빠진 객체를 받아 오지 않으므로 `core.sshCommand`도 실행되지 않고, Windows에서 폴더에 든 `git.exe`가 Git 대신 실행되지도 않습니다. 이전 버전을 쓰고 있다면 위의 방법으로 새 버전을 받으세요.
-
-### `$zcar`로 바꾸기
-
-Codex에서 `$zcar`를 입력하고 목록에서 zcar 스킬을 고른 뒤, 바꿀 내용을 이어서 적습니다. 내용 없이 보내면 설정 화면이 새 창으로 열립니다. ↑/↓로 이동하고 Space와 ←/→로 바꾸며, 바꾸면 바로 저장됩니다. 새 창은 Windows에서만 열리고, macOS와 Linux에서는 터미널에서 실행할 명령을 알려 줍니다.
-
-```
-$zcar cat
-$zcar model effort / context 5h
-$zcar color amber blue
-$zcar sign one / two
-```
-
-Codex는 플러그인이 `/zcar` 같은 슬래시 명령을 추가할 수 없어 스킬로 제공합니다. 모델이 설정 명령을 대신 실행하므로 사용량이 조금 들고, 작업 폴더 밖의 `zcar.json`에 쓰기 위해 승인을 물을 수 있습니다.
 
 ### 색 없이 쓰기
 

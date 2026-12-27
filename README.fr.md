@@ -180,7 +180,7 @@ Une virgule ne sépare pas les lignes, elle s'affiche dans le texte, et les guil
 
 - Si vous avez votre propre `statusLine`, sa sortie se place en haut, à droite de l'image, et les éléments occupent les rangées restantes.
 - S'il y a moins de quatre rangées disponibles, l'image est dessinée plus petite.
-- Dans Codex CLI, choisissez-le avec `light` dans `~/.codex/zcar.json`. Codex affiche au plus trois rangées de ligne d'état ; l'image y fait donc trois rangées de haut.
+- Dans Codex CLI, choisissez-le avec `$zcar`. Codex affiche au plus trois rangées de ligne d'état ; l'image y fait donc trois rangées de haut.
 - Dans Antigravity CLI, choisissez-le avec `/zcar`. L'image fait quatre rangées de haut, comme dans Claude Code.
 
 La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa façon. La voiture file et bondit, le chat guette une pelote de laine, le chiot court après une balle qui rebondit, et le pingouin arrive en se dandinant puis glisse sur le ventre. La fusée vole entre les étoiles, le train passe sous sa fumée, des dauphins sautent hors des vagues et une flamme allume les bougies une à une. Le hibou arrive en volant, regarde autour de lui depuis une branche, puis repart. Elles avancent à vitesse constante, quel que soit le nombre de tokens utilisés, et changent avec la lumière. C'est activé au départ ; `/zcar effect` le désactive, comme le rappelle la ligne sous la figure. Les figures sont dessinées en points, comme les lumières de la ligne d'état, et, dans un terminal sans couleur, en silhouettes où les yeux, les fenêtres et d'autres détails restent vides. Elles prennent jusqu'à huit lignes, celle-ci comprise, et ne s'affichent pas avec moins de six. L'effet ne s'affiche que dans un terminal et n'a pas de bouton dans le panneau.
@@ -308,15 +308,17 @@ codex plugin add zcar-statusline@zcar-statusline
 
 Redémarrez Codex, puis choisissez `/statusline` → **Choose a status line provider** → **zcar statusline**.
 
-Choisissez les éléments dans `~/.codex/zcar.json`. Un `/` commence une nouvelle ligne, et une modification enregistrée apparaît au bout d'une seconde environ.
+Envoyez `$zcar` seul pour ouvrir l'écran de réglage dans une nouvelle fenêtre (Windows), ou écrivez le changement à la suite, par exemple `$zcar owl`.
 
-```json
-{
-  "items": "model effort branch / context 5h week",
-  "colors": "amber blue",
-  "light": "car"
-}
 ```
+$zcar owl
+$zcar model effort branch / context 5h week
+$zcar color amber blue
+$zcar sign un / deux
+$zcar default
+```
+
+Un `/` commence une nouvelle ligne, et un changement apparaît au bout d'une seconde environ.
 
 | Élément | Affiche |
 | --- | --- |
@@ -336,16 +338,15 @@ Choisissez les éléments dans `~/.codex/zcar.json`. Un `/` commence une nouvell
 | `version` | Version de Codex |
 
 - Couleurs : deux couleurs différentes parmi `cyan teal amber blue purple pink`, ou `off`
-- Lumière (`light`) : `scanner` (par défaut), `kitt` / `car` (voiture), `fire` (feu de camp), `candle` (bougie), `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat), `puppy` (chiot), `owl` (hibou), `coffee` (café), `fish` (aquarium), `train` (train) ou `sign` (panneau)
-- `sign`: le texte du panneau, une ou deux lignes comme `"sign": ["ligne un", "ligne deux"]`, de 30 colonnes au plus chacune. Il s'affiche quand `light` vaut `sign`.
-- Si un nom d'élément ou de couleur est erroné, un message comme `zcar: Unknown item: …` remplace la deuxième ligne d'éléments. Si c'est un élément qui est erroné, les éléments suggérés s'affichent à la place.
+- Lumière : `scanner` (par défaut), `kitt` / `car` (voiture), `fire` (feu de camp), `candle` (bougie), `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat), `puppy` (chiot), `owl` (hibou), `coffee` (café), `fish` (aquarium), `train` (train) ou `sign` (panneau)
+- `$zcar sign un / deux` : affiche vos propres mots sur le panneau, sur une ou deux lignes de 30 colonnes au plus chacune.
 - Les éléments pour lesquels Codex n'envoie pas de valeur affichent `0` ou `--`.
 
-| Voiture `"light": "car"` ou `"light": "kitt"` |
+| Voiture `$zcar car` ou `$zcar kitt` |
 | :---: |
 | ![Une ligne d'état de trois rangées dans Codex CLI avec la voiture et son scanner](images/codex-car.png) |
 
-Codex ne redessine la ligne d'état qu'une fois par seconde : la lumière du scanner avance donc par à-coups, à une seule vitesse, tant que des tokens sont utilisés, et le feu de camp et la bougie changent de forme une fois par seconde. Seules trois rangées sont affichées ; les éléments des troisième et quatrième lignes suivent donc le coût. Envoyez `$zcar` seul pour ouvrir l'écran de réglage dans une nouvelle fenêtre (Windows), ou écrivez le changement à la suite, par exemple `$zcar owl`. Les détails et la marche à suivre pour le supprimer se trouvent dans [codex/README.fr.md](codex/README.fr.md).
+Codex ne redessine la ligne d'état qu'une fois par seconde : la lumière du scanner avance donc par à-coups, à une seule vitesse, tant que des tokens sont utilisés, et le feu de camp et la bougie changent de forme une fois par seconde. Seules trois rangées sont affichées ; les éléments des troisième et quatrième lignes suivent donc le coût. Les détails et la marche à suivre pour le supprimer se trouvent dans [codex/README.fr.md](codex/README.fr.md).
 
 ## Utilisation dans Antigravity CLI (expérimental)
 

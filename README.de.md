@@ -180,7 +180,7 @@ Ein Komma trennt die Zeilen nicht, sondern erscheint im Text; Anführungszeichen
 
 - Die Ausgabe einer eigenen `statusLine` steht ganz oben rechts neben dem Bild, und die Elemente nutzen die übrigen Zeilen.
 - Sind weniger als vier Zeilen frei, wird das Bild kleiner gezeichnet.
-- In Codex CLI wählst du es mit `light` in `~/.codex/zcar.json`. Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher ist das Bild dort drei Zeilen hoch.
+- In Codex CLI wählst du es mit `$zcar`. Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher ist das Bild dort drei Zeilen hoch.
 - In Antigravity CLI wählst du es mit `/zcar`. Das Bild ist wie in Claude Code vier Zeilen hoch.
 
 Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihre Art. Das Auto rast vorbei und springt, die Katze belauert ein Wollknäuel, der Welpe rennt einem hüpfenden Ball nach, und der Pinguin watschelt herein und rutscht auf dem Bauch davon. Die Rakete fliegt zwischen den Sternen, der Zug fährt unter seinem Rauch vorbei, Delfine springen aus den Wellen, und eine Flamme zündet die Kerzen der Reihe nach an. Die Eule fliegt herbei, schaut sich auf einem Ast um und fliegt wieder davon. Sie bewegen sich gleichmäßig schnell, egal wie viele Tokens verbraucht werden, und mit dem Licht wechselt auch die Figur. Das ist anfangs an; `/zcar effect` schaltet es aus, wie auch die Zeile unter der Figur sagt. Die Figuren sind wie die Lichter der Statuszeile aus Punkten gezeichnet, in einem Terminal ohne Farbe als Silhouetten, in denen etwa Augen und Fenster frei bleiben. Sie nehmen bis zu acht Zeilen ein, diese Zeile mitgezählt, und erscheinen nicht bei weniger als sechs. Der Effekt erscheint nur im Terminal und hat keinen Knopf im Fenster der Einstellungen.
@@ -308,15 +308,17 @@ codex plugin add zcar-statusline@zcar-statusline
 
 Starte Codex neu und wähle dann `/statusline` → **Choose a status line provider** → **zcar statusline**.
 
-Die Elemente legst du in `~/.codex/zcar.json` fest. Ein `/` beginnt eine neue Zeile, und eine gespeicherte Änderung erscheint nach etwa einer Sekunde.
+Sende nur `$zcar`, um den Einstellungsbildschirm in einem neuen Fenster zu öffnen (Windows), oder schreib die Änderung dahinter, etwa `$zcar owl`.
 
-```json
-{
-  "items": "model effort branch / context 5h week",
-  "colors": "amber blue",
-  "light": "car"
-}
 ```
+$zcar owl
+$zcar model effort branch / context 5h week
+$zcar color amber blue
+$zcar sign eins / zwei
+$zcar default
+```
+
+Ein `/` beginnt eine neue Zeile, und eine Änderung erscheint nach etwa einer Sekunde.
 
 | Element | Zeigt |
 | --- | --- |
@@ -336,16 +338,15 @@ Die Elemente legst du in `~/.codex/zcar.json` fest. Ein `/` beginnt eine neue Ze
 | `version` | Version von Codex |
 
 - Farben: zwei verschiedene aus `cyan teal amber blue purple pink` oder `off`
-- Licht (`light`): `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `puppy` (Welpe), `owl` (Eule), `coffee` (Kaffee), `fish` (Aquarium), `train` (Zug) oder `sign` (Anzeigetafel)
-- `sign`: der Text der Anzeigetafel, eine oder zwei Zeilen wie `"sign": ["Zeile eins", "Zeile zwei"]` mit je höchstens 30 Spalten. Er erscheint, wenn `light` auf `sign` steht.
-- Ist der Name eines Elements oder einer Farbe falsch, erscheint anstelle der zweiten Elementzeile ein Hinweis wie `zcar: Unknown item: …`. Bei einem falschen Element werden stattdessen die vorgeschlagenen Elemente angezeigt.
+- Licht: `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `puppy` (Welpe), `owl` (Eule), `coffee` (Kaffee), `fish` (Aquarium), `train` (Zug) oder `sign` (Anzeigetafel)
+- `$zcar sign eins / zwei`: zeigt deine eigenen Worte auf der Anzeigetafel, in einer oder zwei Zeilen mit je höchstens 30 Spalten.
 - Elemente, für die Codex keinen Wert sendet, zeigen `0` oder `--`.
 
-| Auto `"light": "car"` oder `"light": "kitt"` |
+| Auto `$zcar car` oder `$zcar kitt` |
 | :---: |
 | ![Eine dreizeilige Statuszeile in Codex CLI mit dem Auto und seinem Scanner](images/codex-car.png) |
 
-Codex zeichnet die Statuszeile nur einmal pro Sekunde neu. Deshalb bewegt sich das Licht des Scanners ruckweise und mit gleichbleibender Geschwindigkeit, solange Tokens verbraucht werden, und Lagerfeuer und Kerze ändern einmal pro Sekunde ihre Form. Es werden nur drei Zeilen angezeigt, daher folgen die Elemente der dritten und vierten Zeile auf die Kosten. Sende nur `$zcar`, um den Einstellungsbildschirm in einem neuen Fenster zu öffnen (Windows), oder schreib die Änderung dahinter, etwa `$zcar owl`. Einzelheiten und eine Anleitung zum Entfernen stehen in [codex/README.de.md](codex/README.de.md).
+Codex zeichnet die Statuszeile nur einmal pro Sekunde neu. Deshalb bewegt sich das Licht des Scanners ruckweise und mit gleichbleibender Geschwindigkeit, solange Tokens verbraucht werden, und Lagerfeuer und Kerze ändern einmal pro Sekunde ihre Form. Es werden nur drei Zeilen angezeigt, daher folgen die Elemente der dritten und vierten Zeile auf die Kosten. Einzelheiten und eine Anleitung zum Entfernen stehen in [codex/README.de.md](codex/README.de.md).
 
 ## Verwendung in Antigravity CLI (experimentell)
 

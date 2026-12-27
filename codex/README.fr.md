@@ -6,7 +6,7 @@ Un serveur MCP qui affiche une lumière en mouvement, la vitesse des tokens et l
 À la place du scanner, vous pouvez aussi afficher une voiture avec le scanner à l'avant, un feu de camp ou une bougie.
 Les lignes d'état personnalisées sont encore une fonctionnalité expérimentale de Codex : leur interface peut changer.
 
-| Voiture `"light": "car"` ou `"light": "kitt"` |
+| Voiture `$zcar car` ou `$zcar kitt` |
 | :---: |
 | ![Une ligne d'état de trois rangées dans Codex CLI avec la voiture et son scanner](../images/codex-car.png) |
 
@@ -26,15 +26,19 @@ Pour obtenir une nouvelle version, lancez `codex plugin marketplace upgrade zcar
 
 ## Configuration
 
-Créez `~/.codex/zcar.json` (ou le même fichier dans votre dossier `CODEX_HOME`) : il est pris en compte au bout d'une seconde environ. Sans ce fichier, la configuration recommandée est utilisée.
+Tapez `$zcar` dans Codex, choisissez la skill zcar dans la liste, puis écrivez à la suite ce que vous voulez changer. Sans rien après, l'écran de réglage s'ouvre dans une nouvelle fenêtre : déplacez-vous avec ↑/↓, modifiez avec Espace et ←/→ ; chaque changement est enregistré aussitôt. La fenêtre ne s'ouvre que sous Windows ; sous macOS et Linux, la commande à lancer dans un terminal vous est donnée.
 
-```json
-{
-  "items": "model effort branch / context 5h week",
-  "colors": "amber blue",
-  "light": "car"
-}
 ```
+$zcar owl
+$zcar model effort branch / context 5h week
+$zcar color amber blue
+$zcar sign un / deux
+$zcar default
+```
+
+Un `/` commence une nouvelle ligne, et un changement apparaît au bout d'une seconde environ.
+
+C'est une skill, car un plugin Codex ne peut pas ajouter de commande slash comme `/zcar`. Le modèle exécute la commande de réglage à votre place, ce qui consomme quelques tokens, et Codex peut demander l'autorisation d'écrire son fichier de réglages hors de l'espace de travail.
 
 | Élément | Affiche |
 | --- | --- |
@@ -55,27 +59,13 @@ Créez `~/.codex/zcar.json` (ou le même fichier dans votre dossier `CODEX_HOME`
 | `duration` | Temps écoulé depuis la création de la conversation |
 | `version` | Version de Codex |
 
-- `items` : un `/` commence une nouvelle ligne, jusqu'à quatre lignes. Codex affiche au plus trois rangées de ligne d'état ; les éléments des troisième et quatrième lignes suivent donc le coût. `off` n'affiche que la lumière, les tokens et le coût.
-- `colors` : deux couleurs différentes, ou `off`. `cyan teal amber blue purple pink`
-- `light` : `scanner` (par défaut), `fire` (feu de camp) ou `candle` (bougie). Le feu de camp et la bougie occupent les trois rangées de gauche, les éléments les rangées 1 et 2 à droite, et les tokens et le coût la rangée 3. `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat), `puppy` (chiot), `owl` (hibou), `coffee` (café), `fish` (aquarium), `train` (train): ils occupent aussi les trois rangées de gauche. `kitt` / `car` (une voiture avec le scanner à l'avant) occupe aussi les trois rangées de gauche.
-- `sign`: le texte du panneau, une ou deux lignes comme `"sign": ["ligne un", "ligne deux"]`, de 30 colonnes au plus chacune. Il s'affiche quand `light` vaut `sign`.
-- Si le nom d'un élément ou d'une couleur est erroné, un message comme `zcar: Unknown item: …` prend la place de la deuxième ligne d'éléments. Avec un élément erroné, les éléments recommandés s'affichent à la place.
+- Éléments : un `/` commence une nouvelle ligne, jusqu'à quatre lignes. Codex affiche au plus trois rangées de ligne d'état ; les éléments des troisième et quatrième lignes suivent donc le coût. `off` n'affiche que la lumière, les tokens et le coût.
+- Couleurs : deux couleurs différentes, ou `off`. `cyan teal amber blue purple pink`
+- Lumière : `scanner` (par défaut), `fire` (feu de camp) ou `candle` (bougie). Le feu de camp et la bougie occupent les trois rangées de gauche, les éléments les rangées 1 et 2 à droite, et les tokens et le coût la rangée 3. `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat), `puppy` (chiot), `owl` (hibou), `coffee` (café), `fish` (aquarium), `train` (train): ils occupent aussi les trois rangées de gauche. `kitt` / `car` (une voiture avec le scanner à l'avant) occupe aussi les trois rangées de gauche.
+- `$zcar sign un / deux` : affiche vos propres mots sur le panneau, sur une ou deux lignes de 30 colonnes au plus chacune.
 - Les éléments pour lesquels Codex n'envoie pas de valeur affichent `0` ou `--`.
 - Si votre Git est antérieur à 2.26, `diff` n'est pas affiché : avant de le lire, zcar lit la configuration de Git, ce qui demande Git 2.26 ou plus récent.
 - Git n'exécute rien de ce qu'un dossier définit. `branch` et `diff` lancent `git` dans le dossier de travail toutes les quelques secondes. Un dossier livré avec son propre `.git`, par exemple extrait d'une archive, peut indiquer dans sa configuration des commandes que `git diff` exécuterait : `core.fsmonitor`, ou le `clean` ou `process` d'un filtre. zcar les désactive. Les filtres de votre propre configuration Git, comme ceux de Git LFS, fonctionnent toujours ; les modifications des fichiers soumis à un filtre défini par le dossier sont comptées sans lui, et celles des sous-modules ne sont pas comptées. Corrigé dans la 0.2.4. Depuis la 0.3.1, `git diff` ne récupère plus non plus les objets manquants depuis un dépôt distant indiqué par le dossier, ce qui pouvait exécuter son `core.sshCommand`, et sous Windows, un `git.exe` placé dans le dossier n'est plus exécuté à la place de Git. Si vous utilisez une version antérieure, installez la nouvelle comme indiqué plus haut.
-
-### Modifier avec `$zcar`
-
-Tapez `$zcar` dans Codex, choisissez la skill zcar dans la liste, puis écrivez à la suite ce que vous voulez changer. Sans rien après, l'écran de réglage s'ouvre dans une nouvelle fenêtre : déplacez-vous avec ↑/↓, modifiez avec Espace et ←/→ ; chaque changement est enregistré aussitôt. La fenêtre ne s'ouvre que sous Windows ; sous macOS et Linux, la commande à lancer dans un terminal vous est donnée.
-
-```
-$zcar cat
-$zcar model effort / context 5h
-$zcar color amber blue
-$zcar sign one / two
-```
-
-C'est une skill, car un plugin Codex ne peut pas ajouter de commande slash comme `/zcar`. Le modèle exécute la commande de réglage à votre place, ce qui consomme quelques tokens, et Codex peut demander l'autorisation d'écrire `zcar.json` hors de l'espace de travail.
 
 ### Sans couleur
 

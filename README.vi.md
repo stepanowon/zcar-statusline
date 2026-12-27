@@ -180,7 +180,7 @@ Dấu phẩy không tách dòng mà hiện nguyên trong chữ, và không cần
 
 - Nếu bạn có `statusLine` riêng, nội dung của nó nằm trên cùng, bên phải hình vẽ, và các mục chiếm những hàng còn lại.
 - Nếu còn chưa đến bốn hàng trống, hình được vẽ nhỏ hơn.
-- Trong Codex CLI, hãy chọn bằng `light` trong `~/.codex/zcar.json`. Codex chỉ hiện tối đa ba hàng của dòng trạng thái nên ở đó hình cao ba hàng.
+- Trong Codex CLI, hãy chọn bằng `$zcar`. Codex chỉ hiện tối đa ba hàng của dòng trạng thái nên ở đó hình cao ba hàng.
 - Trong Antigravity CLI, hãy chọn bằng `/zcar`. Hình cao bốn hàng như trong Claude Code.
 
 Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hình chuyển động theo cách riêng. Ô tô lao qua và nhảy vọt, mèo rình cuộn len, cún con chạy theo quả bóng nảy, chim cánh cụt lạch bạch đi vào rồi trượt bằng bụng. Tên lửa bay giữa các vì sao, tàu hỏa nhả khói chạy qua, cá heo nhảy khỏi sóng, và một ngọn lửa lần lượt thắp các cây nến. Cú mèo bay đến, đậu trên cành ngó quanh rồi lại bay đi. Hình chuyển động với tốc độ đều, dù dùng bao nhiêu token, và đổi theo ánh sáng. Ban đầu tính năng này bật; dùng `/zcar effect` để tắt, như dòng ngay dưới hình cũng nhắc. Hình được vẽ bằng các chấm như ánh sáng trên dòng trạng thái, còn trong terminal không có màu thì được vẽ thành hình bóng, chừa trống các chi tiết như mắt và cửa sổ. Hình chiếm tối đa tám dòng, kể cả dòng nhắc đó, và không hiện nếu còn dưới sáu dòng. Hiệu ứng chỉ hiện trong terminal và không có nút trong bảng cài đặt.
@@ -308,15 +308,17 @@ codex plugin add zcar-statusline@zcar-statusline
 
 Khởi động lại Codex, rồi chọn `/statusline` → **Choose a status line provider** → **zcar statusline**.
 
-Chọn các mục trong `~/.codex/zcar.json`. Dấu `/` bắt đầu một dòng mới, và thay đổi sẽ hiện ra khoảng một giây sau khi lưu.
+Chỉ gửi `$zcar` để mở màn hình cài đặt trong cửa sổ mới (Windows), hoặc viết tiếp thay đổi, chẳng hạn `$zcar owl`.
 
-```json
-{
-  "items": "model effort branch / context 5h week",
-  "colors": "amber blue",
-  "light": "car"
-}
 ```
+$zcar owl
+$zcar model effort branch / context 5h week
+$zcar color amber blue
+$zcar sign một / hai
+$zcar default
+```
+
+Dấu `/` bắt đầu một dòng mới, và thay đổi sẽ hiện ra sau khoảng một giây.
 
 | Mục | Hiển thị |
 | --- | --- |
@@ -336,16 +338,15 @@ Chọn các mục trong `~/.codex/zcar.json`. Dấu `/` bắt đầu một dòng
 | `version` | Phiên bản Codex |
 
 - Màu: hai màu khác nhau trong `cyan teal amber blue purple pink`, hoặc `off`
-- Ánh sáng (`light`): `scanner` (mặc định), `kitt` / `car` (ô tô), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo), `puppy` (cún con), `owl` (cú mèo), `coffee` (cà phê), `fish` (bể cá), `train` (tàu hỏa) hoặc `sign` (bảng chữ)
-- `sign`: chữ trên bảng, một hoặc hai dòng như `"sign": ["dòng một", "dòng hai"]`, mỗi dòng tối đa 30 cột. Chữ hiện khi `light` là `sign`.
-- Nếu tên mục hoặc tên màu bị sai, một thông báo như `zcar: Unknown item: …` sẽ hiện ở vị trí dòng mục thứ hai. Khi sai tên mục, các mục gợi ý được hiện thay thế.
+- Ánh sáng: `scanner` (mặc định), `kitt` / `car` (ô tô), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo), `puppy` (cún con), `owl` (cú mèo), `coffee` (cà phê), `fish` (bể cá), `train` (tàu hỏa) hoặc `sign` (bảng chữ)
+- `$zcar sign một / hai`: hiện chữ của riêng bạn trên bảng, một hoặc hai dòng, mỗi dòng tối đa 30 cột.
 - Những mục mà Codex không gửi giá trị sẽ hiện `0` hoặc `--`.
 
-| Ô tô `"light": "car"` hoặc `"light": "kitt"` |
+| Ô tô `$zcar car` hoặc `$zcar kitt` |
 | :---: |
 | ![Dòng trạng thái ba hàng trong Codex CLI với ô tô gắn đèn quét](images/codex-car.png) |
 
-Codex chỉ vẽ lại dòng trạng thái mỗi giây một lần, nên trong lúc dùng token, ánh đèn quét di chuyển theo từng nấc với một tốc độ duy nhất, còn lửa trại và nến đổi hình mỗi giây một lần. Chỉ có ba hàng được hiện, vì vậy các mục ở dòng thứ ba và thứ tư nằm tiếp sau chi phí. Chỉ gửi `$zcar` để mở màn hình cài đặt trong cửa sổ mới (Windows), hoặc viết tiếp thay đổi, chẳng hạn `$zcar owl`. Chi tiết và cách gỡ bỏ có trong [codex/README.vi.md](codex/README.vi.md).
+Codex chỉ vẽ lại dòng trạng thái mỗi giây một lần, nên trong lúc dùng token, ánh đèn quét di chuyển theo từng nấc với một tốc độ duy nhất, còn lửa trại và nến đổi hình mỗi giây một lần. Chỉ có ba hàng được hiện, vì vậy các mục ở dòng thứ ba và thứ tư nằm tiếp sau chi phí. Chi tiết và cách gỡ bỏ có trong [codex/README.vi.md](codex/README.vi.md).
 
 ## Dùng trong Antigravity CLI (thử nghiệm)
 

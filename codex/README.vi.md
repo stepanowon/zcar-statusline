@@ -6,7 +6,7 @@ Một máy chủ MCP hiển thị ánh đèn chuyển động, tốc độ token
 Thay cho đèn quét, bạn cũng có thể chọn ô tô gắn đèn quét ở mũi xe, lửa trại hoặc nến.
 Dòng trạng thái tùy chỉnh vẫn là tính năng thử nghiệm của Codex nên giao diện có thể thay đổi.
 
-| Ô tô `"light": "car"` hoặc `"light": "kitt"` |
+| Ô tô `$zcar car` hoặc `$zcar kitt` |
 | :---: |
 | ![Dòng trạng thái ba hàng trong Codex CLI với ô tô gắn đèn quét](../images/codex-car.png) |
 
@@ -26,15 +26,19 @@ Khởi động lại Codex, rồi chọn `/statusline` → **Choose a status lin
 
 ## Cấu hình
 
-Tạo `~/.codex/zcar.json` (hoặc cùng tệp đó trong thư mục `CODEX_HOME` của bạn), thay đổi sẽ có hiệu lực sau khoảng một giây. Nếu không có tệp, cấu hình đề xuất sẽ được dùng.
+Gõ `$zcar` trong Codex, chọn skill zcar trong danh sách rồi viết tiếp nội dung muốn đổi. Nếu không viết gì thêm, màn hình cài đặt mở trong cửa sổ mới: di chuyển bằng ↑/↓, thay đổi bằng phím cách và ←/→, mỗi thay đổi được lưu ngay. Cửa sổ chỉ mở trên Windows; trên macOS và Linux, bạn sẽ nhận được lệnh để chạy trong terminal.
 
-```json
-{
-  "items": "model effort branch / context 5h week",
-  "colors": "amber blue",
-  "light": "car"
-}
 ```
+$zcar owl
+$zcar model effort branch / context 5h week
+$zcar color amber blue
+$zcar sign một / hai
+$zcar default
+```
+
+Dấu `/` bắt đầu một dòng mới, và thay đổi sẽ hiện ra sau khoảng một giây.
+
+Đây là một skill vì plugin Codex không thể thêm lệnh gạch chéo như `/zcar`. Mô hình chạy lệnh cài đặt thay bạn nên tốn một ít token, và Codex có thể xin phép ghi tệp cài đặt nằm ngoài thư mục làm việc.
 
 | Mục | Hiển thị |
 | --- | --- |
@@ -55,27 +59,13 @@ Tạo `~/.codex/zcar.json` (hoặc cùng tệp đó trong thư mục `CODEX_HOME
 | `duration` | Thời gian kể từ khi tạo cuộc trò chuyện |
 | `version` | Phiên bản Codex |
 
-- `items`: dấu `/` bắt đầu một dòng mới, tối đa bốn dòng. Codex chỉ hiện tối đa ba hàng của dòng trạng thái, vì vậy các mục ở dòng thứ ba và thứ tư nằm tiếp sau chi phí. `off` chỉ hiện ánh đèn, token và chi phí.
-- `colors`: hai màu khác nhau, hoặc `off`. `cyan teal amber blue purple pink`
-- `light`: `scanner` (mặc định), `fire` (lửa trại) hoặc `candle` (nến). Lửa trại và nến chiếm ba hàng bên trái, các mục ở hàng 1–2 bên phải, còn token và chi phí ở hàng 3. `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo), `puppy` (cún con), `owl` (cú mèo), `coffee` (cà phê), `fish` (bể cá), `train` (tàu hỏa): chúng cũng chiếm ba hàng bên trái. `kitt` / `car` (ô tô gắn đèn quét ở mũi xe) cũng chiếm ba hàng bên trái.
-- `sign`: chữ trên bảng, một hoặc hai dòng như `"sign": ["dòng một", "dòng hai"]`, mỗi dòng tối đa 30 cột. Chữ hiện khi `light` là `sign`.
-- Nếu tên mục hoặc tên màu sai, một thông báo như `zcar: Unknown item: …` sẽ hiện ở vị trí dòng mục thứ hai. Khi tên mục sai, các mục đề xuất sẽ được hiện thay thế.
+- Các mục: dấu `/` bắt đầu một dòng mới, tối đa bốn dòng. Codex chỉ hiện tối đa ba hàng của dòng trạng thái, vì vậy các mục ở dòng thứ ba và thứ tư nằm tiếp sau chi phí. `off` chỉ hiện ánh đèn, token và chi phí.
+- Màu: hai màu khác nhau, hoặc `off`. `cyan teal amber blue purple pink`
+- Ánh sáng: `scanner` (mặc định), `fire` (lửa trại) hoặc `candle` (nến). Lửa trại và nến chiếm ba hàng bên trái, các mục ở hàng 1–2 bên phải, còn token và chi phí ở hàng 3. `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo), `puppy` (cún con), `owl` (cú mèo), `coffee` (cà phê), `fish` (bể cá), `train` (tàu hỏa): chúng cũng chiếm ba hàng bên trái. `kitt` / `car` (ô tô gắn đèn quét ở mũi xe) cũng chiếm ba hàng bên trái.
+- `$zcar sign một / hai`: hiện chữ của riêng bạn trên bảng, một hoặc hai dòng, mỗi dòng tối đa 30 cột.
 - Các mục mà Codex không gửi giá trị sẽ hiện `0` hoặc `--`.
 - Nếu Git cũ hơn 2.26 thì `diff` không hiển thị: trước khi đọc diff, zcar đọc cấu hình Git, việc này cần Git 2.26 trở lên.
 - Git không chạy lệnh nào do thư mục đặt ra. `branch` và `diff` chạy `git` trong thư mục làm việc vài giây một lần. Một thư mục đi kèm `.git` riêng, chẳng hạn được giải nén từ tệp nén, có thể ghi trong cấu hình những lệnh mà `git diff` sẽ chạy: `core.fsmonitor`, hoặc `clean` hay `process` của một bộ lọc. zcar tắt chúng đi. Các bộ lọc trong cấu hình Git của chính bạn, như của Git LFS, vẫn hoạt động; thay đổi ở các tệp chịu bộ lọc do thư mục đặt ra được đếm khi không qua bộ lọc, và thay đổi bên trong submodule không được đếm. Đã sửa ở 0.2.4. Từ 0.3.1, `git diff` cũng không còn tải các đối tượng bị thiếu từ remote do thư mục chỉ định, việc có thể chạy `core.sshCommand` của nó, và trên Windows, tệp `git.exe` nằm trong thư mục không còn được chạy thay cho Git. Nếu bạn đang dùng phiên bản cũ hơn, hãy lấy phiên bản mới như hướng dẫn ở trên.
-
-### Thay đổi bằng `$zcar`
-
-Gõ `$zcar` trong Codex, chọn skill zcar trong danh sách rồi viết tiếp nội dung muốn đổi. Nếu không viết gì thêm, màn hình cài đặt mở trong cửa sổ mới: di chuyển bằng ↑/↓, thay đổi bằng phím cách và ←/→, mỗi thay đổi được lưu ngay. Cửa sổ chỉ mở trên Windows; trên macOS và Linux, bạn sẽ nhận được lệnh để chạy trong terminal.
-
-```
-$zcar cat
-$zcar model effort / context 5h
-$zcar color amber blue
-$zcar sign one / two
-```
-
-Đây là một skill vì plugin Codex không thể thêm lệnh gạch chéo như `/zcar`. Mô hình chạy lệnh cài đặt thay bạn nên tốn một ít token, và Codex có thể xin phép ghi `zcar.json` nằm ngoài thư mục làm việc.
 
 ### Không dùng màu
 

@@ -180,7 +180,7 @@ Claude Code で `/zcar` と入力すると、設定パネルが開きます。�
 
 - 自分の `statusLine` の出力は絵の右側の一番上に表示され、残りの行に項目が入ります。
 - 使える行が 4 行より少ないと、絵も小さくなります。
-- Codex CLI では `~/.codex/zcar.json` の `light` で選びます。Codex はステータスラインを 3 行までしか表示しないため、3 行の大きさになります。
+- Codex CLI では `$zcar` で選びます。Codex はステータスラインを 3 行までしか表示しないため、3 行の大きさになります。
 - Antigravity CLI では `/zcar` で選びます。Claude Code と同じ 4 行の大きさです。
 
 選んだ光の姿がプロンプトの上に出てきて、それぞれ違う動きをします。車は走ってジャンプし、猫は止まったり跳ねたりしながら毛糸玉を追い、子犬は弾むボールを追いかけ、ペンギンはよちよち歩いてから腹ばいで滑ります。ロケットは星の間を飛び、汽車は煙を吐いて通り過ぎ、イルカは波から跳ね、炎はろうそくを順に灯します。フクロウは飛んできて枝に止まり、辺りを見回してからまた飛び去ります。トークンの使用量に関係なく一定の速さで動き、光を変えると姿も変わります。初期設定はオンで、`/zcar effect` でオフにできます。オフにする方法は姿のすぐ下にも表示されます。絵はステータスラインの光と同じドット絵で、色をオフにした端末では、目や窓などを抜いたシルエットで描きます。案内の 1 行を含めて最大 8 行を使い、6 行に満たないと表示されません。端末でのみ表示され、パネルにボタンはありません。
@@ -308,15 +308,17 @@ codex plugin add zcar-statusline@zcar-statusline
 
 Codex を再起動し、`/statusline` → **Choose a status line provider** → **zcar statusline** を選びます。
 
-表示する項目は `~/.codex/zcar.json` で変更します。`/` で行を分け、保存すると約 1 秒後に反映されます。
+`$zcar` だけを送ると設定画面が新しいウィンドウで開き（Windows）、`$zcar owl` のように変更内容を続けて書くこともできます。
 
-```json
-{
-  "items": "model effort branch / context 5h week",
-  "colors": "amber blue",
-  "light": "car"
-}
 ```
+$zcar owl
+$zcar model effort branch / context 5h week
+$zcar color amber blue
+$zcar sign 1行目 / 2行目
+$zcar default
+```
+
+`/` で行を分け、変更は約 1 秒後に反映されます。
 
 | 項目 | 表示内容 |
 | --- | --- |
@@ -336,16 +338,15 @@ Codex を再起動し、`/statusline` → **Choose a status line provider** → 
 | `version` | Codex のバージョン |
 
 - 色: `cyan teal amber blue purple pink` のうち異なる 2 色、または `off`
-- 明かり（`light`）: `scanner`（既定）、`kitt` / `car`（車）、`fire`（焚き火）、`candle`（ろうそく）、`wave`（波）、`rocket`（ロケット）、`penguin`（ペンギン）、`cat`（猫）、`puppy`（子犬）、`owl`（フクロウ）、`coffee`（コーヒー）、`fish`（水槽）、`train`（汽車）、`sign`（電光掲示板）
-- `sign`: 電光掲示板の言葉です。`"sign": ["1行目", "2行目"]` のように 1〜2 行を書きます。1 行は最大 30 桁（全角 15 文字）で、`light` が `sign` のときに表示されます。
-- 項目名や色名が間違っていると、2 行目の項目の位置に `zcar: Unknown item: …` のような案内が出ます。項目名が間違っている場合は、おすすめの項目が代わりに表示されます。
+- 明かり: `scanner`（既定）、`kitt` / `car`（車）、`fire`（焚き火）、`candle`（ろうそく）、`wave`（波）、`rocket`（ロケット）、`penguin`（ペンギン）、`cat`（猫）、`puppy`（子犬）、`owl`（フクロウ）、`coffee`（コーヒー）、`fish`（水槽）、`train`（汽車）、`sign`（電光掲示板）
+- `$zcar sign 1行目 / 2行目`: 電光掲示板に自分の言葉を 1〜2 行で表示します。1 行は最大 30 桁（全角 15 文字）です。
 - Codex が値を送らない項目は `0` または `--` と表示されます。
 
-| 車 `"light": "car"` または `"light": "kitt"` |
+| 車 `$zcar car` または `$zcar kitt` |
 | :---: |
 | ![Codex CLI でスキャナー付きの車が表示される 3 行のステータスライン](images/codex-car.png) |
 
-Codex はステータスラインを 1 秒に 1 回しか描き直さないため、スキャナーの光はトークンを使っている間、一定の速度で段階的に動き、焚き火とろうそくは 1 秒ごとに形が変わります。表示されるのは 3 行までなので、3 行目と 4 行目の項目はコストの後ろに続きます。`$zcar` だけを送ると設定画面が新しいウィンドウで開き（Windows）、`$zcar owl` のように変更内容を続けて書くこともできます。詳細と削除方法は [codex/README.ja.md](codex/README.ja.md)にあります。
+Codex はステータスラインを 1 秒に 1 回しか描き直さないため、スキャナーの光はトークンを使っている間、一定の速度で段階的に動き、焚き火とろうそくは 1 秒ごとに形が変わります。表示されるのは 3 行までなので、3 行目と 4 行目の項目はコストの後ろに続きます。詳細と削除方法は [codex/README.ja.md](codex/README.ja.md)にあります。
 
 ## Antigravity CLI で使う（実験的）
 

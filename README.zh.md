@@ -180,7 +180,7 @@ claude plugin list
 
 - 如果同时显示你自己的 `statusLine` 输出，它会位于图案右侧的最上方，项目则使用剩余的行。
 - 可用的行不足四行时，图案也会画得更小。
-- 在 Codex CLI 中，通过 `~/.codex/zcar.json` 的 `light` 选择。Codex 的状态栏最多显示三行，因此图案的高度为三行。
+- 在 Codex CLI 中，通过 `$zcar` 选择。Codex 的状态栏最多显示三行，因此图案的高度为三行。
 - 在 Antigravity CLI 中，通过 `/zcar` 选择。高度与 Claude Code 中一样为四行。
 
 所选灯光的形象会出现在提示符上方，各有各的动作：汽车飞驰并腾空跃起，猫走走停停地追毛线球，小狗追着弹跳的球跑，企鹅摇摇摆摆走几步后趴下滑行。火箭在星星间穿行，火车冒着烟驶过，海豚跃出波浪，火苗依次点亮蜡烛。猫头鹰飞来落在树枝上，四处张望后又飞走。无论使用多少令牌，速度都保持不变；更换灯光时形象也随之改变。默认开启，可用 `/zcar effect` 关闭，形象下方也会显示关闭方法。形象与状态栏的灯光一样用像素点绘制，在关闭颜色的终端中则绘制为剪影，眼睛、窗户等细节留空。连同这行提示最多占八行，不足六行时不显示。仅在终端中显示，面板中没有按钮。
@@ -308,15 +308,17 @@ codex plugin add zcar-statusline@zcar-statusline
 
 重新启动 Codex，然后选择 `/statusline` → **Choose a status line provider** → **zcar statusline**。
 
-在 `~/.codex/zcar.json` 中选择项目。用 `/` 换行，保存后约 1 秒即可生效。
+只发送 `$zcar` 会在新窗口中打开设置界面（Windows），也可以在后面直接写上更改内容，例如 `$zcar owl`。
 
-```json
-{
-  "items": "model effort branch / context 5h week",
-  "colors": "amber blue",
-  "light": "car"
-}
 ```
+$zcar owl
+$zcar model effort branch / context 5h week
+$zcar color amber blue
+$zcar sign 第一行 / 第二行
+$zcar default
+```
+
+用 `/` 换行，更改约 1 秒后生效。
 
 | 项目 | 显示内容 |
 | --- | --- |
@@ -336,16 +338,15 @@ codex plugin add zcar-statusline@zcar-statusline
 | `version` | Codex 版本 |
 
 - 颜色：从 `cyan teal amber blue purple pink` 中选两种不同的颜色，或 `off`
-- 灯光（`light`）：`scanner`（默认）、`kitt` / `car`（汽车）、`fire`、`candle`、`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）、`puppy`（小狗）、`owl`（猫头鹰）、`coffee`（咖啡）、`fish`（鱼缸）、`train`（火车）或 `sign`（电子屏）
-- `sign`: 电子屏上的文字，一行或两行，如 `"sign": ["第一行", "第二行"]`，每行最多 30 列（15 个汉字）。`light` 为 `sign` 时显示。
-- 如果项目或颜色名称有误，第二行项目的位置会显示 `zcar: Unknown item: …` 之类的提示。项目名称有误时，会改为显示推荐配置。
+- 灯光：`scanner`（默认）、`kitt` / `car`（汽车）、`fire`、`candle`、`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）、`puppy`（小狗）、`owl`（猫头鹰）、`coffee`（咖啡）、`fish`（鱼缸）、`train`（火车）或 `sign`（电子屏）
+- `$zcar sign 第一行 / 第二行`：在电子屏上显示自己的文字，一行或两行，每行最多 30 列（15 个汉字）。
 - Codex 没有提供值的项目会显示 `0` 或 `--`。
 
-| 汽车 `"light": "car"` 或 `"light": "kitt"` |
+| 汽车 `$zcar car` 或 `$zcar kitt` |
 | :---: |
 | ![Codex CLI 中显示带扫描灯的汽车的三行状态栏](images/codex-car.png) |
 
-Codex 每秒只重绘一次状态栏，因此在消耗 token 期间，扫描灯会以固定速度一格一格地跳动，篝火和蜡烛也每秒变化一次形状。由于只显示三行，第三行和第四行的项目会接在费用之后。只发送 `$zcar` 会在新窗口中打开设置界面（Windows），也可以在后面直接写上更改内容，例如 `$zcar owl`。详细说明和卸载方法请参阅 [codex/README.zh.md](codex/README.zh.md)。
+Codex 每秒只重绘一次状态栏，因此在消耗 token 期间，扫描灯会以固定速度一格一格地跳动，篝火和蜡烛也每秒变化一次形状。由于只显示三行，第三行和第四行的项目会接在费用之后。详细说明和卸载方法请参阅 [codex/README.zh.md](codex/README.zh.md)。
 
 ## 在 Antigravity CLI 中使用（实验性）
 

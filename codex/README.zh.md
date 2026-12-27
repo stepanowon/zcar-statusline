@@ -6,7 +6,7 @@
 也可以用带扫描灯的汽车、篝火或蜡烛代替单独的扫描灯。
 Codex 的这项功能仍处于实验阶段，规格可能会变化。
 
-| 汽车 `"light": "car"` 或 `"light": "kitt"` |
+| 汽车 `$zcar car` 或 `$zcar kitt` |
 | :---: |
 | ![Codex CLI 中显示带扫描灯的汽车的三行状态栏](../images/codex-car.png) |
 
@@ -26,15 +26,19 @@ codex plugin add zcar-statusline@zcar-statusline
 
 ## 设置
 
-创建 `~/.codex/zcar.json`（若设置了 `CODEX_HOME`，则放在该文件夹中），约 1 秒后生效。没有该文件时使用推荐配置。
+在 Codex 中输入 `$zcar`，从列表中选择 zcar 技能，然后在后面写上要修改的内容。如果什么都不写，则在新窗口中打开设置界面：用 ↑/↓ 移动，用空格和 ←/→ 修改，修改后立即保存。只有 Windows 会打开新窗口；在 macOS 和 Linux 上会给出需要在终端中运行的命令。
 
-```json
-{
-  "items": "model effort branch / context 5h week",
-  "colors": "amber blue",
-  "light": "car"
-}
 ```
+$zcar owl
+$zcar model effort branch / context 5h week
+$zcar color amber blue
+$zcar sign 第一行 / 第二行
+$zcar default
+```
+
+用 `/` 换行，更改约 1 秒后生效。
+
+Codex 插件无法添加 `/zcar` 这样的斜杠命令，因此以技能形式提供。设置命令由模型代为运行，会消耗少量 token；由于要写入工作目录之外的设置文件，Codex 可能会请求批准。
 
 | 项目 | 显示内容 |
 | --- | --- |
@@ -55,27 +59,13 @@ codex plugin add zcar-statusline@zcar-statusline
 | `duration` | 对话创建以来经过的时间 |
 | `version` | Codex 版本 |
 
-- `items`：用 `/` 换行，最多四行。Codex 的状态栏最多显示三行，因此第三行和第四行的项目会接在费用之后。设为 `off` 时只显示光点、token 和费用。
-- `colors`：两种不同的颜色，或 `off`。`cyan teal amber blue purple pink`
-- `light`：`scanner`（默认）、`fire`（篝火）、`candle`（蜡烛）。篝火和蜡烛占据左侧三行，项目显示在右侧第 1～2 行，token 和费用显示在第 3 行。`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）、`puppy`（小狗）、`owl`（猫头鹰）、`coffee`（咖啡）、`fish`（鱼缸）、`train`（火车）：它们也占据左侧三行。`kitt` / `car`（带扫描灯的汽车）也占据左侧三行。
-- `sign`: 电子屏上的文字，一行或两行，如 `"sign": ["第一行", "第二行"]`，每行最多 30 列（15 个汉字）。`light` 为 `sign` 时显示。
-- 项目或颜色名称有误时，状态栏第二行项目的位置会显示 `zcar: Unknown item: …` 之类的提示。项目有误时会改为显示推荐配置。
+- 项目：用 `/` 换行，最多四行。Codex 的状态栏最多显示三行，因此第三行和第四行的项目会接在费用之后。设为 `off` 时只显示光点、token 和费用。
+- 颜色：两种不同的颜色，或 `off`。`cyan teal amber blue purple pink`
+- 灯光：`scanner`（默认）、`fire`（篝火）、`candle`（蜡烛）。篝火和蜡烛占据左侧三行，项目显示在右侧第 1～2 行，token 和费用显示在第 3 行。`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）、`puppy`（小狗）、`owl`（猫头鹰）、`coffee`（咖啡）、`fish`（鱼缸）、`train`（火车）：它们也占据左侧三行。`kitt` / `car`（带扫描灯的汽车）也占据左侧三行。
+- `$zcar sign 第一行 / 第二行`：在电子屏上显示自己的文字，一行或两行，每行最多 30 列（15 个汉字）。
 - Codex 未提供值的项目显示为 `0` 或 `--`。
 - Git 版本低于 2.26 时不显示 `diff`。读取 diff 之前要先读取 Git 配置，这需要 Git 2.26 或更高版本。
 - 不会执行文件夹自带的 Git 配置里的命令。`branch` 和 `diff` 每隔几秒会在工作目录中运行 `git`。连同 `.git` 一起拿到的文件夹（例如从压缩包解开的）可以在配置中写入 `git diff` 会执行的命令（`core.fsmonitor`、过滤器的 `clean` 或 `process`），zcar 会把它们关掉再运行。你自己的 Git 配置中的过滤器（例如 Git LFS 的）照常工作；文件夹指定的过滤器所作用的文件，其更改按不经过滤器的内容计算；子模块内的更改不计入。此问题已在 0.2.4 中修复。从 0.3.1 起，`git diff` 也不再从文件夹指定的远程仓库获取缺失的对象，因此不会执行其 `core.sshCommand`；在 Windows 上也不再用文件夹里的 `git.exe` 代替 Git 运行。如果你使用的是更早的版本，请按上文的方法获取新版本。
-
-### 用 `$zcar` 修改
-
-在 Codex 中输入 `$zcar`，从列表中选择 zcar 技能，然后在后面写上要修改的内容。如果什么都不写，则在新窗口中打开设置界面：用 ↑/↓ 移动，用空格和 ←/→ 修改，修改后立即保存。只有 Windows 会打开新窗口；在 macOS 和 Linux 上会给出需要在终端中运行的命令。
-
-```
-$zcar cat
-$zcar model effort / context 5h
-$zcar color amber blue
-$zcar sign one / two
-```
-
-Codex 插件无法添加 `/zcar` 这样的斜杠命令，因此以技能形式提供。设置命令由模型代为运行，会消耗少量 token；由于要写入工作目录之外的 `zcar.json`，Codex 可能会请求批准。
 
 ### 无颜色模式
 
