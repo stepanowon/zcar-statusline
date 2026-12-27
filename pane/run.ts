@@ -1,4 +1,7 @@
-import { spawn } from 'node:child_process'
+import { spawn, spawnSync } from 'node:child_process'
+import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
 import type { Readable, Writable } from 'node:stream'
 
 import { MESSAGES, type Messages, readLanguage } from '../shared/messages'
@@ -79,6 +82,47 @@ export function show(
   })
 }
 
+/** What says where the settings are; a new window on a Mac does not inherit it. */
+const PASSED_ON = ['CODEX_HOME', 'ZCAR_AGY_CONFIG']
+
+const quote = (text: string) => `'${text.replaceAll("'", "'\\''")}'`
+
+/** The file a Mac's terminal runs: it removes itself, then shows the settings. */
+export const macCommand = (script: string, env: NodeJS.ProcessEnv = process.env) =>
+  [
+    '#!/bin/sh',
+    'rm -f "$0"',
+    'rmdir "$(dirname "$0")"',
+    ...PASSED_ON.filter(name => env[name]).map(name => `export ${name}=${quote(env[name]!)}`),
+    'clear',
+    `exec ${quote(process.execPath)} ${quote(script)} ui`,
+    '',
+  ].join('\n')
+
+/**
+ * Opens a window on a Mac: in iTerm if that is where the agent runs, else in
+ * Terminal. The window belongs to that app, so it outlives this command, and
+ * opening a file needs no leave to control the app.
+ */
+export function openOnMac(
+  script: string,
+  runOpen = (args: string[]) => spawnSync('/usr/bin/open', args, { stdio: 'ignore' }).status === 0,
+): boolean {
+  let folder: string | undefined
+  try {
+    folder = mkdtempSync(join(tmpdir(), 'zcar-'))
+    const file = join(folder, 'zcar.command')
+    writeFileSync(file, macCommand(script), { mode: 0o700 })
+    const apps = process.env.TERM_PROGRAM === 'iTerm.app' ? ['iTerm', 'Terminal'] : ['Terminal']
+    if (apps.some(app => runOpen(['-a', app, file]))) return true
+  } catch {
+    // Told below, as when no app opened it.
+  }
+  if (folder) rmSync(folder, { recursive: true, force: true })
+
+  return false
+}
+
 /** What Windows ends a program with when its window is closed. */
 const WINDOW_CLOSED = 0xc000013a
 
@@ -97,6 +141,11 @@ export async function open(
     return { isOk: true }
   }
   const byHand = `Run this in a terminal of your own:\nnode "${script}" ui`
+  if (process.platform === 'darwin') {
+    return openOnMac(script)
+      ? { text: 'Opened the settings in a new window.', isOk: true }
+      : { text: `The window could not be opened. ${byHand}`, isOk: false }
+  }
   if (process.platform !== 'win32') return { text: byHand, isOk: false }
 
   // An agent's shell turns color off for itself; the new window is a person's.

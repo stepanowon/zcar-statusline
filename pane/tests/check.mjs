@@ -1,8 +1,8 @@
 // The settings screen of agy and Codex. Usage: node --test pane/tests/check.mjs
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { PassThrough } from 'node:stream'
 import { after, beforeEach, test } from 'node:test'
 import { stripVTControlCharacters as strip } from 'node:util'
@@ -17,7 +17,7 @@ const agy = await import('../../agy/config.ts')
 const codex = await import('../../codex/command.ts')
 const { readConfig, readConfigFile } = await import('../../codex/config.ts')
 const { drawPane, readKeys, takeKey } = await import('../pane.ts')
-const { open, show } = await import('../run.ts')
+const { macCommand, open, openOnMac, show } = await import('../run.ts')
 const { LANGUAGES, MESSAGES } = await import('../../shared/messages.ts')
 const { SUGGESTED } = await import('../../shared/layout.ts')
 
@@ -143,7 +143,7 @@ test('runs on a terminal, and gives it back when closed', async () => {
   assert.deepEqual(HOSTS.agy.read().colors, ['cyan', 'pink'])
 })
 
-test('without a window it names the command to run by hand', { skip: process.stdin.isTTY && process.stdout.isTTY }, async () => {
+test('without a window it names the command to run by hand', { skip: process.platform === 'darwin' || (process.stdin.isTTY && process.stdout.isTTY) }, async () => {
   const { ComSpec } = process.env
   // Takes the place of cmd, and ends with an error.
   process.env.ComSpec = process.execPath
@@ -156,5 +156,35 @@ test('without a window it names the command to run by hand', { skip: process.std
   } finally {
     if (ComSpec === undefined) delete process.env.ComSpec
     else process.env.ComSpec = ComSpec
+  }
+})
+
+test('the file for a Mac passes on where the settings are, whatever the path holds', () => {
+  const text = macCommand("/Users/a b/it's $HOME/zcar.mjs", { CODEX_HOME: "/x y/it's", NO_COLOR: '1' })
+  assert.match(text, /^#!\/bin\/sh\n/)
+  assert.ok(text.includes("export CODEX_HOME='/x y/it'\\''s'\n"))
+  assert.ok(text.endsWith(" '/Users/a b/it'\\''s $HOME/zcar.mjs' ui\n"))
+  assert.doesNotMatch(text, /NO_COLOR|ZCAR_AGY_CONFIG/)
+})
+
+test('a Mac opens the file in the terminal in use, and nothing is left if it cannot', () => {
+  const { TERM_PROGRAM } = process.env
+  try {
+    process.env.TERM_PROGRAM = 'iTerm.app'
+    const tried = []
+    const file = args => args[2]
+    assert.equal(openOnMac('/z.mjs', args => { tried.push(args); return false }), false)
+    assert.deepEqual(tried.map(args => args[1]), ['iTerm', 'Terminal'])
+    assert.equal(existsSync(dirname(file(tried[0]))), false)
+
+    process.env.TERM_PROGRAM = 'Apple_Terminal'
+    let opened
+    assert.equal(openOnMac('/z.mjs', args => { opened = args; return true }), true)
+    assert.deepEqual(opened.slice(0, 2), ['-a', 'Terminal'])
+    assert.equal(readFileSync(file(opened), 'utf8'), macCommand('/z.mjs'))
+    rmSync(dirname(file(opened)), { recursive: true })
+  } finally {
+    if (TERM_PROGRAM === undefined) delete process.env.TERM_PROGRAM
+    else process.env.TERM_PROGRAM = TERM_PROGRAM
   }
 })

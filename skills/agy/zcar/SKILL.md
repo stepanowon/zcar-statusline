@@ -34,6 +34,6 @@ If `on` answers that another status line is set, show the user that command and 
 
 ## With nothing after /zcar
 
-Run the script with `ui wait` as the argument, as a background command. It opens the settings in a window of their own and runs until the person closes it; ending the command closes the window, so leave it running. Say in one short sentence that the window is open, and do not wait for it or check on it. If it answers that it could not, give the user the command it names, to run in a terminal.
+Run the script with `ui wait` as the argument, as a background command. It opens the settings in a window of their own. On Windows it runs until the person closes it, and ending the command closes the window, so leave it running; on a Mac it ends at once and the window stays. Say in one short sentence that the window is open, and do not wait for it or check on it. If it answers that it could not, give the user the command it names, to run in a terminal.
 
 The status line shows a change the next time agy draws it.
