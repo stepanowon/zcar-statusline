@@ -310,13 +310,15 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 
 `$zcar`만 보내면 설정 화면이 새 창으로 열리고(Windows), `$zcar owl`처럼 바꿀 내용을 바로 적을 수도 있습니다.
 
-```
-$zcar owl
-$zcar model effort branch / context 5h week
-$zcar color amber blue
-$zcar sign 첫 줄 / 둘째 줄
-$zcar default
-```
+| 입력 | 동작 |
+| --- | --- |
+| `$zcar` | 설정 화면을 새 창으로 열기 |
+| `$zcar owl`, `$zcar kitt` … | 형상 선택 |
+| `$zcar sign 첫 줄 / 둘째 줄` | 전광판에 직접 쓴 문구 표시(한두 줄) |
+| `$zcar model effort branch / context 5h week` | 항목 선택 |
+| `$zcar color amber blue`, `$zcar color off` | 항목 배경색 두 가지 선택, 끄기 |
+| `$zcar off` | 항목 모두 끄기 |
+| `$zcar default` | 항목만 추천 구성으로 되돌리기 |
 
 `/`로 줄을 나누며, 바꾼 내용은 1초쯤 뒤에 반영됩니다.
 

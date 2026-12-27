@@ -310,13 +310,15 @@ codex plugin add zcar-statusline@zcar-statusline
 
 只发送 `$zcar` 会在新窗口中打开设置界面（Windows），也可以在后面直接写上更改内容，例如 `$zcar owl`。
 
-```
-$zcar owl
-$zcar model effort branch / context 5h week
-$zcar color amber blue
-$zcar sign 第一行 / 第二行
-$zcar default
-```
+| 输入 | 作用 |
+| --- | --- |
+| `$zcar` | 在新窗口中打开设置界面 |
+| `$zcar owl`, `$zcar kitt` … | 选择图案 |
+| `$zcar sign 第一行 / 第二行` | 在电子屏上显示自己的文字（一到两行） |
+| `$zcar model effort branch / context 5h week` | 选择项目 |
+| `$zcar color amber blue`, `$zcar color off` | 选择项目的两种背景色，或关闭 |
+| `$zcar off` | 关闭所有项目 |
+| `$zcar default` | 仅将项目恢复为推荐配置 |
 
 用 `/` 换行，更改约 1 秒后生效。
 

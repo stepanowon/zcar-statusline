@@ -310,13 +310,15 @@ Codex を再起動し、`/statusline` → **Choose a status line provider** → 
 
 `$zcar` だけを送ると設定画面が新しいウィンドウで開き（Windows）、`$zcar owl` のように変更内容を続けて書くこともできます。
 
-```
-$zcar owl
-$zcar model effort branch / context 5h week
-$zcar color amber blue
-$zcar sign 1行目 / 2行目
-$zcar default
-```
+| 入力 | 動作 |
+| --- | --- |
+| `$zcar` | 設定画面を新しいウィンドウで開く |
+| `$zcar owl`, `$zcar kitt` … | 絵を選ぶ |
+| `$zcar sign 1行目 / 2行目` | 電光掲示板に自分の言葉を表示（1〜2 行） |
+| `$zcar model effort branch / context 5h week` | 項目を選ぶ |
+| `$zcar color amber blue`, `$zcar color off` | 項目の背景色を 2 色選ぶ、またはオフ |
+| `$zcar off` | 項目をすべてオフ |
+| `$zcar default` | 項目だけをおすすめの構成に戻す |
 
 `/` で行を分け、変更は約 1 秒後に反映されます。
 

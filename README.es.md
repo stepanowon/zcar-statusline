@@ -310,13 +310,15 @@ Reinicia Codex y elige `/statusline` → **Choose a status line provider** → *
 
 Envía solo `$zcar` para abrir la pantalla de configuración en una ventana nueva (Windows), o escribe el cambio a continuación, como `$zcar owl`.
 
-```
-$zcar owl
-$zcar model effort branch / context 5h week
-$zcar color amber blue
-$zcar sign uno / dos
-$zcar default
-```
+| Escribe | Qué hace |
+| --- | --- |
+| `$zcar` | Abre la pantalla de configuración en una ventana nueva |
+| `$zcar owl`, `$zcar kitt` … | Elige la figura |
+| `$zcar sign uno / dos` | Muestra tus propias palabras en el letrero, una o dos líneas |
+| `$zcar model effort branch / context 5h week` | Elige los elementos |
+| `$zcar color amber blue`, `$zcar color off` | Elige los dos colores de fondo, o ninguno |
+| `$zcar off` | Quita todos los elementos |
+| `$zcar default` | Restaura los elementos recomendados |
 
 Una `/` empieza una línea nueva, y los cambios se ven en cosa de un segundo.
 

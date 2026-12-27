@@ -28,13 +28,15 @@ To get a new version, run `codex plugin marketplace upgrade zcar-statusline`, th
 
 Type `$zcar` in Codex, pick the zcar skill from the list, then write what to change after it. With nothing after it, the settings screen opens in a new window: move with ↑/↓, change with Space and ←/→, and each change is saved at once. The window opens on Windows only; on macOS and Linux you are given the command to run in a terminal.
 
-```
-$zcar owl
-$zcar model effort branch / context 5h week
-$zcar color amber blue
-$zcar sign one / two
-$zcar default
-```
+| Type | Does |
+| --- | --- |
+| `$zcar` | Opens the settings screen in a new window |
+| `$zcar owl`, `$zcar kitt` … | Chooses the figure |
+| `$zcar sign one / two` | Shows your own words on the sign, one or two lines |
+| `$zcar model effort branch / context 5h week` | Chooses the items |
+| `$zcar color amber blue`, `$zcar color off` | Chooses the two background colors, or none |
+| `$zcar off` | Turns all items off |
+| `$zcar default` | Brings back the suggested items |
 
 A `/` starts a new line, and a change shows in about a second.
 

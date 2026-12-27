@@ -28,13 +28,15 @@ Pour obtenir une nouvelle version, lancez `codex plugin marketplace upgrade zcar
 
 Tapez `$zcar` dans Codex, choisissez la skill zcar dans la liste, puis écrivez à la suite ce que vous voulez changer. Sans rien après, l'écran de réglage s'ouvre dans une nouvelle fenêtre : déplacez-vous avec ↑/↓, modifiez avec Espace et ←/→ ; chaque changement est enregistré aussitôt. La fenêtre ne s'ouvre que sous Windows ; sous macOS et Linux, la commande à lancer dans un terminal vous est donnée.
 
-```
-$zcar owl
-$zcar model effort branch / context 5h week
-$zcar color amber blue
-$zcar sign un / deux
-$zcar default
-```
+| Saisie | Effet |
+| --- | --- |
+| `$zcar` | Ouvre l'écran de réglage dans une nouvelle fenêtre |
+| `$zcar owl`, `$zcar kitt` … | Choisit la figure |
+| `$zcar sign un / deux` | Affiche vos propres mots sur le panneau, une ou deux lignes |
+| `$zcar model effort branch / context 5h week` | Choisit les éléments |
+| `$zcar color amber blue`, `$zcar color off` | Choisit les deux couleurs de fond, ou aucune |
+| `$zcar off` | Retire tous les éléments |
+| `$zcar default` | Rétablit les éléments recommandés |
 
 Un `/` commence une nouvelle ligne, et un changement apparaît au bout d'une seconde environ.
 

@@ -310,13 +310,15 @@ Redémarrez Codex, puis choisissez `/statusline` → **Choose a status line prov
 
 Envoyez `$zcar` seul pour ouvrir l'écran de réglage dans une nouvelle fenêtre (Windows), ou écrivez le changement à la suite, par exemple `$zcar owl`.
 
-```
-$zcar owl
-$zcar model effort branch / context 5h week
-$zcar color amber blue
-$zcar sign un / deux
-$zcar default
-```
+| Saisie | Effet |
+| --- | --- |
+| `$zcar` | Ouvre l'écran de réglage dans une nouvelle fenêtre |
+| `$zcar owl`, `$zcar kitt` … | Choisit la figure |
+| `$zcar sign un / deux` | Affiche vos propres mots sur le panneau, une ou deux lignes |
+| `$zcar model effort branch / context 5h week` | Choisit les éléments |
+| `$zcar color amber blue`, `$zcar color off` | Choisit les deux couleurs de fond, ou aucune |
+| `$zcar off` | Retire tous les éléments |
+| `$zcar default` | Rétablit les éléments recommandés |
 
 Un `/` commence une nouvelle ligne, et un changement apparaît au bout d'une seconde environ.
 

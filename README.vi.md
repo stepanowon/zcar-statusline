@@ -310,13 +310,15 @@ Khởi động lại Codex, rồi chọn `/statusline` → **Choose a status lin
 
 Chỉ gửi `$zcar` để mở màn hình cài đặt trong cửa sổ mới (Windows), hoặc viết tiếp thay đổi, chẳng hạn `$zcar owl`.
 
-```
-$zcar owl
-$zcar model effort branch / context 5h week
-$zcar color amber blue
-$zcar sign một / hai
-$zcar default
-```
+| Nhập | Tác dụng |
+| --- | --- |
+| `$zcar` | Mở màn hình cài đặt trong cửa sổ mới |
+| `$zcar owl`, `$zcar kitt` … | Chọn hình |
+| `$zcar sign một / hai` | Hiện chữ của riêng bạn trên bảng chữ, một hoặc hai dòng |
+| `$zcar model effort branch / context 5h week` | Chọn các mục |
+| `$zcar color amber blue`, `$zcar color off` | Chọn hai màu nền, hoặc tắt |
+| `$zcar off` | Tắt mọi mục |
+| `$zcar default` | Đưa các mục về cấu hình đề xuất |
 
 Dấu `/` bắt đầu một dòng mới, và thay đổi sẽ hiện ra sau khoảng một giây.
 

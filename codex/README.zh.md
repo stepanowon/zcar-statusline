@@ -28,13 +28,15 @@ codex plugin add zcar-statusline@zcar-statusline
 
 在 Codex 中输入 `$zcar`，从列表中选择 zcar 技能，然后在后面写上要修改的内容。如果什么都不写，则在新窗口中打开设置界面：用 ↑/↓ 移动，用空格和 ←/→ 修改，修改后立即保存。只有 Windows 会打开新窗口；在 macOS 和 Linux 上会给出需要在终端中运行的命令。
 
-```
-$zcar owl
-$zcar model effort branch / context 5h week
-$zcar color amber blue
-$zcar sign 第一行 / 第二行
-$zcar default
-```
+| 输入 | 作用 |
+| --- | --- |
+| `$zcar` | 在新窗口中打开设置界面 |
+| `$zcar owl`, `$zcar kitt` … | 选择图案 |
+| `$zcar sign 第一行 / 第二行` | 在电子屏上显示自己的文字（一到两行） |
+| `$zcar model effort branch / context 5h week` | 选择项目 |
+| `$zcar color amber blue`, `$zcar color off` | 选择项目的两种背景色，或关闭 |
+| `$zcar off` | 关闭所有项目 |
+| `$zcar default` | 仅将项目恢复为推荐配置 |
 
 用 `/` 换行，更改约 1 秒后生效。
 
