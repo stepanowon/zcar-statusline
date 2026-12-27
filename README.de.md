@@ -350,6 +350,15 @@ Ein `/` beginnt eine neue Zeile, und eine Änderung erscheint nach etwa einer Se
 
 Codex zeichnet die Statuszeile nur einmal pro Sekunde neu. Deshalb bewegt sich das Licht des Scanners ruckweise und mit gleichbleibender Geschwindigkeit, solange Tokens verbraucht werden, und Lagerfeuer und Kerze ändern einmal pro Sekunde ihre Form. Es werden nur drei Zeilen angezeigt, daher folgen die Elemente der dritten und vierten Zeile auf die Kosten. Einzelheiten und eine Anleitung zum Entfernen stehen in [codex/README.de.md](codex/README.de.md).
 
+### Aktualisierung
+
+Führe dies in einem Terminal aus, beende dann Codex und starte es erneut. Deine Einstellungen bleiben erhalten.
+
+```
+codex plugin marketplace upgrade zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
 ## Verwendung in Antigravity CLI (experimentell)
 
 Dieselben Figuren und Elemente lassen sich auch in vier Zeilen der Statuszeile von Antigravity CLI (`agy`) anzeigen. Das ist noch experimentell.
@@ -368,9 +377,19 @@ Starte dann `agy` neu und schalte die Statuszeile ein. Das ist einmal nötig, we
 /zcar-statusline:agy:zcar on
 ```
 
-`/zcar-statusline:agy:zcar on` trägt die Statuszeile in `~/.gemini/antigravity-cli/settings.json` ein. Verwendest du eine andere, bleibt sie unverändert, und du wirst zuerst darauf hingewiesen. Falls nichts erscheint, starte `agy` neu.
+**Beende `agy` danach und starte es erneut**, damit die Statuszeile erscheint.
+
+`/zcar-statusline:agy:zcar on` trägt die Statuszeile in `~/.gemini/antigravity-cli/settings.json` ein. Verwendest du eine andere, bleibt sie unverändert, und du wirst zuerst darauf hingewiesen.
 
 Figur, Elemente und Farben änderst du mit `/zcar`. `agy` aktualisiert die Statuszeile nur, wenn sich sein Zustand ändert. Die Figur bewegt sich deshalb nicht ständig, sondern nimmt bei jeder Aktualisierung eine neue Haltung ein. Einzelheiten und eine Anleitung zum Entfernen stehen in [agy/README.de.md](agy/README.de.md).
+
+### Aktualisierung
+
+Führe dies in einem Terminal aus, beende dann `agy` und starte es erneut. Deine Einstellungen bleiben erhalten.
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
 
 ## Deinstallation
 

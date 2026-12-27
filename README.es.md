@@ -350,6 +350,15 @@ Una `/` empieza una línea nueva, y los cambios se ven en cosa de un segundo.
 
 Codex redibuja la línea de estado solo una vez por segundo, así que la luz del escáner avanza a saltos y a una única velocidad mientras se usan tokens, y la hoguera y la vela cambian de forma una vez por segundo. Solo se muestran tres filas, por lo que los elementos de la tercera y la cuarta línea van después del coste. Los detalles y la forma de desinstalarlo están en [codex/README.es.md](codex/README.es.md).
 
+### Actualización
+
+Ejecuta esto desde una terminal y después cierra Codex y vuelve a iniciarlo. Tu configuración se conserva.
+
+```
+codex plugin marketplace upgrade zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
 ## Uso en Antigravity CLI (experimental)
 
 Las mismas figuras y elementos se pueden mostrar en cuatro filas de la línea de estado de Antigravity CLI (`agy`). Aún es experimental.
@@ -368,9 +377,19 @@ Después vuelve a iniciar `agy` y activa la línea de estado. Hace falta una sol
 /zcar-statusline:agy:zcar on
 ```
 
-`/zcar-statusline:agy:zcar on` configura la línea de estado en `~/.gemini/antigravity-cli/settings.json`. Si usas otra, no la toca y te avisa antes. Si no aparece nada, reinicia `agy`.
+**Después de ejecutarlo, cierra `agy` y vuelve a iniciarlo** para que aparezca la línea de estado.
+
+`/zcar-statusline:agy:zcar on` configura la línea de estado en `~/.gemini/antigravity-cli/settings.json`. Si usas otra, no la toca y te avisa antes.
 
 Cambia la figura, los elementos y los colores con `/zcar`. `agy` solo actualiza la línea de estado cuando cambia su estado, así que la figura no se mueve todo el tiempo, sino que toma una pose nueva en cada actualización. Los detalles y la forma de desinstalarlo están en [agy/README.es.md](agy/README.es.md).
+
+### Actualización
+
+Ejecuta esto desde una terminal y después cierra `agy` y vuelve a iniciarlo. Tu configuración se conserva.
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
 
 ## Desinstalación
 

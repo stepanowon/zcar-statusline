@@ -350,6 +350,15 @@ Dấu `/` bắt đầu một dòng mới, và thay đổi sẽ hiện ra sau kho
 
 Codex chỉ vẽ lại dòng trạng thái mỗi giây một lần, nên trong lúc dùng token, ánh đèn quét di chuyển theo từng nấc với một tốc độ duy nhất, còn lửa trại và nến đổi hình mỗi giây một lần. Chỉ có ba hàng được hiện, vì vậy các mục ở dòng thứ ba và thứ tư nằm tiếp sau chi phí. Chi tiết và cách gỡ bỏ có trong [codex/README.vi.md](codex/README.vi.md).
 
+### Cập nhật
+
+Chạy lệnh sau từ terminal, rồi thoát Codex và mở lại. Cài đặt của bạn được giữ nguyên.
+
+```
+codex plugin marketplace upgrade zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
 ## Dùng trong Antigravity CLI (thử nghiệm)
 
 Những hình và mục đó cũng có thể hiện trên bốn hàng của dòng trạng thái Antigravity CLI (`agy`). Đây vẫn là bản thử nghiệm.
@@ -368,9 +377,19 @@ Sau đó khởi động lại `agy` và bật dòng trạng thái. Chỉ cần l
 /zcar-statusline:agy:zcar on
 ```
 
-`/zcar-statusline:agy:zcar on` đặt dòng trạng thái trong `~/.gemini/antigravity-cli/settings.json`. Nếu bạn đang dùng dòng trạng thái khác, nó được giữ nguyên và bạn sẽ được báo trước. Nếu không thấy gì, hãy khởi động lại `agy`.
+**Sau khi chạy lệnh, hãy thoát `agy` rồi mở lại** để dòng trạng thái hiện ra.
+
+`/zcar-statusline:agy:zcar on` đặt dòng trạng thái trong `~/.gemini/antigravity-cli/settings.json`. Nếu bạn đang dùng dòng trạng thái khác, nó được giữ nguyên và bạn sẽ được báo trước.
 
 Đổi hình, các mục và màu bằng `/zcar`. `agy` chỉ cập nhật dòng trạng thái khi trạng thái của nó thay đổi, nên hình không chuyển động liên tục mà đổi tư thế ở mỗi lần cập nhật. Chi tiết và cách gỡ bỏ có trong [agy/README.vi.md](agy/README.vi.md).
+
+### Cập nhật
+
+Chạy lệnh sau từ terminal, rồi thoát `agy` và mở lại. Cài đặt của bạn được giữ nguyên.
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
 
 ## Gỡ cài đặt
 

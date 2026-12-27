@@ -350,6 +350,15 @@ codex plugin add zcar-statusline@zcar-statusline
 
 Codex 每秒只重绘一次状态栏，因此在消耗 token 期间，扫描灯会以固定速度一格一格地跳动，篝火和蜡烛也每秒变化一次形状。由于只显示三行，第三行和第四行的项目会接在费用之后。详细说明和卸载方法请参阅 [codex/README.zh.md](codex/README.zh.md)。
 
+### 更新
+
+在终端中运行以下命令，然后退出 Codex 并重新启动。设置会保留。
+
+```
+codex plugin marketplace upgrade zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
 ## 在 Antigravity CLI 中使用（实验性）
 
 同样的图案和项目也可以用四行显示在 Antigravity CLI（`agy`）的状态栏中。目前仍是实验性功能。
@@ -368,9 +377,19 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 /zcar-statusline:agy:zcar on
 ```
 
-`/zcar-statusline:agy:zcar on` 会在 `~/.gemini/antigravity-cli/settings.json` 中设置状态栏。如果你正在使用其他状态栏，它不会改动，而是先告诉你。如果没有显示，请重新启动 `agy`。
+**运行该命令后，必须退出 `agy` 并重新启动**，状态栏才会显示。
+
+`/zcar-statusline:agy:zcar on` 会在 `~/.gemini/antigravity-cli/settings.json` 中设置状态栏。如果你正在使用其他状态栏，它不会改动，而是先告诉你。
 
 用 `/zcar` 更改图案、项目和颜色。`agy` 只在状态变化时更新状态栏，因此图案不会一直动，而是在每次更新时换一个姿势。详细说明和卸载方法请参阅 [agy/README.zh.md](agy/README.zh.md)。
+
+### 更新
+
+在终端中运行以下命令，然后退出 `agy` 并重新启动。设置会保留。
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
 
 ## 卸载
 

@@ -27,9 +27,17 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 /zcar-statusline:agy:zcar on
 ```
 
-`/zcar-statusline:agy:zcar on` は `~/.gemini/antigravity-cli/settings.json` にステータスラインを登録します。別のステータスラインを使っている場合は変更せず、先に知らせます。表示されないときは `agy` を再起動してください。
+**実行した後、`agy` を終了してもう一度起動してください。** その後、ステータスラインが表示されます。
 
-新しい版にするには `agy plugin install` をもう一度実行します。設定は残ります。
+`/zcar-statusline:agy:zcar on` は `~/.gemini/antigravity-cli/settings.json` にステータスラインを登録します。別のステータスラインを使っている場合は変更せず、先に知らせます。
+
+### アップデート
+
+シェルで実行した後、`agy` を終了してもう一度起動します。設定は残ります。
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
 
 ### プラグインを使わない場合
 

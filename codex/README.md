@@ -22,7 +22,14 @@ codex plugin add zcar-statusline@zcar-statusline
 
 Codex를 다시 시작하고 `/statusline` → **Choose a status line provider** → **zcar statusline**을 선택합니다.
 
-새 버전은 `codex plugin marketplace upgrade zcar-statusline` 뒤에 `codex plugin add`를 다시 실행해 받습니다.
+### 업데이트
+
+셸에서 실행한 뒤 Codex를 종료하고 다시 실행합니다. 설정은 그대로 남습니다.
+
+```
+codex plugin marketplace upgrade zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
 
 ## 설정
 

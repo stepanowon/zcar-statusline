@@ -350,6 +350,15 @@ Uma `/` começa uma nova linha, e as mudanças aparecem em cerca de um segundo.
 
 O Codex redesenha a linha de status apenas uma vez por segundo, então a luz do scanner avança aos saltos, em uma única velocidade, enquanto tokens são usados, e a fogueira e a vela mudam de forma uma vez por segundo. Só três linhas são mostradas, por isso os itens da terceira e da quarta linha vêm depois do custo. Os detalhes e como desinstalar estão em [codex/README.pt.md](codex/README.pt.md).
 
+### Atualização
+
+Execute isto em um terminal e depois feche o Codex e inicie-o novamente. Suas configurações são mantidas.
+
+```
+codex plugin marketplace upgrade zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
 ## Uso no Antigravity CLI (experimental)
 
 As mesmas figuras e itens podem ser mostrados em quatro linhas da linha de status do Antigravity CLI (`agy`). Ainda é experimental.
@@ -368,9 +377,19 @@ Depois, inicie o `agy` novamente e ative a linha de status. Isso é necessário 
 /zcar-statusline:agy:zcar on
 ```
 
-`/zcar-statusline:agy:zcar on` define a linha de status em `~/.gemini/antigravity-cli/settings.json`. Se você usa outra, ela não é alterada e você é avisado antes. Se nada aparecer, reinicie o `agy`.
+**Depois de executá-lo, feche o `agy` e inicie-o novamente** para que a linha de status apareça.
+
+`/zcar-statusline:agy:zcar on` define a linha de status em `~/.gemini/antigravity-cli/settings.json`. Se você usa outra, ela não é alterada e você é avisado antes.
 
 Mude a figura, os itens e as cores com `/zcar`. O `agy` só atualiza a linha de status quando seu estado muda, então a figura não se move o tempo todo, mas assume uma nova pose a cada atualização. Os detalhes e como desinstalar estão em [agy/README.pt.md](agy/README.pt.md).
+
+### Atualização
+
+Execute isto em um terminal e depois feche o `agy` e inicie-o novamente. Suas configurações são mantidas.
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
 
 ## Desinstalação
 

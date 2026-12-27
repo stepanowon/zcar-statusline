@@ -22,7 +22,14 @@ codex plugin add zcar-statusline@zcar-statusline
 
 Reinicie o Codex e escolha `/statusline` → **Choose a status line provider** → **zcar statusline**.
 
-Para obter uma nova versão, execute `codex plugin marketplace upgrade zcar-statusline` e depois execute `codex plugin add` de novo.
+### Atualização
+
+Execute isto em um terminal e depois feche o Codex e inicie-o novamente. Suas configurações são mantidas.
+
+```
+codex plugin marketplace upgrade zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
 
 ## Configuração
 

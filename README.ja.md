@@ -350,6 +350,15 @@ Codex を再起動し、`/statusline` → **Choose a status line provider** → 
 
 Codex はステータスラインを 1 秒に 1 回しか描き直さないため、スキャナーの光はトークンを使っている間、一定の速度で段階的に動き、焚き火とろうそくは 1 秒ごとに形が変わります。表示されるのは 3 行までなので、3 行目と 4 行目の項目はコストの後ろに続きます。詳細と削除方法は [codex/README.ja.md](codex/README.ja.md)にあります。
 
+### アップデート
+
+シェルで実行した後、Codex を終了してもう一度起動します。設定は残ります。
+
+```
+codex plugin marketplace upgrade zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
 ## Antigravity CLI で使う（実験的）
 
 同じ絵と項目を Antigravity CLI（`agy`）のステータスラインにも 4 行で表示できます。まだ実験的です。
@@ -368,9 +377,19 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 /zcar-statusline:agy:zcar on
 ```
 
-`/zcar-statusline:agy:zcar on` は `~/.gemini/antigravity-cli/settings.json` にステータスラインを登録します。別のステータスラインを使っている場合は変更せず、先に知らせます。表示されないときは `agy` を再起動してください。
+**実行した後、`agy` を終了してもう一度起動してください。** その後、ステータスラインが表示されます。
+
+`/zcar-statusline:agy:zcar on` は `~/.gemini/antigravity-cli/settings.json` にステータスラインを登録します。別のステータスラインを使っている場合は変更せず、先に知らせます。
 
 絵、項目、色は `/zcar` で変更します。`agy` は状態が変わったときだけステータスラインを更新するため、絵は動き続けるのではなく、更新のたびにポーズを変えます。詳細と削除方法は [agy/README.ja.md](agy/README.ja.md) にあります。
+
+### アップデート
+
+シェルで実行した後、`agy` を終了してもう一度起動します。設定は残ります。
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
 
 ## アンインストール
 

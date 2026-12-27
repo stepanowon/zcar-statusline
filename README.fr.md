@@ -350,6 +350,15 @@ Un `/` commence une nouvelle ligne, et un changement apparaît au bout d'une sec
 
 Codex ne redessine la ligne d'état qu'une fois par seconde : la lumière du scanner avance donc par à-coups, à une seule vitesse, tant que des tokens sont utilisés, et le feu de camp et la bougie changent de forme une fois par seconde. Seules trois rangées sont affichées ; les éléments des troisième et quatrième lignes suivent donc le coût. Les détails et la marche à suivre pour le supprimer se trouvent dans [codex/README.fr.md](codex/README.fr.md).
 
+### Mise à jour
+
+Lancez ceci depuis un terminal, puis quittez Codex et relancez-le. Vos réglages sont conservés.
+
+```
+codex plugin marketplace upgrade zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
 ## Utilisation dans Antigravity CLI (expérimental)
 
 Les mêmes figures et éléments peuvent s'afficher sur quatre rangées de la ligne d'état d'Antigravity CLI (`agy`). C'est encore expérimental.
@@ -368,9 +377,19 @@ Relancez ensuite `agy` et activez la ligne d'état. Il faut le faire une fois, c
 /zcar-statusline:agy:zcar on
 ```
 
-`/zcar-statusline:agy:zcar on` définit la ligne d'état dans `~/.gemini/antigravity-cli/settings.json`. Si vous en utilisez une autre, elle n'est pas modifiée et vous êtes d'abord prévenu. Si rien n'apparaît, redémarrez `agy`.
+**Après l'avoir lancée, quittez `agy` et relancez-le** pour que la ligne d'état apparaisse.
+
+`/zcar-statusline:agy:zcar on` définit la ligne d'état dans `~/.gemini/antigravity-cli/settings.json`. Si vous en utilisez une autre, elle n'est pas modifiée et vous êtes d'abord prévenu.
 
 Changez la figure, les éléments et les couleurs avec `/zcar`. `agy` ne met à jour la ligne d'état que lorsque son état change : la figure ne bouge donc pas en continu, mais prend une nouvelle pose à chaque mise à jour. Les détails et la marche à suivre pour le supprimer se trouvent dans [agy/README.fr.md](agy/README.fr.md).
+
+### Mise à jour
+
+Lancez ceci depuis un terminal, puis quittez `agy` et relancez-le. Vos réglages sont conservés.
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
 
 ## Désinstallation
 

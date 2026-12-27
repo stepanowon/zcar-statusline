@@ -22,7 +22,14 @@ codex plugin add zcar-statusline@zcar-statusline
 
 Khởi động lại Codex, rồi chọn `/statusline` → **Choose a status line provider** → **zcar statusline**.
 
-Để lấy phiên bản mới, chạy `codex plugin marketplace upgrade zcar-statusline`, rồi chạy lại `codex plugin add`.
+### Cập nhật
+
+Chạy lệnh sau từ terminal, rồi thoát Codex và mở lại. Cài đặt của bạn được giữ nguyên.
+
+```
+codex plugin marketplace upgrade zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
 
 ## Cấu hình
 

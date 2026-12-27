@@ -27,9 +27,17 @@ Sau đó khởi động lại `agy` và bật dòng trạng thái. Chỉ cần l
 /zcar-statusline:agy:zcar on
 ```
 
-`/zcar-statusline:agy:zcar on` đặt dòng trạng thái trong `~/.gemini/antigravity-cli/settings.json`. Nếu bạn đang dùng dòng trạng thái khác, nó được giữ nguyên và bạn sẽ được báo trước. Nếu không thấy gì, hãy khởi động lại `agy`.
+**Sau khi chạy lệnh, hãy thoát `agy` rồi mở lại** để dòng trạng thái hiện ra.
 
-Để có phiên bản mới, chạy lại `agy plugin install`. Cài đặt của bạn được giữ nguyên.
+`/zcar-statusline:agy:zcar on` đặt dòng trạng thái trong `~/.gemini/antigravity-cli/settings.json`. Nếu bạn đang dùng dòng trạng thái khác, nó được giữ nguyên và bạn sẽ được báo trước.
+
+### Cập nhật
+
+Chạy lệnh sau từ terminal, rồi thoát `agy` và mở lại. Cài đặt của bạn được giữ nguyên.
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
 
 ### Không dùng plugin
 

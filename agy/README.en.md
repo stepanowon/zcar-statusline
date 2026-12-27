@@ -27,9 +27,17 @@ Then start `agy` again and turn the status line on. This is needed once, as a pl
 /zcar-statusline:agy:zcar on
 ```
 
-`/zcar-statusline:agy:zcar on` sets the status line in `~/.gemini/antigravity-cli/settings.json`. If you use another one, it is left alone and you are told first. If nothing shows, restart `agy`.
+**After running it, quit `agy` and start it again**; the status line shows from then on.
 
-To get a new version, run `agy plugin install` again. Your settings are kept.
+`/zcar-statusline:agy:zcar on` sets the status line in `~/.gemini/antigravity-cli/settings.json`. If you use another one, it is left alone and you are told first.
+
+### Update
+
+Run this from a shell, then quit `agy` and start it again. Your settings are kept.
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
 
 ### Without the plugin
 

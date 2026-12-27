@@ -350,6 +350,15 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 
 Codex가 상태 줄을 1초에 한 번만 다시 그려서, 스캐너의 불빛은 토큰을 쓰는 동안 일정한 속도로 끊어지듯 움직이고 모닥불과 촛불은 1초마다 모양이 바뀝니다. 상태 줄은 세 줄까지만 보이므로 세 번째와 네 번째 줄의 항목은 비용 뒤에 이어집니다. 자세한 내용과 삭제 방법은 [codex/README.md](codex/README.md)에 있습니다.
 
+### 업데이트
+
+셸에서 실행한 뒤 Codex를 종료하고 다시 실행합니다. 설정은 그대로 남습니다.
+
+```
+codex plugin marketplace upgrade zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
+
 ## Antigravity CLI에서 쓰기 (실험)
 
 Antigravity CLI(`agy`)의 상태 줄에도 같은 형상과 항목을 네 줄로 보여 줄 수 있습니다. 아직 실험 단계입니다.
@@ -368,9 +377,19 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 /zcar-statusline:agy:zcar on
 ```
 
-`/zcar-statusline:agy:zcar on`은 `~/.gemini/antigravity-cli/settings.json`에 상태 줄을 등록합니다. 다른 상태 줄을 쓰고 있으면 바꾸지 않고 먼저 알립니다. 켠 뒤에도 보이지 않으면 `agy`를 다시 시작하세요.
+**명령을 실행한 뒤에는 `agy`를 종료하고 다시 실행해야** 상태 줄이 나옵니다.
+
+`/zcar-statusline:agy:zcar on`은 `~/.gemini/antigravity-cli/settings.json`에 상태 줄을 등록합니다. 다른 상태 줄을 쓰고 있으면 바꾸지 않고 먼저 알립니다.
 
 `/zcar`로 형상, 항목, 색을 바꿉니다. `agy`는 상태가 바뀔 때만 상태 줄을 갱신하므로 형상은 계속 움직이지 않고 그때마다 자세를 바꿉니다. 자세한 내용과 삭제 방법은 [agy/README.md](agy/README.md)에 있습니다.
+
+### 업데이트
+
+셸에서 실행한 뒤 `agy`를 종료하고 다시 실행합니다. 설정은 그대로 남습니다.
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
 
 ## 삭제
 

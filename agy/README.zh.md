@@ -27,9 +27,17 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 /zcar-statusline:agy:zcar on
 ```
 
-`/zcar-statusline:agy:zcar on` 会在 `~/.gemini/antigravity-cli/settings.json` 中设置状态栏。如果你正在使用其他状态栏，它不会改动，而是先告诉你。如果没有显示，请重新启动 `agy`。
+**运行该命令后，必须退出 `agy` 并重新启动**，状态栏才会显示。
 
-要获取新版本，请再次运行 `agy plugin install`。设置会保留。
+`/zcar-statusline:agy:zcar on` 会在 `~/.gemini/antigravity-cli/settings.json` 中设置状态栏。如果你正在使用其他状态栏，它不会改动，而是先告诉你。
+
+### 更新
+
+在终端中运行以下命令，然后退出 `agy` 并重新启动。设置会保留。
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
 
 ### 不使用插件
 

@@ -27,9 +27,17 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 /zcar-statusline:agy:zcar on
 ```
 
-`/zcar-statusline:agy:zcar on`은 `~/.gemini/antigravity-cli/settings.json`에 상태 줄을 등록합니다. 다른 상태 줄을 쓰고 있으면 바꾸지 않고 먼저 알립니다. 켠 뒤에도 보이지 않으면 `agy`를 다시 시작하세요.
+**명령을 실행한 뒤에는 `agy`를 종료하고 다시 실행해야** 상태 줄이 나옵니다.
 
-새 버전을 받으려면 `agy plugin install`을 다시 실행합니다. 설정은 그대로 남습니다.
+`/zcar-statusline:agy:zcar on`은 `~/.gemini/antigravity-cli/settings.json`에 상태 줄을 등록합니다. 다른 상태 줄을 쓰고 있으면 바꾸지 않고 먼저 알립니다.
+
+### 업데이트
+
+셸에서 실행한 뒤 `agy`를 종료하고 다시 실행합니다. 설정은 그대로 남습니다.
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
 
 ### 플러그인 없이 설치하기
 

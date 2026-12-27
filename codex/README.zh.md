@@ -22,7 +22,14 @@ codex plugin add zcar-statusline@zcar-statusline
 
 重启 Codex，然后选择 `/statusline` → **Choose a status line provider** → **zcar statusline**。
 
-获取新版本时，先运行 `codex plugin marketplace upgrade zcar-statusline`，再重新运行 `codex plugin add`。
+### 更新
+
+在终端中运行以下命令，然后退出 Codex 并重新启动。设置会保留。
+
+```
+codex plugin marketplace upgrade zcar-statusline
+codex plugin add zcar-statusline@zcar-statusline
+```
 
 ## 设置
 

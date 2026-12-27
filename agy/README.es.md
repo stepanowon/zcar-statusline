@@ -27,9 +27,17 @@ Después vuelve a iniciar `agy` y activa la línea de estado. Hace falta una sol
 /zcar-statusline:agy:zcar on
 ```
 
-`/zcar-statusline:agy:zcar on` configura la línea de estado en `~/.gemini/antigravity-cli/settings.json`. Si usas otra, no la toca y te avisa antes. Si no aparece nada, reinicia `agy`.
+**Después de ejecutarlo, cierra `agy` y vuelve a iniciarlo** para que aparezca la línea de estado.
 
-Para obtener una versión nueva, vuelve a ejecutar `agy plugin install`. Tu configuración se conserva.
+`/zcar-statusline:agy:zcar on` configura la línea de estado en `~/.gemini/antigravity-cli/settings.json`. Si usas otra, no la toca y te avisa antes.
+
+### Actualización
+
+Ejecuta esto desde una terminal y después cierra `agy` y vuelve a iniciarlo. Tu configuración se conserva.
+
+```
+agy plugin install https://github.com/stepanowon/zcar-statusline
+```
 
 ### Sin el plugin
 
