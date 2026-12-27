@@ -82,7 +82,7 @@ node zcar-statusline/agy/zcar.mjs install
 
 ### 设置界面
 
-直接从终端打开时不使用模型。只有 Windows 会自动打开新窗口，在 macOS 和 Linux 上请使用此命令。
+直接从终端打开时不使用模型。新窗口会在 Windows 和 macOS 上自动打开，在 Linux 上请使用此命令。
 
 ```
 node "$HOME/.gemini/config/plugins/zcar-statusline/agy/zcar.mjs" ui

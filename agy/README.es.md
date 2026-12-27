@@ -82,7 +82,7 @@ Figuras: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat
 
 ### La pantalla de configuración
 
-Si la abres desde una terminal, no usa ningún modelo. La ventana nueva solo se abre sola en Windows, así que usa este comando en macOS y Linux.
+Si la abres desde una terminal, no usa ningún modelo. La ventana nueva se abre sola en Windows y macOS; en Linux usa este comando.
 
 ```
 node "$HOME/.gemini/config/plugins/zcar-statusline/agy/zcar.mjs" ui

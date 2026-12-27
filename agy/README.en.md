@@ -82,7 +82,7 @@ Figures: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat
 
 ### The settings screen
 
-Opened from a terminal, it uses no model. The new window opens by itself on Windows only, so use this command on macOS and Linux.
+Opened from a terminal, it uses no model. The new window opens by itself on Windows and macOS; use this command on Linux.
 
 ```
 node "$HOME/.gemini/config/plugins/zcar-statusline/agy/zcar.mjs" ui

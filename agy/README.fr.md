@@ -82,7 +82,7 @@ Figures: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat
 
 ### L'écran de réglage
 
-Ouvert depuis un terminal, il n'utilise aucun modèle. La nouvelle fenêtre ne s'ouvre d'elle-même que sous Windows ; sous macOS et Linux, utilisez cette commande.
+Ouvert depuis un terminal, il n'utilise aucun modèle. La nouvelle fenêtre s'ouvre d'elle-même sous Windows et macOS ; sous Linux, utilisez cette commande.
 
 ```
 node "$HOME/.gemini/config/plugins/zcar-statusline/agy/zcar.mjs" ui

@@ -82,7 +82,7 @@ node zcar-statusline/agy/zcar.mjs install
 
 ### 設定画面
 
-ターミナルから直接開けばモデルを使いません。新しいウィンドウが自動で開くのは Windows だけなので、macOS と Linux ではこのコマンドを使ってください。
+ターミナルから直接開けばモデルを使いません。新しいウィンドウは Windows と macOS で自動で開きます。Linux ではこのコマンドを使ってください。
 
 ```
 node "$HOME/.gemini/config/plugins/zcar-statusline/agy/zcar.mjs" ui

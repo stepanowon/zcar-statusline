@@ -82,7 +82,7 @@ Figuren: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat
 
 ### Der Einstellungsbildschirm
 
-Aus einem Terminal geöffnet, verwendet er kein Modell. Das neue Fenster öffnet sich nur unter Windows von selbst; nutze unter macOS und Linux diesen Befehl.
+Aus einem Terminal geöffnet, verwendet er kein Modell. Das neue Fenster öffnet sich unter Windows und macOS von selbst; nutze unter Linux diesen Befehl.
 
 ```
 node "$HOME/.gemini/config/plugins/zcar-statusline/agy/zcar.mjs" ui

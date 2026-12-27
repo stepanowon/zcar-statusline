@@ -82,7 +82,7 @@ Các hình: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `
 
 ### Màn hình cài đặt
 
-Khi mở từ terminal, nó không dùng mô hình nào. Cửa sổ mới chỉ tự mở trên Windows, nên trên macOS và Linux hãy dùng lệnh này.
+Khi mở từ terminal, nó không dùng mô hình nào. Cửa sổ mới tự mở trên Windows và macOS; trên Linux hãy dùng lệnh này.
 
 ```
 node "$HOME/.gemini/config/plugins/zcar-statusline/agy/zcar.mjs" ui

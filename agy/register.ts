@@ -68,7 +68,7 @@ export function turnOn(mayReplace: boolean): Answer {
   writeSettings({ ...settings, statusLine: { type: 'command', command: COMMAND } })
 
   return {
-    text: 'The zcar status line is on. If it does not show, restart agy.',
+    text: 'The zcar status line is on. Quit agy and start it again to see it.',
     isOk: true,
   }
 }

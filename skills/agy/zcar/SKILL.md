@@ -30,7 +30,7 @@ If the user asked in their own words, turn it into one of these first:
 | `off` | Shows no items |
 | `default` | Brings back every default |
 
-If `on` answers that another status line is set, show the user that command and ask whether to replace it. Run `on replace` only after they say yes.
+After `on`, tell the user to quit agy and start it again. If it answers that another status line is set, show the user that command and ask whether to replace it. Run `on replace` only after they say yes.
 
 ## With nothing after /zcar
 
