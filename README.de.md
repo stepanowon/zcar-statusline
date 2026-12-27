@@ -365,10 +365,10 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 Starte dann `agy` neu und schalte die Statuszeile ein. Das ist einmal nötig, weil ein Plugin eine Statuszeile nicht selbst einrichten kann.
 
 ```
-/zcar on
+/zcar-statusline:agy:zcar on
 ```
 
-`/zcar on` trägt die Statuszeile in `~/.gemini/antigravity-cli/settings.json` ein. Verwendest du eine andere, bleibt sie unverändert, und du wirst zuerst darauf hingewiesen. Falls nichts erscheint, starte `agy` neu.
+`/zcar-statusline:agy:zcar on` trägt die Statuszeile in `~/.gemini/antigravity-cli/settings.json` ein. Verwendest du eine andere, bleibt sie unverändert, und du wirst zuerst darauf hingewiesen. Falls nichts erscheint, starte `agy` neu.
 
 Figur, Elemente und Farben änderst du mit `/zcar`. `agy` aktualisiert die Statuszeile nur, wenn sich sein Zustand ändert. Die Figur bewegt sich deshalb nicht ständig, sondern nimmt bei jeder Aktualisierung eine neue Haltung ein. Einzelheiten und eine Anleitung zum Entfernen stehen in [agy/README.de.md](agy/README.de.md).
 

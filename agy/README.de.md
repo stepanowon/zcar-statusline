@@ -24,10 +24,10 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 Starte dann `agy` neu und schalte die Statuszeile ein. Das ist einmal nötig, weil ein Plugin eine Statuszeile nicht selbst einrichten kann.
 
 ```
-/zcar on
+/zcar-statusline:agy:zcar on
 ```
 
-`/zcar on` trägt die Statuszeile in `~/.gemini/antigravity-cli/settings.json` ein. Verwendest du eine andere, bleibt sie unverändert, und du wirst zuerst darauf hingewiesen. Falls nichts erscheint, starte `agy` neu.
+`/zcar-statusline:agy:zcar on` trägt die Statuszeile in `~/.gemini/antigravity-cli/settings.json` ein. Verwendest du eine andere, bleibt sie unverändert, und du wirst zuerst darauf hingewiesen. Falls nichts erscheint, starte `agy` neu.
 
 Für eine neue Version führe `agy plugin install` erneut aus. Deine Einstellungen bleiben erhalten.
 
@@ -44,7 +44,7 @@ Du kannst es auch aus einem Klon verwenden. Führe `/skills reload` und dann `/z
 
 | Eingabe | Wirkung |
 | --- | --- |
-| `/zcar on` | Schaltet die Statuszeile ein |
+| `/zcar-statusline:agy:zcar on` | Schaltet die Statuszeile ein |
 | `/zcar` | Öffnet den Einstellungsbildschirm in einem neuen Fenster |
 | `/zcar cat`, `/zcar kitt` … | Wählt die Figur |
 | `/zcar sign eins / zwei` | Zeigt deine eigenen Worte auf der Anzeigetafel, eine oder zwei Zeilen |

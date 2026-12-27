@@ -24,10 +24,10 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 Depois, inicie o `agy` novamente e ative a linha de status. Isso é necessário uma única vez, pois um plugin não pode definir uma linha de status sozinho.
 
 ```
-/zcar on
+/zcar-statusline:agy:zcar on
 ```
 
-`/zcar on` define a linha de status em `~/.gemini/antigravity-cli/settings.json`. Se você usa outra, ela não é alterada e você é avisado antes. Se nada aparecer, reinicie o `agy`.
+`/zcar-statusline:agy:zcar on` define a linha de status em `~/.gemini/antigravity-cli/settings.json`. Se você usa outra, ela não é alterada e você é avisado antes. Se nada aparecer, reinicie o `agy`.
 
 Para obter uma nova versão, execute `agy plugin install` novamente. Suas configurações são mantidas.
 
@@ -44,7 +44,7 @@ Também dá para usar a partir de um clone. Execute `/skills reload` e depois `/
 
 | Digite | O que faz |
 | --- | --- |
-| `/zcar on` | Ativa a linha de status |
+| `/zcar-statusline:agy:zcar on` | Ativa a linha de status |
 | `/zcar` | Abre a tela de configuração em uma nova janela |
 | `/zcar cat`, `/zcar kitt` … | Escolhe a figura |
 | `/zcar sign um / dois` | Mostra suas próprias palavras no letreiro, uma ou duas linhas |

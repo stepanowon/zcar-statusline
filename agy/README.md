@@ -24,10 +24,10 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 그다음 `agy`를 새로 시작하고 상태 줄을 켭니다. 플러그인은 상태 줄을 스스로 등록할 수 없어 한 번 필요합니다.
 
 ```
-/zcar on
+/zcar-statusline:agy:zcar on
 ```
 
-`/zcar on`은 `~/.gemini/antigravity-cli/settings.json`에 상태 줄을 등록합니다. 다른 상태 줄을 쓰고 있으면 바꾸지 않고 먼저 알립니다. 켠 뒤에도 보이지 않으면 `agy`를 다시 시작하세요.
+`/zcar-statusline:agy:zcar on`은 `~/.gemini/antigravity-cli/settings.json`에 상태 줄을 등록합니다. 다른 상태 줄을 쓰고 있으면 바꾸지 않고 먼저 알립니다. 켠 뒤에도 보이지 않으면 `agy`를 다시 시작하세요.
 
 새 버전을 받으려면 `agy plugin install`을 다시 실행합니다. 설정은 그대로 남습니다.
 
@@ -44,7 +44,7 @@ node zcar-statusline/agy/zcar.mjs install
 
 | 입력 | 동작 |
 | --- | --- |
-| `/zcar on` | 상태 줄 켜기 |
+| `/zcar-statusline:agy:zcar on` | 상태 줄 켜기 |
 | `/zcar` | 설정 화면을 새 창으로 열기 |
 | `/zcar cat`, `/zcar kitt` … | 형상 선택 |
 | `/zcar sign 첫 줄 / 둘째 줄` | 전광판에 직접 쓴 문구 표시(한두 줄) |

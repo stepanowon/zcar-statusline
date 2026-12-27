@@ -24,10 +24,10 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 然后重新启动 `agy` 并开启状态栏。插件无法自行设置状态栏，因此需要执行一次。
 
 ```
-/zcar on
+/zcar-statusline:agy:zcar on
 ```
 
-`/zcar on` 会在 `~/.gemini/antigravity-cli/settings.json` 中设置状态栏。如果你正在使用其他状态栏，它不会改动，而是先告诉你。如果没有显示，请重新启动 `agy`。
+`/zcar-statusline:agy:zcar on` 会在 `~/.gemini/antigravity-cli/settings.json` 中设置状态栏。如果你正在使用其他状态栏，它不会改动，而是先告诉你。如果没有显示，请重新启动 `agy`。
 
 要获取新版本，请再次运行 `agy plugin install`。设置会保留。
 
@@ -44,7 +44,7 @@ node zcar-statusline/agy/zcar.mjs install
 
 | 输入 | 作用 |
 | --- | --- |
-| `/zcar on` | 开启状态栏 |
+| `/zcar-statusline:agy:zcar on` | 开启状态栏 |
 | `/zcar` | 在新窗口中打开设置界面 |
 | `/zcar cat`, `/zcar kitt` … | 选择图案 |
 | `/zcar sign 第一行 / 第二行` | 在电子屏上显示自己的文字（一到两行） |

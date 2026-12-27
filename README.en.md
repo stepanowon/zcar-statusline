@@ -365,10 +365,10 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 Then start `agy` again and turn the status line on. This is needed once, as a plugin cannot set a status line by itself.
 
 ```
-/zcar on
+/zcar-statusline:agy:zcar on
 ```
 
-`/zcar on` sets the status line in `~/.gemini/antigravity-cli/settings.json`. If you use another one, it is left alone and you are told first. If nothing shows, restart `agy`.
+`/zcar-statusline:agy:zcar on` sets the status line in `~/.gemini/antigravity-cli/settings.json`. If you use another one, it is left alone and you are told first. If nothing shows, restart `agy`.
 
 Change the figure, items and colors with `/zcar`. `agy` updates the status line only when its state changes, so the figure does not move all the time but takes a new pose at each update. Details and how to remove it are in [agy/README.en.md](agy/README.en.md).
 

@@ -365,10 +365,10 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 Después vuelve a iniciar `agy` y activa la línea de estado. Hace falta una sola vez, porque un plugin no puede configurar una línea de estado por sí mismo.
 
 ```
-/zcar on
+/zcar-statusline:agy:zcar on
 ```
 
-`/zcar on` configura la línea de estado en `~/.gemini/antigravity-cli/settings.json`. Si usas otra, no la toca y te avisa antes. Si no aparece nada, reinicia `agy`.
+`/zcar-statusline:agy:zcar on` configura la línea de estado en `~/.gemini/antigravity-cli/settings.json`. Si usas otra, no la toca y te avisa antes. Si no aparece nada, reinicia `agy`.
 
 Cambia la figura, los elementos y los colores con `/zcar`. `agy` solo actualiza la línea de estado cuando cambia su estado, así que la figura no se mueve todo el tiempo, sino que toma una pose nueva en cada actualización. Los detalles y la forma de desinstalarlo están en [agy/README.es.md](agy/README.es.md).
 

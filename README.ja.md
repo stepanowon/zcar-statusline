@@ -365,10 +365,10 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 次に `agy` を起動し直し、ステータスラインをオンにします。プラグインは自分でステータスラインを登録できないため、一度だけ必要です。
 
 ```
-/zcar on
+/zcar-statusline:agy:zcar on
 ```
 
-`/zcar on` は `~/.gemini/antigravity-cli/settings.json` にステータスラインを登録します。別のステータスラインを使っている場合は変更せず、先に知らせます。表示されないときは `agy` を再起動してください。
+`/zcar-statusline:agy:zcar on` は `~/.gemini/antigravity-cli/settings.json` にステータスラインを登録します。別のステータスラインを使っている場合は変更せず、先に知らせます。表示されないときは `agy` を再起動してください。
 
 絵、項目、色は `/zcar` で変更します。`agy` は状態が変わったときだけステータスラインを更新するため、絵は動き続けるのではなく、更新のたびにポーズを変えます。詳細と削除方法は [agy/README.ja.md](agy/README.ja.md) にあります。
 

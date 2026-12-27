@@ -24,10 +24,10 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 Then start `agy` again and turn the status line on. This is needed once, as a plugin cannot set a status line by itself.
 
 ```
-/zcar on
+/zcar-statusline:agy:zcar on
 ```
 
-`/zcar on` sets the status line in `~/.gemini/antigravity-cli/settings.json`. If you use another one, it is left alone and you are told first. If nothing shows, restart `agy`.
+`/zcar-statusline:agy:zcar on` sets the status line in `~/.gemini/antigravity-cli/settings.json`. If you use another one, it is left alone and you are told first. If nothing shows, restart `agy`.
 
 To get a new version, run `agy plugin install` again. Your settings are kept.
 
@@ -44,7 +44,7 @@ You can also run it from a clone. Run `/skills reload`, then `/zcar on`. If you 
 
 | Type | Does |
 | --- | --- |
-| `/zcar on` | Turns the status line on |
+| `/zcar-statusline:agy:zcar on` | Turns the status line on |
 | `/zcar` | Opens the settings screen in a new window |
 | `/zcar cat`, `/zcar kitt` … | Chooses the figure |
 | `/zcar sign one / two` | Shows your own words on the sign, one or two lines |

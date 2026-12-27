@@ -24,10 +24,10 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 Sau đó khởi động lại `agy` và bật dòng trạng thái. Chỉ cần làm một lần, vì plugin không thể tự đặt dòng trạng thái.
 
 ```
-/zcar on
+/zcar-statusline:agy:zcar on
 ```
 
-`/zcar on` đặt dòng trạng thái trong `~/.gemini/antigravity-cli/settings.json`. Nếu bạn đang dùng dòng trạng thái khác, nó được giữ nguyên và bạn sẽ được báo trước. Nếu không thấy gì, hãy khởi động lại `agy`.
+`/zcar-statusline:agy:zcar on` đặt dòng trạng thái trong `~/.gemini/antigravity-cli/settings.json`. Nếu bạn đang dùng dòng trạng thái khác, nó được giữ nguyên và bạn sẽ được báo trước. Nếu không thấy gì, hãy khởi động lại `agy`.
 
 Để có phiên bản mới, chạy lại `agy plugin install`. Cài đặt của bạn được giữ nguyên.
 
@@ -44,7 +44,7 @@ Bạn cũng có thể chạy từ bản sao của kho mã. Chạy `/skills reloa
 
 | Nhập | Tác dụng |
 | --- | --- |
-| `/zcar on` | Bật dòng trạng thái |
+| `/zcar-statusline:agy:zcar on` | Bật dòng trạng thái |
 | `/zcar` | Mở màn hình cài đặt trong cửa sổ mới |
 | `/zcar cat`, `/zcar kitt` … | Chọn hình |
 | `/zcar sign một / hai` | Hiện chữ của riêng bạn trên bảng chữ, một hoặc hai dòng |

@@ -24,10 +24,10 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 Relancez ensuite `agy` et activez la ligne d'état. Il faut le faire une fois, car un plugin ne peut pas définir lui-même une ligne d'état.
 
 ```
-/zcar on
+/zcar-statusline:agy:zcar on
 ```
 
-`/zcar on` définit la ligne d'état dans `~/.gemini/antigravity-cli/settings.json`. Si vous en utilisez une autre, elle n'est pas modifiée et vous êtes d'abord prévenu. Si rien n'apparaît, redémarrez `agy`.
+`/zcar-statusline:agy:zcar on` définit la ligne d'état dans `~/.gemini/antigravity-cli/settings.json`. Si vous en utilisez une autre, elle n'est pas modifiée et vous êtes d'abord prévenu. Si rien n'apparaît, redémarrez `agy`.
 
 Pour obtenir une nouvelle version, relancez `agy plugin install`. Vos réglages sont conservés.
 
@@ -44,7 +44,7 @@ Vous pouvez aussi l'utiliser depuis un clone. Lancez `/skills reload`, puis `/zc
 
 | Saisie | Effet |
 | --- | --- |
-| `/zcar on` | Active la ligne d'état |
+| `/zcar-statusline:agy:zcar on` | Active la ligne d'état |
 | `/zcar` | Ouvre l'écran de réglage dans une nouvelle fenêtre |
 | `/zcar cat`, `/zcar kitt` … | Choisit la figure |
 | `/zcar sign un / deux` | Affiche vos propres mots sur le panneau, une ou deux lignes |

@@ -365,10 +365,10 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 Sau đó khởi động lại `agy` và bật dòng trạng thái. Chỉ cần làm một lần, vì plugin không thể tự đặt dòng trạng thái.
 
 ```
-/zcar on
+/zcar-statusline:agy:zcar on
 ```
 
-`/zcar on` đặt dòng trạng thái trong `~/.gemini/antigravity-cli/settings.json`. Nếu bạn đang dùng dòng trạng thái khác, nó được giữ nguyên và bạn sẽ được báo trước. Nếu không thấy gì, hãy khởi động lại `agy`.
+`/zcar-statusline:agy:zcar on` đặt dòng trạng thái trong `~/.gemini/antigravity-cli/settings.json`. Nếu bạn đang dùng dòng trạng thái khác, nó được giữ nguyên và bạn sẽ được báo trước. Nếu không thấy gì, hãy khởi động lại `agy`.
 
 Đổi hình, các mục và màu bằng `/zcar`. `agy` chỉ cập nhật dòng trạng thái khi trạng thái của nó thay đổi, nên hình không chuyển động liên tục mà đổi tư thế ở mỗi lần cập nhật. Chi tiết và cách gỡ bỏ có trong [agy/README.vi.md](agy/README.vi.md).
 

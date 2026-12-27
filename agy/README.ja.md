@@ -24,10 +24,10 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 次に `agy` を起動し直し、ステータスラインをオンにします。プラグインは自分でステータスラインを登録できないため、一度だけ必要です。
 
 ```
-/zcar on
+/zcar-statusline:agy:zcar on
 ```
 
-`/zcar on` は `~/.gemini/antigravity-cli/settings.json` にステータスラインを登録します。別のステータスラインを使っている場合は変更せず、先に知らせます。表示されないときは `agy` を再起動してください。
+`/zcar-statusline:agy:zcar on` は `~/.gemini/antigravity-cli/settings.json` にステータスラインを登録します。別のステータスラインを使っている場合は変更せず、先に知らせます。表示されないときは `agy` を再起動してください。
 
 新しい版にするには `agy plugin install` をもう一度実行します。設定は残ります。
 
@@ -44,7 +44,7 @@ node zcar-statusline/agy/zcar.mjs install
 
 | 入力 | 動作 |
 | --- | --- |
-| `/zcar on` | ステータスラインをオンにする |
+| `/zcar-statusline:agy:zcar on` | ステータスラインをオンにする |
 | `/zcar` | 設定画面を新しいウィンドウで開く |
 | `/zcar cat`, `/zcar kitt` … | 絵を選ぶ |
 | `/zcar sign 1行目 / 2行目` | 電光掲示板に自分の言葉を表示（1〜2 行） |

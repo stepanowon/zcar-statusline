@@ -365,10 +365,10 @@ agy plugin install https://github.com/stepanowon/zcar-statusline
 然后重新启动 `agy` 并开启状态栏。插件无法自行设置状态栏，因此需要执行一次。
 
 ```
-/zcar on
+/zcar-statusline:agy:zcar on
 ```
 
-`/zcar on` 会在 `~/.gemini/antigravity-cli/settings.json` 中设置状态栏。如果你正在使用其他状态栏，它不会改动，而是先告诉你。如果没有显示，请重新启动 `agy`。
+`/zcar-statusline:agy:zcar on` 会在 `~/.gemini/antigravity-cli/settings.json` 中设置状态栏。如果你正在使用其他状态栏，它不会改动，而是先告诉你。如果没有显示，请重新启动 `agy`。
 
 用 `/zcar` 更改图案、项目和颜色。`agy` 只在状态变化时更新状态栏，因此图案不会一直动，而是在每次更新时换一个姿势。详细说明和卸载方法请参阅 [agy/README.zh.md](agy/README.zh.md)。
 
