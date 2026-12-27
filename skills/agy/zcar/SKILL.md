@@ -5,7 +5,7 @@ description: Turns the zcar status line on, and shows and changes its settings (
 
 # zcar status line settings
 
-Everything is done by one script, `zcar.mjs`, two folders above this file's folder (`../../zcar.mjs`). Run it by its absolute path. Never edit a settings file yourself, and read no other file.
+Everything is done by one script, `zcar.mjs`, three folders above this file's folder and then in `agy` (`../../../agy/zcar.mjs`). Run it by its absolute path. Never edit a settings file yourself, and read no other file.
 
 ```
 node "<absolute path>/zcar.mjs" "<arguments>"

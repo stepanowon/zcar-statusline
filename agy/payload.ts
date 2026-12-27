@@ -2,7 +2,7 @@ import { homedir } from 'node:os'
 
 import { type Facts, isContextFull, shortPath } from '../shared/items'
 import { type Signal, topSignal } from '../shared/tint'
-import { type Usage, totalTokens } from '../shared/usage'
+import type { Usage } from '../shared/usage'
 
 /** The parts read here of what agy sends; any may be absent or null. */
 export type Payload = {
@@ -52,6 +52,19 @@ function readLimits({ quota, model }: Payload): Facts['limits'] {
   ]
 }
 
+/**
+ * agy counts its share against a limit below the model's window, and sends only
+ * the share: 18,522 tokens are 3.6% of 512K, in a window of 1.05M. The limit is
+ * worked out from the two, so that the numbers shown agree.
+ */
+function readContext({ context_window: context }: Payload): Facts['context'] {
+  const { total_input_tokens: tokens = 0, used_percentage: percent = 0 } = context ?? {}
+  if (!context?.context_window_size) return undefined
+  const limit = tokens > 0 && percent > 0 ? Math.round((tokens / percent) * 100) : undefined
+
+  return { tokens, window: limit ?? context.context_window_size, percent }
+}
+
 /** What the items are drawn from, and the signal that colors the light. */
 export function readFacts(
   payload: Payload,
@@ -65,14 +78,7 @@ export function readFacts(
     now,
     model: model?.display_name,
     effort: model?.effort,
-    context: context?.context_window_size
-      ? {
-          tokens: totalTokens(usage),
-          window: context.context_window_size,
-          // Of where agy compacts, so it may be more than the tokens' share.
-          percent: context.used_percentage,
-        }
-      : undefined,
+    context: readContext(payload),
     limits: readLimits(payload),
     ...git,
     cwd: cwd && shortPath(cwd, homedir()),

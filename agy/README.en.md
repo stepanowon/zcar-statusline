@@ -93,6 +93,7 @@ Each change is saved at once. The figures in the preview are examples.
 
 - `agy` updates the status line only when its state changes, and has no setting to do so at an interval. The figure takes its next pose at each update and stands still in between. The words on the sign do not move, so that they never stop cut off.
 - `tok/s` counts only the output tokens added in the last five seconds. `total` is the input and output totals `agy` sends, added up.
+- The context is shown against the limit `agy` works its share out from, such as `512K`, which is below the model's full window.
 - The weekly limit shows only with a Gemini model. There is no 5-hour limit, `tokens`, `duration` or `turns`.
 - The figure changes color while a tool runs, while a prompt waits and when the context is full (the sign does not).
 - In a narrow terminal, items that do not fit and the figure are left out. With `NO_COLOR` it is drawn without color.

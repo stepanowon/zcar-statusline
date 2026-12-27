@@ -93,6 +93,7 @@ Chaque changement est enregistré aussitôt. Les chiffres de l'aperçu sont des 
 
 - `agy` ne met à jour la ligne d'état que lorsque son état change et n'a pas de réglage pour le faire à intervalles réguliers. La figure prend la pose suivante à chaque mise à jour et reste immobile entre-temps. Les mots du panneau ne bougent pas, pour ne jamais s'arrêter coupés.
 - `tok/s` ne compte que les tokens de sortie ajoutés au cours des cinq dernières secondes. `total` est la somme des totaux d'entrée et de sortie envoyés par `agy`.
+- Le contexte est rapporté à la limite sur laquelle `agy` calcule son pourcentage, par exemple `512K`, inférieure à la fenêtre complète du modèle.
 - La limite hebdomadaire n'apparaît qu'avec un modèle Gemini. Il n'y a ni limite de 5 heures, ni `tokens`, `duration` ou `turns`.
 - La figure change de couleur pendant l'exécution d'un outil, pendant l'attente d'une autorisation et lorsque le contexte est plein (pas le panneau).
 - Dans un terminal étroit, les éléments qui ne tiennent pas et la figure sont omis. Avec `NO_COLOR`, tout est dessiné sans couleur.

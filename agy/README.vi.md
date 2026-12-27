@@ -93,6 +93,7 @@ Mỗi thay đổi được lưu ngay. Các con số trong phần xem trước ch
 
 - `agy` chỉ cập nhật dòng trạng thái khi trạng thái của nó thay đổi và không có cài đặt để cập nhật định kỳ. Hình chuyển sang tư thế tiếp theo ở mỗi lần cập nhật và đứng yên giữa các lần đó. Chữ trên bảng không di chuyển, để không bao giờ dừng lại khi đang bị cắt.
 - `tok/s` chỉ tính số token đầu ra tăng thêm trong năm giây gần nhất. `total` là tổng đầu vào và đầu ra mà `agy` gửi.
+- Ngữ cảnh được tính theo giới hạn mà `agy` dùng để tính tỷ lệ, chẳng hạn `512K`, nhỏ hơn cửa sổ đầy đủ của mô hình.
 - Giới hạn tuần chỉ hiện khi dùng mô hình Gemini. Không có giới hạn 5 giờ, `tokens`, `duration` và `turns`.
 - Hình đổi màu khi công cụ đang chạy, khi chờ phê duyệt và khi ngữ cảnh đã đầy (trừ bảng chữ).
 - Trong terminal hẹp, các mục không vừa và hình sẽ được bỏ bớt. Với `NO_COLOR`, mọi thứ được vẽ không màu.

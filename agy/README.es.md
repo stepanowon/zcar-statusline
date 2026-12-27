@@ -93,6 +93,7 @@ Cada cambio se guarda al momento. Las cifras de la vista previa son ejemplos.
 
 - `agy` solo actualiza la línea de estado cuando cambia su estado y no tiene ningún ajuste para hacerlo a intervalos. La figura toma la siguiente pose en cada actualización y entre medias se queda quieta. Las palabras del letrero no se mueven, para que nunca se detengan cortadas.
 - `tok/s` cuenta solo los tokens de salida añadidos en los últimos cinco segundos. `total` es la suma de los totales de entrada y salida que envía `agy`.
+- El contexto se muestra respecto al límite con el que `agy` calcula su porcentaje, como `512K`, que es menor que la ventana completa del modelo.
 - El límite semanal solo aparece con un modelo Gemini. No hay límite de 5 horas, `tokens`, `duration` ni `turns`.
 - La figura cambia de color mientras se ejecuta una herramienta, mientras espera un permiso y cuando el contexto está lleno (el letrero no).
 - En una terminal estrecha se omiten los elementos que no caben y la figura. Con `NO_COLOR` se dibuja sin color.

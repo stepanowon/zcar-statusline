@@ -5,10 +5,14 @@ import { fileURLToPath } from 'node:url'
 
 /** With forward slashes, which every shell takes. */
 const SCRIPT = fileURLToPath(new URL('./zcar.mjs', import.meta.url)).replaceAll('\\', '/')
-const SKILL = new URL('./skills/zcar/SKILL.md', import.meta.url)
+/**
+ * Below `skills/`, or agy lists it by a name with the path in it; not right
+ * below, where Claude Code would take it for a skill of its own plugin.
+ */
+const SKILL = new URL('../skills/agy/zcar/SKILL.md', import.meta.url)
 /** How the plugin's skill finds the script: from where it lies itself. */
 const BY_PLACE =
-  "`zcar.mjs`, two folders above this file's folder (`../../zcar.mjs`). Run it by its absolute path."
+  "`zcar.mjs`, three folders above this file's folder and then in `agy` (`../../../agy/zcar.mjs`). Run it by its absolute path."
 
 /** Adds the plugin's skill without the plugin, naming this clone's script. */
 export function install(): { text: string; isOk: boolean } {

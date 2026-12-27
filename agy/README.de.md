@@ -93,6 +93,7 @@ Jede Änderung wird sofort gespeichert. Die Werte in der Vorschau sind Beispiele
 
 - `agy` aktualisiert die Statuszeile nur, wenn sich sein Zustand ändert, und hat keine Einstellung für feste Abstände. Die Figur nimmt bei jeder Aktualisierung die nächste Haltung ein und steht dazwischen still. Die Worte auf der Anzeigetafel bewegen sich nicht, damit sie nie abgeschnitten stehen bleiben.
 - `tok/s` zählt nur die Ausgabe-Tokens der letzten fünf Sekunden. `total` ist die Summe der Ein- und Ausgabewerte, die `agy` sendet.
+- Der Kontext bezieht sich auf die Grenze, mit der `agy` seinen Anteil berechnet, etwa `512K`. Sie liegt unter dem vollen Fenster des Modells.
 - Das Wochenlimit erscheint nur mit einem Gemini-Modell. Ein 5-Stunden-Limit, `tokens`, `duration` und `turns` gibt es nicht.
 - Die Figur wechselt die Farbe, während ein Werkzeug läuft, während auf eine Freigabe gewartet wird und wenn der Kontext voll ist (die Anzeigetafel nicht).
 - In einem schmalen Terminal entfallen Elemente, die nicht passen, und die Figur. Mit `NO_COLOR` wird ohne Farbe gezeichnet.

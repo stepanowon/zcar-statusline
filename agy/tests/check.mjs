@@ -1,7 +1,7 @@
 // Runs the command as agy does. Usage: node --test agy/tests/check.mjs
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { after, beforeEach, test } from 'node:test'
@@ -35,7 +35,7 @@ const payload = (more = {}, output = 1000) => ({
     total_input_tokens: 88244,
     total_output_tokens: output,
     context_window_size: 1048576,
-    used_percentage: 14.24,
+    used_percentage: (88244 / 512000) * 100,
     current_usage: { input_tokens: 63382, output_tokens: 346, cache_read_input_tokens: 20857 },
   },
   quota: { 'gemini-weekly': { remaining_fraction: 0.9378, reset_time: '2026-07-06T07:50:32Z' } },
@@ -57,7 +57,7 @@ test('the command prints the cat and four rows', () => {
   const rows = strip(run.stdout).trimEnd().split('\n')
   assert.equal(rows.length, 4)
   assert.match(rows[0], /[▀▄█].*Gemini Neon \(Medium\).*effort medium.*git /)
-  assert.match(rows[1], /ctx 84\.6k\/1\.05M 14%.*week 6%/)
+  assert.match(rows[1], /ctx 88\.2k\/512k 17%.*week 6%/)
   assert.match(rows[3], /working.*total 89\.2k tok.*~\$0\.42/)
 })
 
@@ -219,8 +219,10 @@ test('the plugin has the skill, and its skill finds the script', () => {
   const folder = join(root, manifest.skills, 'zcar')
   const skill = readFileSync(join(folder, 'SKILL.md'), 'utf8')
   assert.match(skill, /^---\r?\nname: zcar\r?\n/)
-  assert.ok(skill.includes('../../zcar.mjs'))
-  assert.ok(readFileSync(join(folder, '../../zcar.mjs')))
+  assert.ok(skill.includes('../../../agy/zcar.mjs'))
+  assert.ok(readFileSync(join(folder, '../../../agy/zcar.mjs')))
+  // Claude Code takes every folder right below skills/ for a skill of its own.
+  assert.ok(readdirSync(join(root, 'skills')).every(name => !existsSync(join(root, 'skills', name, 'SKILL.md'))))
 })
 
 test('tells a tool and a waiting prompt', async () => {
@@ -232,6 +234,20 @@ test('draws before a model or conversation is there', async () => {
   const bare = { conversation_id: '', model: null, context_window: { context_window_size: 0, current_usage: null } }
   assert.equal((await plain(bare, NOW)).length, 4)
   assert.equal((await plain({}, NOW)).length, 4)
+})
+
+test('the context is shown against the limit its share is of', async () => {
+  // As agy 1.6.4 sent it after one short answer.
+  const context_window = {
+    total_input_tokens: 18522,
+    total_output_tokens: 37,
+    context_window_size: 1048576,
+    used_percentage: 3.6175781249999996,
+    current_usage: { input_tokens: 13423, output_tokens: 37 },
+  }
+  assert.match((await plain(payload({ context_window }), NOW)).join('\n'), /ctx 18\.5k\/512k\s+4%/i)
+  const unused = { ...context_window, total_input_tokens: 0, used_percentage: 0 }
+  assert.match((await plain(payload({ context_window: unused }), NOW)).join('\n'), /ctx 0\/1\.05M\s+0%/)
 })
 
 test('no row is wider than the terminal, and a narrow one has no figure', async () => {
