@@ -11,6 +11,8 @@ Everything is done by one script, `zcar.mjs`, three folders above this file's fo
 node "<absolute path>/zcar.mjs" "<arguments>"
 ```
 
+The script writes a settings file outside the workspace and opens a window, which the sandbox stops. Ask to run it outside the sandbox on the first try, not after a failed one.
+
 ## With text after /zcar
 
 Run the script once with that text, unchanged, as the one quoted argument, then give its answer in one short sentence. If the text holds a quote, `$`, a backtick, a backslash, `%`, `!`, `;`, `&`, `|`, `<`, `>` or a line break, do not run it: say that the shell could misread it, and that a sign with such words can be set in `~/.gemini/antigravity-cli/zcar.json`.
@@ -32,6 +34,6 @@ If `on` answers that another status line is set, show the user that command and 
 
 ## With nothing after /zcar
 
-Run the script with `ui` as the argument. It opens the settings in a window of their own: say so in one short sentence, and do not wait for it. If it answers that it could not, give the user the command it names, to run in a terminal.
+Run the script with `ui wait` as the argument, as a background command. It opens the settings in a window of their own and runs until the person closes it; ending the command closes the window, so leave it running. Say in one short sentence that the window is open, and do not wait for it or check on it. If it answers that it could not, give the user the command it names, to run in a terminal.
 
 The status line shows a change the next time agy draws it.

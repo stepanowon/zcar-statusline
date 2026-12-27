@@ -220,6 +220,8 @@ test('the plugin has the skill, and its skill finds the script', () => {
   const skill = readFileSync(join(folder, 'SKILL.md'), 'utf8')
   assert.match(skill, /^---\r?\nname: zcar\r?\n/)
   assert.ok(skill.includes('../../../agy/zcar.mjs'))
+  // agy closes a window whose command has ended.
+  assert.ok(skill.includes('`ui wait`'))
   assert.ok(readFileSync(join(folder, '../../../agy/zcar.mjs')))
   // Claude Code takes every folder right below skills/ for a skill of its own.
   assert.ok(readdirSync(join(root, 'skills')).every(name => !existsSync(join(root, 'skills', name, 'SKILL.md'))))

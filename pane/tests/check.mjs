@@ -17,7 +17,7 @@ const agy = await import('../../agy/config.ts')
 const codex = await import('../../codex/command.ts')
 const { readConfig, readConfigFile } = await import('../../codex/config.ts')
 const { drawPane, readKeys, takeKey } = await import('../pane.ts')
-const { show } = await import('../run.ts')
+const { open, show } = await import('../run.ts')
 const { LANGUAGES, MESSAGES } = await import('../../shared/messages.ts')
 const { SUGGESTED } = await import('../../shared/layout.ts')
 
@@ -141,4 +141,20 @@ test('runs on a terminal, and gives it back when closed', async () => {
   assert.ok(shown.startsWith('\x1b[?1049h') && shown.endsWith('\x1b[?25h\x1b[?1049l'))
   assert.equal(HOSTS.agy.read().light, 'puppy')
   assert.deepEqual(HOSTS.agy.read().colors, ['cyan', 'pink'])
+})
+
+test('without a window it names the command to run by hand', { skip: process.stdin.isTTY && process.stdout.isTTY }, async () => {
+  const { ComSpec } = process.env
+  // Takes the place of cmd, and ends with an error.
+  process.env.ComSpec = process.execPath
+  try {
+    for (const isWaiting of [false, true]) {
+      const { text, isOk } = await open({ name: 'x' }, 'C:/a b/zcar.mjs', isWaiting)
+      assert.equal(isOk, false)
+      assert.match(text, /node "C:\/a b\/zcar\.mjs" ui/)
+    }
+  } finally {
+    if (ComSpec === undefined) delete process.env.ComSpec
+    else process.env.ComSpec = ComSpec
+  }
 })

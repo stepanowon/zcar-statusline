@@ -1,4 +1,4 @@
-import { spawnSync } from 'node:child_process'
+import { spawn } from 'node:child_process'
 import type { Readable, Writable } from 'node:stream'
 
 import { MESSAGES, type Messages, readLanguage } from '../shared/messages'
@@ -79,8 +79,19 @@ export function show(
   })
 }
 
-/** Opens the settings here, or in a window of their own where no one can type. */
-export async function open(host: Host, script: string): Promise<{ text?: string; isOk: boolean }> {
+/** What Windows ends a program with when its window is closed. */
+const WINDOW_CLOSED = 0xc000013a
+
+/**
+ * Opens the settings here, or in a window of their own where no one can type.
+ * An agent may close every window its command opened once the command ends, so
+ * with `isWaiting` this one lasts as long as the window.
+ */
+export async function open(
+  host: Host,
+  script: string,
+  isWaiting = false,
+): Promise<{ text?: string; isOk: boolean }> {
   if (process.stdin.isTTY && process.stdout.isTTY) {
     await show(host)
     return { isOk: true }
@@ -90,13 +101,20 @@ export async function open(host: Host, script: string): Promise<{ text?: string;
 
   // An agent's shell turns color off for itself; the new window is a person's.
   const { NO_COLOR: _, ...env } = process.env
-  const { status } = spawnSync(
+  const start = `start "zcar"${isWaiting ? ' /wait' : ''}`
+  const child = spawn(
     process.env.ComSpec || 'cmd.exe',
-    ['/d', '/s', '/c', `"start "zcar" "${process.execPath}" "${script}" ui"`],
+    ['/d', '/s', '/c', `"${start} "${process.execPath}" "${script}" ui"`],
     { env, stdio: 'ignore', windowsVerbatimArguments: true },
   )
+  if (isWaiting) console.log('Opening the settings in a new window. This command ends when it is closed.')
+  const status = await new Promise<number | null>(resolve => {
+    child.once('error', () => resolve(null))
+    child.once('exit', resolve)
+  })
+  if (status !== 0 && !(isWaiting && status !== null && status >>> 0 === WINDOW_CLOSED)) {
+    return { text: `The window could not be opened. ${byHand}`, isOk: false }
+  }
 
-  return status === 0
-    ? { text: 'Opened the settings in a new window.', isOk: true }
-    : { text: `The window could not be opened. ${byHand}`, isOk: false }
+  return { text: isWaiting ? 'The settings were closed.' : 'Opened the settings in a new window.', isOk: true }
 }

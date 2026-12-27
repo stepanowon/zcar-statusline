@@ -1,6 +1,8 @@
 // What `/zcar` runs: `node zcar.mjs [what was typed after /zcar]`.
-// `ui` opens the settings screen, `on` and `remove` put the status line in and
-// out of agy's settings, and `install` adds the `/zcar` skill without the plugin.
+// `ui` opens the settings screen, and `ui wait` also lasts until it is closed, as
+// agy closes the windows of a command that ends. `on` and `remove` put the
+// status line in and out of agy's settings, and `install` adds the `/zcar`
+// skill without the plugin.
 import { fileURLToPath } from 'node:url'
 
 import '../codex/resolve.mjs'
@@ -26,6 +28,7 @@ const commands = {
   'on replace': () => turnOn(true),
   remove,
   ui: () => open(host, fileURLToPath(import.meta.url)),
+  'ui wait': () => open(host, fileURLToPath(import.meta.url), true),
 }
 const name = typed.trim()
 const { text, isOk } = Object.hasOwn(commands, name) ? await commands[name]() : runCommand(typed)
