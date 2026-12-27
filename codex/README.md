@@ -64,6 +64,19 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 - Git이 2.26보다 오래되면 `diff`가 표시되지 않습니다. diff를 읽기 전에 Git 설정을 먼저 읽는데, 여기에 Git 2.26 이상이 필요합니다.
 - 폴더에 들어 있는 Git 설정의 명령은 실행되지 않습니다. `branch`와 `diff`는 몇 초마다 작업 폴더에서 `git`을 실행합니다. 압축 파일을 푼 폴더처럼 `.git`째로 받은 폴더는 설정에 `git diff`가 실행할 명령(`core.fsmonitor`, 필터의 `clean`·`process`)을 넣어 둘 수 있는데, zcar는 이를 끄고 실행합니다. Git LFS처럼 본인의 Git 설정에 있는 필터는 그대로 동작합니다. 폴더가 지정한 필터가 걸린 파일의 변경은 필터 없이 세고, 서브모듈 안의 변경은 세지 않습니다. 0.2.4에서 고쳐졌습니다. 0.3.1부터는 `git diff`가 폴더에 지정된 원격 저장소에서 빠진 객체를 받아 오지 않으므로 `core.sshCommand`도 실행되지 않고, Windows에서 폴더에 든 `git.exe`가 Git 대신 실행되지도 않습니다. 이전 버전을 쓰고 있다면 위의 방법으로 새 버전을 받으세요.
 
+### `$zcar`로 바꾸기
+
+Codex에서 `$zcar`를 입력하고 목록에서 zcar 스킬을 고른 뒤, 바꿀 내용을 이어서 적습니다. 내용 없이 보내면 설정 화면이 새 창으로 열립니다. ↑/↓로 이동하고 Space와 ←/→로 바꾸며, 바꾸면 바로 저장됩니다. 새 창은 Windows에서만 열리고, macOS와 Linux에서는 터미널에서 실행할 명령을 알려 줍니다.
+
+```
+$zcar cat
+$zcar model effort / context 5h
+$zcar color amber blue
+$zcar sign one / two
+```
+
+Codex는 플러그인이 `/zcar` 같은 슬래시 명령을 추가할 수 없어 스킬로 제공합니다. 모델이 설정 명령을 대신 실행하므로 사용량이 조금 들고, 작업 폴더 밖의 `zcar.json`에 쓰기 위해 승인을 물을 수 있습니다.
+
 ### 색 없이 쓰기
 
 `NO_COLOR`를 쓰는 터미널에서는 배경색 대신 `|`로 항목을 구분하고, 스캐너의 밝기는 글자 모양(`·░▒▓█`)으로 구분합니다. 나머지 형상은 ASCII 아트로 그리고, 자동차의 불빛은 스캐너처럼 표시합니다.
@@ -74,7 +87,7 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 - Codex가 상태 줄을 세 줄까지만 보여 주므로, 네 줄인 모닥불과 촛불이 세 줄 크기로 나옵니다.
 - 초당 토큰은 누적 토큰이 최근 5초 동안 늘어난 양으로 계산합니다. 캐시 읽기는 뺍니다.
 - `duration`은 스레드를 만든 때부터 잰 시간이라, 이어서 연 스레드는 길게 나옵니다.
-- `turns`, `week-opus`, `week-sonnet`, `week-fable`과 설정 창은 없습니다.
+- `turns`, `week-opus`, `week-sonnet`, `week-fable`은 없습니다. 설정 화면은 Codex 안이 아니라 별도 창에서 열립니다.
 - 비용은 Codex가 값을 줄 때만 표시합니다.
 - 컨텍스트가 창의 85%에 도달하면 불빛이 보라색으로 바뀝니다. Codex는 자동 압축 지점을 알려 주지 않기 때문입니다. 응답 대기, 도구 실행, 턴 종료 색은 Claude Code용에만 있습니다. `tok/s` 앞에 항상 나오는 세션 상태도 그래서 `ctx full`, `working`, `idle`만 표시합니다.
 

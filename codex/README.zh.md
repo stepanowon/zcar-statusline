@@ -64,6 +64,19 @@ codex plugin add zcar-statusline@zcar-statusline
 - Git 版本低于 2.26 时不显示 `diff`。读取 diff 之前要先读取 Git 配置，这需要 Git 2.26 或更高版本。
 - 不会执行文件夹自带的 Git 配置里的命令。`branch` 和 `diff` 每隔几秒会在工作目录中运行 `git`。连同 `.git` 一起拿到的文件夹（例如从压缩包解开的）可以在配置中写入 `git diff` 会执行的命令（`core.fsmonitor`、过滤器的 `clean` 或 `process`），zcar 会把它们关掉再运行。你自己的 Git 配置中的过滤器（例如 Git LFS 的）照常工作；文件夹指定的过滤器所作用的文件，其更改按不经过滤器的内容计算；子模块内的更改不计入。此问题已在 0.2.4 中修复。从 0.3.1 起，`git diff` 也不再从文件夹指定的远程仓库获取缺失的对象，因此不会执行其 `core.sshCommand`；在 Windows 上也不再用文件夹里的 `git.exe` 代替 Git 运行。如果你使用的是更早的版本，请按上文的方法获取新版本。
 
+### 用 `$zcar` 修改
+
+在 Codex 中输入 `$zcar`，从列表中选择 zcar 技能，然后在后面写上要修改的内容。如果什么都不写，则在新窗口中打开设置界面：用 ↑/↓ 移动，用空格和 ←/→ 修改，修改后立即保存。只有 Windows 会打开新窗口；在 macOS 和 Linux 上会给出需要在终端中运行的命令。
+
+```
+$zcar cat
+$zcar model effort / context 5h
+$zcar color amber blue
+$zcar sign one / two
+```
+
+Codex 插件无法添加 `/zcar` 这样的斜杠命令，因此以技能形式提供。设置命令由模型代为运行，会消耗少量 token；由于要写入工作目录之外的 `zcar.json`，Codex 可能会请求批准。
+
 ### 无颜色模式
 
 在设置了 `NO_COLOR` 的终端中，项目之间用 `|` 分隔而不使用背景色，扫描灯的亮度用字符形状（`·░▒▓█`）表示。其他灯光用 ASCII 艺术绘制，汽车上的扫描灯也用同样的深浅字符。
@@ -74,7 +87,7 @@ codex plugin add zcar-statusline@zcar-statusline
 - Codex 的状态栏最多显示三行，因此四行高的篝火和蜡烛会以三行的大小显示。
 - 每秒 token 数根据累计 token 在最近 5 秒内的增量计算，不含缓存读取。
 - `duration` 从线程创建时开始计算，因此恢复的线程会显示较长的时间。
-- 没有 `turns`、`week-opus`、`week-sonnet`、`week-fable` 和设置面板。
+- 没有 `turns`、`week-opus`、`week-sonnet`、`week-fable`。设置界面在单独的窗口中打开，而不是在 Codex 内。
 - 只有当 Codex 提供费用时才会显示。
 - 上下文达到窗口的 85% 时灯光变为紫色，因为 Codex 不会告知何时压缩。等待回应、工具运行和一轮结束的颜色只在 Claude Code 版中提供。出于同样的原因，始终显示在 `tok/s` 之前的会话状态只有 `ctx full`、`working` 和 `idle`。
 

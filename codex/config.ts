@@ -78,12 +78,12 @@ export function readConfig(json: string | undefined): Config {
   return { ...fallback, lines, colors: pair.colors }
 }
 
+export const configPath = () =>
+  join(process.env.CODEX_HOME || join(homedir(), '.codex'), 'zcar.json')
+
 export function readConfigFile(): string | undefined {
   try {
-    return readFileSync(
-      join(process.env.CODEX_HOME || join(homedir(), '.codex'), 'zcar.json'),
-      'utf8',
-    )
+    return readFileSync(configPath(), 'utf8')
   } catch {
     return undefined
   }

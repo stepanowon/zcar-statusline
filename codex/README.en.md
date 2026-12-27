@@ -64,6 +64,19 @@ Create `~/.codex/zcar.json` (or the same file in your `CODEX_HOME` folder) and i
 - `diff` is not shown if Git is older than 2.26: before reading it, zcar reads the Git config, which needs Git 2.26 or later.
 - Git runs nothing a folder sets. `branch` and `diff` run `git` in the working folder every few seconds. A folder that arrives with its own `.git`, such as one unpacked from an archive, can name commands in its config that `git diff` would run: `core.fsmonitor`, or a filter's `clean` or `process`. zcar turns them off. Filters in your own Git config, such as Git LFS's, still run; changes to files under a filter the folder sets are counted without it, and changes inside submodules are not counted. Fixed in 0.2.4. Since 0.3.1 `git diff` also no longer fetches missing objects from a remote the folder names, which could run its `core.sshCommand`, and a `git.exe` lying in the folder is no longer run in Git's place on Windows. Get the new version as shown above if you run an earlier one.
 
+### Change it with `$zcar`
+
+Type `$zcar` in Codex, pick the zcar skill from the list, then write what to change after it. With nothing after it, the settings screen opens in a new window: move with ↑/↓, change with Space and ←/→, and each change is saved at once. The window opens on Windows only; on macOS and Linux you are given the command to run in a terminal.
+
+```
+$zcar cat
+$zcar model effort / context 5h
+$zcar color amber blue
+$zcar sign one / two
+```
+
+It is a skill because a Codex plugin cannot add a slash command such as `/zcar`. The model runs the settings command for you, so it uses a few tokens, and Codex may ask for approval to write `zcar.json` outside the workspace.
+
 ### Without color
 
 In a terminal with `NO_COLOR` set, items are separated by `|` in place of background colors, and the scanner's brightness is drawn with shaded characters (`·░▒▓█`). The other lights are drawn as ASCII art, the car's own scanner in the same shades.
@@ -74,7 +87,7 @@ In a terminal with `NO_COLOR` set, items are separated by `|` in place of backgr
 - Codex shows three rows of a status line at most, so the four-row campfire and candle are drawn three rows tall.
 - Tokens per second are worked out from how much the total grew over the last five seconds. Cache reads are left out.
 - `duration` is measured from when the thread was created, so a resumed thread shows a long time.
-- There is no `turns`, `week-opus`, `week-sonnet` or `week-fable`, and no settings pane.
+- There is no `turns`, `week-opus`, `week-sonnet` or `week-fable`. The settings screen opens in a window of its own, not inside Codex.
 - The cost is shown only when Codex provides it.
 - The light turns violet when the context reaches 85% of the window, as Codex does not tell where it compacts. The colors for a waiting prompt, a running tool and a finished turn are in the Claude Code version only. For the same reason the session state, always shown before `tok/s`, is only ever `ctx full`, `working` or `idle`.
 

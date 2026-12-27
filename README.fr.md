@@ -28,6 +28,7 @@ Vous pouvez aussi afficher le modèle, le contexte, Git, les limites d'utilisati
 - [Configuration](#configuration)
 - [Lire l'affichage](#lire-laffichage)
 - [Utilisation dans Codex CLI (expérimental)](#utilisation-dans-codex-cli-expérimental)
+- [Utilisation dans Antigravity CLI (expérimental)](#utilisation-dans-antigravity-cli-expérimental)
 - [Désinstallation](#désinstallation)
 - [Bon à savoir](#bon-à-savoir)
 
@@ -180,6 +181,7 @@ Une virgule ne sépare pas les lignes, elle s'affiche dans le texte, et les guil
 - Si vous avez votre propre `statusLine`, sa sortie se place en haut, à droite de l'image, et les éléments occupent les rangées restantes.
 - S'il y a moins de quatre rangées disponibles, l'image est dessinée plus petite.
 - Dans Codex CLI, choisissez-le avec `light` dans `~/.codex/zcar.json`. Codex affiche au plus trois rangées de ligne d'état ; l'image y fait donc trois rangées de haut.
+- Dans Antigravity CLI, choisissez-le avec `/zcar`. L'image fait quatre rangées de haut, comme dans Claude Code.
 
 La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa façon. La voiture file et bondit, le chat guette une pelote de laine, le chiot court après une balle qui rebondit, et le pingouin arrive en se dandinant puis glisse sur le ventre. La fusée vole entre les étoiles, le train passe sous sa fumée, des dauphins sautent hors des vagues et une flamme allume les bougies une à une. Le hibou arrive en volant, regarde autour de lui depuis une branche, puis repart. Elles avancent à vitesse constante, quel que soit le nombre de tokens utilisés, et changent avec la lumière. C'est activé au départ ; `/zcar effect` le désactive, comme le rappelle la ligne sous la figure. Les figures sont dessinées en points, comme les lumières de la ligne d'état, et, dans un terminal sans couleur, en silhouettes où les yeux, les fenêtres et d'autres détails restent vides. Elles prennent jusqu'à huit lignes, celle-ci comprise, et ne s'affichent pas avec moins de six. L'effet ne s'affiche que dans un terminal et n'a pas de bouton dans le panneau.
 
@@ -343,7 +345,29 @@ Choisissez les éléments dans `~/.codex/zcar.json`. Un `/` commence une nouvell
 | :---: |
 | ![Une ligne d'état de trois rangées dans Codex CLI avec la voiture et son scanner](images/codex-car.png) |
 
-Codex ne redessine la ligne d'état qu'une fois par seconde : la lumière du scanner avance donc par à-coups, à une seule vitesse, tant que des tokens sont utilisés, et le feu de camp et la bougie changent de forme une fois par seconde. Seules trois rangées sont affichées ; les éléments des troisième et quatrième lignes suivent donc le coût. Il n'y a pas de panneau `/zcar`. Les détails et la marche à suivre pour le supprimer se trouvent dans [codex/README.fr.md](codex/README.fr.md).
+Codex ne redessine la ligne d'état qu'une fois par seconde : la lumière du scanner avance donc par à-coups, à une seule vitesse, tant que des tokens sont utilisés, et le feu de camp et la bougie changent de forme une fois par seconde. Seules trois rangées sont affichées ; les éléments des troisième et quatrième lignes suivent donc le coût. Envoyez `$zcar` seul pour ouvrir l'écran de réglage dans une nouvelle fenêtre (Windows), ou écrivez le changement à la suite, par exemple `$zcar owl`. Les détails et la marche à suivre pour le supprimer se trouvent dans [codex/README.fr.md](codex/README.fr.md).
+
+## Utilisation dans Antigravity CLI (expérimental)
+
+Les mêmes figures et éléments peuvent s'afficher sur quatre rangées de la ligne d'état d'Antigravity CLI (`agy`). C'est encore expérimental.
+
+Il faut Antigravity CLI 1.6.2 ou plus récent (testé avec 1.6.4), Node.js 22.18 ou plus récent et Git.
+
+```
+git clone https://github.com/stepanowon/zcar-statusline.git
+node zcar-statusline/agy/zcar.mjs install
+```
+
+Ensuite, dans `agy`, définissez la ligne d'état et rechargez les skills.
+
+```
+/statusline node "<chemin absolu>/agy/statusline.mjs"
+/skills reload
+```
+
+Écrivez le chemin complet, sans `~`. Si vous déplacez le dépôt, refaites les deux étapes.
+
+Changez la figure, les éléments et les couleurs avec `/zcar`. `agy` ne met à jour la ligne d'état que lorsque son état change : la figure ne bouge donc pas en continu, mais prend une nouvelle pose à chaque mise à jour. Les détails et la marche à suivre pour le supprimer se trouvent dans [agy/README.fr.md](agy/README.fr.md).
 
 ## Désinstallation
 

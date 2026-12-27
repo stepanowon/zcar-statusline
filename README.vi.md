@@ -28,6 +28,7 @@ Bạn cũng có thể chọn hiển thị mô hình, ngữ cảnh, Git, giới h
 - [Cấu hình](#cấu-hình)
 - [Cách đọc màn hình](#cách-đọc-màn-hình)
 - [Dùng trong Codex CLI (thử nghiệm)](#dùng-trong-codex-cli-thử-nghiệm)
+- [Dùng trong Antigravity CLI (thử nghiệm)](#dùng-trong-antigravity-cli-thử-nghiệm)
 - [Gỡ cài đặt](#gỡ-cài-đặt)
 - [Điều cần biết](#điều-cần-biết)
 
@@ -180,6 +181,7 @@ Dấu phẩy không tách dòng mà hiện nguyên trong chữ, và không cần
 - Nếu bạn có `statusLine` riêng, nội dung của nó nằm trên cùng, bên phải hình vẽ, và các mục chiếm những hàng còn lại.
 - Nếu còn chưa đến bốn hàng trống, hình được vẽ nhỏ hơn.
 - Trong Codex CLI, hãy chọn bằng `light` trong `~/.codex/zcar.json`. Codex chỉ hiện tối đa ba hàng của dòng trạng thái nên ở đó hình cao ba hàng.
+- Trong Antigravity CLI, hãy chọn bằng `/zcar`. Hình cao bốn hàng như trong Claude Code.
 
 Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hình chuyển động theo cách riêng. Ô tô lao qua và nhảy vọt, mèo rình cuộn len, cún con chạy theo quả bóng nảy, chim cánh cụt lạch bạch đi vào rồi trượt bằng bụng. Tên lửa bay giữa các vì sao, tàu hỏa nhả khói chạy qua, cá heo nhảy khỏi sóng, và một ngọn lửa lần lượt thắp các cây nến. Cú mèo bay đến, đậu trên cành ngó quanh rồi lại bay đi. Hình chuyển động với tốc độ đều, dù dùng bao nhiêu token, và đổi theo ánh sáng. Ban đầu tính năng này bật; dùng `/zcar effect` để tắt, như dòng ngay dưới hình cũng nhắc. Hình được vẽ bằng các chấm như ánh sáng trên dòng trạng thái, còn trong terminal không có màu thì được vẽ thành hình bóng, chừa trống các chi tiết như mắt và cửa sổ. Hình chiếm tối đa tám dòng, kể cả dòng nhắc đó, và không hiện nếu còn dưới sáu dòng. Hiệu ứng chỉ hiện trong terminal và không có nút trong bảng cài đặt.
 
@@ -343,7 +345,29 @@ Chọn các mục trong `~/.codex/zcar.json`. Dấu `/` bắt đầu một dòng
 | :---: |
 | ![Dòng trạng thái ba hàng trong Codex CLI với ô tô gắn đèn quét](images/codex-car.png) |
 
-Codex chỉ vẽ lại dòng trạng thái mỗi giây một lần, nên trong lúc dùng token, ánh đèn quét di chuyển theo từng nấc với một tốc độ duy nhất, còn lửa trại và nến đổi hình mỗi giây một lần. Chỉ có ba hàng được hiện, vì vậy các mục ở dòng thứ ba và thứ tư nằm tiếp sau chi phí. Không có bảng cài đặt `/zcar`. Chi tiết và cách gỡ bỏ có trong [codex/README.vi.md](codex/README.vi.md).
+Codex chỉ vẽ lại dòng trạng thái mỗi giây một lần, nên trong lúc dùng token, ánh đèn quét di chuyển theo từng nấc với một tốc độ duy nhất, còn lửa trại và nến đổi hình mỗi giây một lần. Chỉ có ba hàng được hiện, vì vậy các mục ở dòng thứ ba và thứ tư nằm tiếp sau chi phí. Chỉ gửi `$zcar` để mở màn hình cài đặt trong cửa sổ mới (Windows), hoặc viết tiếp thay đổi, chẳng hạn `$zcar owl`. Chi tiết và cách gỡ bỏ có trong [codex/README.vi.md](codex/README.vi.md).
+
+## Dùng trong Antigravity CLI (thử nghiệm)
+
+Những hình và mục đó cũng có thể hiện trên bốn hàng của dòng trạng thái Antigravity CLI (`agy`). Đây vẫn là bản thử nghiệm.
+
+Cần Antigravity CLI 1.6.2 trở lên (đã thử trên 1.6.4), Node.js 22.18 trở lên và Git.
+
+```
+git clone https://github.com/stepanowon/zcar-statusline.git
+node zcar-statusline/agy/zcar.mjs install
+```
+
+Sau đó, trong `agy`, đặt dòng trạng thái và tải lại các skill.
+
+```
+/statusline node "<đường dẫn tuyệt đối>/agy/statusline.mjs"
+/skills reload
+```
+
+Hãy viết đường dẫn đầy đủ, không dùng `~`. Nếu chuyển kho mã đi nơi khác, hãy làm lại cả hai bước.
+
+Đổi hình, các mục và màu bằng `/zcar`. `agy` chỉ cập nhật dòng trạng thái khi trạng thái của nó thay đổi, nên hình không chuyển động liên tục mà đổi tư thế ở mỗi lần cập nhật. Chi tiết và cách gỡ bỏ có trong [agy/README.vi.md](agy/README.vi.md).
 
 ## Gỡ cài đặt
 

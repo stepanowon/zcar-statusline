@@ -1,0 +1,5 @@
+{
+  "extends": "../codex/tsconfig.json",
+  "compilerOptions": { "typeRoots": ["../codex/node_modules/@types"] },
+  "include": ["*.ts", "../pane/*.ts", "../shared/*.ts"]
+}

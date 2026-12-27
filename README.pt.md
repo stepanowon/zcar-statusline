@@ -28,6 +28,7 @@ Também dá para mostrar o modelo, o contexto, o Git, os limites de uso e mais, 
 - [Configuração](#configuração)
 - [Como ler a tela](#como-ler-a-tela)
 - [Uso no Codex CLI (experimental)](#uso-no-codex-cli-experimental)
+- [Uso no Antigravity CLI (experimental)](#uso-no-antigravity-cli-experimental)
 - [Desinstalação](#desinstalação)
 - [Bom saber](#bom-saber)
 
@@ -180,6 +181,7 @@ A vírgula não separa as linhas, ela aparece no texto, e não é preciso usar a
 - A saída do seu próprio `statusLine` fica no topo, à direita do desenho, e os itens ocupam as linhas que sobram.
 - Com menos de quatro linhas livres, o desenho fica menor.
 - No Codex CLI, escolha com `light` em `~/.codex/zcar.json`. O Codex mostra no máximo três linhas na linha de status, então lá o desenho tem três linhas de altura.
+- No Antigravity CLI, escolha com `/zcar`. O desenho tem quatro linhas de altura, como no Claude Code.
 
 A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O carro passa correndo e salta, o gato persegue um novelo, o cachorrinho corre atrás de uma bola que quica e o pinguim entra gingando e desliza de barriga. O foguete voa entre as estrelas, o trem passa soltando fumaça, golfinhos saltam das ondas e uma chama acende as velas uma a uma. A coruja chega voando, olha ao redor de um galho e vai embora voando. Movem-se em velocidade constante, não importa quantos tokens sejam usados, e mudam junto com a luz. Começa ativado; `/zcar effect` o desativa, como diz também a linha abaixo da figura. As figuras são desenhadas em pontos, como as luzes da linha de status, e, em um terminal sem cores, como silhuetas, com olhos, janelas e outros detalhes vazados. Ocupam até oito linhas, incluindo essa, e não aparecem com menos de seis. Só aparece em um terminal e não tem botão no painel.
 
@@ -343,7 +345,29 @@ Escolha os itens em `~/.codex/zcar.json`. Uma `/` começa uma nova linha, e uma 
 | :---: |
 | ![Linha de status de três linhas no Codex CLI com o carro e seu scanner](images/codex-car.png) |
 
-O Codex redesenha a linha de status apenas uma vez por segundo, então a luz do scanner avança aos saltos, em uma única velocidade, enquanto tokens são usados, e a fogueira e a vela mudam de forma uma vez por segundo. Só três linhas são mostradas, por isso os itens da terceira e da quarta linha vêm depois do custo. Não há painel `/zcar`. Os detalhes e como desinstalar estão em [codex/README.pt.md](codex/README.pt.md).
+O Codex redesenha a linha de status apenas uma vez por segundo, então a luz do scanner avança aos saltos, em uma única velocidade, enquanto tokens são usados, e a fogueira e a vela mudam de forma uma vez por segundo. Só três linhas são mostradas, por isso os itens da terceira e da quarta linha vêm depois do custo. Envie apenas `$zcar` para abrir a tela de configuração em uma nova janela (Windows), ou escreva a alteração em seguida, como `$zcar owl`. Os detalhes e como desinstalar estão em [codex/README.pt.md](codex/README.pt.md).
+
+## Uso no Antigravity CLI (experimental)
+
+As mesmas figuras e itens podem ser mostrados em quatro linhas da linha de status do Antigravity CLI (`agy`). Ainda é experimental.
+
+É preciso ter o Antigravity CLI 1.6.2 ou mais recente (testado no 1.6.4), o Node.js 22.18 ou mais recente e o Git.
+
+```
+git clone https://github.com/stepanowon/zcar-statusline.git
+node zcar-statusline/agy/zcar.mjs install
+```
+
+Depois, no `agy`, defina a linha de status e recarregue as skills.
+
+```
+/statusline node "<caminho absoluto>/agy/statusline.mjs"
+/skills reload
+```
+
+Escreva o caminho completo, sem `~`. Se mover o repositório, repita os dois passos.
+
+Mude a figura, os itens e as cores com `/zcar`. O `agy` só atualiza a linha de status quando seu estado muda, então a figura não se move o tempo todo, mas assume uma nova pose a cada atualização. Os detalhes e como desinstalar estão em [agy/README.pt.md](agy/README.pt.md).
 
 ## Desinstalação
 

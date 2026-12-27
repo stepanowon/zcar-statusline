@@ -28,6 +28,7 @@ Auf Wunsch zeigt es auch Modell, Kontext, Git, Nutzungslimits und mehr an, sodas
 - [Einstellungen](#einstellungen)
 - [Die Anzeige lesen](#die-anzeige-lesen)
 - [Verwendung in Codex CLI (experimentell)](#verwendung-in-codex-cli-experimentell)
+- [Verwendung in Antigravity CLI (experimentell)](#verwendung-in-antigravity-cli-experimentell)
 - [Deinstallation](#deinstallation)
 - [Gut zu wissen](#gut-zu-wissen)
 
@@ -180,6 +181,7 @@ Ein Komma trennt die Zeilen nicht, sondern erscheint im Text; Anführungszeichen
 - Die Ausgabe einer eigenen `statusLine` steht ganz oben rechts neben dem Bild, und die Elemente nutzen die übrigen Zeilen.
 - Sind weniger als vier Zeilen frei, wird das Bild kleiner gezeichnet.
 - In Codex CLI wählst du es mit `light` in `~/.codex/zcar.json`. Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher ist das Bild dort drei Zeilen hoch.
+- In Antigravity CLI wählst du es mit `/zcar`. Das Bild ist wie in Claude Code vier Zeilen hoch.
 
 Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihre Art. Das Auto rast vorbei und springt, die Katze belauert ein Wollknäuel, der Welpe rennt einem hüpfenden Ball nach, und der Pinguin watschelt herein und rutscht auf dem Bauch davon. Die Rakete fliegt zwischen den Sternen, der Zug fährt unter seinem Rauch vorbei, Delfine springen aus den Wellen, und eine Flamme zündet die Kerzen der Reihe nach an. Die Eule fliegt herbei, schaut sich auf einem Ast um und fliegt wieder davon. Sie bewegen sich gleichmäßig schnell, egal wie viele Tokens verbraucht werden, und mit dem Licht wechselt auch die Figur. Das ist anfangs an; `/zcar effect` schaltet es aus, wie auch die Zeile unter der Figur sagt. Die Figuren sind wie die Lichter der Statuszeile aus Punkten gezeichnet, in einem Terminal ohne Farbe als Silhouetten, in denen etwa Augen und Fenster frei bleiben. Sie nehmen bis zu acht Zeilen ein, diese Zeile mitgezählt, und erscheinen nicht bei weniger als sechs. Der Effekt erscheint nur im Terminal und hat keinen Knopf im Fenster der Einstellungen.
 
@@ -343,7 +345,29 @@ Die Elemente legst du in `~/.codex/zcar.json` fest. Ein `/` beginnt eine neue Ze
 | :---: |
 | ![Eine dreizeilige Statuszeile in Codex CLI mit dem Auto und seinem Scanner](images/codex-car.png) |
 
-Codex zeichnet die Statuszeile nur einmal pro Sekunde neu. Deshalb bewegt sich das Licht des Scanners ruckweise und mit gleichbleibender Geschwindigkeit, solange Tokens verbraucht werden, und Lagerfeuer und Kerze ändern einmal pro Sekunde ihre Form. Es werden nur drei Zeilen angezeigt, daher folgen die Elemente der dritten und vierten Zeile auf die Kosten. Ein `/zcar`-Fenster gibt es nicht. Einzelheiten und eine Anleitung zum Entfernen stehen in [codex/README.de.md](codex/README.de.md).
+Codex zeichnet die Statuszeile nur einmal pro Sekunde neu. Deshalb bewegt sich das Licht des Scanners ruckweise und mit gleichbleibender Geschwindigkeit, solange Tokens verbraucht werden, und Lagerfeuer und Kerze ändern einmal pro Sekunde ihre Form. Es werden nur drei Zeilen angezeigt, daher folgen die Elemente der dritten und vierten Zeile auf die Kosten. Sende nur `$zcar`, um den Einstellungsbildschirm in einem neuen Fenster zu öffnen (Windows), oder schreib die Änderung dahinter, etwa `$zcar owl`. Einzelheiten und eine Anleitung zum Entfernen stehen in [codex/README.de.md](codex/README.de.md).
+
+## Verwendung in Antigravity CLI (experimentell)
+
+Dieselben Figuren und Elemente lassen sich auch in vier Zeilen der Statuszeile von Antigravity CLI (`agy`) anzeigen. Das ist noch experimentell.
+
+Benötigt werden Antigravity CLI 1.6.2 oder neuer (getestet mit 1.6.4), Node.js 22.18 oder neuer und Git.
+
+```
+git clone https://github.com/stepanowon/zcar-statusline.git
+node zcar-statusline/agy/zcar.mjs install
+```
+
+Richte dann in `agy` die Statuszeile ein und lade die Skills neu.
+
+```
+/statusline node "<absoluter Pfad>/agy/statusline.mjs"
+/skills reload
+```
+
+Gib den vollständigen Pfad ohne `~` an. Wenn du das Repository verschiebst, wiederhole beide Schritte.
+
+Figur, Elemente und Farben änderst du mit `/zcar`. `agy` aktualisiert die Statuszeile nur, wenn sich sein Zustand ändert. Die Figur bewegt sich deshalb nicht ständig, sondern nimmt bei jeder Aktualisierung eine neue Haltung ein. Einzelheiten und eine Anleitung zum Entfernen stehen in [agy/README.de.md](agy/README.de.md).
 
 ## Deinstallation
 

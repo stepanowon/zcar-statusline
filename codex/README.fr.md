@@ -64,6 +64,19 @@ Créez `~/.codex/zcar.json` (ou le même fichier dans votre dossier `CODEX_HOME`
 - Si votre Git est antérieur à 2.26, `diff` n'est pas affiché : avant de le lire, zcar lit la configuration de Git, ce qui demande Git 2.26 ou plus récent.
 - Git n'exécute rien de ce qu'un dossier définit. `branch` et `diff` lancent `git` dans le dossier de travail toutes les quelques secondes. Un dossier livré avec son propre `.git`, par exemple extrait d'une archive, peut indiquer dans sa configuration des commandes que `git diff` exécuterait : `core.fsmonitor`, ou le `clean` ou `process` d'un filtre. zcar les désactive. Les filtres de votre propre configuration Git, comme ceux de Git LFS, fonctionnent toujours ; les modifications des fichiers soumis à un filtre défini par le dossier sont comptées sans lui, et celles des sous-modules ne sont pas comptées. Corrigé dans la 0.2.4. Depuis la 0.3.1, `git diff` ne récupère plus non plus les objets manquants depuis un dépôt distant indiqué par le dossier, ce qui pouvait exécuter son `core.sshCommand`, et sous Windows, un `git.exe` placé dans le dossier n'est plus exécuté à la place de Git. Si vous utilisez une version antérieure, installez la nouvelle comme indiqué plus haut.
 
+### Modifier avec `$zcar`
+
+Tapez `$zcar` dans Codex, choisissez la skill zcar dans la liste, puis écrivez à la suite ce que vous voulez changer. Sans rien après, l'écran de réglage s'ouvre dans une nouvelle fenêtre : déplacez-vous avec ↑/↓, modifiez avec Espace et ←/→ ; chaque changement est enregistré aussitôt. La fenêtre ne s'ouvre que sous Windows ; sous macOS et Linux, la commande à lancer dans un terminal vous est donnée.
+
+```
+$zcar cat
+$zcar model effort / context 5h
+$zcar color amber blue
+$zcar sign one / two
+```
+
+C'est une skill, car un plugin Codex ne peut pas ajouter de commande slash comme `/zcar`. Le modèle exécute la commande de réglage à votre place, ce qui consomme quelques tokens, et Codex peut demander l'autorisation d'écrire `zcar.json` hors de l'espace de travail.
+
 ### Sans couleur
 
 Dans un terminal où `NO_COLOR` est défini, les éléments sont séparés par `|` au lieu de couleurs de fond, et la luminosité du scanner est rendue par des caractères ombrés (`·░▒▓█`). Les autres lumières sont dessinées en art ASCII ; le scanner de la voiture utilise les mêmes caractères ombrés.
@@ -74,7 +87,7 @@ Dans un terminal où `NO_COLOR` est défini, les éléments sont séparés par `
 - Codex affiche au plus trois rangées de ligne d'état : le feu de camp et la bougie, hauts de quatre rangées, sont donc dessinés sur trois rangées.
 - Les tokens par seconde sont calculés d'après la hausse du total au cours des cinq dernières secondes. Les lectures du cache ne sont pas comptées.
 - `duration` est mesuré depuis la création du fil : un fil repris affiche donc une durée longue.
-- Il n'y a ni `turns`, ni `week-opus`, `week-sonnet`, `week-fable`, ni panneau de réglages.
+- Il n'y a ni `turns`, ni `week-opus`, `week-sonnet`, `week-fable`. L'écran de réglage s'ouvre dans sa propre fenêtre, pas dans Codex.
 - Le coût n'est affiché que lorsque Codex le fournit.
 - La lumière devient violette quand le contexte atteint 85 % de la fenêtre, car Codex n'indique pas quand il compacte. Les couleurs pour une invite en attente, un outil en cours et un tour terminé n'existent que dans la version pour Claude Code. Pour la même raison, l'état de la session, toujours affiché avant `tok/s`, n'indique que `ctx full`, `working` et `idle`.
 

@@ -14,6 +14,7 @@ import '../resolve.mjs'
 const { createProvider } = await import('../provider.ts')
 const { createMeter } = await import('../motion.ts')
 const { KEPT, keep } = await import('../recent.ts')
+const { runCommand } = await import('../command.ts')
 
 const home = mkdtempSync(join(tmpdir(), 'zcar-'))
 const root = fileURLToPath(new URL('../..', import.meta.url))
@@ -514,4 +515,52 @@ test('a limit that leaves figures out keeps its items in place', async () => {
 
 test('draws an empty snapshot', async () => {
   assert.match(words(await read({})), /idle/)
+})
+
+const settings = () => JSON.parse(readFileSync(join(home, 'zcar.json'), 'utf8'))
+
+test('$zcar changes one setting at a time, and keeps the others', () => {
+  try {
+    configure({ items: 'model', mine: 1 })
+    for (const typed of ['car', 'color teal pink', 'model / / 5h', 'sign hello / world']) {
+      assert.ok(runCommand(typed).isOk, typed)
+    }
+    assert.deepEqual(settings(), {
+      items: 'model /  / 5h', mine: 1, light: 'sign', colors: 'teal pink', sign: ['hello', 'world'],
+    })
+    runCommand('off')
+    runCommand('color off')
+    assert.equal(settings().items, 'off')
+    assert.equal(settings().colors, 'off')
+    assert.match(runCommand('').text, /Light: sign[^]*Sign: hello \/ world[^]*Items: off[^]*Colors: off/)
+  } finally {
+    rmSync(join(home, 'zcar.json'), { force: true })
+  }
+})
+
+test('$zcar saves nothing it cannot use, nor over a broken file', () => {
+  try {
+    configure({ light: 'cat' })
+    for (const typed of ['dog', 'turns', 'color red', 'notify on', 'effect off', 'model model']) {
+      assert.equal(runCommand(typed).isOk, false, typed)
+    }
+    assert.deepEqual(settings(), { light: 'cat' })
+    configure('{ "light": ')
+    assert.equal(runCommand('owl').isOk, false)
+    assert.equal(readFileSync(join(home, 'zcar.json'), 'utf8'), '{ "light": ')
+  } finally {
+    rmSync(join(home, 'zcar.json'), { force: true })
+  }
+})
+
+test("the plugin's skill finds its script", () => {
+  const manifest = JSON.parse(readFileSync(join(root, '.codex-plugin/plugin.json'), 'utf8'))
+  const skill = join(root, manifest.skills, 'zcar')
+  assert.match(readFileSync(join(skill, 'SKILL.md'), 'utf8'), /^---\r?\nname: zcar\r?\n/)
+  const said = execFileSync(process.execPath, [join(skill, '../../zcar.mjs'), 'owl'], {
+    env: { ...process.env, CODEX_HOME: home },
+    encoding: 'utf8',
+  })
+  assert.match(said, /Saved\.\nLight: owl/)
+  rmSync(join(home, 'zcar.json'))
 })

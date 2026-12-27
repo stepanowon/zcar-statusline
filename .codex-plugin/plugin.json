@@ -7,6 +7,7 @@
   "repository": "https://github.com/stepanowon/zcar-statusline",
   "license": "MIT",
   "mcpServers": "./codex/mcp.json",
+  "skills": "./codex/skills/",
   "interface": {
     "displayName": "zcar statusline",
     "shortDescription": "Token speed, totals and session details in the footer",

@@ -64,6 +64,19 @@ Tạo `~/.codex/zcar.json` (hoặc cùng tệp đó trong thư mục `CODEX_HOME
 - Nếu Git cũ hơn 2.26 thì `diff` không hiển thị: trước khi đọc diff, zcar đọc cấu hình Git, việc này cần Git 2.26 trở lên.
 - Git không chạy lệnh nào do thư mục đặt ra. `branch` và `diff` chạy `git` trong thư mục làm việc vài giây một lần. Một thư mục đi kèm `.git` riêng, chẳng hạn được giải nén từ tệp nén, có thể ghi trong cấu hình những lệnh mà `git diff` sẽ chạy: `core.fsmonitor`, hoặc `clean` hay `process` của một bộ lọc. zcar tắt chúng đi. Các bộ lọc trong cấu hình Git của chính bạn, như của Git LFS, vẫn hoạt động; thay đổi ở các tệp chịu bộ lọc do thư mục đặt ra được đếm khi không qua bộ lọc, và thay đổi bên trong submodule không được đếm. Đã sửa ở 0.2.4. Từ 0.3.1, `git diff` cũng không còn tải các đối tượng bị thiếu từ remote do thư mục chỉ định, việc có thể chạy `core.sshCommand` của nó, và trên Windows, tệp `git.exe` nằm trong thư mục không còn được chạy thay cho Git. Nếu bạn đang dùng phiên bản cũ hơn, hãy lấy phiên bản mới như hướng dẫn ở trên.
 
+### Thay đổi bằng `$zcar`
+
+Gõ `$zcar` trong Codex, chọn skill zcar trong danh sách rồi viết tiếp nội dung muốn đổi. Nếu không viết gì thêm, màn hình cài đặt mở trong cửa sổ mới: di chuyển bằng ↑/↓, thay đổi bằng phím cách và ←/→, mỗi thay đổi được lưu ngay. Cửa sổ chỉ mở trên Windows; trên macOS và Linux, bạn sẽ nhận được lệnh để chạy trong terminal.
+
+```
+$zcar cat
+$zcar model effort / context 5h
+$zcar color amber blue
+$zcar sign one / two
+```
+
+Đây là một skill vì plugin Codex không thể thêm lệnh gạch chéo như `/zcar`. Mô hình chạy lệnh cài đặt thay bạn nên tốn một ít token, và Codex có thể xin phép ghi `zcar.json` nằm ngoài thư mục làm việc.
+
 ### Không dùng màu
 
 Trong terminal có đặt `NO_COLOR`, các mục được ngăn cách bằng `|` thay cho màu nền, và độ sáng của đèn quét được vẽ bằng ký tự đậm nhạt (`·░▒▓█`). Các ánh sáng khác được vẽ bằng ASCII art; đèn quét trên ô tô cũng dùng ký tự đậm nhạt.
@@ -74,7 +87,7 @@ Trong terminal có đặt `NO_COLOR`, các mục được ngăn cách bằng `|`
 - Codex chỉ hiện tối đa ba hàng của dòng trạng thái, nên lửa trại và nến vốn cao bốn hàng sẽ được vẽ cao ba hàng.
 - Token mỗi giây được tính từ lượng tổng token tăng thêm trong năm giây gần nhất. Lượt đọc bộ nhớ đệm không được tính.
 - `duration` được đo từ lúc tạo luồng, nên một luồng được mở lại sẽ hiện thời gian dài.
-- Không có `turns`, `week-opus`, `week-sonnet`, `week-fable` và bảng cài đặt.
+- Không có `turns`, `week-opus`, `week-sonnet`, `week-fable`. Màn hình cài đặt mở trong cửa sổ riêng, không nằm trong Codex.
 - Chi phí chỉ hiện khi Codex cung cấp giá trị.
 - Đèn chuyển sang màu tím khi ngữ cảnh đạt 85% cửa sổ, vì Codex không cho biết khi nào nó nén. Màu cho lời nhắc đang chờ, công cụ đang chạy và lượt đã kết thúc chỉ có ở bản cho Claude Code. Cũng vì vậy, trạng thái phiên, luôn hiện trước `tok/s`, chỉ gồm `ctx full`, `working` và `idle`.
 

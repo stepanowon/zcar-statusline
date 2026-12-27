@@ -28,6 +28,7 @@
 - [设置](#设置)
 - [如何看懂显示内容](#如何看懂显示内容)
 - [在 Codex CLI 中使用（实验性）](#在-codex-cli-中使用实验性)
+- [在 Antigravity CLI 中使用（实验性）](#在-antigravity-cli-中使用实验性)
 - [卸载](#卸载)
 - [注意事项](#注意事项)
 
@@ -180,6 +181,7 @@ claude plugin list
 - 如果同时显示你自己的 `statusLine` 输出，它会位于图案右侧的最上方，项目则使用剩余的行。
 - 可用的行不足四行时，图案也会画得更小。
 - 在 Codex CLI 中，通过 `~/.codex/zcar.json` 的 `light` 选择。Codex 的状态栏最多显示三行，因此图案的高度为三行。
+- 在 Antigravity CLI 中，通过 `/zcar` 选择。高度与 Claude Code 中一样为四行。
 
 所选灯光的形象会出现在提示符上方，各有各的动作：汽车飞驰并腾空跃起，猫走走停停地追毛线球，小狗追着弹跳的球跑，企鹅摇摇摆摆走几步后趴下滑行。火箭在星星间穿行，火车冒着烟驶过，海豚跃出波浪，火苗依次点亮蜡烛。猫头鹰飞来落在树枝上，四处张望后又飞走。无论使用多少令牌，速度都保持不变；更换灯光时形象也随之改变。默认开启，可用 `/zcar effect` 关闭，形象下方也会显示关闭方法。形象与状态栏的灯光一样用像素点绘制，在关闭颜色的终端中则绘制为剪影，眼睛、窗户等细节留空。连同这行提示最多占八行，不足六行时不显示。仅在终端中显示，面板中没有按钮。
 
@@ -343,7 +345,29 @@ codex plugin add zcar-statusline@zcar-statusline
 | :---: |
 | ![Codex CLI 中显示带扫描灯的汽车的三行状态栏](images/codex-car.png) |
 
-Codex 每秒只重绘一次状态栏，因此在消耗 token 期间，扫描灯会以固定速度一格一格地跳动，篝火和蜡烛也每秒变化一次形状。由于只显示三行，第三行和第四行的项目会接在费用之后。Codex 中没有 `/zcar` 面板。详细说明和卸载方法请参阅 [codex/README.zh.md](codex/README.zh.md)。
+Codex 每秒只重绘一次状态栏，因此在消耗 token 期间，扫描灯会以固定速度一格一格地跳动，篝火和蜡烛也每秒变化一次形状。由于只显示三行，第三行和第四行的项目会接在费用之后。只发送 `$zcar` 会在新窗口中打开设置界面（Windows），也可以在后面直接写上更改内容，例如 `$zcar owl`。详细说明和卸载方法请参阅 [codex/README.zh.md](codex/README.zh.md)。
+
+## 在 Antigravity CLI 中使用（实验性）
+
+同样的图案和项目也可以用四行显示在 Antigravity CLI（`agy`）的状态栏中。目前仍是实验性功能。
+
+需要 Antigravity CLI 1.6.2 或更高版本（已在 1.6.4 上确认）、Node.js 22.18 或更高版本，以及 Git。
+
+```
+git clone https://github.com/stepanowon/zcar-statusline.git
+node zcar-statusline/agy/zcar.mjs install
+```
+
+然后在 `agy` 中设置状态栏并重新加载技能。
+
+```
+/statusline node "<仓库的绝对路径>/agy/statusline.mjs"
+/skills reload
+```
+
+请写完整的绝对路径，不要使用 `~`。如果移动了仓库，请重新执行这两步。
+
+用 `/zcar` 更改图案、项目和颜色。`agy` 只在状态变化时更新状态栏，因此图案不会一直动，而是在每次更新时换一个姿势。详细说明和卸载方法请参阅 [agy/README.zh.md](agy/README.zh.md)。
 
 ## 卸载
 

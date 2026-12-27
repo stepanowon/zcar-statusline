@@ -28,6 +28,7 @@ También puedes mostrar el modelo, el contexto, Git, los límites de uso y más,
 - [Configuración](#configuración)
 - [Cómo leer la pantalla](#cómo-leer-la-pantalla)
 - [Uso en Codex CLI (experimental)](#uso-en-codex-cli-experimental)
+- [Uso en Antigravity CLI (experimental)](#uso-en-antigravity-cli-experimental)
 - [Desinstalación](#desinstalación)
 - [Conviene saber](#conviene-saber)
 
@@ -180,6 +181,7 @@ La coma no separa las líneas, sino que aparece en el texto, y no hacen falta co
 - La salida de tu propio `statusLine` va arriba, a la derecha del dibujo, y los elementos ocupan las filas que quedan.
 - Si hay menos de cuatro filas libres, el dibujo se hace más pequeño.
 - En Codex CLI se elige con `light` en `~/.codex/zcar.json`. Codex muestra como máximo tres filas de la línea de estado, así que allí el dibujo mide tres filas de alto.
+- En Antigravity CLI se elige con `/zcar`. Mide cuatro filas de alto, como en Claude Code.
 
 La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El coche pasa a toda velocidad y salta, el gato acecha un ovillo, el cachorro corre tras una pelota que bota y el pingüino entra balanceándose y se desliza sobre la barriga. El cohete vuela entre las estrellas, el tren pasa echando humo, los delfines saltan de las olas y una llama enciende las velas una a una. El búho llega volando, mira a su alrededor desde una rama y se va volando. Se mueven a velocidad constante, sin importar cuántos tokens se usen, y cambian junto con la luz. Al principio está activado; `/zcar effect` lo desactiva, como indica también la línea bajo la figura. Las figuras se dibujan con puntos, como las luces de la línea de estado, y en una terminal sin color como siluetas, con los ojos, las ventanas y otros detalles en hueco. Ocupan hasta ocho filas, incluida esa línea, y no aparecen con menos de seis. Solo aparece en una terminal y no tiene botón en el panel.
 
@@ -343,7 +345,29 @@ Elige los elementos en `~/.codex/zcar.json`. Una `/` empieza una línea nueva, y
 | :---: |
 | ![Línea de estado de tres filas en Codex CLI con el coche y su escáner](images/codex-car.png) |
 
-Codex redibuja la línea de estado solo una vez por segundo, así que la luz del escáner avanza a saltos y a una única velocidad mientras se usan tokens, y la hoguera y la vela cambian de forma una vez por segundo. Solo se muestran tres filas, por lo que los elementos de la tercera y la cuarta línea van después del coste. No hay panel `/zcar`. Los detalles y la forma de desinstalarlo están en [codex/README.es.md](codex/README.es.md).
+Codex redibuja la línea de estado solo una vez por segundo, así que la luz del escáner avanza a saltos y a una única velocidad mientras se usan tokens, y la hoguera y la vela cambian de forma una vez por segundo. Solo se muestran tres filas, por lo que los elementos de la tercera y la cuarta línea van después del coste. Envía solo `$zcar` para abrir la pantalla de configuración en una ventana nueva (Windows), o escribe el cambio a continuación, como `$zcar owl`. Los detalles y la forma de desinstalarlo están en [codex/README.es.md](codex/README.es.md).
+
+## Uso en Antigravity CLI (experimental)
+
+Las mismas figuras y elementos se pueden mostrar en cuatro filas de la línea de estado de Antigravity CLI (`agy`). Aún es experimental.
+
+Necesita Antigravity CLI 1.6.2 o posterior (probado en 1.6.4), Node.js 22.18 o posterior y Git.
+
+```
+git clone https://github.com/stepanowon/zcar-statusline.git
+node zcar-statusline/agy/zcar.mjs install
+```
+
+Después, en `agy`, configura la línea de estado y recarga las skills.
+
+```
+/statusline node "<ruta absoluta>/agy/statusline.mjs"
+/skills reload
+```
+
+Escribe la ruta completa, sin `~`. Si mueves el repositorio, repite ambos pasos.
+
+Cambia la figura, los elementos y los colores con `/zcar`. `agy` solo actualiza la línea de estado cuando cambia su estado, así que la figura no se mueve todo el tiempo, sino que toma una pose nueva en cada actualización. Los detalles y la forma de desinstalarlo están en [agy/README.es.md](agy/README.es.md).
 
 ## Desinstalación
 

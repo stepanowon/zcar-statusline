@@ -21,8 +21,8 @@ import type { Config } from './config'
 import { drawFire, drawRows } from './fire'
 import { type Node, countNodes, text } from './node'
 
-/** Codex cuts a status line below its third row, however tall the window. */
-const MAX_ROWS = 3
+/** Codex cuts a status line below its third row, however tall the window: seen up to 0.180.0. */
+export const MAX_ROWS = 3
 /** Codex refuses a larger tree. */
 const MAX_NODES = 256
 const TONES: Tones = { success: 'green', warning: 'yellow', error: 'red' }

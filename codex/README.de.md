@@ -64,6 +64,19 @@ Lege `~/.codex/zcar.json` an (bzw. dieselbe Datei in deinem `CODEX_HOME`-Ordner)
 - Ist dein Git älter als 2.26, wird `diff` nicht angezeigt: Bevor zcar den Diff liest, liest es die Git-Konfiguration, und dafür braucht es Git 2.26 oder neuer.
 - Git führt nichts aus, was ein Ordner festlegt. `branch` und `diff` starten alle paar Sekunden `git` im Arbeitsordner. Ein Ordner, der mit seinem eigenen `.git` kommt, etwa aus einem entpackten Archiv, kann in seiner Konfiguration Befehle festlegen, die `git diff` ausführen würde: `core.fsmonitor` oder `clean` bzw. `process` eines Filters. zcar schaltet sie ab. Filter aus deiner eigenen Git-Konfiguration, etwa die von Git LFS, laufen weiter; Änderungen an Dateien unter einem Filter des Ordners werden ohne ihn gezählt, Änderungen in Submodulen gar nicht. Behoben in 0.2.4. Seit 0.3.1 holt `git diff` auch keine fehlenden Objekte mehr von einem Remote, das der Ordner angibt, was dessen `core.sshCommand` ausführen konnte, und unter Windows wird eine `git.exe` im Ordner nicht mehr anstelle von Git ausgeführt. Hol dir wie oben beschrieben die neue Version, wenn du eine ältere nutzt.
 
+### Mit `$zcar` ändern
+
+Gib in Codex `$zcar` ein, wähle den Skill zcar aus der Liste und schreib dahinter, was du ändern willst. Ohne weitere Angabe öffnet sich der Einstellungsbildschirm in einem neuen Fenster: mit ↑/↓ bewegen, mit Leertaste und ←/→ ändern; jede Änderung wird sofort gespeichert. Das Fenster öffnet sich nur unter Windows; unter macOS und Linux wird dir der Befehl für ein Terminal genannt.
+
+```
+$zcar cat
+$zcar model effort / context 5h
+$zcar color amber blue
+$zcar sign one / two
+```
+
+Es ist ein Skill, weil ein Codex-Plugin keinen Slash-Befehl wie `/zcar` hinzufügen kann. Das Modell führt den Einstellungsbefehl für dich aus. Das kostet ein paar Tokens, und Codex fragt eventuell nach, bevor `zcar.json` außerhalb des Arbeitsbereichs geschrieben wird.
+
 ### Ohne Farbe
 
 In einem Terminal mit gesetztem `NO_COLOR` werden die Elemente statt durch Hintergrundfarben durch `|` getrennt, und die Helligkeit des Scanners wird mit schattierten Zeichen (`·░▒▓█`) dargestellt. Die übrigen Lichter werden als ASCII-Art gezeichnet; der Scanner des Autos ist ebenso schattiert.
@@ -74,7 +87,7 @@ In einem Terminal mit gesetztem `NO_COLOR` werden die Elemente statt durch Hinte
 - Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher werden das vierzeilige Lagerfeuer und die Kerze drei Zeilen hoch gezeichnet.
 - Tokens pro Sekunde werden daraus berechnet, wie stark die Gesamtzahl in den letzten fünf Sekunden gestiegen ist. Cache-Lesezugriffe zählen nicht mit.
 - `duration` wird ab dem Anlegen des Threads gemessen, daher zeigt ein fortgesetzter Thread eine lange Zeit.
-- Es gibt kein `turns`, `week-opus`, `week-sonnet` oder `week-fable` und kein Einstellungsfenster.
+- Es gibt kein `turns`, `week-opus`, `week-sonnet` oder `week-fable`. Der Einstellungsbildschirm öffnet sich in einem eigenen Fenster, nicht in Codex.
 - Die Kosten werden nur angezeigt, wenn Codex sie liefert.
 - Das Licht wird violett, wenn der Kontext 85% des Fensters erreicht, da Codex nicht mitteilt, wann es komprimiert. Die Farben für eine wartende Eingabe, ein laufendes Werkzeug und einen beendeten Durchgang gibt es nur in der Version für Claude Code. Aus demselben Grund zeigt der Sitzungsstatus, der immer vor `tok/s` steht, nur `ctx full`, `working` und `idle`.
 

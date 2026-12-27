@@ -64,6 +64,19 @@ Crie `~/.codex/zcar.json` (ou o mesmo arquivo na sua pasta `CODEX_HOME`) e a mud
 - Se o seu Git for anterior ao 2.26, `diff` não aparece: antes de lê-lo, o zcar lê a configuração do Git, o que exige Git 2.26 ou mais recente.
 - O Git não executa nada que uma pasta defina. `branch` e `diff` executam `git` na pasta de trabalho a cada poucos segundos. Uma pasta que chega com seu próprio `.git`, como uma extraída de um arquivo compactado, pode indicar na configuração comandos que o `git diff` executaria: `core.fsmonitor`, ou o `clean` ou `process` de um filtro. O zcar os desativa. Os filtros da sua própria configuração do Git, como os do Git LFS, continuam funcionando; as mudanças em arquivos sob um filtro definido pela pasta são contadas sem ele, e as mudanças dentro de submódulos não são contadas. Corrigido na 0.2.4. Desde a 0.3.1, o `git diff` também não busca mais objetos ausentes em um remoto indicado pela pasta, o que podia executar o `core.sshCommand` dela, e no Windows um `git.exe` que esteja na pasta não é mais executado no lugar do Git. Se estiver usando uma versão anterior, obtenha a nova como mostrado acima.
 
+### Alterar com `$zcar`
+
+Digite `$zcar` no Codex, escolha a skill zcar na lista e escreva em seguida o que quer alterar. Sem nada depois, a tela de configuração abre em uma nova janela: mova-se com ↑/↓ e altere com Espaço e ←/→; cada alteração é salva na hora. A janela só abre no Windows; no macOS e no Linux você recebe o comando para executar em um terminal.
+
+```
+$zcar cat
+$zcar model effort / context 5h
+$zcar color amber blue
+$zcar sign one / two
+```
+
+É uma skill porque um plugin do Codex não pode adicionar um comando de barra como `/zcar`. O modelo executa o comando de configuração por você, o que gasta alguns tokens, e o Codex pode pedir aprovação para gravar `zcar.json` fora do espaço de trabalho.
+
 ### Sem cor
 
 Em um terminal com `NO_COLOR` definido, os itens são separados por `|` em vez de cores de fundo, e o brilho do scanner é desenhado com caracteres sombreados (`·░▒▓█`). As outras luzes são desenhadas como arte ASCII; o scanner do carro usa o mesmo sombreado.
@@ -74,7 +87,7 @@ Em um terminal com `NO_COLOR` definido, os itens são separados por `|` em vez d
 - O Codex mostra no máximo três linhas na linha de status, então a fogueira e a vela, de quatro linhas, aparecem com três linhas de altura.
 - Os tokens por segundo são calculados pelo quanto o total cresceu nos últimos cinco segundos. Leituras de cache ficam de fora.
 - `duration` é medido desde a criação da thread, então uma thread retomada mostra um tempo longo.
-- Não há `turns`, `week-opus`, `week-sonnet` nem `week-fable`, nem painel de configurações.
+- Não há `turns`, `week-opus`, `week-sonnet` nem `week-fable`. A tela de configuração abre em uma janela própria, não dentro do Codex.
 - O custo só aparece quando o Codex o fornece.
 - A luz fica violeta quando o contexto chega a 85% da janela, pois o Codex não informa quando compacta. As cores de resposta pendente, ferramenta em execução e turno concluído existem só na versão para Claude Code. Pelo mesmo motivo, o estado da sessão, sempre exibido antes de `tok/s`, mostra apenas `ctx full`, `working` e `idle`.
 
