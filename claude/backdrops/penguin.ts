@@ -26,7 +26,7 @@ const STYLE = `${TWINKLE}
 .snow{animation:fall 34s linear infinite}
 @keyframes drift{from{transform:translate(-60px,8px);opacity:0.45}to{transform:translate(60px,-12px);opacity:0.8}}
 @keyframes waddle{from{transform:rotate(-8deg)}to{transform:rotate(8deg)}}
-@keyframes step{from{transform:translateY(0)}to{transform:translateY(-11px)}}
+@keyframes step{from{transform:translateY(0)}to{transform:translateY(-9px)}}
 @keyframes walk{0%{transform:translateX(-470px)}28%,100%{transform:translateX(0)}}
 @keyframes drop{0%,27%{transform:rotate(0deg);opacity:1}29.6%{transform:translate(26px,-12px) rotate(66deg);opacity:1}29.9%,100%{transform:translate(26px,-12px) rotate(72deg);opacity:0}}
 @keyframes slide{0%,29.6%{transform:translateX(-880px);opacity:0}29.8%{transform:translateX(-880px);opacity:1;animation-timing-function:cubic-bezier(0.3,0.2,0.75,0.85)}47%{transform:translateX(480px);opacity:1}48%,100%{transform:translateX(480px);opacity:0}}
@@ -36,19 +36,19 @@ const STYLE = `${TWINKLE}
 @keyframes fall{from{transform:translateY(0)}to{transform:translateY(${HEIGHT}px)}}
 `
 
-/** A foot with three toes, its heel under the body. */
+/** A foot with three toes. Its upper half is under the body, however that leans. */
 const foot = (x: number, name: string) =>
-  `<g transform="translate(${x} 0)"><path class="${name}" fill="#f29a2e" stroke="#c8741a" stroke-width="2" stroke-linejoin="round" d="M-8 -24H8V-13C19 -11 26 -3 26 6Q18 1 13 8Q6 2 0 8Q-6 2 -13 8Q-18 1 -26 6C-26 -3 -19 -11 -8 -13Z"/></g>`
+  `<g transform="translate(${x} 0)"><path class="${name}" fill="#f29a2e" stroke="#c8741a" stroke-width="2" stroke-linejoin="round" d="M-13 -26H13C18 -16 25 -4 26 7Q18 3 13 10Q6 4 0 10Q-6 4 -13 10Q-18 3 -26 7C-25 -4 -18 -16 -13 -26Z"/></g>`
 
 /** A penguin on its feet, which its body leaves in sight. */
 const standing = (pace: string) =>
   [
-    '<ellipse cy="2" rx="50" ry="8" fill="#5f8cae" opacity="0.5"/>',
-    foot(-25, 'foot'),
-    foot(25, 'foot b'),
-    `<g class="waddle ${pace}"><g transform="translate(0 -14)">`,
+    '<ellipse cy="7" rx="54" ry="8" fill="#5f8cae" opacity="0.5"/>',
+    foot(-23, 'foot'),
+    foot(23, 'foot b'),
+    `<g class="waddle ${pace}"><g transform="translate(0 -4)">`,
     '<path fill="#1a2233" d="M-44 -72Q-86 -62 -84 -40Q-60 -42 -38 -50ZM44 -72Q86 -62 84 -40Q60 -42 38 -50Z"/>',
-    '<path fill="#1a2233" d="M0 -168C34 -168 40 -140 40 -118C56 -84 52 -4 0 -4C-52 -4 -56 -84 -40 -118C-40 -140 -34 -168 0 -168Z"/>',
+    '<path fill="#1a2233" d="M0 -168C34 -168 40 -140 40 -118C55 -84 58 -32 44 -12Q36 -2 0 -2Q-36 -2 -44 -12C-58 -32 -55 -84 -40 -118C-40 -140 -34 -168 0 -168Z"/>',
     '<path fill="#f6f8fb" d="M0 -98C32 -98 38 -10 0 -10C-38 -10 -32 -98 0 -98ZM-16 -146C-32 -144 -28 -108 0 -106C28 -108 32 -144 16 -146Q0 -146 0 -136Q0 -146 -16 -146Z"/>',
     '<circle cx="-13" cy="-130" r="5" fill="#10141e"/><circle cx="13" cy="-130" r="5" fill="#10141e"/><path fill="#f29a2e" d="M-9 -122H9L0 -108Z"/>',
     '</g></g>',
@@ -58,7 +58,7 @@ const standing = (pace: string) =>
 const lying = [
   '<ellipse cy="2" rx="104" ry="8" fill="#5f8cae" opacity="0.5"/>',
   `<g fill="#ffffff">${many(7, i => `<g transform="translate(${-92 - i * 11} ${-6 - (i % 3) * 9})"><circle class="spray" r="${4 + (i % 3) * 2}" opacity="0.8" style="animation-delay:${round(-i * 0.13)}s"/></g>`)}</g>`,
-  '<path fill="#f29a2e" stroke="#c8741a" stroke-width="2" stroke-linejoin="round" d="M-82 -34L-112 -52Q-114 -44 -124 -44Q-120 -36 -128 -30Q-118 -28 -116 -20L-84 -22ZM-84 -20L-114 -22Q-114 -14 -124 -12Q-118 -6 -122 2Q-112 -1 -106 4L-82 -6Z"/>',
+  '<path transform="translate(8 0)" fill="#f29a2e" stroke="#c8741a" stroke-width="2" stroke-linejoin="round" d="M-82 -34L-112 -52Q-114 -44 -124 -44Q-120 -36 -128 -30Q-118 -28 -116 -20L-84 -22ZM-84 -20L-114 -22Q-114 -14 -124 -12Q-118 -6 -122 2Q-112 -1 -106 4L-82 -6Z"/>',
   '<path fill="#1a2233" d="M-92 -18C-98 -52 -52 -76 0 -74C32 -74 46 -92 74 -90C104 -88 116 -62 106 -44C92 -20 60 -4 10 -2C-40 0 -88 -2 -92 -18Z"/>',
   '<path fill="#f6f8fb" d="M-84 -10C-50 -34 14 -30 66 -34C72 -44 62 -58 70 -70C82 -76 98 -70 100 -58C104 -48 104 -40 98 -34C84 -14 50 -3 10 -2C-40 0 -76 -2 -84 -10Z"/>',
   '<circle cx="86" cy="-60" r="5" fill="#10141e"/><path fill="#f29a2e" d="M102 -62L126 -52L102 -46Z"/>',
