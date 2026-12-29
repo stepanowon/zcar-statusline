@@ -1,7 +1,8 @@
 import { lettersOf } from '../../shared/sign'
-import { type Backdrop, HEIGHT, LEFT, RIGHT, WIDTH, at, blur, drawing, fill, linear, many, radial, skyline } from './kit'
+import { type Backdrop, HEIGHT, LEFT, RIGHT, WIDTH, at, blur, drawing, fill, linear, lower, many, radial, skyline } from './kit'
 
 const STYLE = `
+${lower('board', 125)}
 .glow{animation:glow 4s ease-in-out infinite alternate}
 .bulb{animation:glow 2.8s ease-in-out infinite alternate}
 .bulb.b{animation-delay:-2.8s}
@@ -72,10 +73,10 @@ export const SIGN_BACKDROP: Backdrop = {
         // The person's sign.
         at(RIGHT, 540, [
           '<path stroke="#2c2840" stroke-width="16" d="M-90 90V351M90 90V351"/><path stroke="#2c2840" stroke-width="5" d="M-90 120L90 335M90 120L-90 335"/>',
-          '<ellipse rx="330" ry="230" fill="url(#gold)"/>',
+          '<g class="board"><ellipse rx="330" ry="230" fill="url(#gold)"/>',
           '<rect x="-150" y="-96" width="300" height="192" rx="14" fill="#3a2a4a"/><rect x="-130" y="-72" width="260" height="144" rx="6" fill="#0c0a14"/>',
           `<g fill="#ffdc80"><g class="bulb">${bulbs(0)}</g><g class="bulb b">${bulbs(1)}</g></g>`,
-          `<g font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle">${wordsOn(words)}</g>`,
+          `<g font-family="ui-monospace, Consolas, monospace" font-weight="700" text-anchor="middle">${wordsOn(words)}</g></g>`,
         ], 0.9),
       ],
     ),

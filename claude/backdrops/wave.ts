@@ -1,5 +1,5 @@
 import { hash } from '../../shared/scene'
-import { type Backdrop, HEIGHT, LEFT, RIGHT, TWINKLE, WIDTH, at, drawing, fill, linear, many, radial, round, stars } from './kit'
+import { type Backdrop, HEIGHT, LEFT, RIGHT, TWINKLE, WIDTH, at, drawing, fill, linear, lower, many, radial, round, stars } from './kit'
 
 /** A swell comes round again after this much, so it runs on without a seam. */
 const SWELL = 400
@@ -9,6 +9,7 @@ const LAP = 7
 // A leap takes the first third of a lap: evenly across, up and down as things
 // fall, the nose up and then down. In the rest the dolphin turns, deep under water.
 const STYLE = `${TWINKLE}
+${lower('lighthouse', 45)}
 .swell{animation:run 26s linear infinite}
 .swell.b{animation-duration:19s;animation-direction:reverse}
 .swell.c{animation-duration:14s}
@@ -87,12 +88,14 @@ export const WAVE_BACKDROP: Backdrop = {
         ], 0.36),
         swell(752, 24, '#14506a', 0.2, 'a'),
         // The lighthouse on its rock.
+        '<g class="lighthouse">',
         at(LEFT, 800, [
           '<path fill="#0f1f2a" d="M-170 30L-120 -30L-60 -52L40 -56L96 -24L160 30Z"/>',
           '<path fill="#e6e2d6" d="M-30 -54L-20 -262H20L30 -54Z"/><path fill="#c23b34" d="M-27.5 -106L-25 -158H25L27.5 -106ZM-22.5 -210L-20 -262H20L22.5 -210Z"/>',
           '<path fill="#1a2630" d="M-30 -262H30V-272H-30ZM-20 -306H20L0 -330Z"/><rect x="-15" y="-306" width="30" height="34" fill="#ffe9a8"/>',
           '<g class="lamp"><circle cy="-289" r="170" fill="url(#light)"/></g>',
         ]),
+        '</g>',
         swell(812, 34, '#0f4059', 0.3, 'b'),
         // They come out from behind the next swell, and go in behind it.
         dolphin(RIGHT, 560, false, 0, 311),

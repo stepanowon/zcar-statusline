@@ -3,6 +3,8 @@
 // The conversation covers the middle, so what a scene is about stands at `LEFT`
 // and `RIGHT`, not so far out that a narrow window crops it. Everything has its
 // place in the plain markup, where it stays for one who asked for less motion.
+// A low, wide window shows the foot of the picture and cuts off its top, so what
+// matters stands low, or comes down there by `lower`.
 // Nothing may flash: no part goes from light to dark faster than in a second.
 // A style's transform takes the place of an attribute's, so what moves is put
 // in its place by a group around it.
@@ -51,11 +53,24 @@ export const fill = (paint: string) => `<rect width="${WIDTH}" height="${HEIGHT}
 
 export const drawing = (style: string, defs: string[], parts: string[]) =>
   [
-    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="xMidYMid slice">`,
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="xMidYMax slice">`,
     `<style>${style}</style><defs>${defs.join('')}</defs>`,
     ...parts,
     '</svg>',
   ].join('')
+
+/** From these shapes of the window on, the share of its way that a part has come down. */
+const LOW_WINDOWS = [
+  ['19/10', 0.5],
+  ['23/10', 1],
+  ['28/10', 1.4],
+] as const
+
+/** The style that brings the parts of a class down, by about `by`, as the window gets lower. */
+export const lower = (name: string, by: number) =>
+  LOW_WINDOWS.map(
+    ([shape, share]) => `@media (min-aspect-ratio:${shape}){.${name}{transform:translateY(${round(by * share)}px)}}`,
+  ).join('\n')
 
 /** The style of `stars`, a few of which twinkle. */
 export const TWINKLE = `

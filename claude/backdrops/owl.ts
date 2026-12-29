@@ -1,4 +1,4 @@
-import { type Backdrop, FIREFLIES, HEIGHT, LEFT, RIGHT, TWINKLE, WIDTH, at, blur, drawing, fill, fireflies, forest, linear, many, radial, stars } from './kit'
+import { type Backdrop, FIREFLIES, HEIGHT, LEFT, RIGHT, TWINKLE, WIDTH, at, blur, drawing, fill, fireflies, forest, linear, lower, many, radial, stars } from './kit'
 
 /** The seconds for the owl to come, sit, leave and stay away. */
 const LAP = 20
@@ -6,6 +6,8 @@ const LAP = 20
 // It comes in the first quarter of a lap, sits for the next, and then flies back
 // to where it came from. Its wings are folded only while it sits.
 const STYLE = `${TWINKLE}${FIREFLIES}
+${lower('moon', 120)}
+${lower('perch', 185)}
 .look{animation:look 6s ease-in-out infinite}
 .blink{animation:blink 5s linear infinite}
 .mist{animation:drift 24s ease-in-out infinite alternate}
@@ -51,7 +53,7 @@ export const OWL_BACKDROP: Backdrop = {
       [
         fill('url(#sky)'),
         stars(80, 520),
-        at(RIGHT - 10, 400, ['<circle r="330" fill="url(#halo)"/><circle r="142" fill="#f2ecc8"/><g fill="#dcd4a4"><circle cx="-76" cy="-50" r="20"/><circle cx="80" cy="-70" r="14"/><circle cx="-92" cy="34" r="13"/><circle cx="96" cy="26" r="22"/></g>']),
+        at(RIGHT - 10, 400, ['<g class="moon"><circle r="330" fill="url(#halo)"/><circle r="142" fill="#f2ecc8"/><g fill="#dcd4a4"><circle cx="-76" cy="-50" r="20"/><circle cx="80" cy="-70" r="14"/><circle cx="-92" cy="34" r="13"/><circle cx="96" cy="26" r="22"/></g></g>']),
         `<path fill="#1d4048" d="${forest(26, 800, 260, 151)}M0 780H${WIDTH}V${HEIGHT}H0Z"/>`,
         '<ellipse class="mist" cx="800" cy="800" rx="1000" ry="46" fill="#a8ccc8" opacity="0.3" filter="url(#soft)"/>',
         `<path fill="#10282e" d="${forest(17, 900, 330, 161)}M0 880H${WIDTH}V${HEIGHT}H0Z"/>`,
@@ -67,6 +69,7 @@ export const OWL_BACKDROP: Backdrop = {
           `<path fill="#2e5a48" d="${many(7, i => `M${128 + i * 11} ${-640 - (i % 3) * 7}q${i % 2 ? 24 : -14} -26 4 -46q18 22 -4 46Z`)}"/>`,
         ]),
         // The branch, and the owl on it.
+        '<g class="perch">',
         at(RIGHT, 560, [
           '<path fill="none" stroke="#2a1f1b" stroke-width="26" stroke-linecap="round" d="M330 -40C200 0 100 10 -120 18"/><path fill="none" stroke="#2a1f1b" stroke-width="12" stroke-linecap="round" d="M-60 16C-90 40 -110 44 -136 70M150 0C130 40 136 60 112 92"/>',
           `<path fill="#2e5a48" d="${many(6, i => `M${-140 + i * 9} ${66 - (i % 3) * 14}q${i % 2 ? 22 : -24} 14 -8 38q22 -14 8 -38Z`)}${many(5, i => `M${112 + (i % 2) * 8} ${84 - i * 10}q-26 10 -18 34q24 -8 18 -34Z`)}"/>`,
@@ -82,6 +85,7 @@ export const OWL_BACKDROP: Backdrop = {
           '<path fill="#e8a040" d="M-8 -122H8L0 -102Z"/><path fill="none" stroke="#e8a040" stroke-width="7" stroke-linecap="round" d="M-26 4V20M-16 4V22M16 4V22M26 4V20"/>',
           '</g></g></g>',
         ]),
+        '</g>',
         fireflies(12, LEFT + 60, 780, 330, 171),
         fireflies(12, RIGHT, 800, 330, 181),
       ],

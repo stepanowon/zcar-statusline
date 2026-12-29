@@ -1,9 +1,10 @@
 import { hash } from '../../shared/scene'
-import { type Backdrop, HEIGHT, LEFT, RIGHT, WIDTH, at, blur, drawing, fill, linear, many, radial, round, skyline } from './kit'
+import { type Backdrop, HEIGHT, LEFT, RIGHT, WIDTH, at, blur, drawing, fill, linear, lower, many, radial, round, skyline } from './kit'
 
 const LAMPS = ['#ffb45a', '#ff7a5a', '#7ac8e8', '#ffd98a', '#c890e0']
 
 const STYLE = `
+${lower('hanging', 265)}
 .rain{animation:rain 5s linear infinite}
 .rain.far{animation-duration:8s}
 .steam{animation:steam 7s ease-in-out infinite}
@@ -44,7 +45,7 @@ export const COFFEE_BACKDROP: Backdrop = {
         `<path fill="#2c1a12" d="M0 0H${WIDTH}V34H0ZM440 0H462V${HEIGHT}H440ZM1138 0H1160V${HEIGHT}H1138ZM0 470H440V484H0ZM1160 470H${WIDTH}V484H1160Z"/>`,
         // A lamp over the counter.
         at(LEFT, 0, [
-          '<path stroke="#120b08" stroke-width="5" d="M0 0V176"/><g class="lamp"><circle cy="250" r="280" fill="url(#light)"/></g><path fill="#b8503a" d="M-20 172H20L76 238H-76Z"/><path fill="#ffe6ac" d="M-60 238H60A60 26 0 0 1 -60 238Z"/>',
+          '<g class="hanging"><path stroke="#120b08" stroke-width="5" d="M0 -400V176"/><g class="lamp"><circle cy="250" r="280" fill="url(#light)"/></g><path fill="#b8503a" d="M-20 172H20L76 238H-76Z"/><path fill="#ffe6ac" d="M-60 238H60A60 26 0 0 1 -60 238Z"/></g>',
         ]),
         `<rect y="838" width="${WIDTH}" height="162" fill="url(#wood)"/><rect y="832" width="${WIDTH}" height="12" fill="#a0683e"/><path stroke="#1c0f0a" stroke-width="2" opacity="0.4" fill="none" d="M0 890Q400 880 800 892T1600 886M0 946Q500 956 900 944T1600 950"/>`,
         // A plant, and beans that were spilt.

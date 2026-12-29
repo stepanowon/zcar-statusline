@@ -1,7 +1,8 @@
 import { hash } from '../../shared/scene'
-import { type Backdrop, LEFT, RIGHT, TWINKLE, WIDTH, at, crescent, drawing, fill, linear, many, radial, round } from './kit'
+import { type Backdrop, LEFT, RIGHT, TWINKLE, WIDTH, at, crescent, drawing, fill, linear, lower, many, radial, round } from './kit'
 
 const STYLE = `${TWINKLE}
+${lower('window', 130)}
 .glow{animation:glow 3s ease-in-out infinite alternate}
 .flame{animation:sway 2.6s ease-in-out infinite alternate}
 @keyframes glow{from{opacity:0.8}to{opacity:1}}
@@ -38,6 +39,7 @@ export const CANDLE_BACKDROP: Backdrop = {
       [
         fill('url(#wall)'),
         // The window, the moon in it.
+        '<g class="window">',
         at(LEFT, 380, [
           '<rect x="-128" y="-210" width="256" height="420" fill="#4a2d20"/><rect x="-112" y="-194" width="224" height="388" fill="url(#night)"/>',
           `<g fill="#f4f1e2">${many(16, i => `<circle cx="${round((hash(i, 81) - 0.5) * 210)}" cy="${round((hash(i, 82) - 0.5) * 370)}" r="${round(0.9 + hash(i, 83))}"${i % 3 === 0 ? ' class="twinkle"' : ''}/>`)}</g>`,
@@ -45,6 +47,7 @@ export const CANDLE_BACKDROP: Backdrop = {
           '<path fill="#0c1426" d="M-112 194V120L-60 70L-10 130L50 84L112 140V194Z"/>',
           '<path fill="#4a2d20" d="M-6 -194H6V194H-6ZM-112 -8H112V4H-112Z"/><rect x="-146" y="206" width="292" height="20" fill="#5e3a28"/>',
         ]),
+        '</g>',
         // A picture on the other wall.
         '<rect x="1250" y="200" width="130" height="170" fill="#5e3a28"/><rect x="1262" y="212" width="106" height="146" fill="#2a2a3a"/><path fill="#3d4a5e" d="M1262 358V310L1296 268L1322 304L1342 284L1368 316V358Z"/>',
         `<rect y="820" width="${WIDTH}" height="180" fill="url(#wood)"/><rect y="816" width="${WIDTH}" height="10" fill="#7a4a30"/>`,

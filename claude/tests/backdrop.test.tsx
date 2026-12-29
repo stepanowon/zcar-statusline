@@ -101,6 +101,8 @@ for (const light of LIGHTS) {
     const named = Array.from(scene.matchAll(/url\(#(\w+)\)/g), ([, id]) => id)
     expect(named.filter(id => !scene.includes(`id="${id}"`))).toEqual([])
     expect(BACKDROPS[light].alt === '').toBe(false)
+    // A low window cuts off the sky, and not the ground that the figures are on.
+    expect(scene.includes('preserveAspectRatio="xMidYMax slice"')).toBe(true)
   })
 }
 

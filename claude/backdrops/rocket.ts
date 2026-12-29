@@ -1,7 +1,9 @@
 import { hash } from '../../shared/scene'
-import { type Backdrop, HEIGHT, LEFT, RIGHT, WIDTH, at, drawing, fill, linear, many, radial, round } from './kit'
+import { type Backdrop, HEIGHT, LEFT, RIGHT, WIDTH, at, drawing, fill, linear, lower, many, radial, round } from './kit'
 
 const STYLE = `
+${lower('planet', 180)}
+${lower('high', 95)}
 .pass{animation:pass 60s linear infinite}
 .pass.near{animation-duration:28s}
 .ship{animation:float 6s ease-in-out infinite alternate}
@@ -44,11 +46,15 @@ export const ROCKET_BACKDROP: Backdrop = {
         passing(80, 1.1, 91, 'far'),
         passing(26, 2, 95, 'near'),
         // The planet, half its ring before it.
+        '<g class="planet">',
         at(LEFT, 300, [
           '<g transform="rotate(-18)"><path fill="none" stroke="#e8cfa0" stroke-width="12" opacity="0.6" d="M-128 0A128 30 0 0 1 128 0"/><circle r="78" fill="url(#planet)"/><path fill="#8a4a44" opacity="0.4" d="M-74 -24Q0 -6 74 -24L77 -8Q0 12 -77 -8ZM-70 34Q0 52 70 34L62 47Q0 64 -62 47Z"/><path fill="none" stroke="#e8cfa0" stroke-width="12" d="M-128 0A128 30 0 0 0 128 0"/></g>',
         ]),
+        '</g><g class="high">',
         at(LEFT + 90, 590, ['<g class="moon"><circle r="30" fill="#b8b8c8"/><g fill="#8f90a6"><circle cx="-9" cy="-8" r="7"/><circle cx="10" cy="6" r="9"/><circle cx="-8" cy="14" r="4"/></g></g>']),
+        '</g>',
         `<ellipse cx="800" cy="1500" rx="1500" ry="640" fill="#5ab0f0" opacity="0.16"/><ellipse cx="800" cy="1520" rx="1480" ry="620" fill="url(#earth)"/>`,
+        '<g class="high">',
         at(RIGHT, 520, [
           '<g transform="rotate(8)"><g class="ship">',
           '<ellipse cy="170" rx="120" ry="170" fill="url(#light)"/>',
@@ -60,6 +66,7 @@ export const ROCKET_BACKDROP: Backdrop = {
           '<path fill="#5a6278" d="M-30 84H30L24 98H-24Z"/><path fill="#a82a26" d="M-5 28H5V96H-5Z"/>',
           '</g></g>',
         ]),
+        '</g>',
       ],
     ),
 }

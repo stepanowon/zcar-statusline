@@ -1,7 +1,8 @@
 import { hash } from '../../shared/scene'
-import { type Backdrop, HEIGHT, LEFT, RIGHT, WIDTH, at, blur, drawing, fill, linear, many, round } from './kit'
+import { type Backdrop, HEIGHT, LEFT, RIGHT, WIDTH, at, blur, drawing, fill, linear, lower, many, round } from './kit'
 
 const STYLE = `
+${lower('high', 60)}
 .ray{animation:ray 9s ease-in-out infinite alternate}
 .ray.b{animation-duration:12s;animation-direction:alternate-reverse}
 .weed{animation:weed 5s ease-in-out infinite alternate}
@@ -61,6 +62,7 @@ export const FISH_BACKDROP: Backdrop = {
         ]),
         at(LEFT - 10, 934, ['<path fill="#ffa04a" d="M0 -26L8 -8L27 -6L13 7L17 26L0 16L-17 26L-13 7L-27 -6L-8 -8Z"/>']),
         // The large fish, and a small one that looks at it.
+        '<g class="high">',
         at(RIGHT, 520, [
           '<g class="swim"><g transform="translate(62 0)"><path class="fin" fill="#f07a24" d="M-6 0C22 -14 40 -44 62 -48C52 -20 52 20 62 48C40 44 22 14 -6 0Z"/></g>',
           '<path fill="#f07a24" d="M-26 -44C-10 -82 34 -78 48 -62L38 -26ZM-6 42C0 66 26 72 36 64L30 30Z"/><path fill="url(#scales)" d="M-92 4C-70 -46 -14 -62 34 -38Q58 -24 70 0Q58 24 34 38C-14 60 -70 46 -92 4Z"/>',
@@ -70,6 +72,7 @@ export const FISH_BACKDROP: Backdrop = {
         at(LEFT + 20, 430, [
           '<g class="swim" style="animation-delay:-3s"><g transform="translate(-34 0)"><path class="fin" fill="#2a7ad0" d="M4 0C-12 -6 -22 -22 -34 -24Q-26 0 -34 24C-22 22 -12 6 4 0Z"/></g><path fill="#4aa0f0" d="M54 2C40 -28 6 -36 -22 -20Q-34 -12 -40 0Q-34 12 -22 20C6 34 40 28 54 2Z"/><path fill="#ffe070" d="M10 -30Q22 0 10 30Q0 32 -8 28Q4 0 -8 -28Q0 -32 10 -30Z"/><circle cx="34" cy="-5" r="7" fill="#ffffff"/><circle cx="36" cy="-5" r="4" fill="#14202c"/></g>',
         ]),
+        '</g>',
         bubbles(RIGHT - 60, 800, 241),
         bubbles(LEFT + 40, 800, 251),
       ],

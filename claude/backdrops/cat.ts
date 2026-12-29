@@ -1,4 +1,4 @@
-import { type Backdrop, HEIGHT, LEFT, TWINKLE, WIDTH, at, drawing, fill, linear, many, radial, skyline, stars } from './kit'
+import { type Backdrop, HEIGHT, LEFT, TWINKLE, WIDTH, at, drawing, fill, linear, lower, many, radial, skyline, stars } from './kit'
 
 /** The ridge of the roof, on which the cat goes. */
 const RIDGE = 846
@@ -9,6 +9,7 @@ const LAP = 24
 // after it as it rolls away, and stalks and leaps again on the other side. In
 // the other half the same comes from the right.
 const STYLE = `${TWINKLE}
+${lower('moon', 170)}
 .tail{animation:tail 1.7s ease-in-out infinite alternate}
 .blink{animation:blink 6s linear infinite}
 .leg{animation:leg 0.5s ease-in-out infinite alternate}
@@ -86,7 +87,7 @@ export const CAT_BACKDROP: Backdrop = {
       [
         fill('url(#sky)'),
         stars(90, 520),
-        at(LEFT, 270, ['<circle r="210" fill="url(#halo)"/><circle r="84" fill="#f6ebc4"/><g fill="#e2d3a0"><circle cx="-28" cy="-18" r="15"/><circle cx="26" cy="22" r="20"/><circle cx="24" cy="-36" r="9"/></g>']),
+        at(LEFT, 270, ['<g class="moon"><circle r="210" fill="url(#halo)"/><circle r="84" fill="#f6ebc4"/><g fill="#e2d3a0"><circle cx="-28" cy="-18" r="15"/><circle cx="26" cy="22" r="20"/><circle cx="24" cy="-36" r="9"/></g></g>']),
         skyline(24, 830, 330, 111, '#251f42', '#e8b860'),
         skyline(15, 850, 220, 121, '#171430', '#ffce70'),
         // The roof, row upon row of tiles.
