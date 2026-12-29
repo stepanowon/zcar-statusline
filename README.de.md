@@ -135,6 +135,7 @@ Die Elemente erscheinen in der Reihenfolge, in der du sie eingibst. Ein `/` begi
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Zum Kaffee / zum Aquarium / zum Zug wechseln |
 | `/zcar sign eins / zwei` | Eigenen Text auf einer Anzeigetafel zeigen |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Die Figur des Lichts über den Prompt holen / zurückschicken |
+| `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Die Szene des Lichts hinter der Unterhaltung zeigen / ausblenden |
 | `/zcar color <Farbe> <Farbe>` | Die beiden Farben festlegen, die sich bei den Elementen abwechseln |
 | `/zcar color off` | Die Farben der Elemente ausschalten |
 | `/zcar lang <Sprache>` | Die Sprache der Einstellungen ändern |
@@ -188,6 +189,14 @@ Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihr
 ![Animation eines aus Punkten gezeichneten Autos, das über dem Prompt hin und her fährt und springt, rechts darunter Toggle Effect : /zcar effect](images/effect.gif)
 
 ![Animation einer aus Punkten gezeichneten Eule, die über dem Prompt herbeifliegt, sich auf einem Ast umschaut und wieder davonfliegt](images/effect-owl.gif)
+
+### Hintergrund der Unterhaltung
+
+Im Code-Tab der Desktop-App legt `/zcar backdrop` eine bewegte Szene hinter die Unterhaltung, die zu deinem Licht passt. Das Lagerfeuer brennt neben einem Zelt im nächtlichen Wald, aus dem Aquarium wird das Meer, der Zug fährt in den Bergen über ein Viadukt, und die Anzeigetafel zeigt deine eigenen Worte. Mit dem Licht wechselt auch die Szene. Anfangs ist das aus; einmal eingeschaltet, bleibt es auch in späteren Sitzungen an. Im Terminal und in VS Code erscheint es nicht.
+
+Alle Szenen sind dunkel, deshalb ist die App im Dunkelmodus, solange eine zu sehen ist. Die App hat immer nur ein Design, der Hintergrund ersetzt also das eines anderen Plugins. Dieses ist in einer neuen Sitzung wieder da, sobald der Hintergrund ausgeschaltet ist.
+
+![Die Hintergründe der 14 Lichter: ein rotes Licht unter einer Stadt, ein schwarzes Auto auf einer Wüstenstraße, ein Lagerfeuer, Kerzen, ein Leuchtturm und ein Segelboot, eine Rakete, Pinguine, eine Katze auf einem Dach, ein Welpe, eine Eule, eine Tasse Kaffee, Fische, eine Dampflok und eine Anzeigetafel](images/backdrops.png)
 
 ### Farben der Elemente
 

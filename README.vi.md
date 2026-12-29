@@ -135,6 +135,7 @@ Các mục hiện theo đúng thứ tự bạn gõ. Dấu `/` bắt đầu một
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Chuyển sang cà phê / bể cá / tàu hỏa |
 | `/zcar sign một / hai` | Hiện dòng chữ của riêng bạn trên bảng chữ |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Gọi hình của ánh sáng ra phía trên ô nhập / cho về |
+| `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Hiện khung cảnh của ánh sáng phía sau cuộc trò chuyện / ẩn đi |
 | `/zcar color <màu> <màu>` | Đặt hai màu tô xen kẽ cho các mục |
 | `/zcar color off` | Tắt màu của các mục |
 | `/zcar lang <ngôn ngữ>` | Đổi ngôn ngữ của phần cài đặt |
@@ -188,6 +189,14 @@ Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hì
 ![Ảnh động ô tô vẽ bằng chấm chạy qua lại phía trên ô nhập và nhảy lên, bên dưới góc phải là dòng Toggle Effect : /zcar effect](images/effect.gif)
 
 ![Ảnh động cú mèo vẽ bằng chấm bay đến phía trên ô nhập, đậu trên cành ngó quanh rồi lại bay đi](images/effect-owl.gif)
+
+### Hình nền cuộc trò chuyện
+
+Trong tab Code của ứng dụng desktop, `/zcar backdrop` đặt phía sau cuộc trò chuyện một khung cảnh chuyển động hợp với ánh sáng bạn chọn. Lửa trại cháy bên chiếc lều trong rừng đêm, bể cá trở thành đáy biển, tàu hỏa băng qua cầu đá trên núi, còn bảng chữ hiện chữ do bạn viết. Khung cảnh đổi theo ánh sáng. Ban đầu tính năng này tắt; khi đã bật, nó vẫn bật trong các phiên sau. Hình nền không hiện trong terminal và VS Code.
+
+Mọi khung cảnh đều tối nên ứng dụng chuyển sang chế độ tối khi hình nền đang hiện. Ứng dụng chỉ có một giao diện tại một thời điểm, vì vậy hình nền thay cho giao diện của plugin khác. Giao diện đó trở lại trong phiên mới sau khi bạn tắt hình nền.
+
+![Hình nền của 14 ánh sáng: ánh đỏ dưới thành phố, ô tô đen trên đường sa mạc, lửa trại, nến, hải đăng và thuyền buồm, tên lửa, chim cánh cụt, mèo trên mái nhà, cún con, cú mèo, tách cà phê, cá, tàu hơi nước và bảng chữ](images/backdrops.png)
 
 ### Màu của các mục
 

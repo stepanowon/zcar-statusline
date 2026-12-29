@@ -135,6 +135,7 @@ Items are shown in the order you type them. A `/` starts a new line, up to four 
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Switch to the coffee / the fish tank / the train |
 | `/zcar sign one / two` | Show your own words on a sign |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Call the light's figure out above the prompt / send it back |
+| `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Show the light's scene behind the conversation / hide it |
 | `/zcar color <color> <color>` | Set the two colors the items take in turn |
 | `/zcar color off` | Turn the item colors off |
 | `/zcar lang <language>` | Change the language of the settings |
@@ -188,6 +189,14 @@ The figure of your light plays above the prompt, and each moves in its own way. 
 ![Animation of a car drawn in dots that drives to and fro above the prompt and leaps, with Toggle Effect : /zcar effect below it on the right](images/effect.gif)
 
 ![Animation of an owl drawn in dots that flies in above the prompt, looks about from a branch and flies off again](images/effect-owl.gif)
+
+### Backdrop
+
+In the Code tab of the desktop app, `/zcar backdrop` puts a moving scene that goes with your light behind the conversation. The campfire burns beside a tent in a forest at night, the fish tank becomes the sea, the train crosses a viaduct in the mountains, and the sign shows your own words. The scene changes along with the light. It is off at first, and once on it stays on in later sessions. It does not show in a terminal or in VS Code.
+
+Every scene is dark, so the app is in dark mode while one shows. The app has one theme at a time, so the backdrop takes the place of another plugin's. That theme is back in a new session once the backdrop is off.
+
+![The backdrops of the 14 lights: a red light below a city, a black car on a desert road, a campfire, candles, a lighthouse and a sailing boat, a rocket, penguins, a cat on a roof, a puppy, an owl, a cup of coffee, fish, a steam train and a sign](images/backdrops.png)
 
 ### Item colors
 

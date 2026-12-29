@@ -74,6 +74,8 @@ export type Layout = {
   sign?: Sign
   /** Whether the light's figure plays above the prompt; absent, it does. */
   hasEffect?: boolean
+  /** Whether the light's scene stands behind the conversation in the desktop app; absent, it does not. */
+  hasBackdrop?: boolean
   /** The colors the items take in turn; absent, they are not colored. */
   colors?: ColorPair
 }
@@ -116,7 +118,7 @@ export const isItem = (id: unknown): id is ItemId =>
 
 /** What the store holds, which another version may have written. */
 export function readLayout(stored: unknown): Layout {
-  const { lines, isOwnHidden, isNotifying, light, sign, hasEffect, colors } = (stored ?? {}) as Partial<Layout>
+  const { lines, isOwnHidden, isNotifying, light, sign, hasEffect, hasBackdrop, colors } = (stored ?? {}) as Partial<Layout>
 
   return {
     lines: fill(i => {
@@ -129,6 +131,7 @@ export function readLayout(stored: unknown): Layout {
     light: readLight(light) ?? DEFAULT_LIGHT,
     sign: readSign(sign),
     hasEffect: hasEffect === false ? false : undefined,
+    hasBackdrop: hasBackdrop === true || undefined,
     colors: isPair(colors) ? colors : undefined,
   }
 }

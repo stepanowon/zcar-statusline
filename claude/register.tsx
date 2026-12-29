@@ -3,6 +3,7 @@ import type { EngineInterface, Register, Timer } from 'claude-code'
 import { drawFigures, drawLines, placeLines } from '../shared/display'
 import { type Facts, type ItemId, drawState, isAlarming } from '../shared/items'
 import {
+  LIGHTS,
   type Layout,
   OWN_LINES,
   SCENES,
@@ -20,6 +21,7 @@ import {
 } from '../shared/scene'
 import { drawSign } from '../shared/sign'
 import { estimateTokens, inputTokens, totalTokens } from '../shared/usage'
+import { BACKDROPS, drawBackdrop, followLayout, showBackdrop } from './backdrop'
 import { drawBand } from './band'
 import { COMMAND_HINT, EFFECT_HINT, parseCommand, readLanguageCommand } from './command'
 import { forgetEffort, namedEffort, rememberEffort } from './effort'
@@ -69,6 +71,8 @@ import { currentVersion, lookUpLatest, newerVersion } from './version'
 /** How often the items are read again while nothing happens. */
 const POLL_MS = 10_000
 const PANE = 'zcar-items'
+/** This plugin's name, by which it knows its own backdrop from another's. */
+const PLUGIN = 'zcar-statusline'
 /** Shown until the person writes a sign: how to. */
 const SAMPLE_SIGN = ['Your words here', '/zcar sign one / two']
 
@@ -97,7 +101,11 @@ async function tryChange(
   change: (now: Layout) => Layout,
 ): Promise<string | undefined> {
   const isRead = await changeLayout($, change).catch(() => undefined)
-  if (isRead) return undefined
+  if (isRead) {
+    await followLayout($, await currentLayout($)).catch(() => undefined)
+
+    return undefined
+  }
   const say = await currentMessages($)
 
   return isRead === undefined ? say.unsaved : say.unread
@@ -125,6 +133,25 @@ async function changeInPane(
   $.ui.toast(wrong)
   // Shows again what the store still has.
   await gather($)
+}
+
+/** Shows or hides the light's scene behind the conversation. */
+async function switchBackdrop($: EngineInterface, asked: boolean | undefined) {
+  const isOn = asked ?? !(await currentLayout($)).hasBackdrop
+  const say = await currentMessages($)
+  const wrong = await tryChange($, layout => ({
+    ...layout,
+    hasBackdrop: isOn || undefined,
+  }))
+  if (wrong !== undefined) return { text: wrong }
+
+  const done = `${say.backdrop}: ${isOn ? 'on' : 'off'}`
+  if (!isOn) return { text: done }
+  // Asked for again, it takes the place of a theme that another plugin set since.
+  const { light } = await currentLayout($)
+  const unseen = await showBackdrop($, light).catch(String)
+
+  return { text: unseen === undefined ? done : `${done}\n${unseen}` }
 }
 
 /** Puts the command in the menu, or puts it there anew in another language. */
@@ -295,6 +322,8 @@ export const register: Register = on => {
       setPreviewing(false)
     })
     await registerCommand($)
+    // After the other plugins', as the last theme set is the one that stands.
+    await followLayout($, await currentLayout($)).catch(() => undefined)
 
     return result
   })
@@ -445,6 +474,17 @@ export const register: Register = on => {
     })
   })
 
+  // The desktop and mobile apps alone have a backdrop, and it may be another's.
+  on('ui.render', { component: 'Backdrop' }, async ($, e, next) => {
+    if (e.surface !== 'desktop' && e.surface !== 'mobile') return next(e)
+    const light = LIGHTS.find(name => name === e.props.scene)
+    if (e.props.plugin !== PLUGIN || light === undefined) return next(e)
+    const { Svg } = $.ui.resolve(e)
+    const { sign = SAMPLE_SIGN } = await currentLayout($)
+
+    return <Svg source={drawBackdrop(light, sign)} alt={BACKDROPS[light].alt} />
+  })
+
   on('command.run', { command: 'effort' }, async ($, e, next) => {
     const result = await next(e)
     const level = namedEffort(e.args, result.text)
@@ -487,6 +527,8 @@ export const register: Register = on => {
 
         return changeByCommand($, { hasEffect: isOn }, `${say.effect}: ${isOn ? 'on' : 'off'}`)
       }
+      case 'switchBackdrop':
+        return switchBackdrop($, command.isOn)
       case 'change':
         return changeByCommand($, command.change, command.done)
       case 'refuse':

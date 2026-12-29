@@ -2,7 +2,7 @@ import { expect, test } from 'claude-code/testing'
 
 import { EMPTY, LIGHTS, SUGGESTED } from '../../shared/layout'
 import { ENGLISH } from '../../shared/messages'
-import { COMMAND_HINT, EFFECT_USAGE, parseCommand, readLanguageCommand } from '../command'
+import { BACKDROP_USAGE, COMMAND_HINT, EFFECT_USAGE, parseCommand, readLanguageCommand } from '../command'
 
 const read = (typed: string) => parseCommand(typed, ENGLISH)
 
@@ -89,4 +89,11 @@ test('anything else is read as items', () => {
   })
   const refused = read('modle')
   expect(refused.kind === 'refuse' && refused.text).toContain('modle')
+})
+
+test('the backdrop is switched, or refused', () => {
+  expect(read('backdrop')).toEqual({ kind: 'switchBackdrop' })
+  expect(read('backdrop on')).toEqual({ kind: 'switchBackdrop', isOn: true })
+  expect(read('backdrop  OFF')).toEqual({ kind: 'switchBackdrop', isOn: false })
+  expect(read('backdrop snow')).toEqual({ kind: 'refuse', text: BACKDROP_USAGE })
 })

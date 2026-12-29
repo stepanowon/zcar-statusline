@@ -135,6 +135,7 @@ claude plugin list
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | 切换为咖啡 / 鱼缸 / 火车 |
 | `/zcar sign 第一行 / 第二行` | 在电子屏上显示自己的文字 |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | 让灯光的形象出现在提示符上方 / 收回 |
+| `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | 在对话后面显示灯光的背景 / 隐藏 |
 | `/zcar color <颜色> <颜色>` | 设置项目交替使用的两种颜色 |
 | `/zcar color off` | 关闭项目颜色 |
 | `/zcar lang <语言>` | 更改设置界面的语言 |
@@ -188,6 +189,14 @@ claude plugin list
 ![像素点绘制的汽车在提示符上方来回行驶并跃起，右下方显示 Toggle Effect : /zcar effect 的动画](images/effect.gif)
 
 ![像素点绘制的猫头鹰飞到提示符上方，落在树枝上四处张望后又飞走的动画](images/effect-owl.gif)
+
+### 对话背景
+
+在桌面应用的 Code 标签页中输入 `/zcar backdrop`，对话后面就会出现与所选灯光相配的动态场景。篝火在夜晚森林的帐篷旁燃烧，鱼缸变成海底，火车驶过山间石桥，电子屏则显示你自己写的文字。更换灯光时背景也随之改变。默认关闭，开启后在之后的会话中也会保留。在终端和 VS Code 中不显示。
+
+所有场景都是暗色的，因此显示期间应用会处于深色模式。应用同一时间只能有一个主题，所以背景会取代其他插件的主题。关闭背景并打开新会话后，原来的主题就会恢复。
+
+![14 种灯光的背景：城市下的红光、沙漠公路上的黑色汽车、篝火、蜡烛、灯塔与帆船、火箭、企鹅、屋顶上的猫、小狗、猫头鹰、咖啡杯、鱼、蒸汽火车和电子屏](images/backdrops.png)
 
 ### 项目颜色
 

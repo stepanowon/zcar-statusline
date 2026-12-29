@@ -135,6 +135,7 @@ Os itens aparecem na ordem em que você os digita. Uma `/` começa uma nova linh
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Mudar para o café / o aquário / o trem |
 | `/zcar sign um / dois` | Mostrar seu próprio texto em um letreiro |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Chamar a figura da luz para cima do prompt / recolhê-la |
+| `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Mostrar a cena da luz atrás da conversa / ocultá-la |
 | `/zcar color <cor> <cor>` | Definir as duas cores que se alternam nos itens |
 | `/zcar color off` | Desativar as cores dos itens |
 | `/zcar lang <idioma>` | Mudar o idioma da configuração |
@@ -188,6 +189,14 @@ A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O 
 ![Animação de um carro desenhado em pontos que vai e volta acima do prompt e salta, com Toggle Effect : /zcar effect abaixo à direita](images/effect.gif)
 
 ![Animação de uma coruja desenhada em pontos que chega voando acima do prompt, olha ao redor de um galho e vai embora voando](images/effect-owl.gif)
+
+### Fundo da conversa
+
+Na aba Code do aplicativo para desktop, `/zcar backdrop` coloca atrás da conversa uma cena em movimento que combina com a sua luz. A fogueira arde ao lado de uma barraca em uma floresta à noite, o aquário vira o mar, o trem atravessa um viaduto nas montanhas e o letreiro mostra as suas próprias palavras. A cena muda junto com a luz. Começa desativado e, uma vez ativado, continua assim nas próximas sessões. Não aparece em um terminal nem no VS Code.
+
+Todas as cenas são escuras, então o aplicativo fica no modo escuro enquanto uma delas aparece. O aplicativo tem só um tema por vez, por isso o fundo substitui o de outro plugin. Esse tema volta em uma nova sessão depois que o fundo é desativado.
+
+![Os fundos das 14 luzes: uma luz vermelha sob uma cidade, um carro preto em uma estrada no deserto, uma fogueira, velas, um farol e um veleiro, um foguete, pinguins, um gato no telhado, um cachorrinho, uma coruja, uma xícara de café, peixes, um trem a vapor e um letreiro](images/backdrops.png)
 
 ### Cores dos itens
 

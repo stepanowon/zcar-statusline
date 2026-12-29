@@ -1,0 +1,133 @@
+// What the scenes behind the conversation share.
+//
+// The conversation covers the middle, so what a scene is about stands at `LEFT`
+// and `RIGHT`, not so far out that a narrow window crops it. Everything has its
+// place in the plain markup, where it stays for one who asked for less motion.
+// Nothing may flash: no part goes from light to dark faster than in a second.
+// A style's transform takes the place of an attribute's, so what moves is put
+// in its place by a group around it.
+import { hash } from '../../shared/scene'
+
+export const WIDTH = 1600
+export const HEIGHT = 1000
+export const LEFT = 285
+export const RIGHT = 1310
+
+export type Backdrop = {
+  /** What the scene shows, for one who cannot see it. */
+  alt: string
+  /** The color of the app's panels over it. */
+  tint: string
+  /** The whole scene as an SVG; `words` are those on the person's sign. */
+  draw: (words: string[]) => string
+}
+
+export const round = (value: number) => Math.round(value * 10) / 10
+export const range = (count: number) => Array.from({ length: count }, (_, i) => i)
+/** `count` parts, one after the other. */
+export const many = (count: number, draw: (i: number) => string) => range(count).map(draw).join('')
+
+type Stop = [at: number, color: string, opacity?: number]
+const stops = (all: Stop[]) =>
+  all
+    .map(([at, color, opacity = 1]) => `<stop offset="${at}" stop-color="${color}" stop-opacity="${opacity}"/>`)
+    .join('')
+
+/** A gradient from top to bottom. */
+export const linear = (id: string, ...all: Stop[]) =>
+  `<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1">${stops(all)}</linearGradient>`
+/** A gradient from the middle outwards. */
+export const radial = (id: string, ...all: Stop[]) =>
+  `<radialGradient id="${id}">${stops(all)}</radialGradient>`
+export const blur = (id: string, by: number) =>
+  `<filter id="${id}" x="-1" y="-1" width="3" height="3"><feGaussianBlur stdDeviation="${by}"/></filter>`
+
+/** Parts put at a place, and made larger or smaller there. */
+export const at = (x: number, y: number, parts: string[], scale = 1) =>
+  `<g transform="translate(${x} ${y})${scale === 1 ? '' : ` scale(${scale})`}">${parts.join('')}</g>`
+
+/** The whole picture edge to edge. */
+export const fill = (paint: string) => `<rect width="${WIDTH}" height="${HEIGHT}" fill="${paint}"/>`
+
+export const drawing = (style: string, defs: string[], parts: string[]) =>
+  [
+    `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="xMidYMid slice">`,
+    `<style>${style}</style><defs>${defs.join('')}</defs>`,
+    ...parts,
+    '</svg>',
+  ].join('')
+
+/** The style of `stars`, a few of which twinkle. */
+export const TWINKLE = `
+.twinkle{animation:twinkle 5s ease-in-out infinite alternate}
+@keyframes twinkle{from{opacity:0.25}to{opacity:1}}
+`
+export const stars = (count: number, depth: number) =>
+  `<g fill="#f4f1e2">${many(count, i => {
+    const x = round(hash(i, 11) * WIDTH)
+    const y = round(hash(i, 12) ** 1.4 * depth)
+    const twinkle = i % 5 === 0 ? ` class="twinkle" style="animation-delay:${-i % 7}s"` : ''
+
+    return `<circle cx="${x}" cy="${y}" r="${round(0.7 + hash(i, 13) * 1.3)}"${twinkle}/>`
+  })}</g>`
+
+/** A crescent about 80 wide. */
+export const crescent = (x: number, y: number) =>
+  at(x, y, ['<path fill="#f1ecd8" d="M0 -38A38 38 0 1 0 37 9A32 32 0 0 1 0 -38Z"/>'])
+
+/** A pine as a path, its foot at `x`, `foot`. */
+function pine(x: number, foot: number, height: number): string {
+  const tiers = range(4).map(i => {
+    const top = foot - height + (i * height) / 5
+    const half = height * (0.1 + i * 0.045)
+
+    return `M${round(x)} ${round(top)}l${round(half)} ${round(height * 0.36)}h${round(-half * 2)}Z`
+  })
+
+  return `${tiers.join('')}M${round(x - height * 0.025)} ${round(foot - height * 0.1)}h${round(height * 0.05)}v${round(height * 0.12)}h${round(-height * 0.05)}Z`
+}
+
+/** A row of pines from edge to edge, no two alike, as a path. */
+export function forest(count: number, foot: number, height: number, seed: number): string {
+  const step = WIDTH / (count - 1)
+
+  return many(count, i =>
+    pine(
+      (i + (hash(i, seed) - 0.5) * 0.8) * step,
+      foot + hash(i, seed + 1) * 14,
+      height * (0.65 + hash(i, seed + 2) * 0.6),
+    ),
+  )
+}
+
+/** Houses side by side down to `foot`, some of their windows lit in `light`. */
+export function skyline(count: number, foot: number, height: number, seed: number, wall: string, light: string): string {
+  const step = WIDTH / count
+  let walls = ''
+  let windows = ''
+  for (const i of range(count)) {
+    const x = round(i * step)
+    const wide = round(step * (0.82 + hash(i, seed) * 0.18))
+    const top = round(foot - height * (0.4 + hash(i, seed + 1) * 0.6))
+    walls += `M${x} ${foot}V${top}h${wide}V${foot}Z`
+    for (let y = top + 16, row = 0; y < foot - 20; y += 26, row++) {
+      for (let across = 12, column = 0; across < wide - 14; across += 20, column++) {
+        if (hash(i * 31 + column, seed + row * 7 + 2) > 0.72) {
+          windows += `M${round(x + across)} ${round(y)}h8v11h-8Z`
+        }
+      }
+    }
+  }
+
+  return `<path fill="${wall}" d="${walls}"/><path fill="${light}" opacity="0.75" d="${windows}"/>`
+}
+
+/** Fireflies that wander about, `spread` far, around where they are put. */
+export const FIREFLIES = `
+.fly{fill:#e6f27a;opacity:0.8;animation:fly 9s ease-in-out infinite alternate}
+@keyframes fly{from{transform:translate(-24px,14px);opacity:0.15}50%{opacity:0.95}to{transform:translate(30px,-26px);opacity:0.2}}
+`
+export const fireflies = (count: number, x: number, y: number, spread: number, seed: number) =>
+  many(count, i =>
+    `<circle class="fly" cx="${round(x + (hash(i, seed) - 0.5) * spread)}" cy="${round(y + (hash(i, seed + 1) - 0.5) * spread * 0.8)}" r="${round(1.8 + hash(i, seed + 2) * 1.6)}" style="animation-delay:${round(-hash(i, seed + 3) * 18)}s"/>`,
+  )

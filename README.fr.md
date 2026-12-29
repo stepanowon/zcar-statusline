@@ -135,6 +135,7 @@ Les éléments s'affichent dans l'ordre où vous les saisissez. Un `/` commence 
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Passer au café / à l'aquarium / au train |
 | `/zcar sign un / deux` | Afficher votre propre texte sur un panneau |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Faire sortir la figure de la lumière au-dessus du prompt / la ranger |
+| `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Afficher la scène de la lumière derrière la conversation / la masquer |
 | `/zcar color <couleur> <couleur>` | Définir les deux couleurs qui alternent sur les éléments |
 | `/zcar color off` | Désactiver les couleurs des éléments |
 | `/zcar lang <langue>` | Changer la langue des réglages |
@@ -188,6 +189,14 @@ La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa fa�
 ![Animation d'une voiture dessinée en points qui va et vient au-dessus du prompt et bondit, avec Toggle Effect : /zcar effect en dessous à droite](images/effect.gif)
 
 ![Animation d'un hibou dessiné en points qui arrive en volant au-dessus du prompt, regarde autour de lui depuis une branche, puis repart](images/effect-owl.gif)
+
+### Arrière-plan de la conversation
+
+Dans l'onglet Code de l'application de bureau, `/zcar backdrop` place derrière la conversation une scène animée assortie à votre lumière. Le feu de camp brûle près d'une tente dans une forêt la nuit, l'aquarium devient la mer, le train franchit un viaduc en montagne et le panneau affiche vos propres mots. La scène change avec la lumière. C'est désactivé au départ et, une fois activé, cela le reste dans les sessions suivantes. Rien ne s'affiche dans un terminal ni dans VS Code.
+
+Toutes les scènes sont sombres : l'application passe donc en mode sombre tant que l'une d'elles est affichée. L'application n'a qu'un thème à la fois, et l'arrière-plan remplace donc celui d'un autre plugin. Ce thème revient dans une nouvelle session, une fois l'arrière-plan désactivé.
+
+![Les arrière-plans des 14 lumières : une lumière rouge sous une ville, une voiture noire sur une route du désert, un feu de camp, des bougies, un phare et un voilier, une fusée, des pingouins, un chat sur un toit, un chiot, un hibou, une tasse de café, des poissons, un train à vapeur et un panneau](images/backdrops.png)
 
 ### Couleurs des éléments
 

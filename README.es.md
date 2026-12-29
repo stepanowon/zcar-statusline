@@ -135,6 +135,7 @@ Los elementos se muestran en el orden en que los escribes. Una `/` empieza una l
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Cambiar al café / el acuario / el tren |
 | `/zcar sign uno / dos` | Mostrar tu propio texto en un letrero |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Sacar la figura de la luz encima del prompt / guardarla |
+| `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Mostrar la escena de la luz detrás de la conversación / ocultarla |
 | `/zcar color <color> <color>` | Definir los dos colores que se alternan en los elementos |
 | `/zcar color off` | Desactivar los colores de los elementos |
 | `/zcar lang <idioma>` | Cambiar el idioma de la configuración |
@@ -188,6 +189,14 @@ La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El c
 ![Animación de un coche dibujado con puntos que va y viene encima del prompt y salta, con Toggle Effect : /zcar effect debajo a la derecha](images/effect.gif)
 
 ![Animación de un búho dibujado con puntos que llega volando encima del prompt, mira a su alrededor desde una rama y se va volando](images/effect-owl.gif)
+
+### Fondo de la conversación
+
+En la pestaña Code de la aplicación de escritorio, `/zcar backdrop` pone detrás de la conversación una escena en movimiento a juego con tu luz. La hoguera arde junto a una tienda en un bosque de noche, la pecera se convierte en el mar, el tren cruza un viaducto en las montañas y el letrero muestra tus propias palabras. La escena cambia junto con la luz. Al principio está desactivado y, una vez activado, sigue así en las sesiones siguientes. No aparece en una terminal ni en VS Code.
+
+Todas las escenas son oscuras, así que la aplicación se ve en modo oscuro mientras hay una. La aplicación solo tiene un tema a la vez, por lo que el fondo sustituye al de otro plugin. Ese tema vuelve en una sesión nueva después de desactivar el fondo.
+
+![Los fondos de las 14 luces: una luz roja bajo una ciudad, un coche negro en una carretera del desierto, una hoguera, velas, un faro y un velero, un cohete, pingüinos, un gato en un tejado, un cachorro, un búho, una taza de café, peces, un tren de vapor y un letrero](images/backdrops.png)
 
 ### Colores de los elementos
 
