@@ -196,7 +196,14 @@ Dans l'onglet Code de l'application de bureau, `/zcar backdrop` place derrière 
 
 Toutes les scènes sont sombres : l'application passe donc en mode sombre tant que l'une d'elles est affichée. L'application n'a qu'un thème à la fois, et l'arrière-plan remplace donc celui d'un autre plugin. Ce thème revient dans une nouvelle session, une fois l'arrière-plan désactivé.
 
+![Animation où les 14 arrière-plans défilent un à un, chacun avec sa commande](images/backdrops.webp)
+
+<details>
+<summary>Tout afficher</summary>
+
 ![Les arrière-plans des 14 lumières : une lumière rouge sous une ville, une voiture noire sur une route du désert, un feu de camp, des bougies, un phare et un voilier, une fusée, des pingouins, un chat sur un toit, un chiot, un hibou, une tasse de café, des poissons, un train à vapeur et un panneau](images/backdrops.png)
+
+</details>
 
 ### Couleurs des éléments
 

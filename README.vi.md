@@ -196,7 +196,14 @@ Trong tab Code của ứng dụng desktop, `/zcar backdrop` đặt phía sau cu�
 
 Mọi khung cảnh đều tối nên ứng dụng chuyển sang chế độ tối khi hình nền đang hiện. Ứng dụng chỉ có một giao diện tại một thời điểm, vì vậy hình nền thay cho giao diện của plugin khác. Giao diện đó trở lại trong phiên mới sau khi bạn tắt hình nền.
 
+![Ảnh động 14 hình nền lần lượt trượt qua, mỗi hình kèm lệnh của nó](images/backdrops.webp)
+
+<details>
+<summary>Xem tất cả</summary>
+
 ![Hình nền của 14 ánh sáng: ánh đỏ dưới thành phố, ô tô đen trên đường sa mạc, lửa trại, nến, hải đăng và thuyền buồm, tên lửa, chim cánh cụt, mèo trên mái nhà, cún con, cú mèo, tách cà phê, cá, tàu hơi nước và bảng chữ](images/backdrops.png)
+
+</details>
 
 ### Màu của các mục
 

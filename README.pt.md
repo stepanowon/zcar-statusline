@@ -196,7 +196,14 @@ Na aba Code do aplicativo para desktop, `/zcar backdrop` coloca atrás da conver
 
 Todas as cenas são escuras, então o aplicativo fica no modo escuro enquanto uma delas aparece. O aplicativo tem só um tema por vez, por isso o fundo substitui o de outro plugin. Esse tema volta em uma nova sessão depois que o fundo é desativado.
 
+![Animação em que os 14 fundos passam um a um, cada um com o seu comando](images/backdrops.webp)
+
+<details>
+<summary>Ver todos</summary>
+
 ![Os fundos das 14 luzes: uma luz vermelha sob uma cidade, um carro preto em uma estrada no deserto, uma fogueira, velas, um farol e um veleiro, um foguete, pinguins, um gato no telhado, um cachorrinho, uma coruja, uma xícara de café, peixes, um trem a vapor e um letreiro](images/backdrops.png)
+
+</details>
 
 ### Cores dos itens
 

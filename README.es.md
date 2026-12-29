@@ -196,7 +196,14 @@ En la pestaña Code de la aplicación de escritorio, `/zcar backdrop` pone detr�
 
 Todas las escenas son oscuras, así que la aplicación se ve en modo oscuro mientras hay una. La aplicación solo tiene un tema a la vez, por lo que el fondo sustituye al de otro plugin. Ese tema vuelve en una sesión nueva después de desactivar el fondo.
 
+![Animación en la que los 14 fondos pasan uno a uno, cada uno con su comando](images/backdrops.webp)
+
+<details>
+<summary>Ver todos</summary>
+
 ![Los fondos de las 14 luces: una luz roja bajo una ciudad, un coche negro en una carretera del desierto, una hoguera, velas, un faro y un velero, un cohete, pingüinos, un gato en un tejado, un cachorro, un búho, una taza de café, peces, un tren de vapor y un letrero](images/backdrops.png)
+
+</details>
 
 ### Colores de los elementos
 

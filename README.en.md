@@ -196,7 +196,14 @@ In the Code tab of the desktop app, `/zcar backdrop` puts a moving scene that go
 
 Every scene is dark, so the app is in dark mode while one shows. The app has one theme at a time, so the backdrop takes the place of another plugin's. That theme is back in a new session once the backdrop is off.
 
+![Animation in which the 14 backdrops slide by one at a time, each with its command](images/backdrops.webp)
+
+<details>
+<summary>Show all</summary>
+
 ![The backdrops of the 14 lights: a red light below a city, a black car on a desert road, a campfire, candles, a lighthouse and a sailing boat, a rocket, penguins, a cat on a roof, a puppy, an owl, a cup of coffee, fish, a steam train and a sign](images/backdrops.png)
+
+</details>
 
 ### Item colors
 

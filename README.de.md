@@ -196,7 +196,14 @@ Im Code-Tab der Desktop-App legt `/zcar backdrop` eine bewegte Szene hinter die 
 
 Alle Szenen sind dunkel, deshalb ist die App im Dunkelmodus, solange eine zu sehen ist. Die App hat immer nur ein Design, der Hintergrund ersetzt also das eines anderen Plugins. Dieses ist in einer neuen Sitzung wieder da, sobald der Hintergrund ausgeschaltet ist.
 
+![Animation, in der die 14 Hintergründe nacheinander vorbeiziehen, jeder mit seinem Befehl](images/backdrops.webp)
+
+<details>
+<summary>Alle anzeigen</summary>
+
 ![Die Hintergründe der 14 Lichter: ein rotes Licht unter einer Stadt, ein schwarzes Auto auf einer Wüstenstraße, ein Lagerfeuer, Kerzen, ein Leuchtturm und ein Segelboot, eine Rakete, Pinguine, eine Katze auf einem Dach, ein Welpe, eine Eule, eine Tasse Kaffee, Fische, eine Dampflok und eine Anzeigetafel](images/backdrops.png)
+
+</details>
 
 ### Farben der Elemente
 
