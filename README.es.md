@@ -192,7 +192,7 @@ La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El c
 
 ### Fondo de la conversación
 
-En la pestaña Code de la aplicación de escritorio, `/zcar backdrop` pone detrás de la conversación una escena en movimiento a juego con tu luz. La hoguera arde junto a una tienda en un bosque de noche, la pecera se convierte en el mar, el tren cruza un viaducto en las montañas y el letrero muestra tus propias palabras. La escena cambia junto con la luz. Al principio está desactivado y, una vez activado, sigue así en las sesiones siguientes. No aparece en una terminal ni en VS Code.
+En la pestaña Code de la aplicación de escritorio, detrás de la conversación aparece una escena en movimiento a juego con tu luz. La hoguera arde junto a una tienda en un bosque de noche, la pecera se convierte en el mar, el tren cruza un viaducto en las montañas y el letrero muestra tus propias palabras. La escena cambia junto con la luz. En una instalación nueva está activada, y `/zcar backdrop` la desactiva y la vuelve a activar, como recuerda la esquina superior derecha de la escena. Tu elección se mantiene en las sesiones siguientes, y los ajustes guardados con una versión anterior se conservan como estaban. No aparece en una terminal ni en VS Code.
 
 Todas las escenas son oscuras, así que la aplicación se ve en modo oscuro mientras hay una. La aplicación solo tiene un tema a la vez, por lo que el fondo sustituye al de otro plugin. Ese tema vuelve en una sesión nueva después de desactivar el fondo.
 

@@ -192,7 +192,7 @@ A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O 
 
 ### Fundo da conversa
 
-Na aba Code do aplicativo para desktop, `/zcar backdrop` coloca atrás da conversa uma cena em movimento que combina com a sua luz. A fogueira arde ao lado de uma barraca em uma floresta à noite, o aquário vira o mar, o trem atravessa um viaduto nas montanhas e o letreiro mostra as suas próprias palavras. A cena muda junto com a luz. Começa desativado e, uma vez ativado, continua assim nas próximas sessões. Não aparece em um terminal nem no VS Code.
+Na aba Code do aplicativo para desktop, uma cena em movimento que combina com a sua luz aparece atrás da conversa. A fogueira arde ao lado de uma barraca em uma floresta à noite, o aquário vira o mar, o trem atravessa um viaduto nas montanhas e o letreiro mostra as suas próprias palavras. A cena muda junto com a luz. Em uma instalação nova ela já vem ativada, e `/zcar backdrop` a desativa e ativa de novo, como lembra o canto superior direito da cena. Sua escolha continua valendo nas próximas sessões, e as configurações salvas por uma versão anterior ficam como estavam. Não aparece em um terminal nem no VS Code.
 
 Todas as cenas são escuras, então o aplicativo fica no modo escuro enquanto uma delas aparece. O aplicativo tem só um tema por vez, por isso o fundo substitui o de outro plugin. Esse tema volta em uma nova sessão depois que o fundo é desativado.
 

@@ -74,7 +74,7 @@ export type Layout = {
   sign?: Sign
   /** Whether the light's figure plays above the prompt; absent, it does. */
   hasEffect?: boolean
-  /** Whether the light's scene stands behind the conversation in the desktop app; absent, it does not. */
+  /** Whether the light's scene stands behind the conversation in the desktop app; absent, it does not, but a new installation has it on. */
   hasBackdrop?: boolean
   /** The colors the items take in turn; absent, they are not colored. */
   colors?: ColorPair

@@ -192,7 +192,7 @@ The figure of your light plays above the prompt, and each moves in its own way. 
 
 ### Backdrop
 
-In the Code tab of the desktop app, `/zcar backdrop` puts a moving scene that goes with your light behind the conversation. The campfire burns beside a tent in a forest at night, the fish tank becomes the sea, the train crosses a viaduct in the mountains, and the sign shows your own words. The scene changes along with the light. It is off at first, and once on it stays on in later sessions. It does not show in a terminal or in VS Code.
+In the Code tab of the desktop app, a moving scene that goes with your light stands behind the conversation. The campfire burns beside a tent in a forest at night, the fish tank becomes the sea, the train crosses a viaduct in the mountains, and the sign shows your own words. The scene changes along with the light. A new installation starts with it on, and `/zcar backdrop` turns it off and on again, as the upper right corner of the scene reminds you. Your choice stays in later sessions, and settings saved by an earlier version are kept as they were. It does not show in a terminal or in VS Code.
 
 Every scene is dark, so the app is in dark mode while one shows. The app has one theme at a time, so the backdrop takes the place of another plugin's. That theme is back in a new session once the backdrop is off.
 

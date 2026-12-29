@@ -192,7 +192,7 @@ La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa fa�
 
 ### Arrière-plan de la conversation
 
-Dans l'onglet Code de l'application de bureau, `/zcar backdrop` place derrière la conversation une scène animée assortie à votre lumière. Le feu de camp brûle près d'une tente dans une forêt la nuit, l'aquarium devient la mer, le train franchit un viaduc en montagne et le panneau affiche vos propres mots. La scène change avec la lumière. C'est désactivé au départ et, une fois activé, cela le reste dans les sessions suivantes. Rien ne s'affiche dans un terminal ni dans VS Code.
+Dans l'onglet Code de l'application de bureau, une scène animée assortie à votre lumière s'affiche derrière la conversation. Le feu de camp brûle près d'une tente dans une forêt la nuit, l'aquarium devient la mer, le train franchit un viaduc en montagne et le panneau affiche vos propres mots. La scène change avec la lumière. Elle est activée dès une nouvelle installation, et `/zcar backdrop` la désactive puis la réactive, comme le rappelle le coin supérieur droit de la scène. Votre choix est conservé dans les sessions suivantes, et les réglages enregistrés par une version antérieure restent tels quels. Rien ne s'affiche dans un terminal ni dans VS Code.
 
 Toutes les scènes sont sombres : l'application passe donc en mode sombre tant que l'une d'elles est affichée. L'application n'a qu'un thème à la fois, et l'arrière-plan remplace donc celui d'un autre plugin. Ce thème revient dans une nouvelle session, une fois l'arrière-plan désactivé.
 

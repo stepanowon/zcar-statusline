@@ -192,7 +192,7 @@ Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihr
 
 ### Hintergrund der Unterhaltung
 
-Im Code-Tab der Desktop-App legt `/zcar backdrop` eine bewegte Szene hinter die Unterhaltung, die zu deinem Licht passt. Das Lagerfeuer brennt neben einem Zelt im nächtlichen Wald, aus dem Aquarium wird das Meer, der Zug fährt in den Bergen über ein Viadukt, und die Anzeigetafel zeigt deine eigenen Worte. Mit dem Licht wechselt auch die Szene. Anfangs ist das aus; einmal eingeschaltet, bleibt es auch in späteren Sitzungen an. Im Terminal und in VS Code erscheint es nicht.
+Im Code-Tab der Desktop-App steht hinter der Unterhaltung eine bewegte Szene, die zu deinem Licht passt. Das Lagerfeuer brennt neben einem Zelt im nächtlichen Wald, aus dem Aquarium wird das Meer, der Zug fährt in den Bergen über ein Viadukt, und die Anzeigetafel zeigt deine eigenen Worte. Mit dem Licht wechselt auch die Szene. Nach einer Neuinstallation ist sie an; `/zcar backdrop` schaltet sie aus und wieder ein, woran die obere rechte Ecke der Szene erinnert. Deine Wahl gilt auch in späteren Sitzungen, und mit einer früheren Version gespeicherte Einstellungen bleiben, wie sie waren. Im Terminal und in VS Code erscheint es nicht.
 
 Alle Szenen sind dunkel, deshalb ist die App im Dunkelmodus, solange eine zu sehen ist. Die App hat immer nur ein Design, der Hintergrund ersetzt also das eines anderen Plugins. Dieses ist in einer neuen Sitzung wieder da, sobald der Hintergrund ausgeschaltet ist.
 

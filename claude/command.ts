@@ -16,7 +16,7 @@ const LIGHT_HINTS = LIGHTS.map(light =>
 ).join(' | ')
 
 /** What can be typed after `/zcar`, as the menu shows it. */
-export const COMMAND_HINT = `[model effort / context 5h | default | off | ${LIGHT_HINTS} | color amber blue | effect off | backdrop on | notify on | lang en]`
+export const COMMAND_HINT = `[model effort / context 5h | default | off | ${LIGHT_HINTS} | color amber blue | effect off | backdrop off | notify on | lang en]`
 
 /** What the person can type after `/zcar effect`; nothing turns it on or off in turn. */
 export const EFFECT_USAGE = '/zcar effect on | off'
@@ -26,6 +26,8 @@ export const BACKDROP_USAGE = '/zcar backdrop on | off'
 
 /** Shown under the effect, for it to be easy to be rid of; the same in every language. */
 export const EFFECT_HINT = 'Toggle Effect : /zcar effect'
+/** The same in the corner of the backdrop, a line each. */
+export const BACKDROP_HINT = ['Toggle Backdrop :', '/zcar backdrop']
 
 /** What `/zcar` is asked to do. */
 export type Command =

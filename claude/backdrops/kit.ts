@@ -9,6 +9,7 @@
 // A style's transform takes the place of an attribute's, so what moves is put
 // in its place by a group around it.
 import { hash } from '../../shared/scene'
+import { BACKDROP_HINT } from '../command'
 
 export const WIDTH = 1600
 export const HEIGHT = 1000
@@ -51,11 +52,30 @@ export const at = (x: number, y: number, parts: string[], scale = 1) =>
 /** The whole picture edge to edge. */
 export const fill = (paint: string) => `<rect width="${WIDTH}" height="${HEIGHT}" fill="${paint}"/>`
 
+/** The hint's place for windows of this shape, width by height, up to `step` wider. */
+function cornerOf(shape: number, step: number) {
+  const right = Math.min(WIDTH, WIDTH / 2 + (HEIGHT * shape) / 2)
+  const top = Math.max(0, HEIGHT - WIDTH / (shape + step))
+
+  return `translate(${round(right - 26)}px,${round(top + 36)}px)`
+}
+
+// The window crops the picture to its own shape, and an SVG cannot tell where:
+// the hint is moved to the corner in sight for one shape after the other.
+const HINT_STYLE = [
+  `.hint{transform:${cornerOf(0.5, 0)}}`,
+  ...range(56).map(i => `@media (min-aspect-ratio:${10 + i}/20){.hint{transform:${cornerOf((10 + i) / 20, 0.05)}}}`),
+].join('')
+
+/** How to be rid of the backdrop, in the upper right corner of the window. */
+const HINT = `<g class="hint" font-family="system-ui, sans-serif" font-size="15" text-anchor="end" fill="#ffffff" fill-opacity="0.8" stroke="#0a0e18" stroke-opacity="0.45" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${BACKDROP_HINT.map((line, i) => `<text y="${i * 21}">${line}</text>`).join('')}</g>`
+
 export const drawing = (style: string, defs: string[], parts: string[]) =>
   [
     `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${WIDTH} ${HEIGHT}" preserveAspectRatio="xMidYMax slice">`,
-    `<style>${style}</style><defs>${defs.join('')}</defs>`,
+    `<style>${style}${HINT_STYLE}</style><defs>${defs.join('')}</defs>`,
     ...parts,
+    HINT,
     '</svg>',
   ].join('')
 

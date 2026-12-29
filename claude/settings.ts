@@ -34,6 +34,8 @@ async function layoutOf($: EngineInterface, saved: unknown): Promise<Layout> {
       lines: own ? undefined : SUGGESTED,
       light: FIRST_LIGHT,
       colors: DEFAULT_COLORS,
+      // A saved layout without a backdrop had it off, and keeps it off.
+      hasBackdrop: true,
     },
   )
 }

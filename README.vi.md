@@ -192,7 +192,7 @@ Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hì
 
 ### Hình nền cuộc trò chuyện
 
-Trong tab Code của ứng dụng desktop, `/zcar backdrop` đặt phía sau cuộc trò chuyện một khung cảnh chuyển động hợp với ánh sáng bạn chọn. Lửa trại cháy bên chiếc lều trong rừng đêm, bể cá trở thành đáy biển, tàu hỏa băng qua cầu đá trên núi, còn bảng chữ hiện chữ do bạn viết. Khung cảnh đổi theo ánh sáng. Ban đầu tính năng này tắt; khi đã bật, nó vẫn bật trong các phiên sau. Hình nền không hiện trong terminal và VS Code.
+Trong tab Code của ứng dụng desktop, phía sau cuộc trò chuyện có một khung cảnh chuyển động hợp với ánh sáng bạn chọn. Lửa trại cháy bên chiếc lều trong rừng đêm, bể cá trở thành đáy biển, tàu hỏa băng qua cầu đá trên núi, còn bảng chữ hiện chữ do bạn viết. Khung cảnh đổi theo ánh sáng. Khi mới cài đặt, hình nền được bật sẵn; `/zcar backdrop` dùng để tắt và bật lại, như dòng nhắc ở góc trên bên phải khung cảnh. Lựa chọn của bạn được giữ trong các phiên sau, và cài đặt đã lưu từ phiên bản trước vẫn giữ nguyên. Hình nền không hiện trong terminal và VS Code.
 
 Mọi khung cảnh đều tối nên ứng dụng chuyển sang chế độ tối khi hình nền đang hiện. Ứng dụng chỉ có một giao diện tại một thời điểm, vì vậy hình nền thay cho giao diện của plugin khác. Giao diện đó trở lại trong phiên mới sau khi bạn tắt hình nền.
 

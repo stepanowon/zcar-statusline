@@ -1,8 +1,9 @@
 import type { On } from 'claude-code'
 import { expect, mock, test } from 'claude-code/testing'
 
-import { LIGHTS } from '../../shared/layout'
+import { FIRST_LIGHT, LIGHTS } from '../../shared/layout'
 import { BACKDROPS, drawBackdrop } from '../backdrop'
+import { BACKDROP_HINT } from '../command'
 import { SCANNER, START, emptyBand, richSession, run } from './kit'
 
 const SITE = {
@@ -34,9 +35,13 @@ const themes = (on: On) => {
   return asked
 }
 
-const session = (on: On, hasBackdrop?: boolean) => {
+const session = (
+  on: On,
+  hasBackdrop?: boolean,
+  saved: Record<string, unknown> = { layout: { ...SCANNER.layout, light: 'fire', hasBackdrop } },
+) => {
   richSession(on)
-  mock.store(on, { layout: { ...SCANNER.layout, light: 'fire', hasBackdrop } })
+  mock.store(on, saved)
   emptyBand(on)
   on('command.register', () => ({ value: { command: 'zcar' } }))
   on('session.start', (_, e) => ({ cwd: e.cwd }))
@@ -44,7 +49,17 @@ const session = (on: On, hasBackdrop?: boolean) => {
   return themes(on)
 }
 
-test('the backdrop is off at first, and leaves the theme alone', async ($, on) => {
+test('a new installation starts with the backdrop, until it is switched off', async ($, on) => {
+  const asked = session(on, undefined, {})
+  await $.session.start(START)
+  expect(asked).toEqual([FIRST_LIGHT])
+  expect((await $.command.run(run('backdrop'))).text).toBe('Backdrop: off')
+  // Off is kept, whatever else is changed.
+  await $.command.run(run('cat'))
+  expect(asked).toEqual([FIRST_LIGHT, 'clear'])
+})
+
+test('settings saved without a backdrop leave the theme alone', async ($, on) => {
   const asked = session(on)
   await $.session.start(START)
   expect((await $.command.run(run('backdrop off'))).text).toBe('Backdrop: off')
@@ -102,6 +117,7 @@ for (const light of LIGHTS) {
     expect(named.filter(id => !scene.includes(`id="${id}"`))).toEqual([])
     expect(BACKDROPS[light].alt === '').toBe(false)
     // A low window cuts off the sky, and not the ground that the figures are on.
+    for (const line of BACKDROP_HINT) expect(scene.includes(`>${line}</text>`)).toBe(true)
     expect(scene.includes('preserveAspectRatio="xMidYMax slice"')).toBe(true)
   })
 }
