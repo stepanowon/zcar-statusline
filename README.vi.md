@@ -201,7 +201,7 @@ Mọi khung cảnh đều tối nên ứng dụng chuyển sang chế độ tố
 <details>
 <summary>Xem tất cả</summary>
 
-![Hình nền của 14 ánh sáng: ánh đỏ dưới thành phố, ô tô đen trên đường sa mạc, lửa trại, nến, hải đăng và thuyền buồm, tên lửa, chim cánh cụt, mèo trên mái nhà, cún con, cú mèo, tách cà phê, cá, tàu hơi nước và bảng chữ](images/backdrops.png)
+![Hình nền của 14 ánh sáng: ánh đỏ dưới thành phố, ô tô đen trên đường sa mạc, lửa trại, nến, cá heo bên hải đăng, tên lửa, chim cánh cụt, mèo trên mái nhà, cún con, cú mèo, tách cà phê, cá, tàu hơi nước và bảng chữ](images/backdrops.png)
 
 </details>
 

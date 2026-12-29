@@ -201,7 +201,7 @@ Todas as cenas são escuras, então o aplicativo fica no modo escuro enquanto um
 <details>
 <summary>Ver todos</summary>
 
-![Os fundos das 14 luzes: uma luz vermelha sob uma cidade, um carro preto em uma estrada no deserto, uma fogueira, velas, um farol e um veleiro, um foguete, pinguins, um gato no telhado, um cachorrinho, uma coruja, uma xícara de café, peixes, um trem a vapor e um letreiro](images/backdrops.png)
+![Os fundos das 14 luzes: uma luz vermelha sob uma cidade, um carro preto em uma estrada no deserto, uma fogueira, velas, golfinhos junto a um farol, um foguete, pinguins, um gato no telhado, um cachorrinho, uma coruja, uma xícara de café, peixes, um trem a vapor e um letreiro](images/backdrops.png)
 
 </details>
 

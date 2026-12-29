@@ -201,7 +201,7 @@ Alle Szenen sind dunkel, deshalb ist die App im Dunkelmodus, solange eine zu seh
 <details>
 <summary>Alle anzeigen</summary>
 
-![Die Hintergründe der 14 Lichter: ein rotes Licht unter einer Stadt, ein schwarzes Auto auf einer Wüstenstraße, ein Lagerfeuer, Kerzen, ein Leuchtturm und ein Segelboot, eine Rakete, Pinguine, eine Katze auf einem Dach, ein Welpe, eine Eule, eine Tasse Kaffee, Fische, eine Dampflok und eine Anzeigetafel](images/backdrops.png)
+![Die Hintergründe der 14 Lichter: ein rotes Licht unter einer Stadt, ein schwarzes Auto auf einer Wüstenstraße, ein Lagerfeuer, Kerzen, Delfine vor einem Leuchtturm, eine Rakete, Pinguine, eine Katze auf einem Dach, ein Welpe, eine Eule, eine Tasse Kaffee, Fische, eine Dampflok und eine Anzeigetafel](images/backdrops.png)
 
 </details>
 

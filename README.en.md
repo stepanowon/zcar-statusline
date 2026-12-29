@@ -201,7 +201,7 @@ Every scene is dark, so the app is in dark mode while one shows. The app has one
 <details>
 <summary>Show all</summary>
 
-![The backdrops of the 14 lights: a red light below a city, a black car on a desert road, a campfire, candles, a lighthouse and a sailing boat, a rocket, penguins, a cat on a roof, a puppy, an owl, a cup of coffee, fish, a steam train and a sign](images/backdrops.png)
+![The backdrops of the 14 lights: a red light below a city, a black car on a desert road, a campfire, candles, dolphins by a lighthouse, a rocket, penguins, a cat on a roof, a puppy, an owl, a cup of coffee, fish, a steam train and a sign](images/backdrops.png)
 
 </details>
 

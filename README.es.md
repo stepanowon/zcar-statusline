@@ -201,7 +201,7 @@ Todas las escenas son oscuras, así que la aplicación se ve en modo oscuro mien
 <details>
 <summary>Ver todos</summary>
 
-![Los fondos de las 14 luces: una luz roja bajo una ciudad, un coche negro en una carretera del desierto, una hoguera, velas, un faro y un velero, un cohete, pingüinos, un gato en un tejado, un cachorro, un búho, una taza de café, peces, un tren de vapor y un letrero](images/backdrops.png)
+![Los fondos de las 14 luces: una luz roja bajo una ciudad, un coche negro en una carretera del desierto, una hoguera, velas, delfines junto a un faro, un cohete, pingüinos, un gato en un tejado, un cachorro, un búho, una taza de café, peces, un tren de vapor y un letrero](images/backdrops.png)
 
 </details>
 

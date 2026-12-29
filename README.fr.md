@@ -201,7 +201,7 @@ Toutes les scènes sont sombres : l'application passe donc en mode sombre tant q
 <details>
 <summary>Tout afficher</summary>
 
-![Les arrière-plans des 14 lumières : une lumière rouge sous une ville, une voiture noire sur une route du désert, un feu de camp, des bougies, un phare et un voilier, une fusée, des pingouins, un chat sur un toit, un chiot, un hibou, une tasse de café, des poissons, un train à vapeur et un panneau](images/backdrops.png)
+![Les arrière-plans des 14 lumières : une lumière rouge sous une ville, une voiture noire sur une route du désert, un feu de camp, des bougies, des dauphins près d'un phare, une fusée, des pingouins, un chat sur un toit, un chiot, un hibou, une tasse de café, des poissons, un train à vapeur et un panneau](images/backdrops.png)
 
 </details>
 
