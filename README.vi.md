@@ -195,6 +195,8 @@ Trong tab Code của ứng dụng desktop, phía sau cuộc trò chuyện có m�
 
 Mọi khung cảnh đều tối nên ứng dụng chuyển sang chế độ tối khi hình nền đang hiện. Ứng dụng chỉ có một giao diện tại một thời điểm, vì vậy hình nền thay cho giao diện của plugin khác. Giao diện đó trở lại trong phiên mới sau khi bạn tắt hình nền bằng `/zcar effect off`.
 
+![Ảnh chụp ứng dụng Claude trên desktop: con đường sa mạc lúc chạng vạng phía sau cuộc trò chuyện, chiếc xe đen với ánh đèn đỏ ở góc dưới bên phải, dòng trạng thái phía trên ô nhập và Toggle Effect : /zcar effect ở góc trên bên phải](images/desktop.webp)
+
 ![Ảnh động 14 hình nền lần lượt trượt qua, mỗi hình kèm lệnh của nó](images/backdrops.webp)
 
 <details>

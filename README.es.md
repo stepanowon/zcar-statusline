@@ -195,6 +195,8 @@ En la pestaña Code de la aplicación de escritorio, detrás de la conversación
 
 Todas las escenas son oscuras, así que la aplicación se ve en modo oscuro mientras hay una. La aplicación solo tiene un tema a la vez, por lo que el fondo sustituye al de otro plugin. Ese tema vuelve en una sesión nueva después de desactivar el fondo con `/zcar effect off`.
 
+![Captura de la aplicación de escritorio de Claude: una carretera del desierto al anochecer detrás de la conversación, un coche negro con una luz roja abajo a la derecha, la línea de estado encima del prompt y Toggle Effect : /zcar effect arriba a la derecha](images/desktop.webp)
+
 ![Animación en la que los 14 fondos pasan uno a uno, cada uno con su comando](images/backdrops.webp)
 
 <details>

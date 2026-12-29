@@ -195,6 +195,8 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 
 장면이 모두 어두워서 켜져 있는 동안 앱이 다크 모드로 표시됩니다. 앱의 테마는 한 번에 하나뿐이라 다른 플러그인의 테마를 대신합니다. 그 테마는 `/zcar effect off`로 끄고 새 세션을 열면 돌아옵니다.
 
+![Claude 데스크톱 앱의 실제 화면: 대화 뒤로 저녁 사막 도로가 펼쳐지고 오른쪽 아래에 붉은 빛을 켠 검은 차가 있으며, 입력창 위에 상태 줄, 오른쪽 위에 Toggle Effect : /zcar effect가 보임](images/desktop.webp)
+
 ![14가지 배경이 명령과 함께 하나씩 옆으로 넘어가는 애니메이션](images/backdrops.webp)
 
 <details>

@@ -195,6 +195,8 @@ Im Code-Tab der Desktop-App steht hinter der Unterhaltung eine bewegte Szene, di
 
 Alle Szenen sind dunkel, deshalb ist die App im Dunkelmodus, solange eine zu sehen ist. Die App hat immer nur ein Design, der Hintergrund ersetzt also das eines anderen Plugins. Dieses ist in einer neuen Sitzung wieder da, sobald der Hintergrund mit `/zcar effect off` ausgeschaltet ist.
 
+![Bildschirmfoto der Claude-Desktop-App: hinter der Unterhaltung eine Wüstenstraße in der Abenddämmerung, unten rechts ein schwarzes Auto mit rotem Licht, über dem Prompt die Statuszeile und oben rechts Toggle Effect : /zcar effect](images/desktop.webp)
+
 ![Animation, in der die 14 Hintergründe nacheinander vorbeiziehen, jeder mit seinem Befehl](images/backdrops.webp)
 
 <details>

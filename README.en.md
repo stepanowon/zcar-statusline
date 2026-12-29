@@ -195,6 +195,8 @@ In the Code tab of the desktop app, a moving scene that goes with your light sta
 
 Every scene is dark, so the app is in dark mode while one shows. The app has one theme at a time, so the backdrop takes the place of another plugin's. That theme is back in a new session once `/zcar effect off` has turned the backdrop off.
 
+![Screenshot of the Claude desktop app: a desert road at dusk behind the conversation, a black car with a red light at the lower right, the status line above the prompt, and Toggle Effect : /zcar effect in the upper right corner](images/desktop.webp)
+
 ![Animation in which the 14 backdrops slide by one at a time, each with its command](images/backdrops.webp)
 
 <details>

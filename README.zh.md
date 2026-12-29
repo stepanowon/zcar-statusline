@@ -195,6 +195,8 @@ claude plugin list
 
 所有场景都是暗色的，因此显示期间应用会处于深色模式。应用同一时间只能有一个主题，所以背景会取代其他插件的主题。用 `/zcar effect off` 关闭背景并打开新会话后，原来的主题就会恢复。
 
+![Claude 桌面应用的实际画面：对话后面是黄昏时的沙漠公路，右下方有一辆亮着红灯的黑色汽车，提示符上方是状态栏，右上角显示 Toggle Effect : /zcar effect](images/desktop.webp)
+
 ![14 种背景连同命令逐一横向切换的动画](images/backdrops.webp)
 
 <details>

@@ -195,6 +195,8 @@ Dans l'onglet Code de l'application de bureau, une scène animée assortie à vo
 
 Toutes les scènes sont sombres : l'application passe donc en mode sombre tant que l'une d'elles est affichée. L'application n'a qu'un thème à la fois, et l'arrière-plan remplace donc celui d'un autre plugin. Ce thème revient dans une nouvelle session, une fois l'arrière-plan désactivé avec `/zcar effect off`.
 
+![Capture d'écran de l'application de bureau Claude : une route du désert au crépuscule derrière la conversation, une voiture noire à la lumière rouge en bas à droite, la ligne d'état au-dessus du prompt et Toggle Effect : /zcar effect en haut à droite](images/desktop.webp)
+
 ![Animation où les 14 arrière-plans défilent un à un, chacun avec sa commande](images/backdrops.webp)
 
 <details>

@@ -195,6 +195,8 @@ Na aba Code do aplicativo para desktop, uma cena em movimento que combina com a 
 
 Todas as cenas são escuras, então o aplicativo fica no modo escuro enquanto uma delas aparece. O aplicativo tem só um tema por vez, por isso o fundo substitui o de outro plugin. Esse tema volta em uma nova sessão depois que o fundo é desativado com `/zcar effect off`.
 
+![Captura de tela do aplicativo Claude para desktop: uma estrada no deserto ao anoitecer atrás da conversa, um carro preto com uma luz vermelha embaixo à direita, a linha de status acima do prompt e Toggle Effect : /zcar effect no canto superior direito](images/desktop.webp)
+
 ![Animação em que os 14 fundos passam um a um, cada um com o seu comando](images/backdrops.webp)
 
 <details>

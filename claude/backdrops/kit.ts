@@ -60,9 +60,10 @@ export const fill = (paint: string) => `<rect width="${WIDTH}" height="${HEIGHT}
 /** The hint's place for windows of this shape, width by height, up to `step` wider. */
 function cornerOf(shape: number, step: number) {
   const right = Math.min(WIDTH, WIDTH / 2 + (HEIGHT * shape) / 2)
+  // The app's title bar lies over the first of it.
   const top = Math.max(0, HEIGHT - WIDTH / (shape + step))
 
-  return `translate(${round(right - 26)}px,${round(top + 36)}px)`
+  return `translate(${round(right - 26)}px,${round(top + 72)}px)`
 }
 
 // The window crops the picture to its own shape, and an SVG cannot tell where:
