@@ -75,6 +75,8 @@ const crossing = [
 export const PENGUIN_BACKDROP: Backdrop = {
   alt: 'A penguin waddling over the ice and sliding away on its belly, under the northern lights',
   tint: '#0f1822',
+  // On its feet, before it throws itself down, on either side.
+  rest: { lap: LAP / 2, start: 4.8, spans: [[4.6, 5.3]] },
   draw: () =>
     drawing(
       STYLE,

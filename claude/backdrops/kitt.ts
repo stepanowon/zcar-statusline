@@ -69,6 +69,8 @@ const car = [
 export const KITT_BACKDROP: Backdrop = {
   alt: 'A black car with a red light in its nose racing along a desert road at night, faster and faster until it is out of sight',
   tint: '#14121a',
+  // In its place, until it is almost out of sight, or as it comes from the left.
+  rest: { lap: LAP, start: 17, spans: [[10.5, 10.8], [17, 26]] },
   draw: () =>
     drawing(
       STYLE,

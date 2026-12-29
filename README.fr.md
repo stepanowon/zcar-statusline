@@ -134,8 +134,7 @@ Les éléments s'affichent dans l'ordre où vous les saisissez. Un `/` commence 
 | `/zcar owl` | Passer au hibou |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Passer au café / à l'aquarium / au train |
 | `/zcar sign un / deux` | Afficher votre propre texte sur un panneau |
-| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Faire sortir la figure de la lumière au-dessus du prompt / la ranger |
-| `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Afficher la scène de la lumière derrière la conversation / la masquer |
+| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Faire sortir la figure de la lumière au-dessus du prompt et sa scène derrière la conversation / ranger les deux |
 | `/zcar color <couleur> <couleur>` | Définir les deux couleurs qui alternent sur les éléments |
 | `/zcar color off` | Désactiver les couleurs des éléments |
 | `/zcar lang <langue>` | Changer la langue des réglages |
@@ -184,7 +183,7 @@ Une virgule ne sépare pas les lignes, elle s'affiche dans le texte, et les guil
 - Dans Codex CLI, choisissez-le avec `$zcar`. Codex affiche au plus trois rangées de ligne d'état ; l'image y fait donc trois rangées de haut.
 - Dans Antigravity CLI, choisissez-le avec `/zcar`. L'image fait quatre rangées de haut, comme dans Claude Code.
 
-La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa façon. La voiture file et bondit, le chat guette une pelote de laine, le chiot court après une balle qui rebondit, et le pingouin arrive en se dandinant puis glisse sur le ventre. La fusée vole entre les étoiles, le train passe sous sa fumée, des dauphins sautent hors des vagues et une flamme allume les bougies une à une. Le hibou arrive en volant, regarde autour de lui depuis une branche, puis repart. Elles avancent à vitesse constante, quel que soit le nombre de tokens utilisés, et changent avec la lumière. C'est activé au départ ; `/zcar effect` le désactive, comme le rappelle la ligne sous la figure. Les figures sont dessinées en points, comme les lumières de la ligne d'état, et, dans un terminal sans couleur, en silhouettes où les yeux, les fenêtres et d'autres détails restent vides. Elles prennent jusqu'à huit lignes, celle-ci comprise, et ne s'affichent pas avec moins de six. L'effet ne s'affiche que dans un terminal et n'a pas de bouton dans le panneau.
+La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa façon. La voiture file et bondit, le chat guette une pelote de laine, le chiot court après une balle qui rebondit, et le pingouin arrive en se dandinant puis glisse sur le ventre. La fusée vole entre les étoiles, le train passe sous sa fumée, des dauphins sautent hors des vagues et une flamme allume les bougies une à une. Le hibou arrive en volant, regarde autour de lui depuis une branche, puis repart. Elles avancent à vitesse constante, quel que soit le nombre de tokens utilisés, et changent avec la lumière. C'est activé au départ ; `/zcar effect` le désactive puis le réactive en même temps que l'[arrière-plan](#arrière-plan-de-la-conversation), comme le rappelle la ligne sous la figure. Les figures sont dessinées en points, comme les lumières de la ligne d'état, et, dans un terminal sans couleur, en silhouettes où les yeux, les fenêtres et d'autres détails restent vides. Elles prennent jusqu'à huit lignes, celle-ci comprise, et ne s'affichent pas avec moins de six. L'effet ne s'affiche que dans un terminal et n'a pas de bouton dans le panneau.
 
 ![Animation d'une voiture dessinée en points qui va et vient au-dessus du prompt et bondit, avec Toggle Effect : /zcar effect en dessous à droite](images/effect.gif)
 
@@ -192,9 +191,9 @@ La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa fa�
 
 ### Arrière-plan de la conversation
 
-Dans l'onglet Code de l'application de bureau, une scène animée assortie à votre lumière s'affiche derrière la conversation. Le feu de camp brûle près d'une tente dans une forêt la nuit, l'aquarium devient la mer, le train franchit un viaduc en montagne et le panneau affiche vos propres mots. La scène change avec la lumière. Elle est activée dès une nouvelle installation, et `/zcar backdrop` la désactive puis la réactive, comme le rappelle le coin supérieur droit de la scène. Votre choix est conservé dans les sessions suivantes, et les réglages enregistrés par une version antérieure restent tels quels. Rien ne s'affiche dans un terminal ni dans VS Code.
+Dans l'onglet Code de l'application de bureau, une scène animée assortie à votre lumière s'affiche derrière la conversation. Le feu de camp brûle près d'une tente dans une forêt la nuit, l'aquarium devient la mer, le train franchit un viaduc en montagne et le panneau affiche vos propres mots. La scène change avec la lumière. Elle ne bouge que pendant que la session travaille : quelques secondes après la fin du travail, elle s'arrête, puis reprend de là au travail suivant. Elle est activée au départ, et `/zcar effect` la désactive puis la réactive en même temps que l'effet du terminal, comme le rappelle le coin supérieur droit de la scène. Votre choix est conservé dans les sessions suivantes. Rien ne s'affiche dans un terminal ni dans VS Code.
 
-Toutes les scènes sont sombres : l'application passe donc en mode sombre tant que l'une d'elles est affichée. L'application n'a qu'un thème à la fois, et l'arrière-plan remplace donc celui d'un autre plugin. Ce thème revient dans une nouvelle session, une fois l'arrière-plan désactivé.
+Toutes les scènes sont sombres : l'application passe donc en mode sombre tant que l'une d'elles est affichée. L'application n'a qu'un thème à la fois, et l'arrière-plan remplace donc celui d'un autre plugin. Ce thème revient dans une nouvelle session, une fois l'arrière-plan désactivé avec `/zcar effect off`.
 
 ![Animation où les 14 arrière-plans défilent un à un, chacun avec sa commande](images/backdrops.webp)
 

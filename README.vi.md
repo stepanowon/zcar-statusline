@@ -134,8 +134,7 @@ Các mục hiện theo đúng thứ tự bạn gõ. Dấu `/` bắt đầu một
 | `/zcar owl` | Chuyển sang cú mèo |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Chuyển sang cà phê / bể cá / tàu hỏa |
 | `/zcar sign một / hai` | Hiện dòng chữ của riêng bạn trên bảng chữ |
-| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Gọi hình của ánh sáng ra phía trên ô nhập / cho về |
-| `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Hiện khung cảnh của ánh sáng phía sau cuộc trò chuyện / ẩn đi |
+| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Gọi hình của ánh sáng ra phía trên ô nhập và khung cảnh ra phía sau cuộc trò chuyện / cho cả hai về |
 | `/zcar color <màu> <màu>` | Đặt hai màu tô xen kẽ cho các mục |
 | `/zcar color off` | Tắt màu của các mục |
 | `/zcar lang <ngôn ngữ>` | Đổi ngôn ngữ của phần cài đặt |
@@ -184,7 +183,7 @@ Dấu phẩy không tách dòng mà hiện nguyên trong chữ, và không cần
 - Trong Codex CLI, hãy chọn bằng `$zcar`. Codex chỉ hiện tối đa ba hàng của dòng trạng thái nên ở đó hình cao ba hàng.
 - Trong Antigravity CLI, hãy chọn bằng `/zcar`. Hình cao bốn hàng như trong Claude Code.
 
-Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hình chuyển động theo cách riêng. Ô tô lao qua và nhảy vọt, mèo rình cuộn len, cún con chạy theo quả bóng nảy, chim cánh cụt lạch bạch đi vào rồi trượt bằng bụng. Tên lửa bay giữa các vì sao, tàu hỏa nhả khói chạy qua, cá heo nhảy khỏi sóng, và một ngọn lửa lần lượt thắp các cây nến. Cú mèo bay đến, đậu trên cành ngó quanh rồi lại bay đi. Hình chuyển động với tốc độ đều, dù dùng bao nhiêu token, và đổi theo ánh sáng. Ban đầu tính năng này bật; dùng `/zcar effect` để tắt, như dòng ngay dưới hình cũng nhắc. Hình được vẽ bằng các chấm như ánh sáng trên dòng trạng thái, còn trong terminal không có màu thì được vẽ thành hình bóng, chừa trống các chi tiết như mắt và cửa sổ. Hình chiếm tối đa tám dòng, kể cả dòng nhắc đó, và không hiện nếu còn dưới sáu dòng. Hiệu ứng chỉ hiện trong terminal và không có nút trong bảng cài đặt.
+Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hình chuyển động theo cách riêng. Ô tô lao qua và nhảy vọt, mèo rình cuộn len, cún con chạy theo quả bóng nảy, chim cánh cụt lạch bạch đi vào rồi trượt bằng bụng. Tên lửa bay giữa các vì sao, tàu hỏa nhả khói chạy qua, cá heo nhảy khỏi sóng, và một ngọn lửa lần lượt thắp các cây nến. Cú mèo bay đến, đậu trên cành ngó quanh rồi lại bay đi. Hình chuyển động với tốc độ đều, dù dùng bao nhiêu token, và đổi theo ánh sáng. Ban đầu tính năng này bật; dùng `/zcar effect` để tắt và bật lại cùng với [hình nền](#hình-nền-cuộc-trò-chuyện), như dòng ngay dưới hình cũng nhắc. Hình được vẽ bằng các chấm như ánh sáng trên dòng trạng thái, còn trong terminal không có màu thì được vẽ thành hình bóng, chừa trống các chi tiết như mắt và cửa sổ. Hình chiếm tối đa tám dòng, kể cả dòng nhắc đó, và không hiện nếu còn dưới sáu dòng. Hiệu ứng chỉ hiện trong terminal và không có nút trong bảng cài đặt.
 
 ![Ảnh động ô tô vẽ bằng chấm chạy qua lại phía trên ô nhập và nhảy lên, bên dưới góc phải là dòng Toggle Effect : /zcar effect](images/effect.gif)
 
@@ -192,9 +191,9 @@ Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hì
 
 ### Hình nền cuộc trò chuyện
 
-Trong tab Code của ứng dụng desktop, phía sau cuộc trò chuyện có một khung cảnh chuyển động hợp với ánh sáng bạn chọn. Lửa trại cháy bên chiếc lều trong rừng đêm, bể cá trở thành đáy biển, tàu hỏa băng qua cầu đá trên núi, còn bảng chữ hiện chữ do bạn viết. Khung cảnh đổi theo ánh sáng. Khi mới cài đặt, hình nền được bật sẵn; `/zcar backdrop` dùng để tắt và bật lại, như dòng nhắc ở góc trên bên phải khung cảnh. Lựa chọn của bạn được giữ trong các phiên sau, và cài đặt đã lưu từ phiên bản trước vẫn giữ nguyên. Hình nền không hiện trong terminal và VS Code.
+Trong tab Code của ứng dụng desktop, phía sau cuộc trò chuyện có một khung cảnh chuyển động hợp với ánh sáng bạn chọn. Lửa trại cháy bên chiếc lều trong rừng đêm, bể cá trở thành đáy biển, tàu hỏa băng qua cầu đá trên núi, còn bảng chữ hiện chữ do bạn viết. Khung cảnh đổi theo ánh sáng. Khung cảnh chỉ chuyển động khi phiên đang làm việc: vài giây sau khi xong việc, nó dừng lại, rồi tiếp tục từ đó ở lần làm việc sau. Hình nền được bật sẵn; dùng `/zcar effect` để tắt và bật lại cùng với hiệu ứng trong terminal, như dòng nhắc ở góc trên bên phải khung cảnh. Lựa chọn của bạn được giữ trong các phiên sau. Hình nền không hiện trong terminal và VS Code.
 
-Mọi khung cảnh đều tối nên ứng dụng chuyển sang chế độ tối khi hình nền đang hiện. Ứng dụng chỉ có một giao diện tại một thời điểm, vì vậy hình nền thay cho giao diện của plugin khác. Giao diện đó trở lại trong phiên mới sau khi bạn tắt hình nền.
+Mọi khung cảnh đều tối nên ứng dụng chuyển sang chế độ tối khi hình nền đang hiện. Ứng dụng chỉ có một giao diện tại một thời điểm, vì vậy hình nền thay cho giao diện của plugin khác. Giao diện đó trở lại trong phiên mới sau khi bạn tắt hình nền bằng `/zcar effect off`.
 
 ![Ảnh động 14 hình nền lần lượt trượt qua, mỗi hình kèm lệnh của nó](images/backdrops.webp)
 

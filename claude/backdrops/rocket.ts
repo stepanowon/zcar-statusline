@@ -37,6 +37,8 @@ const passing = (count: number, size: number, seed: number, name: string) =>
 export const ROCKET_BACKDROP: Backdrop = {
   alt: 'A rocket leaving the earth, past a planet with a ring, and flying off among the stars',
   tint: '#10101c',
+  // While it is still near.
+  rest: { lap: LAP, start: 5, spans: [[3, 10.2]] },
   draw: () =>
     drawing(
       STYLE,

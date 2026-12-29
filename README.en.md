@@ -134,8 +134,7 @@ Items are shown in the order you type them. A `/` starts a new line, up to four 
 | `/zcar owl` | Switch to the owl |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Switch to the coffee / the fish tank / the train |
 | `/zcar sign one / two` | Show your own words on a sign |
-| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Call the light's figure out above the prompt / send it back |
-| `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Show the light's scene behind the conversation / hide it |
+| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Call the light's figure out above the prompt and its scene behind the conversation / send both back |
 | `/zcar color <color> <color>` | Set the two colors the items take in turn |
 | `/zcar color off` | Turn the item colors off |
 | `/zcar lang <language>` | Change the language of the settings |
@@ -184,7 +183,7 @@ A comma does not break the line but shows as part of the words, and no quotes ar
 - In Codex CLI, choose it with `$zcar`. Codex shows three rows of a status line at most, so the picture is three rows tall there.
 - In Antigravity CLI, choose it with `/zcar`. It is four rows tall, as in Claude Code.
 
-The figure of your light plays above the prompt, and each moves in its own way. The car races by and leaps, the cat stalks a ball of yarn, the puppy runs after a bouncing ball, and the penguin waddles in and slides off on its belly. The rocket weaves among the stars, the train passes under its smoke, dolphins leap out of the waves, and a flame hops from candle to candle and lights them. The owl flies in, looks about from a branch and flies off again. They move at a steady speed, however many tokens are used, and change along with the light. This is on at first; `/zcar effect` turns it off, as the line below the figure says too. The figures are drawn in dots, as the lights in the status line are, and in a terminal without color as silhouettes, with eyes, windows and the like left open. They take up to eight rows, that line included, and do not show with fewer than six. The effect shows only in a terminal, and has no button in the pane.
+The figure of your light plays above the prompt, and each moves in its own way. The car races by and leaps, the cat stalks a ball of yarn, the puppy runs after a bouncing ball, and the penguin waddles in and slides off on its belly. The rocket weaves among the stars, the train passes under its smoke, dolphins leap out of the waves, and a flame hops from candle to candle and lights them. The owl flies in, looks about from a branch and flies off again. They move at a steady speed, however many tokens are used, and change along with the light. This is on at first; `/zcar effect` turns it off and on again together with the [backdrop](#backdrop), as the line below the figure says too. The figures are drawn in dots, as the lights in the status line are, and in a terminal without color as silhouettes, with eyes, windows and the like left open. They take up to eight rows, that line included, and do not show with fewer than six. The effect shows only in a terminal, and has no button in the pane.
 
 ![Animation of a car drawn in dots that drives to and fro above the prompt and leaps, with Toggle Effect : /zcar effect below it on the right](images/effect.gif)
 
@@ -192,9 +191,9 @@ The figure of your light plays above the prompt, and each moves in its own way. 
 
 ### Backdrop
 
-In the Code tab of the desktop app, a moving scene that goes with your light stands behind the conversation. The campfire burns beside a tent in a forest at night, the fish tank becomes the sea, the train crosses a viaduct in the mountains, and the sign shows your own words. The scene changes along with the light. A new installation starts with it on, and `/zcar backdrop` turns it off and on again, as the upper right corner of the scene reminds you. Your choice stays in later sessions, and settings saved by an earlier version are kept as they were. It does not show in a terminal or in VS Code.
+In the Code tab of the desktop app, a moving scene that goes with your light stands behind the conversation. The campfire burns beside a tent in a forest at night, the fish tank becomes the sea, the train crosses a viaduct in the mountains, and the sign shows your own words. The scene changes along with the light. It moves only while the session works: a few seconds after the work ends it comes to rest, and goes on from there with the next. It is on at first, and `/zcar effect` turns it off and on again together with the effect in the terminal, as the upper right corner of the scene reminds you. Your choice stays in later sessions. It does not show in a terminal or in VS Code.
 
-Every scene is dark, so the app is in dark mode while one shows. The app has one theme at a time, so the backdrop takes the place of another plugin's. That theme is back in a new session once the backdrop is off.
+Every scene is dark, so the app is in dark mode while one shows. The app has one theme at a time, so the backdrop takes the place of another plugin's. That theme is back in a new session once `/zcar effect off` has turned the backdrop off.
 
 ![Animation in which the 14 backdrops slide by one at a time, each with its command](images/backdrops.webp)
 

@@ -134,8 +134,7 @@ Os itens aparecem na ordem em que você os digita. Uma `/` começa uma nova linh
 | `/zcar owl` | Mudar para a coruja |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Mudar para o café / o aquário / o trem |
 | `/zcar sign um / dois` | Mostrar seu próprio texto em um letreiro |
-| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Chamar a figura da luz para cima do prompt / recolhê-la |
-| `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Mostrar a cena da luz atrás da conversa / ocultá-la |
+| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Chamar a figura da luz para cima do prompt e a cena dela para trás da conversa / recolher as duas |
 | `/zcar color <cor> <cor>` | Definir as duas cores que se alternam nos itens |
 | `/zcar color off` | Desativar as cores dos itens |
 | `/zcar lang <idioma>` | Mudar o idioma da configuração |
@@ -184,7 +183,7 @@ A vírgula não separa as linhas, ela aparece no texto, e não é preciso usar a
 - No Codex CLI, escolha com `$zcar`. O Codex mostra no máximo três linhas na linha de status, então lá o desenho tem três linhas de altura.
 - No Antigravity CLI, escolha com `/zcar`. O desenho tem quatro linhas de altura, como no Claude Code.
 
-A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O carro passa correndo e salta, o gato persegue um novelo, o cachorrinho corre atrás de uma bola que quica e o pinguim entra gingando e desliza de barriga. O foguete voa entre as estrelas, o trem passa soltando fumaça, golfinhos saltam das ondas e uma chama acende as velas uma a uma. A coruja chega voando, olha ao redor de um galho e vai embora voando. Movem-se em velocidade constante, não importa quantos tokens sejam usados, e mudam junto com a luz. Começa ativado; `/zcar effect` o desativa, como diz também a linha abaixo da figura. As figuras são desenhadas em pontos, como as luzes da linha de status, e, em um terminal sem cores, como silhuetas, com olhos, janelas e outros detalhes vazados. Ocupam até oito linhas, incluindo essa, e não aparecem com menos de seis. Só aparece em um terminal e não tem botão no painel.
+A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O carro passa correndo e salta, o gato persegue um novelo, o cachorrinho corre atrás de uma bola que quica e o pinguim entra gingando e desliza de barriga. O foguete voa entre as estrelas, o trem passa soltando fumaça, golfinhos saltam das ondas e uma chama acende as velas uma a uma. A coruja chega voando, olha ao redor de um galho e vai embora voando. Movem-se em velocidade constante, não importa quantos tokens sejam usados, e mudam junto com a luz. Começa ativado; `/zcar effect` o desativa e ativa de novo junto com o [fundo](#fundo-da-conversa), como diz também a linha abaixo da figura. As figuras são desenhadas em pontos, como as luzes da linha de status, e, em um terminal sem cores, como silhuetas, com olhos, janelas e outros detalhes vazados. Ocupam até oito linhas, incluindo essa, e não aparecem com menos de seis. Só aparece em um terminal e não tem botão no painel.
 
 ![Animação de um carro desenhado em pontos que vai e volta acima do prompt e salta, com Toggle Effect : /zcar effect abaixo à direita](images/effect.gif)
 
@@ -192,9 +191,9 @@ A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O 
 
 ### Fundo da conversa
 
-Na aba Code do aplicativo para desktop, uma cena em movimento que combina com a sua luz aparece atrás da conversa. A fogueira arde ao lado de uma barraca em uma floresta à noite, o aquário vira o mar, o trem atravessa um viaduto nas montanhas e o letreiro mostra as suas próprias palavras. A cena muda junto com a luz. Em uma instalação nova ela já vem ativada, e `/zcar backdrop` a desativa e ativa de novo, como lembra o canto superior direito da cena. Sua escolha continua valendo nas próximas sessões, e as configurações salvas por uma versão anterior ficam como estavam. Não aparece em um terminal nem no VS Code.
+Na aba Code do aplicativo para desktop, uma cena em movimento que combina com a sua luz aparece atrás da conversa. A fogueira arde ao lado de uma barraca em uma floresta à noite, o aquário vira o mar, o trem atravessa um viaduto nas montanhas e o letreiro mostra as suas próprias palavras. A cena muda junto com a luz. Ela só se move enquanto a sessão trabalha: alguns segundos depois do fim do trabalho ela para, e continua dali no trabalho seguinte. Ela começa ativada, e `/zcar effect` a desativa e ativa de novo junto com o efeito do terminal, como lembra o canto superior direito da cena. Sua escolha continua valendo nas próximas sessões. Não aparece em um terminal nem no VS Code.
 
-Todas as cenas são escuras, então o aplicativo fica no modo escuro enquanto uma delas aparece. O aplicativo tem só um tema por vez, por isso o fundo substitui o de outro plugin. Esse tema volta em uma nova sessão depois que o fundo é desativado.
+Todas as cenas são escuras, então o aplicativo fica no modo escuro enquanto uma delas aparece. O aplicativo tem só um tema por vez, por isso o fundo substitui o de outro plugin. Esse tema volta em uma nova sessão depois que o fundo é desativado com `/zcar effect off`.
 
 ![Animação em que os 14 fundos passam um a um, cada um com o seu comando](images/backdrops.webp)
 

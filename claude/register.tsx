@@ -21,7 +21,7 @@ import {
 } from '../shared/scene'
 import { drawSign } from '../shared/sign'
 import { estimateTokens, inputTokens, totalTokens } from '../shared/usage'
-import { BACKDROPS, drawBackdrop, followLayout, showBackdrop } from './backdrop'
+import { BACKDROPS, drawBackdrop, followLayout, moveBackdrop, showBackdrop } from './backdrop'
 import { drawBand } from './band'
 import { COMMAND_HINT, EFFECT_HINT, parseCommand, readLanguageCommand } from './command'
 import { forgetEffort, namedEffort, rememberEffort } from './effort'
@@ -135,23 +135,17 @@ async function changeInPane(
   await gather($)
 }
 
-/** Shows or hides the light's scene behind the conversation. */
-async function switchBackdrop($: EngineInterface, asked: boolean | undefined) {
-  const isOn = asked ?? !(await currentLayout($)).hasBackdrop
+/** Shows or hides the light's figure above the prompt and its scene behind the conversation. */
+async function switchEffect($: EngineInterface, asked: boolean | undefined) {
+  const { hasEffect, light } = await currentLayout($)
+  const wasOn = hasEffect !== false
+  const isOn = asked ?? !wasOn
   const say = await currentMessages($)
-  const wrong = await tryChange($, layout => ({
-    ...layout,
-    hasBackdrop: isOn || undefined,
-  }))
-  if (wrong !== undefined) return { text: wrong }
-
-  const done = `${say.backdrop}: ${isOn ? 'on' : 'off'}`
-  if (!isOn) return { text: done }
+  const answer = await changeByCommand($, { hasEffect: isOn }, `${say.effect}: ${isOn ? 'on' : 'off'}`)
   // Asked for again, it takes the place of a theme that another plugin set since.
-  const { light } = await currentLayout($)
-  const unseen = await showBackdrop($, light).catch(String)
+  if (isOn && wasOn) await showBackdrop($, light).catch(() => undefined)
 
-  return { text: unseen === undefined ? done : `${done}\n${unseen}` }
+  return answer
 }
 
 /** Puts the command in the menu, or puts it there anew in another language. */
@@ -433,6 +427,7 @@ export const register: Register = on => {
 
   // The desktop app and VS Code raise no StatusLine, so it goes above the prompt.
   on('ui.render', { component: 'AbovePrompt' }, async ($, e, next) => {
+    void moveBackdrop($, e.props.isWorking).catch(() => undefined)
     if (e.surface === 'terminal') {
       const rows = Math.min(EFFECT_ROWS, e.props.maxRows)
       const isShown = !e.props.hasSurvey && rows >= MIN_EFFECT_ROWS
@@ -521,14 +516,8 @@ export const register: Register = on => {
 
         return { text: `${say.notify}: ${isNotifying ? 'on' : 'off'}\n${NOTIFY_USAGE}` }
       }
-      case 'switchEffect': {
-        const { hasEffect } = await currentLayout($)
-        const isOn = command.isOn ?? hasEffect === false
-
-        return changeByCommand($, { hasEffect: isOn }, `${say.effect}: ${isOn ? 'on' : 'off'}`)
-      }
-      case 'switchBackdrop':
-        return switchBackdrop($, command.isOn)
+      case 'switchEffect':
+        return switchEffect($, command.isOn)
       case 'change':
         return changeByCommand($, command.change, command.done)
       case 'refuse':

@@ -2,9 +2,8 @@ import type { On } from 'claude-code'
 import { expect, mock, test } from 'claude-code/testing'
 
 import { FIRST_LIGHT, LIGHTS } from '../../shared/layout'
-import { BACKDROPS, drawBackdrop } from '../backdrop'
-import { BACKDROP_HINT } from '../command'
-import { SCANNER, START, emptyBand, richSession, run } from './kit'
+import { BACKDROPS, drawBackdrop, restAfter, setTime } from '../backdrop'
+import { BAND, BAND_PROPS, SCANNER, START, emptyBand, richSession, run } from './kit'
 
 const SITE = {
   plugin: 'zcar-statusline',
@@ -37,8 +36,8 @@ const themes = (on: On) => {
 
 const session = (
   on: On,
-  hasBackdrop?: boolean,
-  saved: Record<string, unknown> = { layout: { ...SCANNER.layout, light: 'fire', hasBackdrop } },
+  hasEffect?: boolean,
+  saved: Record<string, unknown> = { layout: { ...SCANNER.layout, light: 'fire', hasEffect } },
 ) => {
   richSession(on)
   mock.store(on, saved)
@@ -49,35 +48,28 @@ const session = (
   return themes(on)
 }
 
-test('a new installation starts with the backdrop, until it is switched off', async ($, on) => {
+test('a new installation starts with the backdrop, until the effect is off', async ($, on) => {
   const asked = session(on, undefined, {})
   await $.session.start(START)
   expect(asked).toEqual([FIRST_LIGHT])
-  expect((await $.command.run(run('backdrop'))).text).toBe('Backdrop: off')
+  expect((await $.command.run(run('effect'))).text).toBe('Effect: off')
   // Off is kept, whatever else is changed.
   await $.command.run(run('cat'))
   expect(asked).toEqual([FIRST_LIGHT, 'clear'])
 })
 
-test('settings saved without a backdrop leave the theme alone', async ($, on) => {
-  const asked = session(on)
+test('with the effect off the theme is left alone', async ($, on) => {
+  const asked = session(on, false)
   await $.session.start(START)
-  expect((await $.command.run(run('backdrop off'))).text).toBe('Backdrop: off')
+  expect((await $.command.run(run('effect off'))).text).toBe('Effect: off')
   await $.command.run(run('cat'))
   expect(asked).toEqual([])
+  expect((await $.command.run(run('effect'))).text).toBe('Effect: on')
+  expect(asked).toEqual(['cat'])
 })
 
-test('the backdrop is switched on and off', async ($, on) => {
+test('the backdrop follows the light, and is set anew if asked for again', async ($, on) => {
   const asked = session(on)
-  await $.session.start(START)
-  expect((await $.command.run(run('backdrop'))).text).toBe('Backdrop: on')
-  expect(asked.at(-1)).toBe('fire')
-  expect((await $.command.run(run('backdrop'))).text).toBe('Backdrop: off')
-  expect(asked.at(-1)).toBe('clear')
-})
-
-test('a backdrop left on is there in the next session, and follows the light', async ($, on) => {
-  const asked = session(on, true)
   await $.session.start(START)
   expect(asked).toEqual(['fire'])
   await $.command.run(run('penguin'))
@@ -85,6 +77,69 @@ test('a backdrop left on is there in the next session, and follows the light', a
   // Nothing about the light changed.
   await $.command.run(run('color amber blue'))
   expect(asked).toEqual(['fire', 'penguin'])
+  // Another plugin may have set its theme since.
+  await $.command.run(run('effect on'))
+  expect(asked).toEqual(['fire', 'penguin', 'penguin'])
+})
+
+test('a scene goes on from any second, moving or still', () => {
+  const scene = '<style>.a{animation:x 2s linear infinite}.b{animation-delay:-1s}.c{animation:y 9s linear -6s infinite}</style>'
+  expect(setTime(scene, 2.5, true)).toBe(
+    '<style>.a{animation:x 2s linear infinite;animation-delay:-2.5s}.b{animation-delay:-3.5s}.c{animation:y 9s linear -6s infinite;animation-delay:-8.5s}</style>',
+  )
+  expect(setTime(scene, 0, false)).toContain('.a{animation:x 2s linear infinite;animation-delay:0s;animation-play-state:paused}')
+})
+
+test('a scene comes to rest only where it may', () => {
+  // The car, in sight from second 17 of its lap to second 6 of the next, and on its way back.
+  expect([1, 10, 18, 23, 30].map(time => restAfter('kitt', time))).toEqual([1, 10.5, 18, 23, 30.5])
+  expect(restAfter('fire', 3.3)).toBe(3.3)
+  for (const light of LIGHTS) {
+    const start = BACKDROPS[light].rest?.start ?? 0
+    expect(restAfter(light, start)).toBe(start)
+  }
+})
+
+test('the backdrop moves only while the session works, and then to where it may rest', async ($, on) => {
+  const { clock } = richSession(on)
+  mock.store(on, { layout: { ...SCANNER.layout, light: 'kitt' } })
+  emptyBand(on)
+  on('command.register', () => ({ value: { command: 'zcar' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  themes(on)
+  await $.session.start(START)
+  const scene = async () => {
+    const ui = await $.ui.mount({ ...SITE, props: { ...PROPS, scene: 'kitt' } })
+    const svg = await ui.find({ type: 'Svg' })
+    await ui.unmount()
+    const { source } = svg!.props as { source: string }
+
+    return [source.includes('paused') ? 'still' : 'moving', /\.race\{[^}]*animation-delay:-?([\d.]+)s/.exec(source)?.[1]]
+  }
+  const work = async (isWorking: boolean) => {
+    const ui = await $.ui.mount({ ...BAND, surface: 'desktop', props: { ...BAND_PROPS, isWorking } })
+    await ui.unmount()
+    await clock.settle()
+  }
+
+  expect(await scene()).toEqual(['still', '17'])
+  await work(true)
+  expect(await scene()).toEqual(['moving', '17'])
+  // Out of sight ten seconds later, it first comes back.
+  await clock.advance(10_000)
+  await work(false)
+  expect(await scene()).toEqual(['moving', '17'])
+  await clock.advance(3000)
+  expect(await scene()).toEqual(['moving', '17'])
+  await clock.advance(1000)
+  expect(await scene()).toEqual(['still', '30.5'])
+  // Work that goes on in time keeps it moving.
+  await work(true)
+  await clock.advance(5000)
+  await work(false)
+  await work(true)
+  await clock.advance(60_000)
+  expect(await scene()).toEqual(['moving', '30.5'])
 })
 
 test('only its own scenes are drawn', async ($, on) => {
@@ -117,7 +172,7 @@ for (const light of LIGHTS) {
     expect(named.filter(id => !scene.includes(`id="${id}"`))).toEqual([])
     expect(BACKDROPS[light].alt === '').toBe(false)
     // A low window cuts off the sky, and not the ground that the figures are on.
-    for (const line of BACKDROP_HINT) expect(scene.includes(`>${line}</text>`)).toBe(true)
+    for (const line of ['Toggle Effect :', '/zcar effect']) expect(scene.includes(`>${line}</text>`)).toBe(true)
     expect(scene.includes('preserveAspectRatio="xMidYMax slice"')).toBe(true)
   })
 }

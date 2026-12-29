@@ -9,7 +9,7 @@
 // A style's transform takes the place of an attribute's, so what moves is put
 // in its place by a group around it.
 import { hash } from '../../shared/scene'
-import { BACKDROP_HINT } from '../command'
+import { EFFECT_HINT } from '../command'
 
 export const WIDTH = 1600
 export const HEIGHT = 1000
@@ -21,6 +21,11 @@ export type Backdrop = {
   alt: string
   /** The color of the app's panels over it. */
   tint: string
+  /**
+   * When the scene may come to rest, in seconds of each `lap`: while what it is
+   * about is in sight. Absent, it may at any time. It is first seen at `start`.
+   */
+  rest?: { lap: number; start: number; spans: [from: number, to: number][] }
   /** The whole scene as an SVG; `words` are those on the person's sign. */
   draw: (words: string[]) => string
 }
@@ -67,8 +72,8 @@ const HINT_STYLE = [
   ...range(56).map(i => `@media (min-aspect-ratio:${10 + i}/20){.hint{transform:${cornerOf((10 + i) / 20, 0.05)}}}`),
 ].join('')
 
-/** How to be rid of the backdrop, in the upper right corner of the window. */
-const HINT = `<g class="hint" font-family="system-ui, sans-serif" font-size="15" text-anchor="end" fill="#ffffff" fill-opacity="0.8" stroke="#0a0e18" stroke-opacity="0.45" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${BACKDROP_HINT.map((line, i) => `<text y="${i * 21}">${line}</text>`).join('')}</g>`
+/** How to be rid of the backdrop, in the upper right corner of the window: what it is over its command. */
+const HINT = `<g class="hint" font-family="system-ui, sans-serif" font-size="15" text-anchor="end" fill="#ffffff" fill-opacity="0.8" stroke="#0a0e18" stroke-opacity="0.45" stroke-width="3" stroke-linejoin="round" paint-order="stroke">${EFFECT_HINT.split(/(?<=:) /).map((line, i) => `<text y="${i * 21}">${line}</text>`).join('')}</g>`
 
 export const drawing = (style: string, defs: string[], parts: string[]) =>
   [

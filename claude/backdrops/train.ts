@@ -27,6 +27,8 @@ const carriage = (x: number) =>
 export const TRAIN_BACKDROP: Backdrop = {
   alt: 'A steam train crossing a viaduct in the mountains at night',
   tint: '#12141c',
+  // While any of it is on the bridge.
+  rest: { lap: 44, start: 0, spans: [[24, 62]] },
   draw: () =>
     drawing(
       STYLE,

@@ -68,6 +68,8 @@ const dolphin = (x: number, top: number, isBack: boolean, delay: number, seed: n
 export const WAVE_BACKDROP: Backdrop = {
   alt: 'Dolphins leaping out of the waves under the moon, by a lighthouse',
   tint: '#0c151e',
+  // While one of the two is in the air.
+  rest: { lap: LAP / 2, start: 1.2, spans: [[0.7, 1.7]] },
   draw: () =>
     drawing(
       STYLE,

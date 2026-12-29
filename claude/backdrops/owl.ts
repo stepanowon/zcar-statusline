@@ -41,6 +41,8 @@ const wings = `<g transform="translate(48 -104)"><g class="wing">${wing}</g></g>
 export const OWL_BACKDROP: Backdrop = {
   alt: 'An owl flying over a misty forest to a branch before the full moon, and off again',
   tint: '#10171a',
+  // On its branch, or in flight at the side of the conversation.
+  rest: { lap: LAP, start: 7, spans: [[5.9, 11.3], [14.6, 15.4], [21, 21.5]] },
   draw: () =>
     drawing(
       STYLE,

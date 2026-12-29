@@ -76,6 +76,8 @@ const hunting = [
 export const CAT_BACKDROP: Backdrop = {
   alt: 'A cat hunting a ball of wool along a roof above the city, under a full moon',
   tint: '#14121c',
+  // Before it leaps, on either side.
+  rest: { lap: LAP / 2, start: 5, spans: [[4.2, 5.3], [9.6, 10.3]] },
   draw: () =>
     drawing(
       STYLE,

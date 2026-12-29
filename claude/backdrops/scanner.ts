@@ -12,6 +12,8 @@ const STYLE = `
 export const SCANNER_BACKDROP: Backdrop = {
   alt: 'A red light that runs to and fro below a dark city',
   tint: '#140c0e',
+  // At one end of its way.
+  rest: { lap: 7, start: 7, spans: [[6, 8]] },
   draw: () =>
     drawing(
       STYLE,

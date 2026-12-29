@@ -66,10 +66,8 @@ export type Messages = {
   hideOwn: string
   /** Stands before `on` or `off`. */
   notify: string
-  /** Stands before `on` or `off`: whether the light's figure plays above the prompt. */
+  /** Stands before `on` or `off`: whether the light's figure and backdrop show. */
   effect: string
-  /** Stands before `on` or `off`: whether the light's scene stands behind the conversation. */
-  backdrop: string
   finished: (time: string) => string
   light: string
   newer: (version: string) => string
@@ -126,7 +124,6 @@ export const ENGLISH: Messages = {
   hideOwn: 'Hide own status line',
   notify: 'Notify when done (1m+)',
   effect: 'Effect',
-  backdrop: 'Backdrop',
   finished: time => `Finished after ${time}.`,
   light: 'Light',
   newer: version =>
@@ -190,7 +187,6 @@ export const MESSAGES: Record<Language, Messages> = {
     hideOwn: '기존 상태 줄 숨기기',
     notify: '완료 알림(1분 이상)',
     effect: '효과',
-    backdrop: '배경',
     finished: time => `작업이 끝났습니다(${time}).`,
     light: '불빛',
     newer: version =>
@@ -270,7 +266,6 @@ export const MESSAGES: Record<Language, Messages> = {
     hideOwn: '既存のステータスラインを隠す',
     notify: '完了通知（1分以上）',
     effect: 'エフェクト',
-    backdrop: '背景',
     finished: time => `作業が終わりました（${time}）。`,
     light: '光',
     newer: version =>
@@ -350,7 +345,6 @@ export const MESSAGES: Record<Language, Messages> = {
     hideOwn: '隐藏原有状态栏',
     notify: '完成通知（1 分钟以上）',
     effect: '特效',
-    backdrop: '背景',
     finished: time => `任务已完成（${time}）。`,
     light: '灯光',
     newer: version =>
@@ -430,7 +424,6 @@ export const MESSAGES: Record<Language, Messages> = {
     hideOwn: 'Ocultar tu línea de estado',
     notify: 'Avisar al terminar (1 min+)',
     effect: 'Efecto',
-    backdrop: 'Fondo',
     finished: time => `Trabajo terminado en ${time}.`,
     light: 'Luz',
     newer: version =>
@@ -511,7 +504,6 @@ export const MESSAGES: Record<Language, Messages> = {
     hideOwn: 'Ocultar sua linha de status',
     notify: 'Avisar ao terminar (1 min+)',
     effect: 'Efeito',
-    backdrop: 'Fundo',
     finished: time => `Trabalho concluído em ${time}.`,
     light: 'Luz',
     newer: version =>
@@ -592,7 +584,6 @@ export const MESSAGES: Record<Language, Messages> = {
     hideOwn: "Masquer votre ligne d'état",
     notify: 'Notifier à la fin (1 min+)',
     effect: 'Effet',
-    backdrop: 'Arrière-plan',
     finished: time => `Travail terminé en ${time}.`,
     light: 'Lumière',
     newer: version =>
@@ -674,7 +665,6 @@ export const MESSAGES: Record<Language, Messages> = {
     hideOwn: 'Eigene Statuszeile ausblenden',
     notify: 'Bei Abschluss melden (ab 1 min)',
     effect: 'Effekt',
-    backdrop: 'Hintergrund',
     finished: time => `Fertig nach ${time}.`,
     light: 'Licht',
     newer: version =>
@@ -754,7 +744,6 @@ export const MESSAGES: Record<Language, Messages> = {
     hideOwn: 'Ẩn dòng trạng thái của bạn',
     notify: 'Báo khi xong (từ 1 phút)',
     effect: 'Hiệu ứng',
-    backdrop: 'Hình nền',
     finished: time => `Đã xong sau ${time}.`,
     light: 'Ánh sáng',
     newer: version =>

@@ -16,8 +16,8 @@ const STYLE = `${TWINKLE}${FIREFLIES}
 .leg{animation:stride 0.29s ease-in-out infinite alternate}
 .leg.b{animation-direction:alternate-reverse}
 .ball{animation:ball ${LAP}s infinite}
-.bounce{animation:bounce 0.55s cubic-bezier(0.33,0.67,0.67,1) infinite alternate}
-.shade{animation:shade 0.55s cubic-bezier(0.33,0.67,0.67,1) infinite alternate}
+.bounce{animation:bounce 0.5s cubic-bezier(0.33,0.67,0.67,1) infinite alternate}
+.shade{animation:shade 0.5s cubic-bezier(0.33,0.67,0.67,1) infinite alternate}
 @keyframes wag{from{transform:rotate(-14deg)}to{transform:rotate(20deg)}}
 @keyframes tilt{from{transform:rotate(-5deg)}to{transform:rotate(6deg)}}
 @keyframes run{0%,3%{transform:translateX(-910px);animation-timing-function:cubic-bezier(0.4,0.1,0.65,0.9)}24%,53%{transform:translateX(0);animation-timing-function:cubic-bezier(0.4,0.1,0.65,0.9)}74%,100%{transform:translateX(-910px)}}
@@ -53,6 +53,8 @@ const running = [
 export const PUPPY_BACKDROP: Backdrop = {
   alt: 'A puppy running after a bouncing ball past its kennel, in a garden at dusk',
   tint: '#17141c',
+  // Where it sits, the ball on the ground, as it is at each full second.
+  rest: { lap: LAP, start: 5, spans: [4, 5, 6, 7, 11, 12, 13, 14].map(at => [at, at]) },
   draw: () =>
     drawing(
       STYLE,
