@@ -5,35 +5,31 @@ import { type Backdrop, HEIGHT, RIGHT, TWINKLE, WIDTH, at, crescent, drawing, fi
 const ROAD = 908
 /** From one dash of the road to the next. */
 const DASH = 200
-/** The seconds for a drive, a flight and the landing. */
-const LAP = 26
+/** The seconds for a drive, the race out of sight and the way back to its place. */
+const LAP = 20
 
-// The car keeps its place, and the land goes by: the road and what stands along
-// it at one speed, the hills behind them slowly. As it drives, the car rises little
-// by little, flies along above the road for a while, and comes down as gently.
+// The land goes by: the road and what stands along it at one speed, the hills
+// behind them slowly. The car keeps its place for a while, gathers speed until it
+// is gone on the right, and comes from the left to its place again.
 const STYLE = `${TWINKLE}
 .land{animation:pass 5.4s linear infinite}
 .hills{animation:pass 70s linear infinite}
 .dashes{animation:dash 0.675s linear infinite}
 .wheel{animation:turn 0.9s linear infinite}
 .eye{animation:eye 1.4s ease-in-out infinite alternate}
-.fly{animation:fly ${LAP}s ease-in-out infinite}
+.race{animation:race ${LAP}s linear infinite}
 .pitch{animation:pitch ${LAP}s ease-in-out infinite}
 .jet{opacity:0;animation:jet ${LAP}s ease-in-out infinite}
 .flame{animation:flame 0.7s ease-in-out infinite alternate}
-.shade{animation:shade ${LAP}s ease-in-out infinite}
-.trail{animation:trail ${LAP}s linear infinite}
 .dust{animation:dust 1.8s linear infinite}
 @keyframes pass{from{transform:translateX(0)}to{transform:translateX(-${WIDTH}px)}}
 @keyframes dash{from{transform:translateX(0)}to{transform:translateX(-${DASH}px)}}
 @keyframes turn{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
 @keyframes eye{from{transform:translateX(-13px)}to{transform:translateX(13px)}}
-@keyframes fly{0%,16%{transform:translateY(0)}44%{transform:translateY(-270px)}51%{transform:translateY(-256px)}58%{transform:translateY(-272px)}65%{transform:translateY(-258px)}70%{transform:translateY(-268px)}94%,100%{transform:translateY(0)}}
-@keyframes pitch{0%,14%{transform:rotate(0deg)}24%,34%{transform:rotate(-8deg)}46%{transform:rotate(-1deg)}58%{transform:rotate(-2deg)}70%{transform:rotate(0deg)}80%{transform:rotate(5deg)}89%{transform:rotate(-2deg)}95%,100%{transform:rotate(0deg)}}
-@keyframes jet{0%,13%{opacity:0}22%,72%{opacity:1}86%,100%{opacity:0}}
+@keyframes race{0%,20%{transform:translateX(0);animation-timing-function:cubic-bezier(0.55,0,0.9,0.55)}45%{transform:translateX(640px);animation-timing-function:step-end}48%{transform:translateX(-1500px);animation-timing-function:cubic-bezier(0.15,0.5,0.45,1)}84%,100%{transform:translateX(0)}}
+@keyframes pitch{0%,17%{transform:rotate(0deg)}26%,44%{transform:rotate(-2deg)}58%{transform:rotate(0deg)}74%{transform:rotate(1.2deg)}86%,100%{transform:rotate(0deg)}}
+@keyframes jet{0%,17%{opacity:0}25%,52%{opacity:1}64%,100%{opacity:0}}
 @keyframes flame{from{transform:scaleX(0.86)}to{transform:scaleX(1.1)}}
-@keyframes shade{0%,16%{transform:scaleX(1);opacity:1}44%,70%{transform:scaleX(0.55);opacity:0.25}94%,100%{transform:scaleX(1);opacity:1}}
-@keyframes trail{0%,16%{opacity:1}23%,91%{opacity:0}96%,100%{opacity:1}}
 @keyframes dust{from{transform:translate(20px,0) scale(0.4);opacity:0.5}to{transform:translate(-90px,-16px) scale(1.5);opacity:0}}
 `
 
@@ -71,7 +67,7 @@ const car = [
 ]
 
 export const KITT_BACKDROP: Backdrop = {
-  alt: 'A black car with a red light in its nose racing along a desert road at night, and slowly taking off',
+  alt: 'A black car with a red light in its nose racing along a desert road at night, faster and faster until it is out of sight',
   tint: '#14121a',
   draw: () =>
     drawing(
@@ -96,9 +92,9 @@ export const KITT_BACKDROP: Backdrop = {
         `<path fill="url(#road)" d="M0 850H${WIDTH}V964H0Z"/><path stroke="#7a7480" stroke-width="3" d="M0 852H${WIDTH}"/>`,
         `<path class="dashes" stroke="#d9b45a" stroke-width="5" stroke-dasharray="110 ${DASH - 110}" opacity="0.8" d="M0 942H${WIDTH + DASH}"/>`,
         at(RIGHT + 10, ROAD, [
-          '<g class="shade"><ellipse cy="2" rx="126" ry="9" fill="#08080b"/><ellipse cx="80" cy="4" rx="120" ry="16" fill="url(#light)"/></g>',
-          `<g class="trail" fill="#a08a92">${many(4, i => `<g transform="translate(${-104 - i * 12} -8)"><circle class="dust" r="${9 + i * 2}" opacity="0.2" style="animation-delay:${round(-i * 0.45)}s"/></g>`)}</g>`,
-          `<g class="fly"><g class="pitch">${car.join('')}</g></g>`,
+          '<g class="race"><g><ellipse cy="2" rx="126" ry="9" fill="#08080b"/><ellipse cx="80" cy="4" rx="120" ry="16" fill="url(#light)"/></g>',
+          `<g fill="#a08a92">${many(4, i => `<g transform="translate(${-104 - i * 12} -8)"><circle class="dust" r="${9 + i * 2}" opacity="0.2" style="animation-delay:${round(-i * 0.45)}s"/></g>`)}</g>`,
+          `<g class="pitch">${car.join('')}</g></g>`,
         ], 1.14),
       ],
     ),

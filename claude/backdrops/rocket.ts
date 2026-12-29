@@ -1,16 +1,25 @@
 import { hash } from '../../shared/scene'
 import { type Backdrop, HEIGHT, LEFT, RIGHT, WIDTH, at, drawing, fill, linear, lower, many, radial, round } from './kit'
 
+/** The seconds for a rocket to come up from the earth, wait and be gone in space. */
+const LAP = 17
+
+// The rocket comes up from below and stays for a while. Then its fire grows, and
+// it flies off, smaller and smaller, until it is lost among the stars.
 const STYLE = `
 ${lower('planet', 180)}
 ${lower('high', 95)}
 .pass{animation:pass 60s linear infinite}
 .pass.near{animation-duration:28s}
+.trip{animation:trip ${LAP}s infinite}
+.thrust{animation:thrust ${LAP}s ease-in-out infinite}
 .ship{animation:float 6s ease-in-out infinite alternate}
 .flame{animation:burn 1.5s ease-in-out infinite alternate}
 .flame.b{animation-duration:1.2s}
 .moon{animation:float 11s ease-in-out infinite alternate}
 @keyframes pass{from{transform:translateY(0)}to{transform:translateY(${HEIGHT}px)}}
+@keyframes trip{0%{transform:translate(0,820px) scale(1);opacity:1;animation-timing-function:cubic-bezier(0.2,0.6,0.4,1)}24%,46%{transform:translate(0,0) scale(1);opacity:1;animation-timing-function:cubic-bezier(0.6,0,0.85,0.6)}76%{transform:translate(20px,-440px) scale(0.07);opacity:1;animation-timing-function:ease-out}81%{transform:translate(22px,-462px) scale(0.02);opacity:0;animation-timing-function:step-end}100%{transform:translate(0,820px) scale(1);opacity:0}}
+@keyframes thrust{0%{transform:scaleY(1.4)}24%,40%{transform:scaleY(1)}50%,80%{transform:scaleY(1.6)}100%{transform:scaleY(1.4)}}
 @keyframes float{from{transform:translateY(-14px)}to{transform:translateY(16px)}}
 @keyframes burn{from{transform:scaleY(0.84)}to{transform:scaleY(1.12)}}
 `
@@ -26,7 +35,7 @@ const passing = (count: number, size: number, seed: number, name: string) =>
   })}</g>`
 
 export const ROCKET_BACKDROP: Backdrop = {
-  alt: 'A rocket flying among the stars, past a planet with a ring',
+  alt: 'A rocket leaving the earth, past a planet with a ring, and flying off among the stars',
   tint: '#10101c',
   draw: () =>
     drawing(
@@ -56,15 +65,15 @@ export const ROCKET_BACKDROP: Backdrop = {
         `<ellipse cx="800" cy="1500" rx="1500" ry="640" fill="#5ab0f0" opacity="0.16"/><ellipse cx="800" cy="1520" rx="1480" ry="620" fill="url(#earth)"/>`,
         '<g class="high">',
         at(RIGHT, 520, [
-          '<g transform="rotate(8)"><g class="ship">',
+          '<g transform="rotate(8)"><g class="trip"><g class="ship">',
           '<ellipse cy="170" rx="120" ry="170" fill="url(#light)"/>',
-          '<g transform="translate(0 92)"><path class="flame" fill="url(#fire)" d="M-28 0C-40 60 -14 110 0 170C14 110 40 60 28 0Z"/><path class="flame b" fill="#fff0b8" d="M-13 0C-18 34 -6 56 0 88C6 56 18 34 13 0Z"/></g>',
+          '<g transform="translate(0 92)"><g class="thrust"><path class="flame" fill="url(#fire)" d="M-28 0C-40 60 -14 110 0 170C14 110 40 60 28 0Z"/><path class="flame b" fill="#fff0b8" d="M-13 0C-18 34 -6 56 0 88C6 56 18 34 13 0Z"/></g></g>',
           '<path fill="#c8372f" d="M-42 20L-86 84V112L-36 84ZM42 20L86 84V112L36 84Z"/>',
           '<path fill="#e9ebf2" d="M0 -160C46 -112 56 -20 36 84H-36C-56 -20 -46 -112 0 -160Z"/><path fill="#b9bfd0" d="M0 -160C46 -112 56 -20 36 84H12C30 -20 26 -112 0 -160Z"/>',
           '<path fill="#c8372f" d="M0 -160C20 -139 33 -112 40 -82Q0 -70 -40 -82C-33 -112 -20 -139 0 -160Z"/>',
           '<circle cy="-32" r="24" fill="#5a6278"/><circle cy="-32" r="17" fill="#7ad0f0"/><path fill="none" stroke="#e8fbff" stroke-width="4" stroke-linecap="round" d="M-9 -36A10 10 0 0 1 -1 -42"/>',
           '<path fill="#5a6278" d="M-30 84H30L24 98H-24Z"/><path fill="#a82a26" d="M-5 28H5V96H-5Z"/>',
-          '</g></g>',
+          '</g></g></g>',
         ]),
         '</g>',
       ],
