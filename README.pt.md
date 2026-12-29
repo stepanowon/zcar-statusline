@@ -10,6 +10,12 @@ Também dá para mostrar o modelo, o contexto, o Git, os limites de uso e mais, 
 
 <br clear="left"><br>
 
+No aplicativo para desktop, uma cena que combina com a sua luz aparece [atrás da conversa](#fundo-da-conversa) e se move enquanto o Claude trabalha. `/zcar effect` desliga e liga.
+
+![Captura de tela do aplicativo Claude para desktop: uma estrada no deserto ao anoitecer atrás da conversa, um carro preto com uma luz vermelha embaixo à direita, a linha de status acima do prompt e Toggle Effect : /zcar effect no canto superior direito](images/desktop.webp)
+
+![Animação em que os 14 fundos passam um a um, cada um com o seu comando](images/backdrops.webp)
+
 | Padrão · Carro `/zcar car` ou `/zcar kitt` |
 | :---: |
 | ![Animação: a luz na frente de um carro vai de um lado para o outro e se apaga quando o trabalho termina](images/kitt.gif) |
@@ -194,10 +200,6 @@ A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O 
 Na aba Code do aplicativo para desktop, uma cena em movimento que combina com a sua luz aparece atrás da conversa. A fogueira arde ao lado de uma barraca em uma floresta à noite, o aquário vira o mar, o trem atravessa um viaduto nas montanhas e o letreiro mostra as suas próprias palavras. A cena muda junto com a luz. Ela só se move enquanto a sessão trabalha: alguns segundos depois do fim do trabalho ela para, e continua dali no trabalho seguinte. Ela começa ativada, e `/zcar effect` a desativa e ativa de novo junto com o efeito do terminal, como lembra o canto superior direito da cena. Sua escolha continua valendo nas próximas sessões. Não aparece em um terminal nem no VS Code.
 
 Todas as cenas são escuras, então o aplicativo fica no modo escuro enquanto uma delas aparece. O aplicativo tem só um tema por vez, por isso o fundo substitui o de outro plugin. Esse tema volta em uma nova sessão depois que o fundo é desativado com `/zcar effect off`.
-
-![Captura de tela do aplicativo Claude para desktop: uma estrada no deserto ao anoitecer atrás da conversa, um carro preto com uma luz vermelha embaixo à direita, a linha de status acima do prompt e Toggle Effect : /zcar effect no canto superior direito](images/desktop.webp)
-
-![Animação em que os 14 fundos passam um a um, cada um com o seu comando](images/backdrops.webp)
 
 <details>
 <summary>Ver todos</summary>

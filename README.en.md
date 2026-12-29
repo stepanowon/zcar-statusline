@@ -10,6 +10,12 @@ You can also choose to show the model, context, Git, usage limits and more, so y
 
 <br clear="left"><br>
 
+In the desktop app, a scene to match your light [plays behind the conversation](#backdrop) and moves while Claude works. `/zcar effect` turns it off and on.
+
+![Screenshot of the Claude desktop app: a desert road at dusk behind the conversation, a black car with a red light at the lower right, the status line above the prompt, and Toggle Effect : /zcar effect in the upper right corner](images/desktop.webp)
+
+![Animation in which the 14 backdrops slide by one at a time, each with its command](images/backdrops.webp)
+
 | Default · Car `/zcar car` or `/zcar kitt` |
 | :---: |
 | ![Animation: the light in the nose of a car runs to and fro and goes out when the work ends](images/kitt.gif) |
@@ -194,10 +200,6 @@ The figure of your light plays above the prompt, and each moves in its own way. 
 In the Code tab of the desktop app, a moving scene that goes with your light stands behind the conversation. The campfire burns beside a tent in a forest at night, the fish tank becomes the sea, the train crosses a viaduct in the mountains, and the sign shows your own words. The scene changes along with the light. It moves only while the session works: a few seconds after the work ends it comes to rest, and goes on from there with the next. It is on at first, and `/zcar effect` turns it off and on again together with the effect in the terminal, as the upper right corner of the scene reminds you. Your choice stays in later sessions. It does not show in a terminal or in VS Code.
 
 Every scene is dark, so the app is in dark mode while one shows. The app has one theme at a time, so the backdrop takes the place of another plugin's. That theme is back in a new session once `/zcar effect off` has turned the backdrop off.
-
-![Screenshot of the Claude desktop app: a desert road at dusk behind the conversation, a black car with a red light at the lower right, the status line above the prompt, and Toggle Effect : /zcar effect in the upper right corner](images/desktop.webp)
-
-![Animation in which the 14 backdrops slide by one at a time, each with its command](images/backdrops.webp)
 
 <details>
 <summary>Show all</summary>

@@ -10,6 +10,12 @@ Vous pouvez aussi afficher le modèle, le contexte, Git, les limites d'utilisati
 
 <br clear="left"><br>
 
+Dans l'application de bureau, une scène assortie à votre lumière s'affiche [derrière la conversation](#arrière-plan-de-la-conversation) et s'anime pendant que Claude travaille. `/zcar effect` la désactive et la réactive.
+
+![Capture d'écran de l'application de bureau Claude : une route du désert au crépuscule derrière la conversation, une voiture noire à la lumière rouge en bas à droite, la ligne d'état au-dessus du prompt et Toggle Effect : /zcar effect en haut à droite](images/desktop.webp)
+
+![Animation où les 14 arrière-plans défilent un à un, chacun avec sa commande](images/backdrops.webp)
+
 | Par défaut · Voiture `/zcar car` ou `/zcar kitt` |
 | :---: |
 | ![Animation : la lumière à l'avant d'une voiture va et vient, puis s'éteint à la fin du travail](images/kitt.gif) |
@@ -194,10 +200,6 @@ La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa fa�
 Dans l'onglet Code de l'application de bureau, une scène animée assortie à votre lumière s'affiche derrière la conversation. Le feu de camp brûle près d'une tente dans une forêt la nuit, l'aquarium devient la mer, le train franchit un viaduc en montagne et le panneau affiche vos propres mots. La scène change avec la lumière. Elle ne bouge que pendant que la session travaille : quelques secondes après la fin du travail, elle s'arrête, puis reprend de là au travail suivant. Elle est activée au départ, et `/zcar effect` la désactive puis la réactive en même temps que l'effet du terminal, comme le rappelle le coin supérieur droit de la scène. Votre choix est conservé dans les sessions suivantes. Rien ne s'affiche dans un terminal ni dans VS Code.
 
 Toutes les scènes sont sombres : l'application passe donc en mode sombre tant que l'une d'elles est affichée. L'application n'a qu'un thème à la fois, et l'arrière-plan remplace donc celui d'un autre plugin. Ce thème revient dans une nouvelle session, une fois l'arrière-plan désactivé avec `/zcar effect off`.
-
-![Capture d'écran de l'application de bureau Claude : une route du désert au crépuscule derrière la conversation, une voiture noire à la lumière rouge en bas à droite, la ligne d'état au-dessus du prompt et Toggle Effect : /zcar effect en haut à droite](images/desktop.webp)
-
-![Animation où les 14 arrière-plans défilent un à un, chacun avec sa commande](images/backdrops.webp)
 
 <details>
 <summary>Tout afficher</summary>

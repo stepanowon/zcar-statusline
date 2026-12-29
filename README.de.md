@@ -10,6 +10,12 @@ Auf Wunsch zeigt es auch Modell, Kontext, Git, Nutzungslimits und mehr an, sodas
 
 <br clear="left"><br>
 
+In der Desktop-App erscheint [hinter der Unterhaltung](#hintergrund-der-unterhaltung) eine Szene passend zu deinem Licht, die sich bewegt, während Claude arbeitet. `/zcar effect` schaltet sie aus und ein.
+
+![Bildschirmfoto der Claude-Desktop-App: hinter der Unterhaltung eine Wüstenstraße in der Abenddämmerung, unten rechts ein schwarzes Auto mit rotem Licht, über dem Prompt die Statuszeile und oben rechts Toggle Effect : /zcar effect](images/desktop.webp)
+
+![Animation, in der die 14 Hintergründe nacheinander vorbeiziehen, jeder mit seinem Befehl](images/backdrops.webp)
+
 | Standard · Auto `/zcar car` oder `/zcar kitt` |
 | :---: |
 | ![Animation: Das Licht in der Front eines Autos wandert hin und her und erlischt, wenn die Arbeit endet](images/kitt.gif) |
@@ -194,10 +200,6 @@ Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihr
 Im Code-Tab der Desktop-App steht hinter der Unterhaltung eine bewegte Szene, die zu deinem Licht passt. Das Lagerfeuer brennt neben einem Zelt im nächtlichen Wald, aus dem Aquarium wird das Meer, der Zug fährt in den Bergen über ein Viadukt, und die Anzeigetafel zeigt deine eigenen Worte. Mit dem Licht wechselt auch die Szene. Sie bewegt sich nur, während die Sitzung arbeitet: Wenige Sekunden nach dem Ende der Arbeit kommt sie zur Ruhe und läuft bei der nächsten von dort weiter. Sie ist anfangs an; `/zcar effect` schaltet sie zusammen mit dem Effekt im Terminal aus und wieder ein, woran die obere rechte Ecke der Szene erinnert. Deine Wahl gilt auch in späteren Sitzungen. Im Terminal und in VS Code erscheint es nicht.
 
 Alle Szenen sind dunkel, deshalb ist die App im Dunkelmodus, solange eine zu sehen ist. Die App hat immer nur ein Design, der Hintergrund ersetzt also das eines anderen Plugins. Dieses ist in einer neuen Sitzung wieder da, sobald der Hintergrund mit `/zcar effect off` ausgeschaltet ist.
-
-![Bildschirmfoto der Claude-Desktop-App: hinter der Unterhaltung eine Wüstenstraße in der Abenddämmerung, unten rechts ein schwarzes Auto mit rotem Licht, über dem Prompt die Statuszeile und oben rechts Toggle Effect : /zcar effect](images/desktop.webp)
-
-![Animation, in der die 14 Hintergründe nacheinander vorbeiziehen, jeder mit seinem Befehl](images/backdrops.webp)
 
 <details>
 <summary>Alle anzeigen</summary>

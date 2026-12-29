@@ -10,6 +10,12 @@ Bạn cũng có thể chọn hiển thị mô hình, ngữ cảnh, Git, giới h
 
 <br clear="left"><br>
 
+Trong ứng dụng desktop, một khung cảnh hợp với ánh sáng bạn chọn hiện ra [phía sau cuộc trò chuyện](#hình-nền-cuộc-trò-chuyện) và chuyển động khi Claude làm việc. `/zcar effect` để tắt và bật.
+
+![Ảnh chụp ứng dụng Claude trên desktop: con đường sa mạc lúc chạng vạng phía sau cuộc trò chuyện, chiếc xe đen với ánh đèn đỏ ở góc dưới bên phải, dòng trạng thái phía trên ô nhập và Toggle Effect : /zcar effect ở góc trên bên phải](images/desktop.webp)
+
+![Ảnh động 14 hình nền lần lượt trượt qua, mỗi hình kèm lệnh của nó](images/backdrops.webp)
+
 | Mặc định · Ô tô `/zcar car` hoặc `/zcar kitt` |
 | :---: |
 | ![Ảnh động: ánh đèn ở mũi xe chạy qua lại rồi tắt khi công việc kết thúc](images/kitt.gif) |
@@ -194,10 +200,6 @@ Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hì
 Trong tab Code của ứng dụng desktop, phía sau cuộc trò chuyện có một khung cảnh chuyển động hợp với ánh sáng bạn chọn. Lửa trại cháy bên chiếc lều trong rừng đêm, bể cá trở thành đáy biển, tàu hỏa băng qua cầu đá trên núi, còn bảng chữ hiện chữ do bạn viết. Khung cảnh đổi theo ánh sáng. Khung cảnh chỉ chuyển động khi phiên đang làm việc: vài giây sau khi xong việc, nó dừng lại, rồi tiếp tục từ đó ở lần làm việc sau. Hình nền được bật sẵn; dùng `/zcar effect` để tắt và bật lại cùng với hiệu ứng trong terminal, như dòng nhắc ở góc trên bên phải khung cảnh. Lựa chọn của bạn được giữ trong các phiên sau. Hình nền không hiện trong terminal và VS Code.
 
 Mọi khung cảnh đều tối nên ứng dụng chuyển sang chế độ tối khi hình nền đang hiện. Ứng dụng chỉ có một giao diện tại một thời điểm, vì vậy hình nền thay cho giao diện của plugin khác. Giao diện đó trở lại trong phiên mới sau khi bạn tắt hình nền bằng `/zcar effect off`.
-
-![Ảnh chụp ứng dụng Claude trên desktop: con đường sa mạc lúc chạng vạng phía sau cuộc trò chuyện, chiếc xe đen với ánh đèn đỏ ở góc dưới bên phải, dòng trạng thái phía trên ô nhập và Toggle Effect : /zcar effect ở góc trên bên phải](images/desktop.webp)
-
-![Ảnh động 14 hình nền lần lượt trượt qua, mỗi hình kèm lệnh của nó](images/backdrops.webp)
 
 <details>
 <summary>Xem tất cả</summary>

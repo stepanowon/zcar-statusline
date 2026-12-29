@@ -10,6 +10,12 @@ También puedes mostrar el modelo, el contexto, Git, los límites de uso y más,
 
 <br clear="left"><br>
 
+En la aplicación de escritorio, una escena a juego con tu luz aparece [detrás de la conversación](#fondo-de-la-conversación) y se mueve mientras Claude trabaja. `/zcar effect` la apaga y la enciende.
+
+![Captura de la aplicación de escritorio de Claude: una carretera del desierto al anochecer detrás de la conversación, un coche negro con una luz roja abajo a la derecha, la línea de estado encima del prompt y Toggle Effect : /zcar effect arriba a la derecha](images/desktop.webp)
+
+![Animación en la que los 14 fondos pasan uno a uno, cada uno con su comando](images/backdrops.webp)
+
 | Predeterminado · Coche `/zcar car` o `/zcar kitt` |
 | :---: |
 | ![Animación: la luz del morro de un coche va de un lado a otro y se apaga cuando termina el trabajo](images/kitt.gif) |
@@ -194,10 +200,6 @@ La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El c
 En la pestaña Code de la aplicación de escritorio, detrás de la conversación aparece una escena en movimiento a juego con tu luz. La hoguera arde junto a una tienda en un bosque de noche, la pecera se convierte en el mar, el tren cruza un viaducto en las montañas y el letrero muestra tus propias palabras. La escena cambia junto con la luz. Solo se mueve mientras la sesión trabaja: unos segundos después de terminar se detiene, y con el siguiente trabajo continúa desde ahí. Al principio está activada, y `/zcar effect` la desactiva y la vuelve a activar junto con el efecto de la terminal, como recuerda la esquina superior derecha de la escena. Tu elección se mantiene en las sesiones siguientes. No aparece en una terminal ni en VS Code.
 
 Todas las escenas son oscuras, así que la aplicación se ve en modo oscuro mientras hay una. La aplicación solo tiene un tema a la vez, por lo que el fondo sustituye al de otro plugin. Ese tema vuelve en una sesión nueva después de desactivar el fondo con `/zcar effect off`.
-
-![Captura de la aplicación de escritorio de Claude: una carretera del desierto al anochecer detrás de la conversación, un coche negro con una luz roja abajo a la derecha, la línea de estado encima del prompt y Toggle Effect : /zcar effect arriba a la derecha](images/desktop.webp)
-
-![Animación en la que los 14 fondos pasan uno a uno, cada uno con su comando](images/backdrops.webp)
 
 <details>
 <summary>Ver todos</summary>
