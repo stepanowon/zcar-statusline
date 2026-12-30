@@ -14,7 +14,43 @@ Trong ứng dụng desktop, một khung cảnh hợp với ánh sáng bạn ch�
 
 ![Ảnh chụp ứng dụng Claude trên desktop: con đường sa mạc lúc chạng vạng phía sau cuộc trò chuyện, chiếc xe đen với ánh đèn đỏ ở góc dưới bên phải và dòng trạng thái phía trên ô nhập](images/desktop.webp)
 
+Cài đặt trong Claude Code bằng lệnh dưới đây. Yêu cầu và các cách cài đặt khác có ở phần [Cài đặt](#cài-đặt).
+
+```
+/plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
+```
+
+- [Xem trước](#xem-trước): [Hình nền cuộc trò chuyện](#hình-nền-cuộc-trò-chuyện) · [Ánh sáng trên dòng trạng thái](#ánh-sáng-trên-dòng-trạng-thái) · [Hiệu ứng phía trên ô nhập](#hiệu-ứng-phía-trên-ô-nhập)
+- [Cài đặt](#cài-đặt)
+- [Cấu hình](#cấu-hình)
+- [Cách đọc màn hình](#cách-đọc-màn-hình)
+- [Dùng trong Codex CLI (thử nghiệm)](#dùng-trong-codex-cli-thử-nghiệm)
+- [Dùng trong Antigravity CLI (thử nghiệm)](#dùng-trong-antigravity-cli-thử-nghiệm)
+- [Nâng cấp và gỡ cài đặt](#nâng-cấp-và-gỡ-cài-đặt)
+- [Điều cần biết](#điều-cần-biết)
+
+## Xem trước
+
+### Hình nền cuộc trò chuyện
+
 ![Ảnh động 15 hình nền lần lượt trượt qua, mỗi hình kèm lệnh của nó](images/backdrops.webp)
+
+<details>
+<summary>Xem tất cả</summary>
+
+![Hình nền của 15 ánh sáng: ánh đỏ dưới thành phố, ô tô đen trên đường sa mạc, lửa trại, nến, cá heo bên hải đăng, tên lửa, chim cánh cụt, mèo trên mái nhà, cún con, cú mèo, tách cà phê, cá, tàu hơi nước, bé trai và bé gái cúi lạy trong sân nhà Hàn Quốc, và bảng chữ](images/backdrops.png)
+
+</details>
+
+Trong tab Code của ứng dụng desktop, phía sau cuộc trò chuyện có một khung cảnh chuyển động hợp với ánh sáng bạn chọn. Lửa trại cháy bên chiếc lều trong rừng đêm, bể cá trở thành đáy biển, tàu hỏa băng qua cầu đá trên núi, còn bảng chữ hiện chữ do bạn viết. Khung cảnh đổi theo ánh sáng. Khung cảnh chỉ chuyển động khi phiên đang làm việc: vài giây sau khi xong việc, nó dừng lại, rồi tiếp tục từ đó ở lần làm việc sau.
+
+Hình nền được bật sẵn; dùng `/zcar backdrop` để tắt và bật lại, như dòng nhắc ở góc trên bên phải khung cảnh. Hiệu ứng trong terminal vẫn giữ nguyên. Lựa chọn của bạn được giữ trong các phiên sau. Hình nền không hiện trong terminal và VS Code.
+
+Mọi khung cảnh đều tối nên ứng dụng chuyển sang chế độ tối khi hình nền đang hiện. Ứng dụng chỉ có một giao diện tại một thời điểm, vì vậy hình nền thay cho giao diện của plugin khác. Giao diện đó trở lại trong phiên mới sau khi bạn tắt hình nền bằng `/zcar backdrop off`.
+
+### Ánh sáng trên dòng trạng thái
+
+Đây là các hình hiện trên dòng trạng thái. Cách từng hình chuyển động theo trạng thái có ở phần [Chọn ánh sáng](#chọn-ánh-sáng).
 
 | Mặc định · Ô tô `/zcar car` hoặc `/zcar kitt` |
 | :---: |
@@ -34,13 +70,17 @@ Trong ứng dụng desktop, một khung cảnh hợp với ánh sáng bạn ch�
 | :---: |
 | ![Ảnh động: bé trai và bé gái mặc hanbok đứng trên chiếu, cúi lạy rồi đứng lại khi công việc kết thúc](images/sebae.gif) |
 
-- [Cài đặt](#cài-đặt)
-- [Cấu hình](#cấu-hình)
-- [Cách đọc màn hình](#cách-đọc-màn-hình)
-- [Dùng trong Codex CLI (thử nghiệm)](#dùng-trong-codex-cli-thử-nghiệm)
-- [Dùng trong Antigravity CLI (thử nghiệm)](#dùng-trong-antigravity-cli-thử-nghiệm)
-- [Gỡ cài đặt](#gỡ-cài-đặt)
-- [Điều cần biết](#điều-cần-biết)
+### Hiệu ứng phía trên ô nhập
+
+Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hình chuyển động theo cách riêng. Ô tô lao qua và nhảy vọt, mèo rình cuộn len, cún con chạy theo quả bóng nảy, chim cánh cụt lạch bạch đi vào rồi trượt bằng bụng. Tên lửa bay giữa các vì sao, tàu hỏa nhả khói chạy qua, cá heo nhảy khỏi sóng, và một ngọn lửa lần lượt thắp các cây nến. Cú mèo bay đến, đậu trên cành ngó quanh rồi lại bay đi. Bé trai và bé gái mặc hanbok bước vào từ hai bên rồi cùng cúi lạy dưới pháo hoa.
+
+![Ảnh động ô tô vẽ bằng chấm chạy qua lại phía trên ô nhập và nhảy lên, bên dưới góc phải là dòng Toggle Effect : /zcar effect](images/effect.gif)
+
+![Ảnh động cú mèo vẽ bằng chấm bay đến phía trên ô nhập, đậu trên cành ngó quanh rồi lại bay đi](images/effect-owl.gif)
+
+![Ảnh động bé trai và bé gái mặc hanbok vẽ bằng chấm bước vào từ hai bên, cúi lạy trên chiếu rồi đi ra](images/effect-sebae.gif)
+
+Hình chuyển động với tốc độ đều, dù dùng bao nhiêu token, và đổi theo ánh sáng. Ban đầu tính năng này bật; dùng `/zcar effect` để tắt và bật lại, như dòng ngay dưới hình cũng nhắc. [Hình nền](#hình-nền-cuộc-trò-chuyện) được bật tắt riêng. Hình được vẽ bằng các chấm như ánh sáng trên dòng trạng thái, còn trong terminal không có màu thì được vẽ thành hình bóng, chừa trống các chi tiết như mắt và cửa sổ. Hình chiếm tối đa tám dòng, kể cả dòng nhắc đó, và không hiện nếu còn dưới sáu dòng. Hiệu ứng chỉ hiện trong terminal và không có nút trong bảng cài đặt.
 
 ## Cài đặt
 
@@ -64,38 +104,7 @@ Trả lời `y` khi được hỏi `Add marketplace?`, rồi chọn phạm vi (s
 claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 ```
 
-Hãy khởi động lại các phiên Claude Code đang mở sẵn.
-
-### Nâng cấp từ phiên bản cũ
-
-Những thiết lập đã lưu bằng `/zcar` vẫn được giữ nguyên khi nâng cấp.
-
-**Trong Claude Code**
-
-1. Gõ `/plugin`, mở thẻ **Marketplaces** và chọn `zcar-statusline`.
-2. Chọn **Update marketplace**. Danh sách được làm mới và plugin được cập nhật.
-3. Gõ `/reload-plugins` để áp dụng ngay cho phiên đang mở. Nếu không, bản mới sẽ được áp dụng vào lần khởi động Claude Code tiếp theo.
-
-Bật tự động cập nhật (auto-update) trong cùng menu đó để tự động nhận các phiên bản sau.
-
-Khi có phiên bản mới, zcar sẽ báo cho bạn: một thông báo (toast), mỗi phiên bản một lần, và một dòng ở đầu bảng `/zcar` hướng dẫn cách cập nhật cho đến khi bạn cập nhật. zcar đọc phiên bản từ `plugin.json` trên GitHub tối đa một lần mỗi ngày, và không kiểm tra khi `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` được đặt.
-
-**Từ shell**
-
-Chạy lần lượt hai lệnh sau rồi khởi động lại Claude Code. Lệnh đầu chỉ làm mới danh sách nên cần chạy cả lệnh thứ hai.
-
-```
-claude plugin marketplace update zcar-statusline
-claude plugin update zcar-statusline@zcar-statusline
-```
-
-**Kiểm tra phiên bản**
-
-Lệnh này cho biết phiên bản đang được cài.
-
-```
-claude plugin list
-```
+Hãy khởi động lại các phiên Claude Code đang mở sẵn. Nếu bạn đã cài đặt, hãy xem [Nâng cấp từ phiên bản cũ](#nâng-cấp-từ-phiên-bản-cũ).
 
 ## Cấu hình
 
@@ -136,14 +145,7 @@ Các mục hiện theo đúng thứ tự bạn gõ. Dấu `/` bắt đầu một
 | `/zcar <mục> … / <mục> …` | Chỉ hiện những mục này, theo thứ tự này |
 | `/zcar default` | Dùng các mục gợi ý |
 | `/zcar off` | Tắt tất cả các mục đã thêm (đèn quét, lửa trại hoặc nến vẫn còn) |
-| `/zcar kitt` / `/zcar car` | Chuyển sang ô tô gắn đèn quét ở mũi xe |
-| `/zcar fire` / `/zcar candle` / `/zcar scanner` | Chuyển sang lửa trại / nến / đèn quét |
-| `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Chuyển sang sóng biển / tên lửa / chim cánh cụt |
-| `/zcar cat` | Chuyển sang mèo |
-| `/zcar puppy` | Chuyển sang cún con |
-| `/zcar owl` | Chuyển sang cú mèo |
-| `/zcar coffee` / `/zcar fish` / `/zcar train` | Chuyển sang cà phê / bể cá / tàu hỏa |
-| `/zcar sebae` / `/zcar bow` | Chuyển sang lạy mừng năm mới |
+| `/zcar <ánh sáng>` | Chuyển sang một ánh sáng trong bảng ở phần [Chọn ánh sáng](#chọn-ánh-sáng) (ví dụ: `/zcar fire`) |
 | `/zcar sign một / hai` | Hiện dòng chữ của riêng bạn trên bảng chữ |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Gọi hình của ánh sáng ra phía trên ô nhập / cho về |
 | `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Hiện khung cảnh của ánh sáng phía sau cuộc trò chuyện / ẩn đi |
@@ -157,17 +159,14 @@ Với `/zcar notify on`, khi công việc kéo dài từ một phút trở lên 
 
 Mục được bật trong bảng sẽ nằm ở cuối dòng của nó và có thể đổi chỗ bằng ← →. Để đặt toàn bộ thứ tự cùng lúc, dùng lệnh tiện hơn.
 
-### Ngôn ngữ
-
-Bảng cài đặt, phần mô tả và câu trả lời của `/zcar` cùng thông báo phiên bản mới dùng ngôn ngữ hệ thống, hoặc tiếng Anh nếu ngôn ngữ đó chưa được hỗ trợ. Để tự chọn, hãy gõ ví dụ `/zcar lang vi`. Các ngôn ngữ gồm `en`, `ko`, `ja`, `zh`, `es`, `pt`, `fr`, `de`, `vi`; chỉ gõ `/zcar lang` sẽ hiện ngôn ngữ đang dùng. Các nhãn ngắn trên dòng trạng thái (`ctx`, `5h reset`, v.v.) và các tên bạn gõ sau `/zcar` luôn là tiếng Anh.
-
 ### Chọn ánh sáng
 
 Khi mới cài đặt, chiếc ô tô hiện ở bốn hàng bên trái. `/zcar fire` đốt lửa trại ở bốn hàng bên trái thay cho ô tô. Các mục của bạn nằm bên cạnh ở hàng 1 đến 3, còn trạng thái phiên, `tok/s`, tổng số token và chi phí nằm ở hàng 4, tiếp theo là các mục của dòng 4. `/zcar candle` thì thắp một ngọn nến, rộng chừng một nửa. `/zcar scanner` chỉ hiện đèn quét ở hàng cuối, còn `/zcar kitt` chuyển về ô tô. Nút `Ánh sáng` trong bảng cài đặt cũng đổi được.
 
 | Ánh sáng | Khi nghỉ | Khi làm việc | Khi dùng nhiều token |
 | --- | --- | --- | --- |
-| Ô tô `/zcar kitt` | Đứng yên, đèn tắt | Ánh đèn ở mũi xe chạy qua lại | Ánh đèn chạy nhanh hơn |
+| Ô tô `/zcar kitt` hoặc `/zcar car` | Đứng yên, đèn tắt | Ánh đèn ở mũi xe chạy qua lại | Ánh đèn chạy nhanh hơn |
+| Đèn quét `/zcar scanner` | Đèn tắt | Ánh đèn chạy qua lại | Ánh đèn chạy nhanh hơn |
 | Lửa trại `/zcar fire` | Chỉ còn củi và than hồng | Bùng cháy | Ngọn lửa cao và nhanh hơn |
 | Nến `/zcar candle` | Chỉ còn tim nến đỏ | Lung linh | Ngọn lửa cao và nhanh hơn |
 | Sóng biển `/zcar wave` | Mặt biển lặng | Gợn sóng | Sóng cao, nhanh và tung bọt hơn |
@@ -179,7 +178,7 @@ Khi mới cài đặt, chiếc ô tô hiện ở bốn hàng bên trái. `/zcar 
 | Cà phê `/zcar coffee` | Ly cà phê đã nguội | Bốc hơi | Sôi trào |
 | Bể cá `/zcar fish` | Cá nằm nghỉ dưới đáy | Bơi qua bơi lại | Bơi nhanh hơn, nhiều bọt khí hơn |
 | Tàu hỏa `/zcar train` | Chờ ở sân ga | Chạy và nhả khói | Chạy nhanh hơn, vệt khói dài hơn |
-| Lạy mừng năm mới `/zcar sebae` | Hai em đứng cạnh nhau trên chiếu | Đưa tay lên trán, quỳ xuống và cúi lạy sát đất | Lạy nhanh hơn, nhiều ánh lấp lánh hơn |
+| Lạy mừng năm mới `/zcar sebae` hoặc `/zcar bow` | Hai em đứng cạnh nhau trên chiếu | Đưa tay lên trán, quỳ xuống và cúi lạy sát đất | Lạy nhanh hơn, nhiều ánh lấp lánh hơn |
 
 `/zcar sign Hôm nay phát hành / không còn lỗi nào` đưa dòng chữ của riêng bạn lên bảng chữ. Khi làm việc, hai dòng cùng chạy lần lượt xuống, lên, sang trái, sang phải và dừng một chút ở giữa; khi nghỉ thì đứng yên ở giữa. Hai dòng dùng hai màu của các mục và, khác với các ánh sáng khác, không đổi màu theo trạng thái. Mỗi dòng tối đa 30 cột, chỉ viết một dòng cũng được. `/zcar sign` hiện lại chữ đã lưu.
 
@@ -195,41 +194,6 @@ Dấu phẩy không tách dòng mà hiện nguyên trong chữ, và không cần
 - Nếu còn chưa đến bốn hàng trống, hình được vẽ nhỏ hơn.
 - Trong Codex CLI, hãy chọn bằng `$zcar`. Codex chỉ hiện tối đa ba hàng của dòng trạng thái nên ở đó hình cao ba hàng.
 - Trong Antigravity CLI, hãy chọn bằng `/zcar`. Hình cao bốn hàng như trong Claude Code.
-
-Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hình chuyển động theo cách riêng. Ô tô lao qua và nhảy vọt, mèo rình cuộn len, cún con chạy theo quả bóng nảy, chim cánh cụt lạch bạch đi vào rồi trượt bằng bụng. Tên lửa bay giữa các vì sao, tàu hỏa nhả khói chạy qua, cá heo nhảy khỏi sóng, và một ngọn lửa lần lượt thắp các cây nến. Cú mèo bay đến, đậu trên cành ngó quanh rồi lại bay đi. Bé trai và bé gái mặc hanbok bước vào từ hai bên rồi cùng cúi lạy dưới pháo hoa. Hình chuyển động với tốc độ đều, dù dùng bao nhiêu token, và đổi theo ánh sáng. Ban đầu tính năng này bật; dùng `/zcar effect` để tắt và bật lại, như dòng ngay dưới hình cũng nhắc. [Hình nền](#hình-nền-cuộc-trò-chuyện) được bật tắt riêng. Hình được vẽ bằng các chấm như ánh sáng trên dòng trạng thái, còn trong terminal không có màu thì được vẽ thành hình bóng, chừa trống các chi tiết như mắt và cửa sổ. Hình chiếm tối đa tám dòng, kể cả dòng nhắc đó, và không hiện nếu còn dưới sáu dòng. Hiệu ứng chỉ hiện trong terminal và không có nút trong bảng cài đặt.
-
-![Ảnh động ô tô vẽ bằng chấm chạy qua lại phía trên ô nhập và nhảy lên, bên dưới góc phải là dòng Toggle Effect : /zcar effect](images/effect.gif)
-
-![Ảnh động cú mèo vẽ bằng chấm bay đến phía trên ô nhập, đậu trên cành ngó quanh rồi lại bay đi](images/effect-owl.gif)
-
-![Ảnh động bé trai và bé gái mặc hanbok vẽ bằng chấm bước vào từ hai bên, cúi lạy trên chiếu rồi đi ra](images/effect-sebae.gif)
-
-### Hình nền cuộc trò chuyện
-
-Trong tab Code của ứng dụng desktop, phía sau cuộc trò chuyện có một khung cảnh chuyển động hợp với ánh sáng bạn chọn. Lửa trại cháy bên chiếc lều trong rừng đêm, bể cá trở thành đáy biển, tàu hỏa băng qua cầu đá trên núi, còn bảng chữ hiện chữ do bạn viết. Khung cảnh đổi theo ánh sáng. Khung cảnh chỉ chuyển động khi phiên đang làm việc: vài giây sau khi xong việc, nó dừng lại, rồi tiếp tục từ đó ở lần làm việc sau. Hình nền được bật sẵn; dùng `/zcar backdrop` để tắt và bật lại, như dòng nhắc ở góc trên bên phải khung cảnh. Hiệu ứng trong terminal vẫn giữ nguyên. Lựa chọn của bạn được giữ trong các phiên sau. Hình nền không hiện trong terminal và VS Code.
-
-Mọi khung cảnh đều tối nên ứng dụng chuyển sang chế độ tối khi hình nền đang hiện. Ứng dụng chỉ có một giao diện tại một thời điểm, vì vậy hình nền thay cho giao diện của plugin khác. Giao diện đó trở lại trong phiên mới sau khi bạn tắt hình nền bằng `/zcar backdrop off`.
-
-<details>
-<summary>Xem tất cả</summary>
-
-![Hình nền của 15 ánh sáng: ánh đỏ dưới thành phố, ô tô đen trên đường sa mạc, lửa trại, nến, cá heo bên hải đăng, tên lửa, chim cánh cụt, mèo trên mái nhà, cún con, cú mèo, tách cà phê, cá, tàu hơi nước, bé trai và bé gái cúi lạy trong sân nhà Hàn Quốc, và bảng chữ](images/backdrops.png)
-
-</details>
-
-### Màu của các mục
-
-Chọn hai màu thì các mục được tô xen kẽ, mỗi mục có màu nền và màu chữ phù hợp với nền đó, thay cho dấu phân cách `|`. `tok/s`, `total` và chi phí ở dòng cuối cũng được tô như vậy. Mặc định là `amber + blue`; thiết lập không có màu được lưu từ phiên bản trước vẫn giữ trạng thái tắt màu. Mỗi lần nhấn nút `Màu` trong bảng sẽ chuyển sang cặp tiếp theo:
-
-`amber + blue → cyan + pink → teal + purple → amber + purple → teal + pink → cyan + purple → off → amber + blue`
-
-Với lệnh, bạn có thể chọn hai màu bất kỳ. Dễ phân biệt nhất là chọn một màu trong nhóm nền sáng chữ tối (`cyan`, `teal`, `amber`) và một màu trong nhóm nền đậm chữ sáng (`blue`, `purple`, `pink`).
-
-```
-/zcar color teal pink
-```
-
-Màu cảnh báo mức sử dụng (vàng, đỏ) và màu xanh lá, đỏ của `diff` vẫn được giữ làm màu chữ, với sắc độ hợp với từng nền. Terminal có đặt `NO_COLOR` sẽ không hiện màu của các mục.
 
 ### Các mục có thể chọn
 
@@ -253,15 +217,27 @@ Màu cảnh báo mức sử dụng (vàng, đỏ) và màu xanh lá, đỏ của
 
 Các mục gợi ý là `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
-### Khi một mục hiện `--` hoặc không xuất hiện
-
-- **Chưa biết giá trị.** Mục vẫn nằm đúng vị trí với giá trị ban đầu: `0` cho những gì được đếm, `--` cho những gì chưa thể biết. `context` có giá trị sau câu trả lời đầu tiên. `effort` ban đầu hiện mức bạn đã đặt hoặc mức dùng gần nhất với mô hình đó; nếu không có cả hai, mục này có giá trị sau yêu cầu đầu tiên.
-- **Không đủ chỗ.** Dòng trạng thái có tổng cộng năm hàng. Nếu `statusLine` của riêng bạn chiếm ba hàng thì ngoài đèn quét chỉ còn chỗ cho một dòng, và các dòng cuối bị ẩn trước. `Ẩn dòng trạng thái của bạn` trong bảng cài đặt sẽ giải phóng chỗ.
-- **Mô hình không có giới hạn riêng.** `week-opus`, `week-sonnet` và `week-fable` giữ nguyên `--` nếu tài khoản của bạn không có giới hạn hằng tuần cho mô hình đó.
-- **Bạn không dùng gói đăng ký.** Các mục `5h` và `week` giữ nguyên `--` nếu bạn không đăng nhập bằng gói đăng ký claude.ai.
-- **Git cũ hơn 2.26.** `diff` không hiển thị: trước khi đọc diff, zcar đọc cấu hình Git, việc này cần Git 2.26 trở lên.
-
 Mức sử dụng chuyển sang màu vàng từ 60% và màu đỏ từ 85%. Giá trị được cập nhật trước và sau mỗi yêu cầu cũng như mỗi 10 giây; mức sử dụng hằng tuần của từng mô hình được truy vấn nhiều nhất 5 phút một lần.
+
+Nếu giá trị hiện `--` hoặc có mục không xuất hiện, hãy xem [lý do](#khi-một-mục-hiện----hoặc-không-xuất-hiện).
+
+### Màu của các mục
+
+Chọn hai màu thì các mục được tô xen kẽ, mỗi mục có màu nền và màu chữ phù hợp với nền đó, thay cho dấu phân cách `|`. `tok/s`, `total` và chi phí ở dòng cuối cũng được tô như vậy. Mặc định là `amber + blue`; thiết lập không có màu được lưu từ phiên bản trước vẫn giữ trạng thái tắt màu. Mỗi lần nhấn nút `Màu` trong bảng sẽ chuyển sang cặp tiếp theo:
+
+`amber + blue → cyan + pink → teal + purple → amber + purple → teal + pink → cyan + purple → off → amber + blue`
+
+Với lệnh, bạn có thể chọn hai màu bất kỳ. Dễ phân biệt nhất là chọn một màu trong nhóm nền sáng chữ tối (`cyan`, `teal`, `amber`) và một màu trong nhóm nền đậm chữ sáng (`blue`, `purple`, `pink`).
+
+```
+/zcar color teal pink
+```
+
+Màu cảnh báo mức sử dụng (vàng, đỏ) và màu xanh lá, đỏ của `diff` vẫn được giữ làm màu chữ, với sắc độ hợp với từng nền. Terminal có đặt `NO_COLOR` sẽ không hiện màu của các mục.
+
+### Ngôn ngữ
+
+Bảng cài đặt, phần mô tả và câu trả lời của `/zcar` cùng thông báo phiên bản mới dùng ngôn ngữ hệ thống, hoặc tiếng Anh nếu ngôn ngữ đó chưa được hỗ trợ. Để tự chọn, hãy gõ ví dụ `/zcar lang vi`. Các ngôn ngữ gồm `en`, `ko`, `ja`, `zh`, `es`, `pt`, `fr`, `de`, `vi`; chỉ gõ `/zcar lang` sẽ hiện ngôn ngữ đang dùng. Các nhãn ngắn trên dòng trạng thái (`ctx`, `5h reset`, v.v.) và các tên bạn gõ sau `/zcar` luôn là tiếng Anh.
 
 ## Cách đọc màn hình
 
@@ -322,6 +298,14 @@ Khi ngữ cảnh đã đầy hoặc vượt 90% cửa sổ, hoặc giới hạn 
 - Bao gồm cả token do các subagent sử dụng.
 - Phần đọc cache không được tính vào `tok/s` vì mỗi yêu cầu đều đọc lại toàn bộ cuộc trò chuyện; nếu tính vào, đèn quét sẽ luôn chạy ở tốc độ tối đa.
 - Đầu ra đang được viết thì ước tính theo độ dài, rồi hiệu chỉnh bằng số liệu của API khi câu trả lời kết thúc.
+
+### Khi một mục hiện `--` hoặc không xuất hiện
+
+- **Chưa biết giá trị.** Mục vẫn nằm đúng vị trí với giá trị ban đầu: `0` cho những gì được đếm, `--` cho những gì chưa thể biết. `context` có giá trị sau câu trả lời đầu tiên. `effort` ban đầu hiện mức bạn đã đặt hoặc mức dùng gần nhất với mô hình đó; nếu không có cả hai, mục này có giá trị sau yêu cầu đầu tiên.
+- **Không đủ chỗ.** Dòng trạng thái có tổng cộng năm hàng. Nếu `statusLine` của riêng bạn chiếm ba hàng thì ngoài đèn quét chỉ còn chỗ cho một dòng, và các dòng cuối bị ẩn trước. `Ẩn dòng trạng thái của bạn` trong bảng cài đặt sẽ giải phóng chỗ.
+- **Mô hình không có giới hạn riêng.** `week-opus`, `week-sonnet` và `week-fable` giữ nguyên `--` nếu tài khoản của bạn không có giới hạn hằng tuần cho mô hình đó.
+- **Bạn không dùng gói đăng ký.** Các mục `5h` và `week` giữ nguyên `--` nếu bạn không đăng nhập bằng gói đăng ký claude.ai.
+- **Git cũ hơn 2.26.** `diff` không hiển thị: trước khi đọc diff, zcar đọc cấu hình Git, việc này cần Git 2.26 trở lên.
 
 ## Dùng trong Codex CLI (thử nghiệm)
 
@@ -419,7 +403,38 @@ Chạy lệnh sau từ terminal, rồi thoát `agy` và mở lại. Cài đặt 
 agy plugin install https://github.com/stepanowon/zcar-statusline
 ```
 
-## Gỡ cài đặt
+## Nâng cấp và gỡ cài đặt
+
+### Nâng cấp từ phiên bản cũ
+
+Những thiết lập đã lưu bằng `/zcar` vẫn được giữ nguyên khi nâng cấp.
+
+**Trong Claude Code**
+
+1. Gõ `/plugin`, mở thẻ **Marketplaces** và chọn `zcar-statusline`.
+2. Chọn **Update marketplace**. Danh sách được làm mới và plugin được cập nhật.
+3. Gõ `/reload-plugins` để áp dụng ngay cho phiên đang mở. Nếu không, bản mới sẽ được áp dụng vào lần khởi động Claude Code tiếp theo.
+
+Bật tự động cập nhật (auto-update) trong cùng menu đó để tự động nhận các phiên bản sau.
+
+Khi có phiên bản mới, zcar sẽ báo cho bạn: một thông báo (toast), mỗi phiên bản một lần, và một dòng ở đầu bảng `/zcar` hướng dẫn cách cập nhật cho đến khi bạn cập nhật. zcar đọc phiên bản từ `plugin.json` trên GitHub tối đa một lần mỗi ngày, và không kiểm tra khi `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` được đặt.
+
+**Từ shell**
+
+Chạy lần lượt hai lệnh sau rồi khởi động lại Claude Code. Lệnh đầu chỉ làm mới danh sách nên cần chạy cả lệnh thứ hai.
+
+```
+claude plugin marketplace update zcar-statusline
+claude plugin update zcar-statusline@zcar-statusline
+```
+
+**Kiểm tra phiên bản**
+
+Lệnh này cho biết phiên bản đang được cài.
+
+```
+claude plugin list
+```
 
 ### Tạm thời tắt
 

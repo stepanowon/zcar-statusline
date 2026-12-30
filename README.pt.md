@@ -14,7 +14,43 @@ No aplicativo para desktop, uma cena que combina com a sua luz aparece [atrás d
 
 ![Captura de tela do aplicativo Claude para desktop: uma estrada no deserto ao anoitecer atrás da conversa, um carro preto com uma luz vermelha embaixo à direita e a linha de status acima do prompt](images/desktop.webp)
 
+Instale no Claude Code com o comando abaixo. Os requisitos e outras formas de instalar estão em [Instalação](#instalação).
+
+```
+/plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
+```
+
+- [Prévia](#prévia): [Fundo da conversa](#fundo-da-conversa) · [Luzes da linha de status](#luzes-da-linha-de-status) · [Efeito acima do prompt](#efeito-acima-do-prompt)
+- [Instalação](#instalação)
+- [Configuração](#configuração)
+- [Como ler a tela](#como-ler-a-tela)
+- [Uso no Codex CLI (experimental)](#uso-no-codex-cli-experimental)
+- [Uso no Antigravity CLI (experimental)](#uso-no-antigravity-cli-experimental)
+- [Atualização e desinstalação](#atualização-e-desinstalação)
+- [Bom saber](#bom-saber)
+
+## Prévia
+
+### Fundo da conversa
+
 ![Animação em que os 15 fundos passam um a um, cada um com o seu comando](images/backdrops.webp)
+
+<details>
+<summary>Ver todos</summary>
+
+![Os fundos das 15 luzes: uma luz vermelha sob uma cidade, um carro preto em uma estrada no deserto, uma fogueira, velas, golfinhos junto a um farol, um foguete, pinguins, um gato no telhado, um cachorrinho, uma coruja, uma xícara de café, peixes, um trem a vapor, um menino e uma menina que se curvam no pátio de uma casa coreana, e um letreiro](images/backdrops.png)
+
+</details>
+
+Na aba Code do aplicativo para desktop, uma cena em movimento que combina com a sua luz aparece atrás da conversa. A fogueira arde ao lado de uma barraca em uma floresta à noite, o aquário vira o mar, o trem atravessa um viaduto nas montanhas e o letreiro mostra as suas próprias palavras. A cena muda junto com a luz. Ela só se move enquanto a sessão trabalha: alguns segundos depois do fim do trabalho ela para, e continua dali no trabalho seguinte.
+
+A cena começa ativada, e `/zcar backdrop` a desativa e ativa de novo, como lembra o canto superior direito da cena. O efeito do terminal fica como está. Sua escolha continua valendo nas próximas sessões. Não aparece em um terminal nem no VS Code.
+
+Todas as cenas são escuras, então o aplicativo fica no modo escuro enquanto uma delas aparece. O aplicativo tem só um tema por vez, por isso o fundo substitui o de outro plugin. Esse tema volta em uma nova sessão depois que o fundo é desativado com `/zcar backdrop off`.
+
+### Luzes da linha de status
+
+São os desenhos que aparecem na linha de status. Como cada um se move em cada estado está em [Escolher a luz](#escolher-a-luz).
 
 | Padrão · Carro `/zcar car` ou `/zcar kitt` |
 | :---: |
@@ -34,13 +70,17 @@ No aplicativo para desktop, uma cena que combina com a sua luz aparece [atrás d
 | :---: |
 | ![Animação: um menino e uma menina de hanbok, em pé sobre uma esteira, fazem reverências profundas e voltam a ficar em pé quando o trabalho termina](images/sebae.gif) |
 
-- [Instalação](#instalação)
-- [Configuração](#configuração)
-- [Como ler a tela](#como-ler-a-tela)
-- [Uso no Codex CLI (experimental)](#uso-no-codex-cli-experimental)
-- [Uso no Antigravity CLI (experimental)](#uso-no-antigravity-cli-experimental)
-- [Desinstalação](#desinstalação)
-- [Bom saber](#bom-saber)
+### Efeito acima do prompt
+
+A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O carro passa correndo e salta, o gato persegue um novelo, o cachorrinho corre atrás de uma bola que quica e o pinguim entra gingando e desliza de barriga. O foguete voa entre as estrelas, o trem passa soltando fumaça, golfinhos saltam das ondas e uma chama acende as velas uma a uma. A coruja chega voando, olha ao redor de um galho e vai embora voando. Um menino e uma menina de hanbok chegam pelos dois lados e fazem juntos uma reverência profunda sob fogos de artifício.
+
+![Animação de um carro desenhado em pontos que vai e volta acima do prompt e salta, com Toggle Effect : /zcar effect abaixo à direita](images/effect.gif)
+
+![Animação de uma coruja desenhada em pontos que chega voando acima do prompt, olha ao redor de um galho e vai embora voando](images/effect-owl.gif)
+
+![Animação de um menino e uma menina de hanbok, desenhados em pontos, que chegam pelos dois lados, fazem uma reverência profunda sobre uma esteira e vão embora](images/effect-sebae.gif)
+
+As figuras movem-se em velocidade constante, não importa quantos tokens sejam usados, e mudam junto com a luz. Começa ativado; `/zcar effect` o desativa e ativa de novo, como diz também a linha abaixo da figura. O [fundo](#fundo-da-conversa) é ativado e desativado à parte. As figuras são desenhadas em pontos, como as luzes da linha de status, e, em um terminal sem cores, como silhuetas, com olhos, janelas e outros detalhes vazados. Ocupam até oito linhas, incluindo essa, e não aparecem com menos de seis. Só aparece em um terminal e não tem botão no painel.
 
 ## Instalação
 
@@ -64,38 +104,7 @@ Responda `y` a `Add marketplace?` e escolha um escopo (scope). Escolha user para
 claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 ```
 
-Reinicie as sessões do Claude Code que já estavam abertas.
-
-### Atualizar de uma versão anterior
-
-O que você salvou com `/zcar` é mantido na atualização.
-
-**Dentro do Claude Code**
-
-1. Digite `/plugin`, vá até a aba **Marketplaces** e selecione `zcar-statusline`.
-2. Escolha **Update marketplace**. A lista é renovada e o plugin é atualizado.
-3. Digite `/reload-plugins` para aplicar a uma sessão aberta. Caso contrário, a atualização vale a partir da próxima vez que você iniciar o Claude Code.
-
-Ative a atualização automática (auto-update) no mesmo menu para receber as próximas versões automaticamente.
-
-O zcar avisa quando sai uma versão nova: um aviso (toast), uma vez por versão, e uma linha no topo do painel `/zcar` explicando como atualizar, até que você atualize. Ele lê a versão do `plugin.json` no GitHub no máximo uma vez por dia, e nunca enquanto `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` estiver definida.
-
-**Pelo shell**
-
-Execute os dois comandos em ordem e reinicie o Claude Code. O primeiro só renova a lista, então o segundo também é necessário.
-
-```
-claude plugin marketplace update zcar-statusline
-claude plugin update zcar-statusline@zcar-statusline
-```
-
-**Verificar a versão**
-
-Este comando mostra a versão instalada.
-
-```
-claude plugin list
-```
+Reinicie as sessões do Claude Code que já estavam abertas. Se você já o tem instalado, consulte [Atualizar de uma versão anterior](#atualizar-de-uma-versão-anterior).
 
 ## Configuração
 
@@ -136,14 +145,7 @@ Os itens aparecem na ordem em que você os digita. Uma `/` começa uma nova linh
 | `/zcar <item> … / <item> …` | Mostrar somente estes itens, nesta ordem |
 | `/zcar default` | Usar os itens sugeridos |
 | `/zcar off` | Desligar todos os itens adicionados (o scanner, a fogueira ou a vela continua) |
-| `/zcar kitt` / `/zcar car` | Mudar para o carro com o scanner na frente |
-| `/zcar fire` / `/zcar candle` / `/zcar scanner` | Mudar para a fogueira / a vela / o scanner |
-| `/zcar wave` / `/zcar rocket` / `/zcar penguin` | Mudar para as ondas / o foguete / o pinguim |
-| `/zcar cat` | Mudar para o gato |
-| `/zcar puppy` | Mudar para o cachorrinho |
-| `/zcar owl` | Mudar para a coruja |
-| `/zcar coffee` / `/zcar fish` / `/zcar train` | Mudar para o café / o aquário / o trem |
-| `/zcar sebae` / `/zcar bow` | Mudar para a reverência de Ano-Novo |
+| `/zcar <luz>` | Mudar para uma luz da tabela em [Escolher a luz](#escolher-a-luz) (ex.: `/zcar fire`) |
 | `/zcar sign um / dois` | Mostrar seu próprio texto em um letreiro |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Chamar a figura da luz para cima do prompt / recolhê-la |
 | `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Mostrar a cena da luz atrás da conversa / ocultá-la |
@@ -157,17 +159,14 @@ Com `/zcar notify on`, ao fim de um trabalho de um minuto ou mais aparece um avi
 
 Um item ligado no painel vai para o fim da linha e muda de lugar com ← →. Para definir toda a ordem de uma vez, o comando é mais prático.
 
-### Idioma
-
-O painel de configuração, a descrição e as respostas de `/zcar` e o aviso de nova versão usam o idioma do sistema, ou o inglês se ele não estiver disponível. Para escolher por conta própria, digite por exemplo `/zcar lang pt`. Os idiomas são `en`, `ko`, `ja`, `zh`, `es`, `pt`, `fr`, `de`, `vi`; `/zcar lang` sozinho mostra o atual. Os rótulos curtos da linha de status (`ctx`, `5h reset` etc.) e os nomes digitados depois de `/zcar` ficam em inglês em todos os idiomas.
-
 ### Escolher a luz
 
 Logo após a instalação aparece o carro, nas quatro linhas da esquerda. `/zcar fire` acende uma fogueira nas quatro linhas da esquerda, no lugar do carro. Seus itens ficam ao lado, nas linhas 1 a 3, e o estado da sessão, `tok/s`, o total e o custo, na linha 4, seguidos dos itens da linha 4. `/zcar candle` acende uma vela, com cerca de metade da largura. `/zcar scanner` mostra só o scanner na última linha, e `/zcar kitt` volta ao carro. O botão `Luz` do painel também faz a troca.
 
 | Luz | Em repouso | Durante o trabalho | Com muitos tokens |
 | --- | --- | --- | --- |
-| Carro `/zcar kitt` | Parado, com a luz apagada | A luz na frente vai de um lado para o outro | Uma luz mais rápida |
+| Carro `/zcar kitt` ou `/zcar car` | Parado, com a luz apagada | A luz na frente vai de um lado para o outro | Uma luz mais rápida |
+| Scanner `/zcar scanner` | Com a luz apagada | A luz vai de um lado para o outro | Uma luz mais rápida |
 | Fogueira `/zcar fire` | Lenha e brasas | Arde | Chamas mais altas e vivas |
 | Vela `/zcar candle` | Um pavio em brasa | Tremula | Uma chama mais alta e viva |
 | Ondas `/zcar wave` | Mar calmo | Ondula | Ondas mais altas, rápidas e espumosas |
@@ -179,7 +178,7 @@ Logo após a instalação aparece o carro, nas quatro linhas da esquerda. `/zcar
 | Café `/zcar coffee` | Café frio no copo | Solta vapor | Ferve e transborda |
 | Aquário `/zcar fish` | O peixe descansa na areia | Nada de um lado para o outro | Nada mais rápido, com mais bolhas |
 | Trem `/zcar train` | Espera na plataforma | Anda soltando fumaça | Anda mais rápido, com um rastro de fumaça maior |
-| Reverência de Ano-Novo `/zcar sebae` | Os dois esperam em pé sobre a esteira | Levam as mãos à testa, ajoelham-se e curvam-se até o chão | Curvam-se mais rápido, com mais brilhos |
+| Reverência de Ano-Novo `/zcar sebae` ou `/zcar bow` | Os dois esperam em pé sobre a esteira | Levam as mãos à testa, ajoelham-se e curvam-se até o chão | Curvam-se mais rápido, com mais brilhos |
 
 `/zcar sign Hoje tem entrega / sem nenhum bug` coloca seu próprio texto em um letreiro. Durante o trabalho, as duas linhas passam juntas para baixo, para cima, para a esquerda e para a direita, com uma pausa no centro; em repouso ficam ali. Elas usam as duas cores dos itens e, ao contrário das outras luzes, não mudam de cor conforme o estado. Cada linha tem até 30 colunas, e uma só já basta. `/zcar sign` mostra de novo o texto salvo.
 
@@ -195,41 +194,6 @@ A vírgula não separa as linhas, ela aparece no texto, e não é preciso usar a
 - Com menos de quatro linhas livres, o desenho fica menor.
 - No Codex CLI, escolha com `$zcar`. O Codex mostra no máximo três linhas na linha de status, então lá o desenho tem três linhas de altura.
 - No Antigravity CLI, escolha com `/zcar`. O desenho tem quatro linhas de altura, como no Claude Code.
-
-A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O carro passa correndo e salta, o gato persegue um novelo, o cachorrinho corre atrás de uma bola que quica e o pinguim entra gingando e desliza de barriga. O foguete voa entre as estrelas, o trem passa soltando fumaça, golfinhos saltam das ondas e uma chama acende as velas uma a uma. A coruja chega voando, olha ao redor de um galho e vai embora voando. Um menino e uma menina de hanbok chegam pelos dois lados e fazem juntos uma reverência profunda sob fogos de artifício. Movem-se em velocidade constante, não importa quantos tokens sejam usados, e mudam junto com a luz. Começa ativado; `/zcar effect` o desativa e ativa de novo, como diz também a linha abaixo da figura. O [fundo](#fundo-da-conversa) é ativado e desativado à parte. As figuras são desenhadas em pontos, como as luzes da linha de status, e, em um terminal sem cores, como silhuetas, com olhos, janelas e outros detalhes vazados. Ocupam até oito linhas, incluindo essa, e não aparecem com menos de seis. Só aparece em um terminal e não tem botão no painel.
-
-![Animação de um carro desenhado em pontos que vai e volta acima do prompt e salta, com Toggle Effect : /zcar effect abaixo à direita](images/effect.gif)
-
-![Animação de uma coruja desenhada em pontos que chega voando acima do prompt, olha ao redor de um galho e vai embora voando](images/effect-owl.gif)
-
-![Animação de um menino e uma menina de hanbok, desenhados em pontos, que chegam pelos dois lados, fazem uma reverência profunda sobre uma esteira e vão embora](images/effect-sebae.gif)
-
-### Fundo da conversa
-
-Na aba Code do aplicativo para desktop, uma cena em movimento que combina com a sua luz aparece atrás da conversa. A fogueira arde ao lado de uma barraca em uma floresta à noite, o aquário vira o mar, o trem atravessa um viaduto nas montanhas e o letreiro mostra as suas próprias palavras. A cena muda junto com a luz. Ela só se move enquanto a sessão trabalha: alguns segundos depois do fim do trabalho ela para, e continua dali no trabalho seguinte. Ela começa ativada, e `/zcar backdrop` a desativa e ativa de novo, como lembra o canto superior direito da cena. O efeito do terminal fica como está. Sua escolha continua valendo nas próximas sessões. Não aparece em um terminal nem no VS Code.
-
-Todas as cenas são escuras, então o aplicativo fica no modo escuro enquanto uma delas aparece. O aplicativo tem só um tema por vez, por isso o fundo substitui o de outro plugin. Esse tema volta em uma nova sessão depois que o fundo é desativado com `/zcar backdrop off`.
-
-<details>
-<summary>Ver todos</summary>
-
-![Os fundos das 15 luzes: uma luz vermelha sob uma cidade, um carro preto em uma estrada no deserto, uma fogueira, velas, golfinhos junto a um farol, um foguete, pinguins, um gato no telhado, um cachorrinho, uma coruja, uma xícara de café, peixes, um trem a vapor, um menino e uma menina que se curvam no pátio de uma casa coreana, e um letreiro](images/backdrops.png)
-
-</details>
-
-### Cores dos itens
-
-Escolha duas cores e os itens as alternam como fundo, cada um com uma cor de texto adequada, no lugar dos separadores `|`. Os `tok/s`, o `total` e o custo na última linha também as usam. O padrão é `amber + blue`; configurações sem cores salvas por uma versão anterior continuam com elas desativadas. Cada vez que você aciona o botão `Cores` do painel, ele passa para o próximo par:
-
-`amber + blue → cyan + pink → teal + purple → amber + purple → teal + pink → cyan + purple → off → amber + blue`
-
-O comando aceita quaisquer duas cores. Elas se distinguem melhor quando uma é dos fundos claros com texto escuro (`cyan`, `teal`, `amber`) e a outra dos fundos intensos com texto claro (`blue`, `purple`, `pink`).
-
-```
-/zcar color teal pink
-```
-
-Os avisos de uso (amarelo, vermelho) e o verde e o vermelho de `diff` continuam como cor do texto, em um tom adequado a cada fundo. Terminais com `NO_COLOR` definido não mostram cores nos itens.
 
 ### Itens disponíveis
 
@@ -253,15 +217,27 @@ Os avisos de uso (amarelo, vermelho) e o verde e o vermelho de `diff` continuam 
 
 Os itens sugeridos são `model effort branch diff cwd / context 5h 5h-reset week week-reset`.
 
-### Quando um item mostra `--` ou não aparece
-
-- **O valor ainda não é conhecido.** O item ocupa o seu lugar com um valor inicial: `0` para o que é contado e `--` para o que ainda não dá para saber. `context` é preenchido após a primeira resposta. `effort` começa com o nível que você configurou ou com o último usado por esse modelo; sem nenhum dos dois, é preenchido após a primeira solicitação.
-- **Não há espaço.** A linha de status tem cinco linhas ao todo. Se o seu próprio `statusLine` ocupa três, só cabe mais uma além do scanner, e as últimas linhas são as primeiras a serem ocultadas. `Ocultar sua linha de status` no painel libera espaço.
-- **O modelo não tem um limite próprio.** `week-opus`, `week-sonnet` e `week-fable` ficam em `--` se a sua conta não tiver um limite semanal para esse modelo.
-- **Você não usa uma assinatura.** Os itens `5h` e `week` ficam em `--` se você não entrou com uma assinatura do claude.ai.
-- **Seu Git é anterior ao 2.26.** `diff` não aparece: antes de lê-lo, o zcar lê a configuração do Git, o que exige Git 2.26 ou mais recente.
-
 O uso fica amarelo em 60% e vermelho em 85%. Os valores são atualizados por volta de cada solicitação e a cada 10 segundos; o uso semanal de cada modelo é consultado no máximo uma vez a cada 5 minutos.
+
+Se um valor mostra `--` ou um item não aparece, veja [os motivos](#quando-um-item-mostra----ou-não-aparece).
+
+### Cores dos itens
+
+Escolha duas cores e os itens as alternam como fundo, cada um com uma cor de texto adequada, no lugar dos separadores `|`. Os `tok/s`, o `total` e o custo na última linha também as usam. O padrão é `amber + blue`; configurações sem cores salvas por uma versão anterior continuam com elas desativadas. Cada vez que você aciona o botão `Cores` do painel, ele passa para o próximo par:
+
+`amber + blue → cyan + pink → teal + purple → amber + purple → teal + pink → cyan + purple → off → amber + blue`
+
+O comando aceita quaisquer duas cores. Elas se distinguem melhor quando uma é dos fundos claros com texto escuro (`cyan`, `teal`, `amber`) e a outra dos fundos intensos com texto claro (`blue`, `purple`, `pink`).
+
+```
+/zcar color teal pink
+```
+
+Os avisos de uso (amarelo, vermelho) e o verde e o vermelho de `diff` continuam como cor do texto, em um tom adequado a cada fundo. Terminais com `NO_COLOR` definido não mostram cores nos itens.
+
+### Idioma
+
+O painel de configuração, a descrição e as respostas de `/zcar` e o aviso de nova versão usam o idioma do sistema, ou o inglês se ele não estiver disponível. Para escolher por conta própria, digite por exemplo `/zcar lang pt`. Os idiomas são `en`, `ko`, `ja`, `zh`, `es`, `pt`, `fr`, `de`, `vi`; `/zcar lang` sozinho mostra o atual. Os rótulos curtos da linha de status (`ctx`, `5h reset` etc.) e os nomes digitados depois de `/zcar` ficam em inglês em todos os idiomas.
 
 ## Como ler a tela
 
@@ -322,6 +298,14 @@ Quando o contexto está cheio ou passa de 90% da janela, ou resta pouco do limit
 - Os tokens usados por subagentes estão incluídos.
 - As leituras de cache ficam fora de `tok/s` porque cada solicitação relê a conversa inteira, o que manteria o scanner sempre na velocidade máxima.
 - A saída que ainda está sendo escrita é estimada pelo tamanho e corrigida com a contagem da API quando a resposta termina.
+
+### Quando um item mostra `--` ou não aparece
+
+- **O valor ainda não é conhecido.** O item ocupa o seu lugar com um valor inicial: `0` para o que é contado e `--` para o que ainda não dá para saber. `context` é preenchido após a primeira resposta. `effort` começa com o nível que você configurou ou com o último usado por esse modelo; sem nenhum dos dois, é preenchido após a primeira solicitação.
+- **Não há espaço.** A linha de status tem cinco linhas ao todo. Se o seu próprio `statusLine` ocupa três, só cabe mais uma além do scanner, e as últimas linhas são as primeiras a serem ocultadas. `Ocultar sua linha de status` no painel libera espaço.
+- **O modelo não tem um limite próprio.** `week-opus`, `week-sonnet` e `week-fable` ficam em `--` se a sua conta não tiver um limite semanal para esse modelo.
+- **Você não usa uma assinatura.** Os itens `5h` e `week` ficam em `--` se você não entrou com uma assinatura do claude.ai.
+- **Seu Git é anterior ao 2.26.** `diff` não aparece: antes de lê-lo, o zcar lê a configuração do Git, o que exige Git 2.26 ou mais recente.
 
 ## Uso no Codex CLI (experimental)
 
@@ -419,7 +403,38 @@ Execute isto em um terminal e depois feche o `agy` e inicie-o novamente. Suas co
 agy plugin install https://github.com/stepanowon/zcar-statusline
 ```
 
-## Desinstalação
+## Atualização e desinstalação
+
+### Atualizar de uma versão anterior
+
+O que você salvou com `/zcar` é mantido na atualização.
+
+**Dentro do Claude Code**
+
+1. Digite `/plugin`, vá até a aba **Marketplaces** e selecione `zcar-statusline`.
+2. Escolha **Update marketplace**. A lista é renovada e o plugin é atualizado.
+3. Digite `/reload-plugins` para aplicar a uma sessão aberta. Caso contrário, a atualização vale a partir da próxima vez que você iniciar o Claude Code.
+
+Ative a atualização automática (auto-update) no mesmo menu para receber as próximas versões automaticamente.
+
+O zcar avisa quando sai uma versão nova: um aviso (toast), uma vez por versão, e uma linha no topo do painel `/zcar` explicando como atualizar, até que você atualize. Ele lê a versão do `plugin.json` no GitHub no máximo uma vez por dia, e nunca enquanto `CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC` estiver definida.
+
+**Pelo shell**
+
+Execute os dois comandos em ordem e reinicie o Claude Code. O primeiro só renova a lista, então o segundo também é necessário.
+
+```
+claude plugin marketplace update zcar-statusline
+claude plugin update zcar-statusline@zcar-statusline
+```
+
+**Verificar a versão**
+
+Este comando mostra a versão instalada.
+
+```
+claude plugin list
+```
 
 ### Desativar temporariamente
 
