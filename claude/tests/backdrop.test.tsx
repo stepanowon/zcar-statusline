@@ -196,6 +196,16 @@ for (const light of LIGHTS) {
   })
 }
 
+test('a part that changes its shape has the same steps in each, so that it never jumps', () => {
+  const motions = Array.from(BACKDROPS.sebae.draw([]).matchAll(/@keyframes ([\w-]+)\{((?:[^{}]*\{[^{}]*\})+)\}/g))
+  const shapes = motions
+    .map(([, name, frames = '']) => [name, Array.from(frames.matchAll(/path\("([^"]+)"\)/g), ([, d = '']) => d.replace(/[^A-Z]+/g, ''))] as const)
+    .filter(([, steps]) => steps.length > 0)
+  // Trousers or a skirt with its folds and hem, and for both an arm, its cloth, five stripes and the hands.
+  expect(shapes.length).toBe(22)
+  expect(shapes.filter(([, steps]) => new Set(steps).size !== 1)).toEqual([])
+})
+
 test('the sign has the words on it, whatever they are', () => {
   expect(drawBackdrop('sign', ['a < b & c', '"안녕"'])).toMatch(/>a &lt; b &amp; c<.*>&quot;안녕&quot;</)
   expect(drawBackdrop('sign', ['other'])).toMatch(/>other</)

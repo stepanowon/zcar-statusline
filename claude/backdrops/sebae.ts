@@ -8,31 +8,144 @@ const LAP = 14
 /** How much later the girl bows. */
 const LATER = 0.6
 
-// Seen from the front, a child is a head, a body, two sleeves with the hands
-// between them, and what it wears below. For a bow the sleeves go up to the
-// brow, all sinks as the legs fold, and the head comes down over the hands,
-// the back round behind it. Each part has its own share in the same lap.
+type Point = [x: number, y: number]
+
+/**
+ * How a child holds itself, seen from the front, its feet at 0, 0. The arm is
+ * the right one; the other is its mirror, and the hands meet in the middle.
+ */
+type Pose = {
+  isKneeling?: boolean
+  isBowing?: boolean
+  shoulder: Point
+  elbow: Point
+  hand: Point
+  /** How far the wide sleeve hangs down from the arm. */
+  hang: number
+}
+
+const STAND: Pose = { shoulder: [36, -146], elbow: [78, -112], hand: [9, -106], hang: 46 }
+const RAISE: Pose = { shoulder: [36, -148], elbow: [94, -166], hand: [11, -228], hang: 62 }
+const KNEEL: Pose = { isKneeling: true, shoulder: [36, -90], elbow: [82, -58], hand: [10, -48], hang: 40 }
+/** On her knees, her hands still at the brow. */
+const KNEEL_RAISED: Pose = { isKneeling: true, shoulder: [36, -92], elbow: [94, -110], hand: [11, -172], hang: 62 }
+const BOW: Pose = { isKneeling: true, isBowing: true, shoulder: [52, -60], elbow: [112, -18], hand: [13, 6], hang: 16 }
+
+/** From one percent of the lap to another in a pose; between two, it moves. */
+type Step = [from: number, to: number, pose: Pose]
+
+// He lowers his hands to the floor as he kneels, and bows over them.
+const HIS_BOW: Step[] = [
+  [0, 8, STAND],
+  [18, 22, RAISE],
+  [35, 37, KNEEL],
+  [47, 58, BOW],
+  [68, 70, KNEEL],
+  [82, 100, STAND],
+]
+// She keeps them at her brow until she is on her feet again.
+const HER_BOW: Step[] = [
+  [0, 8, STAND],
+  [18, 22, RAISE],
+  [35, 37, KNEEL_RAISED],
+  [47, 58, BOW],
+  [68, 70, KNEEL_RAISED],
+  [81, 83, RAISE],
+  [91, 100, STAND],
+]
+
+/** The point at this share of the way from one to the other. */
+const between = ([x, y]: Point, [toX, toY]: Point, share: number): Point => [
+  round(x + (toX - x) * share),
+  round(y + (toY - y) * share),
+]
+
+/** The arm, from inside the jacket round the elbow to the hand. */
+const armOf = ({ shoulder, elbow, hand }: Pose) =>
+  `M${shoulder}L${between(elbow, shoulder, 0.35)}Q${elbow} ${between(elbow, hand, 0.3)}L${hand}`
+/** The cloth that hangs from it. */
+const clothOf = ({ elbow, hand, hang }: Pose) => {
+  const [x, y] = between(elbow, hand, 0.35)
+
+  return `M${elbow}Q${x} ${round(y + hang)} ${between(hand, elbow, 0.12)}Z`
+}
+/** The end of the sleeve, up to this share of the way to the elbow. */
+const cuffOf = ({ elbow, hand }: Pose, share: number) => `M${hand}L${between(hand, elbow, share)}`
+
+/** The five colors at the end of a sleeve, from the hand on. */
+const STRIPES = ['#fdf8ee', '#e2574c', '#f2c14e', '#4f9e63', '#4a7fc0']
+const shareOf = (stripe: number) => round((stripe + 1) * 0.7) / 10
+
+/** The hands, one over the other, and the line between them. */
+const handsOf = ({ hand: [, y] }: Pose) =>
+  `M-15 ${y - 8}Q0 ${y - 18} 15 ${y - 8}Q18 ${y + 5} 9 ${y + 12}Q0 ${y + 15} -9 ${y + 12}Q-18 ${y + 5} -15 ${y - 8}Z`
+const thumbOf = ({ hand: [, y] }: Pose) => `M-9 ${y + 1}Q0 ${y - 5} 10 ${y}`
+
+const TROUSERS = 'M-42 -100H42C54 -60 54 -30 40 -12H8L0 -56L-8 -12H-40C-54 -30 -54 -60 -42 -100Z'
+const TROUSERS_KNEELING = 'M-46 -52H46C86 -50 96 -12 76 2H8L0 -12L-8 2H-76C-96 -12 -86 -50 -46 -52Z'
+const SKIRT = 'M-30 -108H30C56 -80 80 -34 82 -4Q42 10 0 8Q-42 10 -82 -4C-80 -34 -56 -80 -30 -108Z'
+const SKIRT_KNEELING = 'M-40 -54H40C88 -52 120 -26 120 0Q62 14 0 12Q-62 14 -120 0C-120 -26 -88 -52 -40 -54Z'
+const FOLDS = 'M-16 -92Q-36 -50 -44 0M0 -92V2M16 -92Q36 -50 44 0'
+const FOLDS_KNEELING = 'M-20 -48Q-58 -32 -70 4M0 -48V6M20 -48Q58 -32 70 4'
+const HEM = 'M-81 -14Q-42 0 0 -2T81 -14'
+const HEM_KNEELING = 'M-118 -10Q-62 4 0 2T118 -10'
+
+const path = (d: string) => `d:path("${d}")`
+// A browser may play a transform by itself, ahead of the paths. The offset does
+// nothing but have it go along with them.
+const move = (y: number, scale = '1') => `transform:translateY(${y}px) scale(${scale});stroke-dashoffset:0`
+
+/**
+ * What each part of a child is like in a pose. All parts pass from one pose to
+ * the next together, and a path goes point by point, so that the sleeves stay
+ * on the shoulders and the hands at the end of them.
+ */
+const PARTS: Record<string, (pose: Pose) => string> = {
+  trousers: pose => path(pose.isKneeling ? TROUSERS_KNEELING : TROUSERS),
+  shoes: pose => move(pose.isKneeling ? -14 : 0, pose.isKneeling ? '1,0.6' : '1'),
+  skirt: pose => path(pose.isKneeling ? SKIRT_KNEELING : SKIRT),
+  folds: pose => path(pose.isKneeling ? FOLDS_KNEELING : FOLDS),
+  hem: pose => path(pose.isKneeling ? HEM_KNEELING : HEM),
+  upper: pose => move(pose.isKneeling ? 56 : 0),
+  // For a bow the head comes down over the hands, the back round behind it.
+  body: pose => (pose.isBowing ? move(0, '1.5,1.12') : move(0)),
+  // It leans out of sight under the head.
+  collar: pose => (pose.isBowing ? move(34, '0.6') : move(0)),
+  head: pose => (pose.isBowing ? move(105, '1.08') : move(0)),
+  face: pose => (pose.isBowing ? move(22, '0.86,0.1') : move(0)),
+  hat: pose => move(pose.isBowing ? 27 : 0),
+  braid: pose => move(pose.isBowing ? 42 : 0),
+  arm: pose => path(armOf(pose)),
+  cloth: pose => path(clothOf(pose)),
+  ...Object.fromEntries(STRIPES.map((_, i) => [`cuff${i}`, (pose: Pose) => path(cuffOf(pose, shareOf(i)))])),
+  // Paths like the sleeves, so that they go along with them.
+  hands: pose => path(handsOf(pose)),
+  thumb: pose => path(thumbOf(pose)),
+}
+const HIS = ['trousers', 'shoes']
+const HERS = ['skirt', 'folds', 'hem', 'braid']
+
+/** The style that takes the parts of a child, but not `others`, through its bow. */
+const bowing = (who: string, steps: Step[], delay: number, others: string[]) =>
+  Object.entries(PARTS)
+    .filter(([part]) => !others.includes(part))
+    .map(([part, draw]) => {
+      const frames = steps.map(([from, to, pose]) => `${from}%,${to}%{${draw(pose)}}`).join('')
+
+      return `.${who}-${part}{animation:${who}-${part} ${LAP}s ease-in-out ${delay}s infinite}@keyframes ${who}-${part}{${frames}}`
+    })
+    .join('\n')
+
 const STYLE = `${TWINKLE}
-.legs,.upper,.body,.head,.face,.hat,.arms,.braid,.words{animation-delay:0s;animation-duration:${LAP}s;animation-iteration-count:infinite;animation-timing-function:ease-in-out}
-.her .legs,.her .upper,.her .body,.her .head,.her .face,.her .hat,.her .arms,.her .braid{animation-delay:${LATER - LAP}s}
-.legs{animation-name:legs}.her .legs{animation-name:skirt}
-.upper{animation-name:upper}.body{animation-name:body}.head{animation-name:head}.face{animation-name:face}.hat{animation-name:hat}.arms{animation-name:arms}
-.braid{animation-name:braid}.words{animation-name:words}
+${bowing('boy', HIS_BOW, -LAP, HERS)}
+${bowing('girl', HER_BOW, round(LATER - LAP), HIS)}
+.words{animation:words ${LAP}s ease-in-out infinite}
 .sway{animation:sway 6s ease-in-out infinite alternate}
 .kite{animation:kite 11s ease-in-out infinite alternate}
 .tail{animation:tail 2.6s ease-in-out infinite alternate}
 .dawn{animation:dawn 12s ease-in-out infinite alternate}
 .snow{animation:fall 46s linear infinite}
-@keyframes legs{0%,20%,86%,100%{transform:scale(1,1)}34%,72%{transform:scale(1.5,0.42)}}
-@keyframes skirt{0%,20%,86%,100%{transform:scale(1,1)}34%,72%{transform:scale(1.42,0.5)}}
-@keyframes upper{0%,20%,86%,100%{transform:translateY(0)}34%,72%{transform:translateY(56px)}}
-@keyframes body{0%,34%,72%,100%{transform:scale(1,1)}46%,60%{transform:scale(1.5,1.12)}}
-@keyframes head{0%,34%,72%,100%{transform:translateY(0) scale(1)}46%,60%{transform:translateY(100px) scale(1.08)}}
-@keyframes face{0%,34%,72%,100%{transform:translateY(0) scale(1,1)}46%,60%{transform:translateY(22px) scale(0.86,0.1)}}
-@keyframes hat{0%,34%,72%,100%{transform:translateY(0)}46%,60%{transform:translateY(27px)}}
-@keyframes arms{0%,8%,94%,100%{transform:translateY(0)}18%,34%{transform:translateY(-84px)}46%,60%{transform:translateY(44px) scale(1.3,1)}72%,86%{transform:translateY(-6px)}}
-@keyframes braid{0%,34%,72%,100%{transform:translateY(0)}46%,60%{transform:translateY(42px)}}
-@keyframes words{0%,8%{opacity:1}16%,76%{opacity:0}88%,100%{opacity:1}}
+@keyframes words{0%,6%{opacity:1}14%,82%{opacity:0}93%,100%{opacity:1}}
 @keyframes sway{from{transform:rotate(-4deg)}to{transform:rotate(4deg)}}
 @keyframes kite{from{transform:translate(-22px,12px) rotate(-7deg)}to{transform:translate(24px,-14px) rotate(6deg)}}
 @keyframes tail{from{transform:rotate(-3deg)}to{transform:rotate(9deg)}}
@@ -42,6 +155,8 @@ ${lower('high', 130)}
 `
 
 type Child = {
+  /** What its parts are called by in the style. */
+  who: string
   /** What hangs down its back. */
   braid?: string
   hair: string
@@ -53,55 +168,61 @@ type Child = {
   legs: string
 }
 
-/** The five colors at the end of a sleeve, from the hand on. */
-const STRIPES = ['#fdf8ee', '#e2574c', '#f2c14e', '#4f9e63', '#4a7fc0']
-
-/** A sleeve to the right of the hands, which hangs in a round; the other is its mirror. */
-const sleeve = (jacket: string, shade: string) =>
+/** The right sleeve; the other is its mirror. */
+const sleeve = (who: string, jacket: string, shade: string) =>
   [
-    `<path fill="${jacket}" d="M6 -14C30 -20 48 -44 58 -52L78 -30C76 2 54 24 34 20C20 18 10 12 6 10Z"/>`,
-    ...STRIPES.map((color, i) => `<path fill="${color}" d="M${8 + i * 5} ${-14 - i * 1.6}h5V${round(13 + i * 1.5)}h-5Z"/>`),
-    `<path fill="none" stroke="${shade}" stroke-width="2.5" stroke-linecap="round" d="M34 20C54 24 76 2 78 -30"/>`,
+    `<path class="${who}-arm" fill="none" stroke="${shade}" stroke-width="39" stroke-linejoin="round" d="${armOf(STAND)}"/>`,
+    `<path class="${who}-cloth" fill="${jacket}" stroke="${shade}" stroke-width="2.5" d="${clothOf(STAND)}"/>`,
+    `<path class="${who}-arm" fill="none" stroke="${jacket}" stroke-width="35" stroke-linejoin="round" d="${armOf(STAND)}"/>`,
+    // Each stripe lies over the end of the one behind it.
+    ...STRIPES.map(
+      (color, i) =>
+        `<path class="${who}-cuff${i}" fill="none" stroke="${color}" stroke-width="35" d="${cuffOf(STAND, shareOf(i))}"/>`,
+    ).reverse(),
   ].join('')
 
-const child = ({ braid = '', hair, hat, jacket, shade, ribbon, legs }: Child) =>
+const child = ({ who, braid = '', hair, hat, jacket, shade, ribbon, legs }: Child) =>
   [
     '<ellipse cy="4" rx="92" ry="11" fill="#1a0f14" opacity="0.4"/>',
-    `<g class="legs">${legs}</g>`,
-    '<g class="upper">',
+    legs,
+    `<g class="${who}-upper">`,
     braid,
     // The body, its collar and the ribbon that ties it.
-    `<g transform="translate(0 -92)"><g class="body"><path fill="${jacket}" d="M-24 -76Q0 -84 24 -76Q50 -66 54 -30Q50 0 40 6Q0 16 -40 6Q-50 0 -54 -30Q-50 -66 -24 -76Z"/><path fill="none" stroke="#fdf8ee" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M-20 -74L4 -42L22 -74"/><path fill="${ribbon}" d="M2 -44L24 -34L20 -24L4 -36L10 8L-4 10Z"/></g></g>`,
+    `<g transform="translate(0 -92)"><g class="${who}-body"><path fill="${jacket}" d="M-24 -76Q0 -84 24 -76Q50 -66 54 -30Q50 0 40 6Q0 16 -40 6Q-50 0 -54 -30Q-50 -66 -24 -76Z"/><g class="${who}-collar"><path fill="none" stroke="#fdf8ee" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" d="M-20 -74L4 -42L22 -74"/><path fill="${ribbon}" d="M2 -44L24 -34L20 -24L4 -36L10 8L-4 10Z"/></g></g></g>`,
     // The head.
-    '<g transform="translate(0 -206)"><g class="head">',
+    `<g transform="translate(0 -206)"><g class="${who}-head">`,
     hair,
-    '<g class="face"><path fill="#ffe0c4" d="M-38 -8C-38 -26 38 -26 38 -8C40 22 22 40 0 40C-22 40 -40 22 -38 -8Z"/><g fill="#2a1a18"><circle cx="-16" cy="6" r="5"/><circle cx="16" cy="6" r="5"/></g><g fill="#ff9d93" opacity="0.75"><ellipse cx="-26" cy="18" rx="8" ry="5"/><ellipse cx="26" cy="18" rx="8" ry="5"/></g><path fill="none" stroke="#b4544c" stroke-width="3.5" stroke-linecap="round" d="M-8 20Q0 28 8 20"/></g>',
-    `<g class="hat">${hat}</g>`,
+    `<g class="${who}-face"><path fill="#ffe0c4" d="M-38 -8C-38 -26 38 -26 38 -8C40 22 22 40 0 40C-22 40 -40 22 -38 -8Z"/><g fill="#2a1a18"><circle cx="-16" cy="6" r="5"/><circle cx="16" cy="6" r="5"/></g><g fill="#ff9d93" opacity="0.75"><ellipse cx="-26" cy="18" rx="8" ry="5"/><ellipse cx="26" cy="18" rx="8" ry="5"/></g><path fill="none" stroke="#b4544c" stroke-width="3.5" stroke-linecap="round" d="M-8 20Q0 28 8 20"/></g>`,
+    `<g class="${who}-hat">${hat}</g>`,
     '</g></g>',
-    // The hands, one over the other, and the sleeves.
-    `<g transform="translate(0 -112)"><g class="arms">${sleeve(jacket, shade)}<g transform="scale(-1 1)">${sleeve(jacket, shade)}</g><path fill="#ffe0c4" d="M-13 -8Q0 -16 13 -8Q16 4 8 10Q0 13 -8 10Q-16 4 -13 -8Z"/><path fill="none" stroke="#dba587" stroke-width="2" stroke-linecap="round" d="M-8 0Q0 -5 9 -1"/></g></g>`,
     '</g>',
+    // The sleeves, and the hands one over the other between them.
+    sleeve(who, jacket, shade),
+    `<g transform="scale(-1 1)">${sleeve(who, jacket, shade)}</g>`,
+    `<path class="${who}-hands" fill="#ffe0c4" d="${handsOf(STAND)}"/><path class="${who}-thumb" fill="none" stroke="#dba587" stroke-width="2" stroke-linecap="round" d="${thumbOf(STAND)}"/>`,
   ].join('')
 
 const BOY = child({
+  who: 'boy',
   hair: '<path fill="#2b1d1c" d="M-42 -4C-46 -56 46 -56 42 -4L38 14H-38Z"/>',
   // A cap of black silk with gold on it, its tails behind the ears.
   hat: '<path fill="#26356e" d="M-46 -8C-52 -40 -34 -58 -8 -60L0 -70L8 -60C34 -58 52 -40 46 -8Q0 -28 -46 -8Z"/><path fill="none" stroke="#f0c860" stroke-width="5" d="M-45 -12Q0 -32 45 -12"/><path fill="#f0c860" d="M0 -52L9 -42L0 -32L-9 -42Z"/><path fill="#26356e" d="M-46 -10Q-54 14 -46 32L-36 26Q-42 8 -38 -10ZM46 -10Q54 14 46 32L36 26Q42 8 38 -10Z"/>',
   jacket: '#57b9c6',
   shade: '#3a94a4',
   ribbon: '#26356e',
-  legs: '<path fill="#cdbbe4" d="M-42 -100H42C54 -60 54 -30 40 -12H8L0 -56L-8 -12H-40C-54 -30 -54 -60 -42 -100Z"/><path fill="#26356e" d="M-38 -16H-10V-8H-38ZM10 -16H38V-8H10Z"/><path fill="#fdf8ee" d="M-42 0Q-44 -10 -34 -10H-10Q-6 0 -10 2H-40ZM42 0Q44 -10 34 -10H10Q6 0 10 2H40Z"/>',
+  legs: `<g class="boy-shoes"><path fill="#26356e" d="M-38 -16H-10V-6H-38ZM10 -16H38V-6H10Z"/><path fill="#fdf8ee" d="M-42 0Q-44 -10 -34 -10H-10Q-6 0 -10 2H-40ZM42 0Q44 -10 34 -10H10Q6 0 10 2H40Z"/></g><path class="boy-trousers" fill="#cdbbe4" d="${TROUSERS}"/>`,
 })
 
 const GIRL = child({
-  braid: '<g transform="translate(0 -206)"><g class="braid"><path fill="none" stroke="#33211e" stroke-width="15" stroke-linecap="round" d="M34 22Q58 40 52 74"/><path fill="#d8394c" d="M44 70L64 74L60 112L50 98L38 110Z"/></g></g>',
+  who: 'girl',
+  braid: '<g transform="translate(0 -206)"><g class="girl-braid"><path fill="none" stroke="#33211e" stroke-width="15" stroke-linecap="round" d="M34 22Q58 40 52 74"/><path fill="#d8394c" d="M44 70L64 74L60 112L50 98L38 110Z"/></g></g>',
   hair: '<path fill="#33211e" d="M-44 6C-52 -60 52 -60 44 6Q40 28 28 32H-28Q-40 28 -44 6Z"/>',
   // Her parting, and a small crown of flowers.
   hat: '<path fill="#33211e" d="M-41 2C-44 -36 -18 -44 0 -44C18 -44 44 -36 41 2C34 -14 16 -20 0 -32C-16 -20 -34 -14 -41 2Z"/><path fill="none" stroke="#6b4a42" stroke-width="2" d="M0 -46V-32"/><path fill="#1f2d5c" d="M-17 -44Q0 -52 17 -44L13 -62Q0 -68 -13 -62Z"/><g fill="#ff8fa3"><circle cx="-8" cy="-55" r="4"/><circle cx="8" cy="-55" r="4"/></g><circle cy="-58" r="4.5" fill="#f0c860"/>',
   jacket: '#fbd45f',
   shade: '#d6a836',
   ribbon: '#d8394c',
-  legs: '<path fill="#dd4359" d="M-30 -108H30C56 -80 80 -34 82 -4Q42 10 0 8Q-42 10 -82 -4C-80 -34 -56 -80 -30 -108Z"/><path fill="none" stroke="#b52c44" stroke-width="3" stroke-linecap="round" d="M-16 -92Q-36 -50 -44 0M0 -92V2M16 -92Q36 -50 44 0"/><path fill="none" stroke="#f0c860" stroke-width="5" d="M-81 -14Q-42 0 0 -2T81 -14"/>',
+  legs: `<path class="girl-skirt" fill="#dd4359" d="${SKIRT}"/><path class="girl-folds" fill="none" stroke="#b52c44" stroke-width="3" stroke-linecap="round" d="${FOLDS}"/><path class="girl-hem" fill="none" stroke="#f0c860" stroke-width="5" d="${HEM}"/>`,
 })
 
 /** The straw mat under each child. */
@@ -192,7 +313,7 @@ export const SEBAE_BACKDROP: Backdrop = {
         at(82, 582, [lantern(-1)]),
         at(560, 566, [lantern(-4)]),
         at(LEFT, YARD, [mat, BOY]),
-        at(RIGHT, YARD, [mat, `<g class="her">${GIRL}</g>`]),
+        at(RIGHT, YARD, [mat, GIRL]),
         at(LEFT, YARD - 322, [wish('새해 복', '많이 받으세요', 92)]),
         at(RIGHT, YARD - 322, [wish('Happy', 'New Year', 72)]),
         `<g class="snow" fill="#ffffff" opacity="0.6">${many(34, i => {
