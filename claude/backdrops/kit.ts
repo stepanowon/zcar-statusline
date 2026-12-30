@@ -98,6 +98,58 @@ export const lower = (name: string, by: number) =>
     ([shape, share]) => `@media (min-aspect-ratio:${shape}){.${name}{transform:translateY(${round(by * share)}px)}}`,
   ).join('\n')
 
+/** The widths of the app's sidebar and of the conversation, in its pixels. */
+const SIDEBAR = 287
+const CONVERSATION = 768
+/** The most a figure stands off for them, so that the edge does not cut it. */
+const FARTHEST = 300
+
+// The conversation stands in the middle of what the sidebar leaves. The middle of
+// the room on either side of it is a quarter of the window from the window's own
+// middle, and then some pixels to the right. How much that is in the picture goes
+// by the window's shape for the one, and by its size for the other: so there are
+// two groups, one in the other, and each is moved by its own queries.
+const quarter = (shape: number) => (HEIGHT * Math.min(shape, WIDTH / HEIGHT)) / 4
+const PIXELS_ON = {
+  left: (SIDEBAR * 3 - CONVERSATION) / 4,
+  right: (SIDEBAR + CONVERSATION) / 4,
+}
+/** The pixels to a unit of the picture from which on a figure moves, and those it then stands for. */
+const SCALES = [
+  [0.7, 0.8],
+  [0.95, 1],
+  [1.05, 1.1],
+  [1.15, 1.22],
+  [1.3, 1.4],
+  [1.5, 1.6],
+  [1.7, 1.85],
+  [2, 2.2],
+] as const
+
+const besideStyle = (side: 'left' | 'right') => {
+  const away = side === 'left' ? -1 : 1
+  const byShape = (shape: number) => `.${side}{transform:translateX(${round(WIDTH / 2 + away * quarter(shape))}px)}`
+  const bySize = (scale: number) =>
+    `.${side}>g{transform:translateX(${round(Math.min(FARTHEST, PIXELS_ON[side] / scale))}px)}`
+
+  return [
+    byShape(1),
+    ...range(6).map(i => `@media (min-aspect-ratio:${21 + i * 2}/20){${byShape(1.1 + i / 10)}}`),
+    // A window too small for a figure beside the conversation, or a picture of the scene.
+    bySize(1.2),
+    ...SCALES.map(
+      ([from, scale]) =>
+        `@media (min-width:${round(WIDTH * from)}px),(min-height:${round(HEIGHT * from)}px){${bySize(scale)}}`,
+    ),
+  ].join('')
+}
+
+/** The style of `beside`. */
+export const BESIDE = besideStyle('left') + besideStyle('right')
+/** Parts in the middle of the room to the left or right of the conversation, at a height. */
+export const beside = (side: 'left' | 'right', y: number, parts: string[]) =>
+  `<g class="${side}"><g>${at(0, y, parts)}</g></g>`
+
 /** The style of `stars`, a few of which twinkle. */
 export const TWINKLE = `
 .twinkle{animation:twinkle 5s ease-in-out infinite alternate}

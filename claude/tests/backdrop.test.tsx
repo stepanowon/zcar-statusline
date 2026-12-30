@@ -206,6 +206,33 @@ test('a part that changes its shape has the same steps in each, so that it never
   expect(shapes.filter(([, steps]) => new Set(steps).size !== 1)).toEqual([])
 })
 
+test('the children stand in the middle of the room beside the conversation', () => {
+  const style = BACKDROPS.sebae.draw([])
+  /** How far the last rule for it that holds in this window moves a group. */
+  const moved = (group: string, wide: number, high: number) => {
+    let by = 0
+    for (const [, query = '', x] of style.matchAll(new RegExp(`(?:@media ([^{}]+)\\{)?\\.${group}\\{transform:translateX\\((-?[\\d.]+)px\\)\\}`, 'g'))) {
+      const holds = query.split(',').some(one => {
+        const [, name, a, b] = /\(min-([\w-]+):([\d.]+)(?:px|\/([\d.]+))\)/.exec(one) ?? []
+        if (name === undefined) return true
+
+        return (name === 'width' ? wide : name === 'height' ? high : (wide / high) * Number(b)) >= Number(a)
+      })
+      if (holds) by = Number(x)
+    }
+
+    return by
+  }
+  for (const [wide, high] of [[2322, 1089], [1920, 1080], [2560, 1400], [1600, 1000], [1400, 1000]] as const) {
+    const scale = Math.max(wide / 1600, high / 1000)
+    const onScreen = (side: string) => wide / 2 + (moved(side, wide, high) + moved(`${side}>g`, wide, high) - 800) * scale
+    // The app's sidebar is 287 wide, and the conversation 768.
+    const middle = (287 + wide) / 2
+    expect(Math.abs(onScreen('left') - (287 + middle - 384) / 2) < 25).toBe(true)
+    expect(Math.abs(onScreen('right') - (middle + 384 + wide) / 2) < 25).toBe(true)
+  }
+})
+
 test('the sign has the words on it, whatever they are', () => {
   expect(drawBackdrop('sign', ['a < b & c', '"안녕"'])).toMatch(/>a &lt; b &amp; c<.*>&quot;안녕&quot;</)
   expect(drawBackdrop('sign', ['other'])).toMatch(/>other</)

@@ -1,5 +1,5 @@
 import { hash } from '../../shared/scene'
-import { type Backdrop, HEIGHT, LEFT, RIGHT, TWINKLE, WIDTH, at, drawing, fill, linear, lower, many, radial, round, stars } from './kit'
+import { BESIDE, type Backdrop, HEIGHT, TWINKLE, WIDTH, at, beside, drawing, fill, linear, lower, many, radial, round, stars } from './kit'
 
 /** Where the children stand, and kneel. */
 const YARD = 912
@@ -152,6 +152,9 @@ ${bowing('girl', HER_BOW, round(LATER - LAP), HIS)}
 @keyframes dawn{from{opacity:0.65}to{opacity:1}}
 @keyframes fall{from{transform:translateY(0)}to{transform:translateY(${HEIGHT}px)}}
 ${lower('high', 130)}
+/* The lowest windows have no room for the kite over her wish. */
+@media (min-aspect-ratio:26/10){.high{transform:translateY(-300px)}}
+${BESIDE}
 `
 
 type Child = {
@@ -266,19 +269,19 @@ const WALL = [
 ].join('')
 
 /** A bare persimmon tree with a few fruits left for the magpie, which brings good news. */
-const TREE = [
+const TREE = at(35, 0, [
   '<path fill="none" stroke="#2c1d20" stroke-linecap="round" stroke-width="30" d="M1530 830C1520 720 1548 640 1520 540"/>',
-  '<path fill="none" stroke="#2c1d20" stroke-linecap="round" stroke-width="15" d="M1524 610C1490 540 1440 520 1392 520M1522 560C1540 500 1590 470 1620 460M1520 545C1500 480 1510 430 1490 390"/>',
-  '<path fill="none" stroke="#2c1d20" stroke-linecap="round" stroke-width="7" d="M1450 527C1430 500 1410 490 1384 484M1500 440C1470 420 1452 416 1430 420M1506 470C1540 440 1548 420 1552 396"/>',
-  `<g fill="#f08a3c">${[[1386, 500], [1432, 436], [1552, 412], [1488, 408], [1578, 494]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13"/>`).join('')}</g>`,
-  at(1446, 520, [
+  '<path fill="none" stroke="#2c1d20" stroke-linecap="round" stroke-width="15" d="M1524 590C1490 500 1440 476 1392 476M1522 560C1540 500 1590 470 1620 460M1520 545C1500 480 1510 430 1490 390"/>',
+  '<path fill="none" stroke="#2c1d20" stroke-linecap="round" stroke-width="7" d="M1450 483C1430 456 1410 448 1384 444M1500 440C1484 400 1466 384 1440 376M1506 470C1540 440 1548 420 1552 396"/>',
+  `<g fill="#f08a3c">${[[1386, 460], [1440, 390], [1552, 412], [1488, 408], [1544, 490]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="13"/>`).join('')}</g>`,
+  at(1446, 476, [
     '<g class="tail"><path fill="#1b2438" d="M14 -22L74 2L66 12L8 -8Z"/></g>',
     '<path fill="#1b2438" d="M-34 -44C-34 -62 -8 -62 -4 -46C14 -42 26 -24 20 -10C6 2 -20 0 -26 -18C-30 -28 -34 -36 -34 -44Z"/><path fill="#f4f6fa" d="M-24 -20C-16 -30 6 -26 12 -10C2 -1 -18 -2 -24 -20Z"/><path fill="#3f6cb4" d="M-2 -40C14 -36 24 -24 22 -14L2 -24Z"/><path fill="#10141e" d="M-32 -52L-50 -44L-32 -42Z"/><circle cx="-23" cy="-49" r="3" fill="#f4f6fa"/><path stroke="#10141e" stroke-width="3" d="M-8 -2V6M2 -2V6"/>',
   ]),
-].join('')
+])
 
 /** A shield kite with a red spot, on its string. */
-const KITE = `<g class="high">${at(1180, 270, [
+const KITE = `<g class="high">${at(1300, 270, [
   '<g class="kite"><path fill="none" stroke="#f4f1e2" stroke-width="1.5" opacity="0.5" d="M0 20C-40 160 -120 280 -260 400"/><path fill="#f6eedc" d="M-46 -60H46V60H-46Z"/><path fill="#3f6cb4" d="M-46 -60H46V-40H-46Z"/><path fill="#d8394c" d="M-46 44H46V60H-46Z"/><circle r="19" fill="#d8394c"/><circle r="9" fill="#1c1626"/><path stroke="#8a6a48" stroke-width="2" d="M-46 -60L46 60M46 -60L-46 60"/></g>',
 ])}</g>`
 
@@ -312,10 +315,10 @@ export const SEBAE_BACKDROP: Backdrop = {
         TREE,
         at(82, 582, [lantern(-1)]),
         at(560, 566, [lantern(-4)]),
-        at(LEFT, YARD, [mat, BOY]),
-        at(RIGHT, YARD, [mat, GIRL]),
-        at(LEFT, YARD - 322, [wish('새해 복', '많이 받으세요', 92)]),
-        at(RIGHT, YARD - 322, [wish('Happy', 'New Year', 72)]),
+        beside('left', YARD, [mat, BOY]),
+        beside('right', YARD, [mat, GIRL]),
+        beside('left', YARD - 322, [wish('새해 복', '많이 받으세요', 92)]),
+        beside('right', YARD - 322, [wish('Happy', 'New Year', 72)]),
         `<g class="snow" fill="#ffffff" opacity="0.6">${many(34, i => {
           const x = round(hash(i, 141) * WIDTH)
           const y = round(hash(i, 142) * HEIGHT)
