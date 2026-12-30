@@ -427,6 +427,8 @@ for (const [light, columns, isLow] of [
   // Gone, but still in settings: the fish tank takes its place.
   ['emoji-fish', 16, false],
   ['train', 19, false],
+  ['sebae', 15, false],
+  ['bow', 15, false],
 ]) {
   test(`${light} burns beside the items, dies down and fits the limits`, () => {
     const everything = 'model effort context branch diff 5h / 5h-reset week week-reset cwd tokens / cache-hit duration version'

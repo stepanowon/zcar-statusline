@@ -14,7 +14,7 @@ In der Desktop-App erscheint [hinter der Unterhaltung](#hintergrund-der-unterhal
 
 ![Bildschirmfoto der Claude-Desktop-App: hinter der Unterhaltung eine Wüstenstraße in der Abenddämmerung, unten rechts ein schwarzes Auto mit rotem Licht und über dem Prompt die Statuszeile](images/desktop.webp)
 
-![Animation, in der die 14 Hintergründe nacheinander vorbeiziehen, jeder mit seinem Befehl](images/backdrops.webp)
+![Animation, in der die 15 Hintergründe nacheinander vorbeiziehen, jeder mit seinem Befehl](images/backdrops.webp)
 
 | Standard · Auto `/zcar car` oder `/zcar kitt` |
 | :---: |
@@ -29,6 +29,10 @@ In der Desktop-App erscheint [hinter der Unterhaltung](#hintergrund-der-unterhal
 | ![Animation: Ein Pinguin watschelt über das Eis und bleibt in der Mitte stehen, wenn die Arbeit endet](images/penguin.gif) | ![Animation: Eine schlafende Katze wacht auf, tippt auf der Tastatur und schläft wieder ein, wenn die Arbeit endet](images/cat.gif) | ![Animation: Ein Welpe schläft neben seinem Ball, läuft ihm dann nach und schläft wieder ein, wenn die Arbeit endet](images/puppy.gif) | ![Animation: Eine schlafende Eule wacht auf ihrem Ast auf, schaut sich um und schläft wieder ein, wenn die Arbeit endet](images/owl.gif) |
 | **Kaffee**<br>`/zcar coffee` | **Aquarium**<br>`/zcar fish` | **Zug**<br>`/zcar train` | **Anzeigetafel**<br>`/zcar sign` |
 | ![Animation: Kalter Kaffee beginnt zu dampfen, kocht über und beruhigt sich, wenn die Arbeit endet](images/coffee.gif) | ![Animation: Ein Fisch schwimmt vom Sand los und sinkt zurück, wenn die Arbeit endet](images/fish.gif) | ![Animation: Ein Dampfzug fährt rauchend los und hält an, wenn die Arbeit endet](images/train.gif) | ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) |
+
+| Neujahrsverbeugung `/zcar sebae` |
+| :---: |
+| ![Animation: Ein Junge und ein Mädchen im Hanbok stehen auf einer Matte, verbeugen sich tief und stehen wieder, wenn die Arbeit endet](images/sebae.gif) |
 
 - [Installation](#installation)
 - [Einstellungen](#einstellungen)
@@ -114,7 +118,7 @@ Gib in Claude Code `/zcar` ein, um das Einstellungsfenster zu öffnen. Änderung
 | `Hinzugefügte aus` | Alle hinzugefügten Elemente ausschalten (deine eigene `statusLine` bleibt) |
 | `Eigene Statuszeile ausblenden` / `Eigene Statuszeile einblenden` | Die Ausgabe deiner eigenen `statusLine`-Einstellung aus- oder einblenden |
 | `Farben: …` | Die beiden Farben ändern, die sich bei den Elementen abwechseln |
-| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sign → scanner` |
+| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → sign → scanner` |
 | `Bei Abschluss melden (ab 1 min): …` | Die Meldung am Ende langer Arbeiten ein- / ausschalten |
 | `Sprache: …` | Der Reihe nach umschalten: `auto` (die Systemsprache) und die neun Sprachen |
 
@@ -139,6 +143,7 @@ Die Elemente erscheinen in der Reihenfolge, in der du sie eingibst. Ein `/` begi
 | `/zcar puppy` | Zum Welpen wechseln |
 | `/zcar owl` | Zur Eule wechseln |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Zum Kaffee / zum Aquarium / zum Zug wechseln |
+| `/zcar sebae` / `/zcar bow` | Zur Neujahrsverbeugung wechseln |
 | `/zcar sign eins / zwei` | Eigenen Text auf einer Anzeigetafel zeigen |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Die Figur des Lichts über den Prompt holen / zurückschicken |
 | `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Die Szene des Lichts hinter der Unterhaltung zeigen / ausblenden |
@@ -174,6 +179,7 @@ Nach der Installation erscheint zunächst das Auto links über vier Zeilen. `/zc
 | Kaffee `/zcar coffee` | Kalter Kaffee im Glas | Dampft | Kocht über |
 | Aquarium `/zcar fish` | Der Fisch ruht auf dem Sand | Schwimmt hin und her | Schwimmt schneller, mit mehr Blasen |
 | Zug `/zcar train` | Wartet am Bahnsteig | Fährt und stößt Rauch aus | Fährt schneller, mit einer längeren Rauchfahne |
+| Neujahrsverbeugung `/zcar sebae` | Die beiden stehen nebeneinander auf ihrer Matte | Heben die Hände zur Stirn, knien nieder und verbeugen sich bis zum Boden | Verbeugen sich schneller, mit mehr Funkeln |
 
 `/zcar sign Heute wird geliefert / ganz ohne Bugs` zeigt deinen eigenen Text auf einer Anzeigetafel. Bei der Arbeit ziehen beide Zeilen gemeinsam nacheinander nach unten, oben, links und rechts durch und halten in der Mitte kurz an; in Ruhe bleiben sie dort stehen. Sie nehmen die beiden Farben der Elemente an und wechseln, anders als die übrigen Lichter, die Farbe nicht je nach Zustand. Eine Zeile fasst bis zu 30 Spalten, und eine einzige genügt. `/zcar sign` zeigt den gespeicherten Text wieder an.
 
@@ -190,11 +196,13 @@ Ein Komma trennt die Zeilen nicht, sondern erscheint im Text; Anführungszeichen
 - In Codex CLI wählst du es mit `$zcar`. Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher ist das Bild dort drei Zeilen hoch.
 - In Antigravity CLI wählst du es mit `/zcar`. Das Bild ist wie in Claude Code vier Zeilen hoch.
 
-Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihre Art. Das Auto rast vorbei und springt, die Katze belauert ein Wollknäuel, der Welpe rennt einem hüpfenden Ball nach, und der Pinguin watschelt herein und rutscht auf dem Bauch davon. Die Rakete fliegt zwischen den Sternen, der Zug fährt unter seinem Rauch vorbei, Delfine springen aus den Wellen, und eine Flamme zündet die Kerzen der Reihe nach an. Die Eule fliegt herbei, schaut sich auf einem Ast um und fliegt wieder davon. Sie bewegen sich gleichmäßig schnell, egal wie viele Tokens verbraucht werden, und mit dem Licht wechselt auch die Figur. Das ist anfangs an; `/zcar effect` schaltet es aus und wieder ein, wie auch die Zeile unter der Figur sagt. Der [Hintergrund](#hintergrund-der-unterhaltung) wird für sich geschaltet. Die Figuren sind wie die Lichter der Statuszeile aus Punkten gezeichnet, in einem Terminal ohne Farbe als Silhouetten, in denen etwa Augen und Fenster frei bleiben. Sie nehmen bis zu acht Zeilen ein, diese Zeile mitgezählt, und erscheinen nicht bei weniger als sechs. Der Effekt erscheint nur im Terminal und hat keinen Knopf im Fenster der Einstellungen.
+Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihre Art. Das Auto rast vorbei und springt, die Katze belauert ein Wollknäuel, der Welpe rennt einem hüpfenden Ball nach, und der Pinguin watschelt herein und rutscht auf dem Bauch davon. Die Rakete fliegt zwischen den Sternen, der Zug fährt unter seinem Rauch vorbei, Delfine springen aus den Wellen, und eine Flamme zündet die Kerzen der Reihe nach an. Die Eule fliegt herbei, schaut sich auf einem Ast um und fliegt wieder davon. Ein Junge und ein Mädchen im Hanbok kommen von beiden Seiten und verbeugen sich gemeinsam tief unter einem Feuerwerk. Sie bewegen sich gleichmäßig schnell, egal wie viele Tokens verbraucht werden, und mit dem Licht wechselt auch die Figur. Das ist anfangs an; `/zcar effect` schaltet es aus und wieder ein, wie auch die Zeile unter der Figur sagt. Der [Hintergrund](#hintergrund-der-unterhaltung) wird für sich geschaltet. Die Figuren sind wie die Lichter der Statuszeile aus Punkten gezeichnet, in einem Terminal ohne Farbe als Silhouetten, in denen etwa Augen und Fenster frei bleiben. Sie nehmen bis zu acht Zeilen ein, diese Zeile mitgezählt, und erscheinen nicht bei weniger als sechs. Der Effekt erscheint nur im Terminal und hat keinen Knopf im Fenster der Einstellungen.
 
 ![Animation eines aus Punkten gezeichneten Autos, das über dem Prompt hin und her fährt und springt, rechts darunter Toggle Effect : /zcar effect](images/effect.gif)
 
 ![Animation einer aus Punkten gezeichneten Eule, die über dem Prompt herbeifliegt, sich auf einem Ast umschaut und wieder davonfliegt](images/effect-owl.gif)
+
+![Animation eines Jungen und eines Mädchens im Hanbok, aus Punkten gezeichnet, die von beiden Seiten kommen, sich auf einer Matte tief verbeugen und wieder gehen](images/effect-sebae.gif)
 
 ### Hintergrund der Unterhaltung
 
@@ -205,7 +213,7 @@ Alle Szenen sind dunkel, deshalb ist die App im Dunkelmodus, solange eine zu seh
 <details>
 <summary>Alle anzeigen</summary>
 
-![Die Hintergründe der 14 Lichter: ein rotes Licht unter einer Stadt, ein schwarzes Auto auf einer Wüstenstraße, ein Lagerfeuer, Kerzen, Delfine vor einem Leuchtturm, eine Rakete, Pinguine, eine Katze auf einem Dach, ein Welpe, eine Eule, eine Tasse Kaffee, Fische, eine Dampflok und eine Anzeigetafel](images/backdrops.png)
+![Die Hintergründe der 15 Lichter: ein rotes Licht unter einer Stadt, ein schwarzes Auto auf einer Wüstenstraße, ein Lagerfeuer, Kerzen, Delfine vor einem Leuchtturm, eine Rakete, Pinguine, eine Katze auf einem Dach, ein Welpe, eine Eule, eine Tasse Kaffee, Fische, eine Dampflok, ein Junge und ein Mädchen, die sich im Hof eines koreanischen Hauses verbeugen, und eine Anzeigetafel](images/backdrops.png)
 
 </details>
 
@@ -360,7 +368,7 @@ Ein `/` beginnt eine neue Zeile, und eine Änderung erscheint nach etwa einer Se
 | `version` | Version von Codex |
 
 - Farben: zwei verschiedene aus `cyan teal amber blue purple pink` oder `off`
-- Licht: `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `puppy` (Welpe), `owl` (Eule), `coffee` (Kaffee), `fish` (Aquarium), `train` (Zug) oder `sign` (Anzeigetafel)
+- Licht: `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `puppy` (Welpe), `owl` (Eule), `coffee` (Kaffee), `fish` (Aquarium), `train` (Zug), `sebae` / `bow` (Neujahrsverbeugung) oder `sign` (Anzeigetafel)
 - `$zcar sign eins / zwei`: zeigt deine eigenen Worte auf der Anzeigetafel, in einer oder zwei Zeilen mit je höchstens 30 Spalten.
 - Elemente, für die Codex keinen Wert sendet, zeigen `0` oder `--`.
 

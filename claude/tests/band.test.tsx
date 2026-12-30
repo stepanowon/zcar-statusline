@@ -39,7 +39,7 @@ test('VS Code keeps the dots square and the items beside the fire', async ($, on
   mock.store(on, { layout: { lines: [['model']] } })
   emptyBand(on)
 
-  for (const light of ['kitt', 'fire', 'candle', 'wave', 'rocket', 'penguin', 'cat', 'puppy', 'owl', 'coffee', 'fish', 'train', 'scanner']) {
+  for (const light of ['kitt', 'fire', 'candle', 'wave', 'rocket', 'penguin', 'cat', 'puppy', 'owl', 'coffee', 'fish', 'train', 'sebae', 'scanner']) {
     await $.command.run(run(light))
     const ui = await $.ui.mount({ ...BAND, surface: 'vscode', props: BAND_PROPS })
     // Or the items drop below the fire.

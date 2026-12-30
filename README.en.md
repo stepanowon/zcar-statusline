@@ -14,7 +14,7 @@ In the desktop app, a scene to match your light [plays behind the conversation](
 
 ![Screenshot of the Claude desktop app: a desert road at dusk behind the conversation, a black car with a red light at the lower right, and the status line above the prompt](images/desktop.webp)
 
-![Animation in which the 14 backdrops slide by one at a time, each with its command](images/backdrops.webp)
+![Animation in which the 15 backdrops slide by one at a time, each with its command](images/backdrops.webp)
 
 | Default · Car `/zcar car` or `/zcar kitt` |
 | :---: |
@@ -29,6 +29,10 @@ In the desktop app, a scene to match your light [plays behind the conversation](
 | ![Animation: a penguin waddles over the ice and stands in the middle when the work ends](images/penguin.gif) | ![Animation: a sleeping cat wakes to type on a keyboard and falls asleep again when the work ends](images/cat.gif) | ![Animation: a puppy asleep beside its ball wakes to run after it and falls asleep again when the work ends](images/puppy.gif) | ![Animation: an owl asleep on its branch wakes to look about and falls asleep again when the work ends](images/owl.gif) |
 | **Coffee**<br>`/zcar coffee` | **Fish tank**<br>`/zcar fish` | **Train**<br>`/zcar train` | **Sign**<br>`/zcar sign` |
 | ![Animation: cold coffee starts to steam, boils over and calms down when the work ends](images/coffee.gif) | ![Animation: a fish leaves the sand to swim and sinks back when the work ends](images/fish.gif) | ![Animation: a steam train sets off, puffing smoke, and stops when the work ends](images/train.gif) | ![Animation: two lines of your own words pass over a sign, down, up, left and right](images/sign.gif) |
+
+| New Year's bow `/zcar sebae` |
+| :---: |
+| ![Animation: a boy and a girl in hanbok stand on a mat, make deep bows while the work goes on, and stand again when it ends](images/sebae.gif) |
 
 - [Install](#install)
 - [Configure](#configure)
@@ -114,7 +118,7 @@ Type `/zcar` in Claude Code to open the settings pane. Changes show in the statu
 | `Clear added items` | Turn all added items off; your own `statusLine` stays |
 | `Hide own status line` / `Show own status line` | Hide or show the output of your own `statusLine` setting |
 | `Colors: …` | Change the two colors the items take in turn |
-| `Light: …` | Step through `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sign → scanner` |
+| `Light: …` | Step through `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → sign → scanner` |
 | `Notify when done (1m+): …` | Turn the notification at the end of long work on / off |
 | `Language: …` | Step through `auto` (the system language) and the nine languages |
 
@@ -139,6 +143,7 @@ Items are shown in the order you type them. A `/` starts a new line, up to four 
 | `/zcar puppy` | Switch to the puppy |
 | `/zcar owl` | Switch to the owl |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Switch to the coffee / the fish tank / the train |
+| `/zcar sebae` / `/zcar bow` | Switch to the New Year's bow |
 | `/zcar sign one / two` | Show your own words on a sign |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Call the light's figure out above the prompt / send it back |
 | `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Show the light's scene behind the conversation / hide it |
@@ -174,6 +179,7 @@ A new installation starts with the car, in the left four rows. `/zcar fire` burn
 | Coffee `/zcar coffee` | Cold coffee in its glass | Steams | Boils over |
 | Fish tank `/zcar fish` | The fish rests on the sand | Swims to and fro | Swims faster, with more bubbles |
 | Train `/zcar train` | Waits at the platform | Runs, puffing smoke | Runs faster, with a longer trail of smoke |
+| New Year's bow `/zcar sebae` | The two stand side by side on their mat | Raise their hands to the brow, kneel and bow to the floor | Bow faster, with more sparkles above them |
 
 `/zcar sign Ship it today / no bugs allowed` puts your own words on a sign. At work the two lines pass by together, down, up, left and right in turn, pausing in the middle; at rest they stay there. They take the two item colors, and unlike the other lights do not change color with what Claude is doing. A line holds up to 30 columns (East Asian letters take two), and one line alone will do. `/zcar sign` brings back the saved words.
 
@@ -190,11 +196,13 @@ A comma does not break the line but shows as part of the words, and no quotes ar
 - In Codex CLI, choose it with `$zcar`. Codex shows three rows of a status line at most, so the picture is three rows tall there.
 - In Antigravity CLI, choose it with `/zcar`. It is four rows tall, as in Claude Code.
 
-The figure of your light plays above the prompt, and each moves in its own way. The car races by and leaps, the cat stalks a ball of yarn, the puppy runs after a bouncing ball, and the penguin waddles in and slides off on its belly. The rocket weaves among the stars, the train passes under its smoke, dolphins leap out of the waves, and a flame hops from candle to candle and lights them. The owl flies in, looks about from a branch and flies off again. They move at a steady speed, however many tokens are used, and change along with the light. This is on at first; `/zcar effect` turns it off and on again, as the line below the figure says too. The [backdrop](#backdrop) is switched on its own. The figures are drawn in dots, as the lights in the status line are, and in a terminal without color as silhouettes, with eyes, windows and the like left open. They take up to eight rows, that line included, and do not show with fewer than six. The effect shows only in a terminal, and has no button in the pane.
+The figure of your light plays above the prompt, and each moves in its own way. The car races by and leaps, the cat stalks a ball of yarn, the puppy runs after a bouncing ball, and the penguin waddles in and slides off on its belly. The rocket weaves among the stars, the train passes under its smoke, dolphins leap out of the waves, and a flame hops from candle to candle and lights them. The owl flies in, looks about from a branch and flies off again. A boy and a girl in hanbok walk in from either side and make a deep bow together under fireworks. They move at a steady speed, however many tokens are used, and change along with the light. This is on at first; `/zcar effect` turns it off and on again, as the line below the figure says too. The [backdrop](#backdrop) is switched on its own. The figures are drawn in dots, as the lights in the status line are, and in a terminal without color as silhouettes, with eyes, windows and the like left open. They take up to eight rows, that line included, and do not show with fewer than six. The effect shows only in a terminal, and has no button in the pane.
 
 ![Animation of a car drawn in dots that drives to and fro above the prompt and leaps, with Toggle Effect : /zcar effect below it on the right](images/effect.gif)
 
 ![Animation of an owl drawn in dots that flies in above the prompt, looks about from a branch and flies off again](images/effect-owl.gif)
+
+![Animation of a boy and a girl in hanbok, drawn in dots, who walk in from either side, make a deep bow on a mat and go again](images/effect-sebae.gif)
 
 ### Backdrop
 
@@ -205,7 +213,7 @@ Every scene is dark, so the app is in dark mode while one shows. The app has one
 <details>
 <summary>Show all</summary>
 
-![The backdrops of the 14 lights: a red light below a city, a black car on a desert road, a campfire, candles, dolphins by a lighthouse, a rocket, penguins, a cat on a roof, a puppy, an owl, a cup of coffee, fish, a steam train and a sign](images/backdrops.png)
+![The backdrops of the 15 lights: a red light below a city, a black car on a desert road, a campfire, candles, dolphins by a lighthouse, a rocket, penguins, a cat on a roof, a puppy, an owl, a cup of coffee, fish, a steam train, a boy and a girl bowing in the yard of a Korean house, and a sign](images/backdrops.png)
 
 </details>
 
@@ -360,7 +368,7 @@ A `/` starts a new line, and a change shows in about a second.
 | `version` | Codex version |
 
 - Colors: two different ones of `cyan teal amber blue purple pink`, or `off`
-- Light: `scanner` (the default), `kitt` / `car` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `puppy` (puppy), `owl` (owl), `coffee` (coffee), `fish` (fish tank), `train` (train) or `sign`
+- Light: `scanner` (the default), `kitt` / `car` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `puppy` (puppy), `owl` (owl), `coffee` (coffee), `fish` (fish tank), `train` (train), `sebae` / `bow` (New Year's bow) or `sign`
 - `$zcar sign one / two`: shows your own words on the sign, one or two lines of up to 30 columns each (East Asian letters take two).
 - Items Codex sends no value for show `0` or `--`.
 

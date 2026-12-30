@@ -14,7 +14,7 @@ No aplicativo para desktop, uma cena que combina com a sua luz aparece [atrás d
 
 ![Captura de tela do aplicativo Claude para desktop: uma estrada no deserto ao anoitecer atrás da conversa, um carro preto com uma luz vermelha embaixo à direita e a linha de status acima do prompt](images/desktop.webp)
 
-![Animação em que os 14 fundos passam um a um, cada um com o seu comando](images/backdrops.webp)
+![Animação em que os 15 fundos passam um a um, cada um com o seu comando](images/backdrops.webp)
 
 | Padrão · Carro `/zcar car` ou `/zcar kitt` |
 | :---: |
@@ -29,6 +29,10 @@ No aplicativo para desktop, uma cena que combina com a sua luz aparece [atrás d
 | ![Animação: um pinguim anda gingando no gelo e para no centro quando o trabalho termina](images/penguin.gif) | ![Animação: um gato adormecido acorda para digitar e volta a dormir quando o trabalho termina](images/cat.gif) | ![Animação: um cachorrinho que dorme ao lado da bola acorda para correr atrás dela e volta a dormir quando o trabalho termina](images/puppy.gif) | ![Animação: uma coruja que dorme no galho acorda para olhar ao redor e volta a dormir quando o trabalho termina](images/owl.gif) |
 | **Café**<br>`/zcar coffee` | **Aquário**<br>`/zcar fish` | **Trem**<br>`/zcar train` | **Letreiro**<br>`/zcar sign` |
 | ![Animação: um café frio começa a soltar vapor, transborda e se acalma quando o trabalho termina](images/coffee.gif) | ![Animação: um peixe deixa a areia para nadar e volta ao fundo quando o trabalho termina](images/fish.gif) | ![Animação: um trem a vapor parte soltando fumaça e para quando o trabalho termina](images/train.gif) | ![Animação: duas linhas do seu próprio texto passam por um letreiro para baixo, para cima, para a esquerda e para a direita](images/sign.gif) |
+
+| Reverência de Ano-Novo `/zcar sebae` |
+| :---: |
+| ![Animação: um menino e uma menina de hanbok, em pé sobre uma esteira, fazem reverências profundas e voltam a ficar em pé quando o trabalho termina](images/sebae.gif) |
 
 - [Instalação](#instalação)
 - [Configuração](#configuração)
@@ -114,7 +118,7 @@ Digite `/zcar` no Claude Code para abrir o painel de configuração. As mudança
 | `Desligar os adicionados` | Desligar todos os itens adicionados (seu próprio `statusLine` continua) |
 | `Ocultar sua linha de status` / `Mostrar sua linha de status` | Ocultar ou mostrar a saída do seu próprio `statusLine` |
 | `Cores: …` | Mudar as duas cores que se alternam nos itens |
-| `Luz: …` | Percorrer `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sign → scanner` |
+| `Luz: …` | Percorrer `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → sign → scanner` |
 | `Avisar ao terminar (1 min+): …` | Ativar / desativar o aviso ao fim de um trabalho longo |
 | `Idioma: …` | Percorrer `auto` (o idioma do sistema) e os nove idiomas |
 
@@ -139,6 +143,7 @@ Os itens aparecem na ordem em que você os digita. Uma `/` começa uma nova linh
 | `/zcar puppy` | Mudar para o cachorrinho |
 | `/zcar owl` | Mudar para a coruja |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Mudar para o café / o aquário / o trem |
+| `/zcar sebae` / `/zcar bow` | Mudar para a reverência de Ano-Novo |
 | `/zcar sign um / dois` | Mostrar seu próprio texto em um letreiro |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Chamar a figura da luz para cima do prompt / recolhê-la |
 | `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Mostrar a cena da luz atrás da conversa / ocultá-la |
@@ -174,6 +179,7 @@ Logo após a instalação aparece o carro, nas quatro linhas da esquerda. `/zcar
 | Café `/zcar coffee` | Café frio no copo | Solta vapor | Ferve e transborda |
 | Aquário `/zcar fish` | O peixe descansa na areia | Nada de um lado para o outro | Nada mais rápido, com mais bolhas |
 | Trem `/zcar train` | Espera na plataforma | Anda soltando fumaça | Anda mais rápido, com um rastro de fumaça maior |
+| Reverência de Ano-Novo `/zcar sebae` | Os dois esperam em pé sobre a esteira | Levam as mãos à testa, ajoelham-se e curvam-se até o chão | Curvam-se mais rápido, com mais brilhos |
 
 `/zcar sign Hoje tem entrega / sem nenhum bug` coloca seu próprio texto em um letreiro. Durante o trabalho, as duas linhas passam juntas para baixo, para cima, para a esquerda e para a direita, com uma pausa no centro; em repouso ficam ali. Elas usam as duas cores dos itens e, ao contrário das outras luzes, não mudam de cor conforme o estado. Cada linha tem até 30 colunas, e uma só já basta. `/zcar sign` mostra de novo o texto salvo.
 
@@ -190,11 +196,13 @@ A vírgula não separa as linhas, ela aparece no texto, e não é preciso usar a
 - No Codex CLI, escolha com `$zcar`. O Codex mostra no máximo três linhas na linha de status, então lá o desenho tem três linhas de altura.
 - No Antigravity CLI, escolha com `/zcar`. O desenho tem quatro linhas de altura, como no Claude Code.
 
-A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O carro passa correndo e salta, o gato persegue um novelo, o cachorrinho corre atrás de uma bola que quica e o pinguim entra gingando e desliza de barriga. O foguete voa entre as estrelas, o trem passa soltando fumaça, golfinhos saltam das ondas e uma chama acende as velas uma a uma. A coruja chega voando, olha ao redor de um galho e vai embora voando. Movem-se em velocidade constante, não importa quantos tokens sejam usados, e mudam junto com a luz. Começa ativado; `/zcar effect` o desativa e ativa de novo, como diz também a linha abaixo da figura. O [fundo](#fundo-da-conversa) é ativado e desativado à parte. As figuras são desenhadas em pontos, como as luzes da linha de status, e, em um terminal sem cores, como silhuetas, com olhos, janelas e outros detalhes vazados. Ocupam até oito linhas, incluindo essa, e não aparecem com menos de seis. Só aparece em um terminal e não tem botão no painel.
+A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O carro passa correndo e salta, o gato persegue um novelo, o cachorrinho corre atrás de uma bola que quica e o pinguim entra gingando e desliza de barriga. O foguete voa entre as estrelas, o trem passa soltando fumaça, golfinhos saltam das ondas e uma chama acende as velas uma a uma. A coruja chega voando, olha ao redor de um galho e vai embora voando. Um menino e uma menina de hanbok chegam pelos dois lados e fazem juntos uma reverência profunda sob fogos de artifício. Movem-se em velocidade constante, não importa quantos tokens sejam usados, e mudam junto com a luz. Começa ativado; `/zcar effect` o desativa e ativa de novo, como diz também a linha abaixo da figura. O [fundo](#fundo-da-conversa) é ativado e desativado à parte. As figuras são desenhadas em pontos, como as luzes da linha de status, e, em um terminal sem cores, como silhuetas, com olhos, janelas e outros detalhes vazados. Ocupam até oito linhas, incluindo essa, e não aparecem com menos de seis. Só aparece em um terminal e não tem botão no painel.
 
 ![Animação de um carro desenhado em pontos que vai e volta acima do prompt e salta, com Toggle Effect : /zcar effect abaixo à direita](images/effect.gif)
 
 ![Animação de uma coruja desenhada em pontos que chega voando acima do prompt, olha ao redor de um galho e vai embora voando](images/effect-owl.gif)
+
+![Animação de um menino e uma menina de hanbok, desenhados em pontos, que chegam pelos dois lados, fazem uma reverência profunda sobre uma esteira e vão embora](images/effect-sebae.gif)
 
 ### Fundo da conversa
 
@@ -205,7 +213,7 @@ Todas as cenas são escuras, então o aplicativo fica no modo escuro enquanto um
 <details>
 <summary>Ver todos</summary>
 
-![Os fundos das 14 luzes: uma luz vermelha sob uma cidade, um carro preto em uma estrada no deserto, uma fogueira, velas, golfinhos junto a um farol, um foguete, pinguins, um gato no telhado, um cachorrinho, uma coruja, uma xícara de café, peixes, um trem a vapor e um letreiro](images/backdrops.png)
+![Os fundos das 15 luzes: uma luz vermelha sob uma cidade, um carro preto em uma estrada no deserto, uma fogueira, velas, golfinhos junto a um farol, um foguete, pinguins, um gato no telhado, um cachorrinho, uma coruja, uma xícara de café, peixes, um trem a vapor, um menino e uma menina que se curvam no pátio de uma casa coreana, e um letreiro](images/backdrops.png)
 
 </details>
 
@@ -360,7 +368,7 @@ Uma `/` começa uma nova linha, e as mudanças aparecem em cerca de um segundo.
 | `version` | Versão do Codex |
 
 - Cores: duas diferentes entre `cyan teal amber blue purple pink`, ou `off`
-- Luz: `scanner` (padrão), `kitt` / `car` (carro), `fire`, `candle`, `wave` (ondas), `rocket` (foguete), `penguin` (pinguim), `cat` (gato), `puppy` (cachorrinho), `owl` (coruja), `coffee` (café), `fish` (aquário), `train` (trem) ou `sign` (letreiro)
+- Luz: `scanner` (padrão), `kitt` / `car` (carro), `fire`, `candle`, `wave` (ondas), `rocket` (foguete), `penguin` (pinguim), `cat` (gato), `puppy` (cachorrinho), `owl` (coruja), `coffee` (café), `fish` (aquário), `train` (trem), `sebae` / `bow` (reverência de Ano-Novo) ou `sign` (letreiro)
 - `$zcar sign um / dois`: mostra suas próprias palavras no letreiro, em uma ou duas linhas de até 30 colunas cada.
 - Itens para os quais o Codex não envia valor mostram `0` ou `--`.
 

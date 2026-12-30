@@ -21,6 +21,7 @@ import {
   sceneColumns,
   timeOf,
 } from '../scene'
+import { SEBAE } from '../sebae'
 import { tintFor } from '../tint'
 import { TRAIN } from '../train'
 import { WAVE } from '../wave'
@@ -108,6 +109,7 @@ for (const [name, scene] of Object.entries({
   COFFEE_MUG,
   FISH_TANK,
   TRAIN,
+  SEBAE,
 })) {
   test(`${name} moves at work and shows a signal, at rest as well`, () => {
     const frames = TIMES.map(time => JSON.stringify(drawCells(scene, FIRE_ROWS, { time, heat: 0.8 })))
@@ -302,8 +304,8 @@ test('some scenes warn in their pictures, at rest as well', () => {
   }
 })
 
-test('the puppy, the owl, the coffee, the fish and the train stand still at rest', () => {
-  for (const scene of [PUPPY, OWL, COFFEE_MUG, FISH_TANK, TRAIN]) {
+test('the puppy, the owl, the coffee, the fish, the train and the children stand still at rest', () => {
+  for (const scene of [PUPPY, OWL, COFFEE_MUG, FISH_TANK, TRAIN, SEBAE]) {
     for (const draw of [drawCells, drawShades]) {
       for (const rows of [3, FIRE_ROWS]) {
         const asleep = JSON.stringify(draw(scene, rows, { time: 0, heat: 0 }))
@@ -427,6 +429,29 @@ test('the owl sleeps at rest, looks about at work, and beats its wings with many
     expect(new Set(eyes.filter(at => at !== undefined)).size).toBe(3)
     expect(all(1).some(one => one.includes('\\)___(/'))).toBe(true)
     expect(all(1).some(one => one.includes('@,@'))).toBe(true)
+  }
+})
+
+test('the children wait on their feet at rest, and bow to the floor at work', () => {
+  for (const rows of [3, FIRE_ROWS]) {
+    const text = (time: number, heat: number) =>
+      drawShades(SEBAE, rows, { time, heat }).map(row => row.map(({ glyph }) => glyph).join('')).join('\n')
+    const all = (heat: number) => TIMES.map(time => text(time, heat))
+    expect(all(0).every(one => one.split('(o,o)').length === 3)).toBe(true)
+    // Hands to the brow, then heads to the floor, his and hers.
+    expect(all(heatFor(0)).some(one => one.includes('(\\=/)'))).toBe(true)
+    expect(all(heatFor(0)).some(one => one.includes('_=(n)=_') && one.includes('(=(_)=)'))).toBe(true)
+  }
+})
+
+test('the children keep to the mat, each picture as wide as the other', () => {
+  for (const children of [SEBAE, SEBAE.short!]) {
+    for (const time of TIMES) {
+      const dots = dotsOf(children, time, heatFor(0))
+      expect(dots.at(-1)!.every(Boolean)).toBe(true)
+      // A column of night is between them, whatever they do.
+      expect(dots.slice(0, -1).every(row => row[7] === '')).toBe(true)
+    }
   }
 })
 

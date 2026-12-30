@@ -11,6 +11,7 @@ import { OWL } from './owl'
 import { PENGUIN } from './penguin'
 import { PUPPY } from './puppy'
 import { ROCKET } from './rocket'
+import { SEBAE } from './sebae'
 import { type Sign, readSign } from './sign'
 import { TRAIN } from './train'
 import { WAVE } from './wave'
@@ -38,15 +39,17 @@ export const LIGHTS = [
   'coffee',
   'fish',
   'train',
+  'sebae',
   'sign',
 ] as const
 export type Light = (typeof LIGHTS)[number]
 
 /**
- * Other names of the lights: a plain one for the car, and those still saved, of
- * the car at first and of a tank of emoji fish that is gone.
+ * Other names of the lights: plain ones for the car and the bow of the new year,
+ * and those still saved, of the car at first and of a tank of emoji fish that is
+ * gone.
  */
-const ALIASES: Record<string, Light> = { car: 'kitt', scanner2: 'kitt', 'emoji-fish': 'fish' }
+const ALIASES: Record<string, Light> = { car: 'kitt', bow: 'sebae', scanner2: 'kitt', 'emoji-fish': 'fish' }
 
 /** The light of this name, in small letters or capitals; undefined if there is none. */
 export function readLight(value: unknown): Light | undefined {
@@ -104,6 +107,7 @@ export const SCENES = {
   coffee: COFFEE_MUG,
   fish: FISH_TANK,
   train: TRAIN,
+  sebae: SEBAE,
   sign: undefined,
 }
 

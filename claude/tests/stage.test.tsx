@@ -7,6 +7,7 @@ import { PAINTS as OWL } from '../../shared/owl'
 import { PAINTS as PENGUIN } from '../../shared/penguin'
 import { PAINTS as PUPPY } from '../../shared/puppy'
 import { hex } from '../../shared/rgb'
+import { PAINTS as HANBOK } from '../../shared/sebae'
 import { PAINTS as TRAIN } from '../../shared/train'
 import { drawStage } from '../stage'
 import StageView from '../stage-view'
@@ -84,6 +85,7 @@ test('the figures have the colors they have in the status line, whichever way th
     ['owl', OWL],
     ['kitt', KITT],
     ['train', TRAIN],
+    ['sebae', HANBOK],
   ] as const) {
     const seen = colorsOf(light, 0)
     // Not every part is out here, such as eyes shut in sleep.

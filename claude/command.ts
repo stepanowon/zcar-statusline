@@ -3,6 +3,7 @@ import {
   EMPTY,
   LIGHTS,
   type Layout,
+  type Light,
   SUGGESTED,
   parseLines,
   readLight,
@@ -11,9 +12,12 @@ import type { Messages } from '../shared/messages'
 import { SIGN_COLUMNS, readSign } from '../shared/sign'
 
 /** The lights as the command takes them, those with more to say spelt out. */
-const LIGHT_HINTS = LIGHTS.map(light =>
-  light === 'kitt' ? 'kitt (car)' : light === 'sign' ? 'sign one / two' : light,
-).join(' | ')
+const SPELT_OUT: Partial<Record<Light, string>> = {
+  kitt: 'kitt (car)',
+  sebae: 'sebae (bow)',
+  sign: 'sign one / two',
+}
+const LIGHT_HINTS = LIGHTS.map(light => SPELT_OUT[light] ?? light).join(' | ')
 
 /** What can be typed after `/zcar`, as the menu shows it. */
 export const COMMAND_HINT = `[model effort / context 5h | default | off | ${LIGHT_HINTS} | color amber blue | effect off | backdrop off | notify on | lang en]`

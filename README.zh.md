@@ -14,7 +14,7 @@
 
 ![Claude 桌面应用的实际画面：对话后面是黄昏时的沙漠公路，右下方有一辆亮着红灯的黑色汽车，提示符上方是状态栏](images/desktop.webp)
 
-![14 种背景连同命令逐一横向切换的动画](images/backdrops.webp)
+![15 种背景连同命令逐一横向切换的动画](images/backdrops.webp)
 
 | 默认 · 汽车 `/zcar car` 或 `/zcar kitt` |
 | :---: |
@@ -29,6 +29,10 @@
 | ![动画：企鹅在冰面上摇摇摆摆地走，工作结束后站在中间](images/penguin.gif) | ![动画：睡着的猫醒来敲键盘，工作结束后又睡着](images/cat.gif) | ![动画：在球旁睡觉的小狗醒来追着弹跳的球跑，工作结束后又睡着](images/puppy.gif) | ![动画：在树枝上睡觉的猫头鹰醒来四处张望，工作结束后又睡着](images/owl.gif) |
 | **咖啡**<br>`/zcar coffee` | **鱼缸**<br>`/zcar fish` | **火车**<br>`/zcar train` | **电子屏**<br>`/zcar sign` |
 | ![动画：凉咖啡冒出热气，沸腾溢出，工作结束后平静下来](images/coffee.gif) | ![动画：在缸底休息的鱼游动起来，工作结束后又沉到缸底](images/fish.gif) | ![动画：停着的蒸汽火车冒着烟行驶，工作结束后停下](images/train.gif) | ![动画：电子屏上你自己写的两行文字依次向下、上、左、右移动](images/sign.gif) |
+
+| 新年大礼 `/zcar sebae` |
+| :---: |
+| ![动画：站在席子上的韩服男孩和女孩行大礼，工作结束后重新站好](images/sebae.gif) |
 
 - [安装](#安装)
 - [设置](#设置)
@@ -114,7 +118,7 @@ claude plugin list
 | `关闭所有添加项` | 关闭所有已添加的项目（你自己的 `statusLine` 输出会保留） |
 | `隐藏原有状态栏` / `显示原有状态栏` | 隐藏 / 重新显示你自己的 `statusLine` 输出 |
 | `颜色: …` | 更换项目交替使用的两种颜色 |
-| `灯光: …` | 按 `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sign → scanner` 的顺序切换 |
+| `灯光: …` | 按 `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → sign → scanner` 的顺序切换 |
 | `完成通知（1 分钟以上）: …` | 开启 / 关闭长时间任务的完成通知 |
 | `语言: …` | 在 `auto`（系统语言）和九种语言之间依次切换 |
 
@@ -139,6 +143,7 @@ claude plugin list
 | `/zcar puppy` | 切换为小狗 |
 | `/zcar owl` | 切换为猫头鹰 |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | 切换为咖啡 / 鱼缸 / 火车 |
+| `/zcar sebae` / `/zcar bow` | 切换为新年大礼 |
 | `/zcar sign 第一行 / 第二行` | 在电子屏上显示自己的文字 |
 | `/zcar effect` / `/zcar effect on` / `/zcar effect off` | 让灯光的形象出现在提示符上方 / 收回 |
 | `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | 在对话后面显示灯光的背景 / 隐藏 |
@@ -174,6 +179,7 @@ claude plugin list
 | 咖啡 `/zcar coffee` | 凉掉的咖啡 | 冒出热气 | 沸腾溢出 |
 | 鱼缸 `/zcar fish` | 鱼在缸底休息 | 左右游动 | 游得更快，气泡更多 |
 | 火车 `/zcar train` | 停在站台 | 冒着烟行驶 | 开得更快，烟拖得更长 |
+| 新年大礼 `/zcar sebae` | 并排站在席子上 | 举手至额前，跪下行大礼 | 行礼更快，闪光更多 |
 
 输入 `/zcar sign 今天也加油 / 没有 bug 的一天`，电子屏上就会显示你自己的文字。工作时两行一起依次向下、上、左、右移动，并在中间短暂停留；空闲时停在中间。两行使用项目的两种颜色，与其他灯光不同，不随状态变色。每行最多 30 列（15 个汉字），只写一行也可以。`/zcar sign` 会重新显示已保存的文字。
 
@@ -190,11 +196,13 @@ claude plugin list
 - 在 Codex CLI 中，通过 `$zcar` 选择。Codex 的状态栏最多显示三行，因此图案的高度为三行。
 - 在 Antigravity CLI 中，通过 `/zcar` 选择。高度与 Claude Code 中一样为四行。
 
-所选灯光的形象会出现在提示符上方，各有各的动作：汽车飞驰并腾空跃起，猫走走停停地追毛线球，小狗追着弹跳的球跑，企鹅摇摇摆摆走几步后趴下滑行。火箭在星星间穿行，火车冒着烟驶过，海豚跃出波浪，火苗依次点亮蜡烛。猫头鹰飞来落在树枝上，四处张望后又飞走。无论使用多少令牌，速度都保持不变；更换灯光时形象也随之改变。默认开启，可用 `/zcar effect` 关闭或重新开启，形象下方也会显示关闭方法。[对话背景](#对话背景)则单独开关。形象与状态栏的灯光一样用像素点绘制，在关闭颜色的终端中则绘制为剪影，眼睛、窗户等细节留空。连同这行提示最多占八行，不足六行时不显示。仅在终端中显示，面板中没有按钮。
+所选灯光的形象会出现在提示符上方，各有各的动作：汽车飞驰并腾空跃起，猫走走停停地追毛线球，小狗追着弹跳的球跑，企鹅摇摇摆摆走几步后趴下滑行。火箭在星星间穿行，火车冒着烟驶过，海豚跃出波浪，火苗依次点亮蜡烛。猫头鹰飞来落在树枝上，四处张望后又飞走。穿韩服的男孩和女孩从两侧走来，在烟花下一起行大礼。无论使用多少令牌，速度都保持不变；更换灯光时形象也随之改变。默认开启，可用 `/zcar effect` 关闭或重新开启，形象下方也会显示关闭方法。[对话背景](#对话背景)则单独开关。形象与状态栏的灯光一样用像素点绘制，在关闭颜色的终端中则绘制为剪影，眼睛、窗户等细节留空。连同这行提示最多占八行，不足六行时不显示。仅在终端中显示，面板中没有按钮。
 
 ![像素点绘制的汽车在提示符上方来回行驶并跃起，右下方显示 Toggle Effect : /zcar effect 的动画](images/effect.gif)
 
 ![像素点绘制的猫头鹰飞到提示符上方，落在树枝上四处张望后又飞走的动画](images/effect-owl.gif)
+
+![像素点绘制的韩服男孩和女孩从两侧走来，在席子上行大礼后离开的动画](images/effect-sebae.gif)
 
 ### 对话背景
 
@@ -205,7 +213,7 @@ claude plugin list
 <details>
 <summary>查看全部</summary>
 
-![14 种灯光的背景：城市下的红光、沙漠公路上的黑色汽车、篝火、蜡烛、灯塔与海豚、火箭、企鹅、屋顶上的猫、小狗、猫头鹰、咖啡杯、鱼、蒸汽火车和电子屏](images/backdrops.png)
+![15 种灯光的背景：城市下的红光、沙漠公路上的黑色汽车、篝火、蜡烛、灯塔与海豚、火箭、企鹅、屋顶上的猫、小狗、猫头鹰、咖啡杯、鱼、蒸汽火车、在韩屋院子里行大礼的男孩和女孩，以及电子屏](images/backdrops.png)
 
 </details>
 
@@ -360,7 +368,7 @@ codex plugin add zcar-statusline@zcar-statusline
 | `version` | Codex 版本 |
 
 - 颜色：从 `cyan teal amber blue purple pink` 中选两种不同的颜色，或 `off`
-- 灯光：`scanner`（默认）、`kitt` / `car`（汽车）、`fire`、`candle`、`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）、`puppy`（小狗）、`owl`（猫头鹰）、`coffee`（咖啡）、`fish`（鱼缸）、`train`（火车）或 `sign`（电子屏）
+- 灯光：`scanner`（默认）、`kitt` / `car`（汽车）、`fire`、`candle`、`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）、`puppy`（小狗）、`owl`（猫头鹰）、`coffee`（咖啡）、`fish`（鱼缸）、`train`（火车）、`sebae` / `bow`（新年大礼）或 `sign`（电子屏）
 - `$zcar sign 第一行 / 第二行`：在电子屏上显示自己的文字，一行或两行，每行最多 30 列（15 个汉字）。
 - Codex 没有提供值的项目会显示 `0` 或 `--`。
 

@@ -13,6 +13,7 @@ import { PENGUIN_BACKDROP } from './backdrops/penguin'
 import { PUPPY_BACKDROP } from './backdrops/puppy'
 import { ROCKET_BACKDROP } from './backdrops/rocket'
 import { SCANNER_BACKDROP } from './backdrops/scanner'
+import { SEBAE_BACKDROP } from './backdrops/sebae'
 import { SIGN_BACKDROP } from './backdrops/sign'
 import { TRAIN_BACKDROP } from './backdrops/train'
 import { WAVE_BACKDROP } from './backdrops/wave'
@@ -32,6 +33,7 @@ export const BACKDROPS: Record<Light, Backdrop> = {
   coffee: COFFEE_BACKDROP,
   fish: FISH_BACKDROP,
   train: TRAIN_BACKDROP,
+  sebae: SEBAE_BACKDROP,
   sign: SIGN_BACKDROP,
 }
 
