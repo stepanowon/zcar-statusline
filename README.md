@@ -2,7 +2,7 @@
 
 **한국어** | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
-<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="키트의 보닛에 걸터앉아 엄지를 든 데이빗 핫셀호프 (클릭하면 나무위키로 이동)" width="270" align="left"></a>
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="키트의 보닛에 걸터앉아 엄지를 든 데이빗 핫셀호프 (클릭하면 나무위키로 이동)" width="270" align="left" hspace="12"></a>
 드라마 *전격 Z작전*에 나오는 키트의 붉은 눈을 Claude Code statusline에 띄우는 플러그인입니다.
 토큰을 많이 쓸수록 불빛이 빠르게 좌우로 움직이고, 세션의 총 토큰과 비용도 함께 보여줍니다.
 처음에는 스캐너를 단 자동차가 나옵니다. 그 대신 스캐너만 띄우거나 타오르는 모닥불과 촛불, 키보드를 치는 고양이, 뒤뚱거리는 펭귄, 파도, 로켓, 직접 쓴 문구가 흐르는 전광판을 [골라 켤 수도](#불빛-고르기) 있습니다.
@@ -35,12 +35,14 @@ Claude Code에서 아래 명령으로 설치합니다. 요구 사항과 다른 �
 
 ![15가지 배경이 명령과 함께 하나씩 옆으로 넘어가는 애니메이션](images/backdrops.webp)
 
-<details>
+<h3><details>
 <summary>전체 보기</summary>
 
 ![불빛 15가지의 배경: 도시의 붉은 빛, 사막 도로의 검은 차, 모닥불, 촛불, 등대 앞의 돌고래, 로켓, 펭귄, 지붕 위 고양이, 강아지, 부엉이, 커피잔, 물고기, 증기 기관차, 한옥 마당에서 세배하는 소년과 소녀, 전광판](images/backdrops.png)
 
-</details>
+</details></h3>
+
+<br>
 
 데스크톱 앱의 Code 탭에서는 고른 불빛에 어울리는 움직이는 장면이 대화 뒤에 펼쳐집니다. 모닥불은 텐트가 있는 밤 숲, 어항은 바닷속, 기차는 산속 돌다리가 되고, 전광판에는 직접 쓴 문구가 나옵니다. 불빛을 바꾸면 배경도 바뀝니다. 장면은 세션이 작업하는 동안에만 움직이고, 작업이 끝나면 몇 초 안에 멈췄다가 다음 작업 때 그 자리에서 이어집니다.
 

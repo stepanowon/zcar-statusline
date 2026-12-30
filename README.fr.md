@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | **Français** | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
-<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff assis sur le capot de KITT, le pouce levé (lien vers Namuwiki, en coréen)" width="270" align="left"></a>
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff assis sur le capot de KITT, le pouce levé (lien vers Namuwiki, en coréen)" width="270" align="left" hspace="12"></a>
 Un plugin qui place l'œil rouge de KITT, la voiture de *K 2000* (*Knight Rider*), dans la ligne d'état de Claude Code.
 Plus vous utilisez de tokens, plus la lumière balaie vite de gauche à droite ; le total de tokens et le coût de la session s'affichent à côté.
 Au départ s'affiche une voiture avec le scanner à l'avant. À sa place, vous pouvez [choisir](#choisir-la-lumière) le scanner seul, un feu de camp, une bougie, un chat au clavier, un manchot qui se dandine, des vagues, une fusée ou un panneau avec votre propre texte.
@@ -35,12 +35,14 @@ Installez-le dans Claude Code avec la commande ci-dessous. Les prérequis et les
 
 ![Animation où les 15 arrière-plans défilent un à un, chacun avec sa commande](images/backdrops.webp)
 
-<details>
+<h3><details>
 <summary>Tout afficher</summary>
 
 ![Les arrière-plans des 15 lumières : une lumière rouge sous une ville, une voiture noire sur une route du désert, un feu de camp, des bougies, des dauphins près d'un phare, une fusée, des pingouins, un chat sur un toit, un chiot, un hibou, une tasse de café, des poissons, un train à vapeur, un garçon et une fille qui s'inclinent dans la cour d'une maison coréenne, et un panneau](images/backdrops.png)
 
-</details>
+</details></h3>
+
+<br>
 
 Dans l'onglet Code de l'application de bureau, une scène animée assortie à votre lumière s'affiche derrière la conversation. Le feu de camp brûle près d'une tente dans une forêt la nuit, l'aquarium devient la mer, le train franchit un viaduc en montagne et le panneau affiche vos propres mots. La scène change avec la lumière. Elle ne bouge que pendant que la session travaille : quelques secondes après la fin du travail, elle s'arrête, puis reprend de là au travail suivant.
 

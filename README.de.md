@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | **Deutsch** | [Tiếng Việt](README.vi.md)
 
-<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff sitzt mit erhobenem Daumen auf der Motorhaube von K.I.T.T. (Link zu Namuwiki, auf Koreanisch)" width="270" align="left"></a>
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff sitzt mit erhobenem Daumen auf der Motorhaube von K.I.T.T. (Link zu Namuwiki, auf Koreanisch)" width="270" align="left" hspace="12"></a>
 Ein Plugin, das K.I.T.T.s rotes Auge aus *Knight Rider* in die Statuszeile von Claude Code bringt.
 Je mehr Tokens du verbrauchst, desto schneller wandert das Licht hin und her; daneben stehen die gesamten Tokens und die Kosten der Sitzung.
 Zu Beginn erscheint ein Auto mit dem Scanner in der Front. Stattdessen kannst du auch den Scanner allein, ein Lagerfeuer, eine Kerze, eine tippende Katze, einen watschelnden Pinguin, Wellen, eine Rakete oder eine Anzeigetafel mit deinem eigenen Text [wählen](#licht-wählen).
@@ -35,12 +35,14 @@ Installiere es in Claude Code mit dem folgenden Befehl. Voraussetzungen und ande
 
 ![Animation, in der die 15 Hintergründe nacheinander vorbeiziehen, jeder mit seinem Befehl](images/backdrops.webp)
 
-<details>
+<h3><details>
 <summary>Alle anzeigen</summary>
 
 ![Die Hintergründe der 15 Lichter: ein rotes Licht unter einer Stadt, ein schwarzes Auto auf einer Wüstenstraße, ein Lagerfeuer, Kerzen, Delfine vor einem Leuchtturm, eine Rakete, Pinguine, eine Katze auf einem Dach, ein Welpe, eine Eule, eine Tasse Kaffee, Fische, eine Dampflok, ein Junge und ein Mädchen, die sich im Hof eines koreanischen Hauses verbeugen, und eine Anzeigetafel](images/backdrops.png)
 
-</details>
+</details></h3>
+
+<br>
 
 Im Code-Tab der Desktop-App steht hinter der Unterhaltung eine bewegte Szene, die zu deinem Licht passt. Das Lagerfeuer brennt neben einem Zelt im nächtlichen Wald, aus dem Aquarium wird das Meer, der Zug fährt in den Bergen über ein Viadukt, und die Anzeigetafel zeigt deine eigenen Worte. Mit dem Licht wechselt auch die Szene. Sie bewegt sich nur, während die Sitzung arbeitet: Wenige Sekunden nach dem Ende der Arbeit kommt sie zur Ruhe und läuft bei der nächsten von dort weiter.
 

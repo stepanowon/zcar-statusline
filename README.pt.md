@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | **Português** | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
-<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff sentado no capô do KITT com o polegar para cima (link para a Namuwiki, em coreano)" width="270" align="left"></a>
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff sentado no capô do KITT com o polegar para cima (link para a Namuwiki, em coreano)" width="270" align="left" hspace="12"></a>
 Um plugin que coloca o olho vermelho do KITT, de *A Super Máquina* (*Knight Rider*), na linha de status do Claude Code.
 Quanto mais tokens você usa, mais rápido a luz se move de um lado para o outro; ao lado dela aparecem o total de tokens e o custo da sessão.
 No início aparece um carro com o scanner na frente. No lugar dele, você pode [escolher](#escolher-a-luz) só o scanner, uma fogueira, uma vela, um gato que digita, um pinguim gingando, ondas, um foguete ou um letreiro com seu próprio texto.
@@ -35,12 +35,14 @@ Instale no Claude Code com o comando abaixo. Os requisitos e outras formas de in
 
 ![Animação em que os 15 fundos passam um a um, cada um com o seu comando](images/backdrops.webp)
 
-<details>
+<h3><details>
 <summary>Ver todos</summary>
 
 ![Os fundos das 15 luzes: uma luz vermelha sob uma cidade, um carro preto em uma estrada no deserto, uma fogueira, velas, golfinhos junto a um farol, um foguete, pinguins, um gato no telhado, um cachorrinho, uma coruja, uma xícara de café, peixes, um trem a vapor, um menino e uma menina que se curvam no pátio de uma casa coreana, e um letreiro](images/backdrops.png)
 
-</details>
+</details></h3>
+
+<br>
 
 Na aba Code do aplicativo para desktop, uma cena em movimento que combina com a sua luz aparece atrás da conversa. A fogueira arde ao lado de uma barraca em uma floresta à noite, o aquário vira o mar, o trem atravessa um viaduto nas montanhas e o letreiro mostra as suas próprias palavras. A cena muda junto com a luz. Ela só se move enquanto a sessão trabalha: alguns segundos depois do fim do trabalho ela para, e continua dali no trabalho seguinte.
 

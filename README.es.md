@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | [简体中文](README.zh.md) | **Español** | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
-<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff sentado en el capó de KITT con el pulgar en alto (enlaza a Namuwiki, en coreano)" width="270" align="left"></a>
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff sentado en el capó de KITT con el pulgar en alto (enlaza a Namuwiki, en coreano)" width="270" align="left" hspace="12"></a>
 Un plugin que pone el ojo rojo de KITT, de *El coche fantástico* (*Knight Rider*), en la línea de estado de Claude Code.
 Cuantos más tokens usas, más rápido se mueve la luz de un lado a otro; junto a ella aparecen el total de tokens y el coste de la sesión.
 Al principio aparece un coche con el escáner en el morro. En su lugar puedes [elegir](#elegir-la-luz) el escáner solo, una hoguera, una vela, un gato que teclea, un pingüino que se balancea, olas, un cohete o un letrero con tu propio texto.
@@ -35,12 +35,14 @@ Instálalo en Claude Code con el comando siguiente. Los requisitos y otras forma
 
 ![Animación en la que los 15 fondos pasan uno a uno, cada uno con su comando](images/backdrops.webp)
 
-<details>
+<h3><details>
 <summary>Ver todos</summary>
 
 ![Los fondos de las 15 luces: una luz roja bajo una ciudad, un coche negro en una carretera del desierto, una hoguera, velas, delfines junto a un faro, un cohete, pingüinos, un gato en un tejado, un cachorro, un búho, una taza de café, peces, un tren de vapor, un niño y una niña que se inclinan en el patio de una casa coreana, y un letrero](images/backdrops.png)
 
-</details>
+</details></h3>
+
+<br>
 
 En la pestaña Code de la aplicación de escritorio, detrás de la conversación aparece una escena en movimiento a juego con tu luz. La hoguera arde junto a una tienda en un bosque de noche, la pecera se convierte en el mar, el tren cruza un viaducto en las montañas y el letrero muestra tus propias palabras. La escena cambia junto con la luz. Solo se mueve mientras la sesión trabaja: unos segundos después de terminar se detiene, y con el siguiente trabajo continúa desde ahí.
 

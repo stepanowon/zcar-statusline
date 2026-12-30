@@ -2,7 +2,7 @@
 
 [한국어](README.md) | **English** | [日本語](README.ja.md) | [简体中文](README.zh.md) | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
-<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff sitting on the hood of KITT with his thumb up (links to Namuwiki, in Korean)" width="270" align="left"></a>
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="David Hasselhoff sitting on the hood of KITT with his thumb up (links to Namuwiki, in Korean)" width="270" align="left" hspace="12"></a>
 A plugin that puts KITT's red eye from *Knight Rider* in the Claude Code status line.
 The more tokens you use, the faster the light sweeps from side to side, with the session's total tokens and cost beside it.
 It starts with a car that has the scanner in its nose. Instead you can [choose](#choosing-the-light) the scanner alone, a campfire, a candle, a cat at its keyboard, a waddling penguin, waves, a rocket, or a sign with your own words.
@@ -35,12 +35,14 @@ Install it in Claude Code with the command below. Requirements and other ways to
 
 ![Animation in which the 15 backdrops slide by one at a time, each with its command](images/backdrops.webp)
 
-<details>
+<h3><details>
 <summary>Show all</summary>
 
 ![The backdrops of the 15 lights: a red light below a city, a black car on a desert road, a campfire, candles, dolphins by a lighthouse, a rocket, penguins, a cat on a roof, a puppy, an owl, a cup of coffee, fish, a steam train, a boy and a girl bowing in the yard of a Korean house, and a sign](images/backdrops.png)
 
-</details>
+</details></h3>
+
+<br>
 
 In the Code tab of the desktop app, a moving scene that goes with your light stands behind the conversation. The campfire burns beside a tent in a forest at night, the fish tank becomes the sea, the train crosses a viaduct in the mountains, and the sign shows your own words. The scene changes along with the light. It moves only while the session works: a few seconds after the work ends it comes to rest, and goes on from there with the next.
 

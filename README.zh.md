@@ -2,7 +2,7 @@
 
 [한국어](README.md) | [English](README.en.md) | [日本語](README.ja.md) | **简体中文** | [Español](README.es.md) | [Português](README.pt.md) | [Français](README.fr.md) | [Deutsch](README.de.md) | [Tiếng Việt](README.vi.md)
 
-<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="大卫·哈塞尔霍夫坐在 KITT 的引擎盖上竖起大拇指（点击前往韩语的 Namuwiki）" width="270" align="left"></a>
+<a href="https://namu.wiki/w/%EC%A0%84%EA%B2%A9%20Z%20%EC%9E%91%EC%A0%84"><img src="images/knight-rider.png" alt="大卫·哈塞尔霍夫坐在 KITT 的引擎盖上竖起大拇指（点击前往韩语的 Namuwiki）" width="270" align="left" hspace="12"></a>
 把美剧《霹雳游侠》（*Knight Rider*）中 KITT 的红色“眼睛”放进 Claude Code 状态栏的插件。
 消耗的 token 越多，红光左右扫动得越快，旁边还会显示本次会话的 token 总数和费用。
 默认显示一辆带扫描灯的汽车，你也可以把它[换成](#选择灯光)单独的扫描灯、篝火、蜡烛、敲键盘的猫、摇摇摆摆的企鹅、海浪、火箭，或显示你自己文字的电子屏。
@@ -35,12 +35,14 @@
 
 ![15 种背景连同命令逐一横向切换的动画](images/backdrops.webp)
 
-<details>
+<h3><details>
 <summary>查看全部</summary>
 
 ![15 种灯光的背景：城市下的红光、沙漠公路上的黑色汽车、篝火、蜡烛、灯塔与海豚、火箭、企鹅、屋顶上的猫、小狗、猫头鹰、咖啡杯、鱼、蒸汽火车、在韩屋院子里行大礼的男孩和女孩，以及电子屏](images/backdrops.png)
 
-</details>
+</details></h3>
+
+<br>
 
 在桌面应用的 Code 标签页中，对话后面会出现与所选灯光相配的动态场景。篝火在夜晚森林的帐篷旁燃烧，鱼缸变成海底，火车驶过山间石桥，电子屏则显示你自己写的文字。更换灯光时背景也随之改变。场景只在会话工作时活动，工作结束后几秒内停下，下次工作时从停下的地方继续。
 
