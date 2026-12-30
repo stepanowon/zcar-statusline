@@ -3,6 +3,7 @@ import { expect, mock, test } from 'claude-code/testing'
 
 import { FIRST_LIGHT, LIGHTS } from '../../shared/layout'
 import { BACKDROPS, drawBackdrop, restAfter, setTime } from '../backdrop'
+import { BACKDROP_HINT } from '../command'
 import { BAND, BAND_PROPS, SCANNER, START, emptyBand, richSession, run } from './kit'
 
 const SITE = {
@@ -36,8 +37,8 @@ const themes = (on: On) => {
 
 const session = (
   on: On,
-  hasEffect?: boolean,
-  saved: Record<string, unknown> = { layout: { ...SCANNER.layout, light: 'fire', hasEffect } },
+  hasBackdrop?: boolean,
+  saved: Record<string, unknown> = { layout: { ...SCANNER.layout, light: 'fire', hasBackdrop } },
 ) => {
   richSession(on)
   mock.store(on, saved)
@@ -48,24 +49,42 @@ const session = (
   return themes(on)
 }
 
-test('a new installation starts with the backdrop, until the effect is off', async ($, on) => {
+test('a new installation starts with the backdrop, until it is switched off', async ($, on) => {
   const asked = session(on, undefined, {})
   await $.session.start(START)
   expect(asked).toEqual([FIRST_LIGHT])
-  expect((await $.command.run(run('effect'))).text).toBe('Effect: off')
+  expect((await $.command.run(run('backdrop'))).text).toBe('Backdrop: off')
   // Off is kept, whatever else is changed.
   await $.command.run(run('cat'))
   expect(asked).toEqual([FIRST_LIGHT, 'clear'])
 })
 
-test('with the effect off the theme is left alone', async ($, on) => {
+test('with the backdrop off the theme is left alone', async ($, on) => {
   const asked = session(on, false)
   await $.session.start(START)
-  expect((await $.command.run(run('effect off'))).text).toBe('Effect: off')
+  expect((await $.command.run(run('backdrop off'))).text).toBe('Backdrop: off')
   await $.command.run(run('cat'))
   expect(asked).toEqual([])
-  expect((await $.command.run(run('effect'))).text).toBe('Effect: on')
+  expect((await $.command.run(run('backdrop'))).text).toBe('Backdrop: on')
   expect(asked).toEqual(['cat'])
+})
+
+test('the effect and the backdrop are switched apart, and both start on', async ($, on) => {
+  const asked = session(on, undefined, {})
+  await $.session.start(START)
+  // Each is on, as switching it turns it off.
+  expect((await $.command.run(run('effect'))).text).toBe('Effect: off')
+  expect(asked).toEqual([FIRST_LIGHT])
+  expect((await $.command.run(run('backdrop'))).text).toBe('Backdrop: off')
+  expect(asked).toEqual([FIRST_LIGHT, 'clear'])
+  expect((await $.command.run(run('effect'))).text).toBe('Effect: on')
+  expect(asked).toEqual([FIRST_LIGHT, 'clear'])
+})
+
+test('an effect that was left off does not hide the backdrop', async ($, on) => {
+  const asked = session(on, undefined, { layout: { ...SCANNER.layout, light: 'fire', hasEffect: false } })
+  await $.session.start(START)
+  expect(asked).toEqual(['fire'])
 })
 
 test('the backdrop follows the light, and is set anew if asked for again', async ($, on) => {
@@ -78,7 +97,7 @@ test('the backdrop follows the light, and is set anew if asked for again', async
   await $.command.run(run('color amber blue'))
   expect(asked).toEqual(['fire', 'penguin'])
   // Another plugin may have set its theme since.
-  await $.command.run(run('effect on'))
+  await $.command.run(run('backdrop on'))
   expect(asked).toEqual(['fire', 'penguin', 'penguin'])
 })
 
@@ -172,7 +191,7 @@ for (const light of LIGHTS) {
     expect(named.filter(id => !scene.includes(`id="${id}"`))).toEqual([])
     expect(BACKDROPS[light].alt === '').toBe(false)
     // A low window cuts off the sky, and not the ground that the figures are on.
-    for (const line of ['Toggle Effect :', '/zcar effect']) expect(scene.includes(`>${line}</text>`)).toBe(true)
+    for (const line of BACKDROP_HINT) expect(scene.includes(`>${line}</text>`)).toBe(true)
     expect(scene.includes('preserveAspectRatio="xMidYMax slice"')).toBe(true)
   })
 }

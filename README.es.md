@@ -10,9 +10,9 @@ También puedes mostrar el modelo, el contexto, Git, los límites de uso y más,
 
 <br clear="left"><br>
 
-En la aplicación de escritorio, una escena a juego con tu luz aparece [detrás de la conversación](#fondo-de-la-conversación) y se mueve mientras Claude trabaja. `/zcar effect` la apaga y la enciende.
+En la aplicación de escritorio, una escena a juego con tu luz aparece [detrás de la conversación](#fondo-de-la-conversación) y se mueve mientras Claude trabaja. `/zcar backdrop` la apaga y la enciende.
 
-![Captura de la aplicación de escritorio de Claude: una carretera del desierto al anochecer detrás de la conversación, un coche negro con una luz roja abajo a la derecha, la línea de estado encima del prompt y Toggle Effect : /zcar effect arriba a la derecha](images/desktop.webp)
+![Captura de la aplicación de escritorio de Claude: una carretera del desierto al anochecer detrás de la conversación, un coche negro con una luz roja abajo a la derecha y la línea de estado encima del prompt](images/desktop.webp)
 
 ![Animación en la que los 14 fondos pasan uno a uno, cada uno con su comando](images/backdrops.webp)
 
@@ -140,7 +140,8 @@ Los elementos se muestran en el orden en que los escribes. Una `/` empieza una l
 | `/zcar owl` | Cambiar al búho |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Cambiar al café / el acuario / el tren |
 | `/zcar sign uno / dos` | Mostrar tu propio texto en un letrero |
-| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Sacar la figura de la luz encima del prompt y su escena detrás de la conversación / guardar ambas |
+| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Sacar la figura de la luz encima del prompt / guardarla |
+| `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Mostrar la escena de la luz detrás de la conversación / ocultarla |
 | `/zcar color <color> <color>` | Definir los dos colores que se alternan en los elementos |
 | `/zcar color off` | Desactivar los colores de los elementos |
 | `/zcar lang <idioma>` | Cambiar el idioma de la configuración |
@@ -189,7 +190,7 @@ La coma no separa las líneas, sino que aparece en el texto, y no hacen falta co
 - En Codex CLI se elige con `$zcar`. Codex muestra como máximo tres filas de la línea de estado, así que allí el dibujo mide tres filas de alto.
 - En Antigravity CLI se elige con `/zcar`. Mide cuatro filas de alto, como en Claude Code.
 
-La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El coche pasa a toda velocidad y salta, el gato acecha un ovillo, el cachorro corre tras una pelota que bota y el pingüino entra balanceándose y se desliza sobre la barriga. El cohete vuela entre las estrellas, el tren pasa echando humo, los delfines saltan de las olas y una llama enciende las velas una a una. El búho llega volando, mira a su alrededor desde una rama y se va volando. Se mueven a velocidad constante, sin importar cuántos tokens se usen, y cambian junto con la luz. Al principio está activado; `/zcar effect` lo desactiva y lo vuelve a activar junto con el [fondo](#fondo-de-la-conversación), como indica también la línea bajo la figura. Las figuras se dibujan con puntos, como las luces de la línea de estado, y en una terminal sin color como siluetas, con los ojos, las ventanas y otros detalles en hueco. Ocupan hasta ocho filas, incluida esa línea, y no aparecen con menos de seis. Solo aparece en una terminal y no tiene botón en el panel.
+La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El coche pasa a toda velocidad y salta, el gato acecha un ovillo, el cachorro corre tras una pelota que bota y el pingüino entra balanceándose y se desliza sobre la barriga. El cohete vuela entre las estrellas, el tren pasa echando humo, los delfines saltan de las olas y una llama enciende las velas una a una. El búho llega volando, mira a su alrededor desde una rama y se va volando. Se mueven a velocidad constante, sin importar cuántos tokens se usen, y cambian junto con la luz. Al principio está activado; `/zcar effect` lo desactiva y lo vuelve a activar, como indica también la línea bajo la figura. El [fondo](#fondo-de-la-conversación) se activa y desactiva por separado. Las figuras se dibujan con puntos, como las luces de la línea de estado, y en una terminal sin color como siluetas, con los ojos, las ventanas y otros detalles en hueco. Ocupan hasta ocho filas, incluida esa línea, y no aparecen con menos de seis. Solo aparece en una terminal y no tiene botón en el panel.
 
 ![Animación de un coche dibujado con puntos que va y viene encima del prompt y salta, con Toggle Effect : /zcar effect debajo a la derecha](images/effect.gif)
 
@@ -197,9 +198,9 @@ La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El c
 
 ### Fondo de la conversación
 
-En la pestaña Code de la aplicación de escritorio, detrás de la conversación aparece una escena en movimiento a juego con tu luz. La hoguera arde junto a una tienda en un bosque de noche, la pecera se convierte en el mar, el tren cruza un viaducto en las montañas y el letrero muestra tus propias palabras. La escena cambia junto con la luz. Solo se mueve mientras la sesión trabaja: unos segundos después de terminar se detiene, y con el siguiente trabajo continúa desde ahí. Al principio está activada, y `/zcar effect` la desactiva y la vuelve a activar junto con el efecto de la terminal, como recuerda la esquina superior derecha de la escena. Tu elección se mantiene en las sesiones siguientes. No aparece en una terminal ni en VS Code.
+En la pestaña Code de la aplicación de escritorio, detrás de la conversación aparece una escena en movimiento a juego con tu luz. La hoguera arde junto a una tienda en un bosque de noche, la pecera se convierte en el mar, el tren cruza un viaducto en las montañas y el letrero muestra tus propias palabras. La escena cambia junto con la luz. Solo se mueve mientras la sesión trabaja: unos segundos después de terminar se detiene, y con el siguiente trabajo continúa desde ahí. Al principio está activada, y `/zcar backdrop` la desactiva y la vuelve a activar, como recuerda la esquina superior derecha de la escena. El efecto de la terminal queda como está. Tu elección se mantiene en las sesiones siguientes. No aparece en una terminal ni en VS Code.
 
-Todas las escenas son oscuras, así que la aplicación se ve en modo oscuro mientras hay una. La aplicación solo tiene un tema a la vez, por lo que el fondo sustituye al de otro plugin. Ese tema vuelve en una sesión nueva después de desactivar el fondo con `/zcar effect off`.
+Todas las escenas son oscuras, así que la aplicación se ve en modo oscuro mientras hay una. La aplicación solo tiene un tema a la vez, por lo que el fondo sustituye al de otro plugin. Ese tema vuelve en una sesión nueva después de desactivar el fondo con `/zcar backdrop off`.
 
 <details>
 <summary>Ver todos</summary>

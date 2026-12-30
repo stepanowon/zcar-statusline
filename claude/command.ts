@@ -16,24 +16,28 @@ const LIGHT_HINTS = LIGHTS.map(light =>
 ).join(' | ')
 
 /** What can be typed after `/zcar`, as the menu shows it. */
-export const COMMAND_HINT = `[model effort / context 5h | default | off | ${LIGHT_HINTS} | color amber blue | effect off | notify on | lang en]`
+export const COMMAND_HINT = `[model effort / context 5h | default | off | ${LIGHT_HINTS} | color amber blue | effect off | backdrop off | notify on | lang en]`
 
 /** What the person can type after `/zcar effect`; nothing turns it on or off in turn. */
 export const EFFECT_USAGE = '/zcar effect on | off'
 
-/**
- * Shown under the effect and in the corner of the backdrop, for them to be easy
- * to be rid of; the same in every language.
- */
+/** What the person can type after `/zcar backdrop`, which works as `effect` does. */
+export const BACKDROP_USAGE = '/zcar backdrop on | off'
+
+/** Shown under the effect, for it to be easy to be rid of; the same in every language. */
 export const EFFECT_HINT = 'Toggle Effect : /zcar effect'
+/** The same in the corner of the backdrop, a line each. */
+export const BACKDROP_HINT = ['Toggle Backdrop :', '/zcar backdrop']
 
 /** What `/zcar` is asked to do. */
 export type Command =
   | { kind: 'open' }
   /** Tells whether the end of a long turn is notified of. */
   | { kind: 'tellNotify' }
-  /** Turns the light's effect and backdrop on or off: to `isOn`, or to the other. */
+  /** Turns the light's effect on or off: to `isOn`, or to the other. */
   | { kind: 'switchEffect'; isOn?: boolean }
+  /** The same for the light's scene behind the conversation. */
+  | { kind: 'switchBackdrop'; isOn?: boolean }
   /** Changes the layout, and answers with `done`. */
   | { kind: 'change'; change: Partial<Layout>; done: string }
   /** Nothing to do but to answer: what was typed cannot be used. */
@@ -77,15 +81,16 @@ export function parseCommand(typed: string, say: Messages): Command {
       : { kind: 'tellNotify' }
   }
 
-  // The backdrop had a command of its own at first.
-  const effect = /^(?:effects?|backdrop)(?:\s+(.*))?$/s.exec(args)
-  if (effect) {
-    const value = (effect[1] ?? '').trim().toLowerCase()
-    if (value === '') return { kind: 'switchEffect' }
+  const shown = /^(effects?|backdrop)(?:\s+(.*))?$/s.exec(args)
+  if (shown) {
+    const isBackdrop = shown[1] === 'backdrop'
+    const kind = isBackdrop ? 'switchBackdrop' : 'switchEffect'
+    const value = (shown[2] ?? '').trim().toLowerCase()
+    if (value === '') return { kind }
 
     return value === 'on' || value === 'off'
-      ? { kind: 'switchEffect', isOn: value === 'on' }
-      : { kind: 'refuse', text: EFFECT_USAGE }
+      ? { kind, isOn: value === 'on' }
+      : { kind: 'refuse', text: isBackdrop ? BACKDROP_USAGE : EFFECT_USAGE }
   }
 
   const written = /^sign\s+(.*)$/s.exec(args)

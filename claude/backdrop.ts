@@ -151,8 +151,8 @@ export async function showBackdrop($: EngineInterface, light: Light) {
  * Makes the theme follow the layout: another light's scene, or none. There is
  * one theme for all plugins, so it is cleared only if this one set it.
  */
-export async function followLayout($: EngineInterface, { hasEffect, light }: Layout) {
-  if (hasEffect !== false) {
+export async function followLayout($: EngineInterface, { hasBackdrop, light }: Layout) {
+  if (hasBackdrop !== false) {
     if (light !== shown) await showBackdrop($, light)
   } else if (shown !== undefined) {
     shown = undefined

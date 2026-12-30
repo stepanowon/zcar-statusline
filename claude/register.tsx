@@ -135,13 +135,13 @@ async function changeInPane(
   await gather($)
 }
 
-/** Shows or hides the light's figure above the prompt and its scene behind the conversation. */
-async function switchEffect($: EngineInterface, asked: boolean | undefined) {
-  const { hasEffect, light } = await currentLayout($)
-  const wasOn = hasEffect !== false
+/** Shows or hides the light's scene behind the conversation. */
+async function switchBackdrop($: EngineInterface, asked: boolean | undefined) {
+  const { hasBackdrop, light } = await currentLayout($)
+  const wasOn = hasBackdrop !== false
   const isOn = asked ?? !wasOn
   const say = await currentMessages($)
-  const answer = await changeByCommand($, { hasEffect: isOn }, `${say.effect}: ${isOn ? 'on' : 'off'}`)
+  const answer = await changeByCommand($, { hasBackdrop: isOn }, `${say.backdrop}: ${isOn ? 'on' : 'off'}`)
   // Asked for again, it takes the place of a theme that another plugin set since.
   if (isOn && wasOn) await showBackdrop($, light).catch(() => undefined)
 
@@ -516,8 +516,14 @@ export const register: Register = on => {
 
         return { text: `${say.notify}: ${isNotifying ? 'on' : 'off'}\n${NOTIFY_USAGE}` }
       }
-      case 'switchEffect':
-        return switchEffect($, command.isOn)
+      case 'switchEffect': {
+        const { hasEffect } = await currentLayout($)
+        const isOn = command.isOn ?? hasEffect === false
+
+        return changeByCommand($, { hasEffect: isOn }, `${say.effect}: ${isOn ? 'on' : 'off'}`)
+      }
+      case 'switchBackdrop':
+        return switchBackdrop($, command.isOn)
       case 'change':
         return changeByCommand($, command.change, command.done)
       case 'refuse':

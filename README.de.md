@@ -10,9 +10,9 @@ Auf Wunsch zeigt es auch Modell, Kontext, Git, Nutzungslimits und mehr an, sodas
 
 <br clear="left"><br>
 
-In der Desktop-App erscheint [hinter der Unterhaltung](#hintergrund-der-unterhaltung) eine Szene passend zu deinem Licht, die sich bewegt, während Claude arbeitet. `/zcar effect` schaltet sie aus und ein.
+In der Desktop-App erscheint [hinter der Unterhaltung](#hintergrund-der-unterhaltung) eine Szene passend zu deinem Licht, die sich bewegt, während Claude arbeitet. `/zcar backdrop` schaltet sie aus und ein.
 
-![Bildschirmfoto der Claude-Desktop-App: hinter der Unterhaltung eine Wüstenstraße in der Abenddämmerung, unten rechts ein schwarzes Auto mit rotem Licht, über dem Prompt die Statuszeile und oben rechts Toggle Effect : /zcar effect](images/desktop.webp)
+![Bildschirmfoto der Claude-Desktop-App: hinter der Unterhaltung eine Wüstenstraße in der Abenddämmerung, unten rechts ein schwarzes Auto mit rotem Licht und über dem Prompt die Statuszeile](images/desktop.webp)
 
 ![Animation, in der die 14 Hintergründe nacheinander vorbeiziehen, jeder mit seinem Befehl](images/backdrops.webp)
 
@@ -140,7 +140,8 @@ Die Elemente erscheinen in der Reihenfolge, in der du sie eingibst. Ein `/` begi
 | `/zcar owl` | Zur Eule wechseln |
 | `/zcar coffee` / `/zcar fish` / `/zcar train` | Zum Kaffee / zum Aquarium / zum Zug wechseln |
 | `/zcar sign eins / zwei` | Eigenen Text auf einer Anzeigetafel zeigen |
-| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Die Figur des Lichts über den Prompt und seine Szene hinter die Unterhaltung holen / beide zurückschicken |
+| `/zcar effect` / `/zcar effect on` / `/zcar effect off` | Die Figur des Lichts über den Prompt holen / zurückschicken |
+| `/zcar backdrop` / `/zcar backdrop on` / `/zcar backdrop off` | Die Szene des Lichts hinter der Unterhaltung zeigen / ausblenden |
 | `/zcar color <Farbe> <Farbe>` | Die beiden Farben festlegen, die sich bei den Elementen abwechseln |
 | `/zcar color off` | Die Farben der Elemente ausschalten |
 | `/zcar lang <Sprache>` | Die Sprache der Einstellungen ändern |
@@ -189,7 +190,7 @@ Ein Komma trennt die Zeilen nicht, sondern erscheint im Text; Anführungszeichen
 - In Codex CLI wählst du es mit `$zcar`. Codex zeigt höchstens drei Zeilen einer Statuszeile an, daher ist das Bild dort drei Zeilen hoch.
 - In Antigravity CLI wählst du es mit `/zcar`. Das Bild ist wie in Claude Code vier Zeilen hoch.
 
-Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihre Art. Das Auto rast vorbei und springt, die Katze belauert ein Wollknäuel, der Welpe rennt einem hüpfenden Ball nach, und der Pinguin watschelt herein und rutscht auf dem Bauch davon. Die Rakete fliegt zwischen den Sternen, der Zug fährt unter seinem Rauch vorbei, Delfine springen aus den Wellen, und eine Flamme zündet die Kerzen der Reihe nach an. Die Eule fliegt herbei, schaut sich auf einem Ast um und fliegt wieder davon. Sie bewegen sich gleichmäßig schnell, egal wie viele Tokens verbraucht werden, und mit dem Licht wechselt auch die Figur. Das ist anfangs an; `/zcar effect` schaltet es zusammen mit dem [Hintergrund](#hintergrund-der-unterhaltung) aus und wieder ein, wie auch die Zeile unter der Figur sagt. Die Figuren sind wie die Lichter der Statuszeile aus Punkten gezeichnet, in einem Terminal ohne Farbe als Silhouetten, in denen etwa Augen und Fenster frei bleiben. Sie nehmen bis zu acht Zeilen ein, diese Zeile mitgezählt, und erscheinen nicht bei weniger als sechs. Der Effekt erscheint nur im Terminal und hat keinen Knopf im Fenster der Einstellungen.
+Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihre Art. Das Auto rast vorbei und springt, die Katze belauert ein Wollknäuel, der Welpe rennt einem hüpfenden Ball nach, und der Pinguin watschelt herein und rutscht auf dem Bauch davon. Die Rakete fliegt zwischen den Sternen, der Zug fährt unter seinem Rauch vorbei, Delfine springen aus den Wellen, und eine Flamme zündet die Kerzen der Reihe nach an. Die Eule fliegt herbei, schaut sich auf einem Ast um und fliegt wieder davon. Sie bewegen sich gleichmäßig schnell, egal wie viele Tokens verbraucht werden, und mit dem Licht wechselt auch die Figur. Das ist anfangs an; `/zcar effect` schaltet es aus und wieder ein, wie auch die Zeile unter der Figur sagt. Der [Hintergrund](#hintergrund-der-unterhaltung) wird für sich geschaltet. Die Figuren sind wie die Lichter der Statuszeile aus Punkten gezeichnet, in einem Terminal ohne Farbe als Silhouetten, in denen etwa Augen und Fenster frei bleiben. Sie nehmen bis zu acht Zeilen ein, diese Zeile mitgezählt, und erscheinen nicht bei weniger als sechs. Der Effekt erscheint nur im Terminal und hat keinen Knopf im Fenster der Einstellungen.
 
 ![Animation eines aus Punkten gezeichneten Autos, das über dem Prompt hin und her fährt und springt, rechts darunter Toggle Effect : /zcar effect](images/effect.gif)
 
@@ -197,9 +198,9 @@ Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihr
 
 ### Hintergrund der Unterhaltung
 
-Im Code-Tab der Desktop-App steht hinter der Unterhaltung eine bewegte Szene, die zu deinem Licht passt. Das Lagerfeuer brennt neben einem Zelt im nächtlichen Wald, aus dem Aquarium wird das Meer, der Zug fährt in den Bergen über ein Viadukt, und die Anzeigetafel zeigt deine eigenen Worte. Mit dem Licht wechselt auch die Szene. Sie bewegt sich nur, während die Sitzung arbeitet: Wenige Sekunden nach dem Ende der Arbeit kommt sie zur Ruhe und läuft bei der nächsten von dort weiter. Sie ist anfangs an; `/zcar effect` schaltet sie zusammen mit dem Effekt im Terminal aus und wieder ein, woran die obere rechte Ecke der Szene erinnert. Deine Wahl gilt auch in späteren Sitzungen. Im Terminal und in VS Code erscheint es nicht.
+Im Code-Tab der Desktop-App steht hinter der Unterhaltung eine bewegte Szene, die zu deinem Licht passt. Das Lagerfeuer brennt neben einem Zelt im nächtlichen Wald, aus dem Aquarium wird das Meer, der Zug fährt in den Bergen über ein Viadukt, und die Anzeigetafel zeigt deine eigenen Worte. Mit dem Licht wechselt auch die Szene. Sie bewegt sich nur, während die Sitzung arbeitet: Wenige Sekunden nach dem Ende der Arbeit kommt sie zur Ruhe und läuft bei der nächsten von dort weiter. Sie ist anfangs an; `/zcar backdrop` schaltet sie aus und wieder ein, woran die obere rechte Ecke der Szene erinnert. Der Effekt im Terminal bleibt, wie er ist. Deine Wahl gilt auch in späteren Sitzungen. Im Terminal und in VS Code erscheint es nicht.
 
-Alle Szenen sind dunkel, deshalb ist die App im Dunkelmodus, solange eine zu sehen ist. Die App hat immer nur ein Design, der Hintergrund ersetzt also das eines anderen Plugins. Dieses ist in einer neuen Sitzung wieder da, sobald der Hintergrund mit `/zcar effect off` ausgeschaltet ist.
+Alle Szenen sind dunkel, deshalb ist die App im Dunkelmodus, solange eine zu sehen ist. Die App hat immer nur ein Design, der Hintergrund ersetzt also das eines anderen Plugins. Dieses ist in einer neuen Sitzung wieder da, sobald der Hintergrund mit `/zcar backdrop off` ausgeschaltet ist.
 
 <details>
 <summary>Alle anzeigen</summary>
