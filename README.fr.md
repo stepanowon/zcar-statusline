@@ -66,19 +66,13 @@ Ce sont les dessins affichés dans la ligne d'état. Leurs mouvements selon l'é
 | **Café**<br>`/zcar coffee` | **Aquarium**<br>`/zcar fish` | **Train**<br>`/zcar train` | **Panneau**<br>`/zcar sign` |
 | ![Animation : un café froid se met à fumer, déborde et se calme à la fin du travail](images/coffee.gif) | ![Animation : un poisson quitte le sable pour nager et y redescend à la fin du travail](images/fish.gif) | ![Animation : un train à vapeur démarre en fumant et s'arrête à la fin du travail](images/train.gif) | ![Animation : deux lignes de votre propre texte défilent sur un panneau vers le bas, le haut, la gauche et la droite](images/sign.gif) |
 
-| Révérence du Nouvel An `/zcar sebae` |
-| :---: |
-| ![Animation : un garçon et une fille en hanbok, debout sur une natte, s'inclinent jusqu'au sol puis se relèvent à la fin du travail](images/sebae.gif) |
-
 ### Effet au-dessus du prompt
 
-La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa façon. La voiture file et bondit, le chat guette une pelote de laine, le chiot court après une balle qui rebondit, et le pingouin arrive en se dandinant puis glisse sur le ventre. La fusée vole entre les étoiles, le train passe sous sa fumée, des dauphins sautent hors des vagues et une flamme allume les bougies une à une. Le hibou arrive en volant, regarde autour de lui depuis une branche, puis repart. Un garçon et une fille en hanbok arrivent de chaque côté et s'inclinent ensemble jusqu'au sol sous un feu d'artifice.
+La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa façon. La voiture file et bondit, le chat guette une pelote de laine, le chiot court après une balle qui rebondit, et le pingouin arrive en se dandinant puis glisse sur le ventre. La fusée vole entre les étoiles, le train passe sous sa fumée, des dauphins sautent hors des vagues et une flamme allume les bougies une à une. Le hibou arrive en volant, regarde autour de lui depuis une branche, puis repart.
 
 ![Animation d'une voiture dessinée en points qui va et vient au-dessus du prompt et bondit, avec Toggle Effect : /zcar effect en dessous à droite](images/effect.gif)
 
 ![Animation d'un hibou dessiné en points qui arrive en volant au-dessus du prompt, regarde autour de lui depuis une branche, puis repart](images/effect-owl.gif)
-
-![Animation d'un garçon et d'une fille en hanbok, dessinés en points, qui arrivent de chaque côté, s'inclinent jusqu'au sol sur une natte et repartent](images/effect-sebae.gif)
 
 Les figures avancent à vitesse constante, quel que soit le nombre de tokens utilisés, et changent avec la lumière. C'est activé au départ ; `/zcar effect` le désactive puis le réactive, comme le rappelle la ligne sous la figure. L'[arrière-plan](#arrière-plan-de-la-conversation) s'active et se désactive séparément. Les figures sont dessinées en points, comme les lumières de la ligne d'état, et, dans un terminal sans couleur, en silhouettes où les yeux, les fenêtres et d'autres détails restent vides. Elles prennent jusqu'à huit lignes, celle-ci comprise, et ne s'affichent pas avec moins de six. L'effet ne s'affiche que dans un terminal et n'a pas de bouton dans le panneau.
 
@@ -178,7 +172,6 @@ Juste après l'installation, la voiture s'affiche sur les quatre rangées de gau
 | Café `/zcar coffee` | Un café froid dans son verre | Fume | Bout et déborde |
 | Aquarium `/zcar fish` | Le poisson se repose sur le sable | Nage de long en large | Nage plus vite, avec plus de bulles |
 | Train `/zcar train` | Attend à quai | Roule en crachant de la fumée | Roule plus vite, avec une plus longue traînée de fumée |
-| Révérence du Nouvel An `/zcar sebae` ou `/zcar bow` | Les deux attendent debout sur leur natte | Portent les mains au front, s'agenouillent et s'inclinent jusqu'au sol | S'inclinent plus vite, avec plus d'étincelles |
 
 `/zcar sign On livre ce soir / sans aucun bug` affiche votre propre texte sur un panneau. Pendant le travail, les deux lignes défilent ensemble vers le bas, le haut, la gauche puis la droite, avec une pause au centre ; au repos, elles y restent. Elles prennent les deux couleurs des éléments et, contrairement aux autres lumières, ne changent pas de couleur selon l'état. Une ligne compte 30 colonnes au plus, et une seule suffit. `/zcar sign` réaffiche le texte enregistré.
 
@@ -352,7 +345,7 @@ Un `/` commence une nouvelle ligne, et un changement apparaît au bout d'une sec
 | `version` | Version de Codex |
 
 - Couleurs : deux couleurs différentes parmi `cyan teal amber blue purple pink`, ou `off`
-- Lumière : `scanner` (par défaut), `kitt` / `car` (voiture), `fire` (feu de camp), `candle` (bougie), `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat), `puppy` (chiot), `owl` (hibou), `coffee` (café), `fish` (aquarium), `train` (train), `sebae` / `bow` (révérence du Nouvel An) ou `sign` (panneau)
+- Lumière : `scanner` (par défaut), `kitt` / `car` (voiture), `fire` (feu de camp), `candle` (bougie), `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat), `puppy` (chiot), `owl` (hibou), `coffee` (café), `fish` (aquarium), `train` (train) ou `sign` (panneau)
 - `$zcar sign un / deux` : affiche vos propres mots sur le panneau, sur une ou deux lignes de 30 colonnes au plus chacune.
 - Les éléments pour lesquels Codex n'envoie pas de valeur affichent `0` ou `--`.
 

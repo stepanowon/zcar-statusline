@@ -66,19 +66,13 @@ Mọi khung cảnh đều tối nên ứng dụng chuyển sang chế độ tố
 | **Cà phê**<br>`/zcar coffee` | **Bể cá**<br>`/zcar fish` | **Tàu hỏa**<br>`/zcar train` | **Bảng chữ**<br>`/zcar sign` |
 | ![Ảnh động: ly cà phê nguội bốc hơi, sôi trào rồi lắng xuống khi công việc kết thúc](images/coffee.gif) | ![Ảnh động: chú cá rời đáy bể để bơi rồi chìm xuống lại khi công việc kết thúc](images/fish.gif) | ![Ảnh động: tàu hơi nước nhả khói chạy đi rồi dừng lại khi công việc kết thúc](images/train.gif) | ![Ảnh động: hai dòng chữ của riêng bạn chạy trên bảng chữ xuống, lên, sang trái và sang phải](images/sign.gif) |
 
-| Lạy mừng năm mới `/zcar sebae` |
-| :---: |
-| ![Ảnh động: bé trai và bé gái mặc hanbok đứng trên chiếu, cúi lạy rồi đứng lại khi công việc kết thúc](images/sebae.gif) |
-
 ### Hiệu ứng phía trên ô nhập
 
-Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hình chuyển động theo cách riêng. Ô tô lao qua và nhảy vọt, mèo rình cuộn len, cún con chạy theo quả bóng nảy, chim cánh cụt lạch bạch đi vào rồi trượt bằng bụng. Tên lửa bay giữa các vì sao, tàu hỏa nhả khói chạy qua, cá heo nhảy khỏi sóng, và một ngọn lửa lần lượt thắp các cây nến. Cú mèo bay đến, đậu trên cành ngó quanh rồi lại bay đi. Bé trai và bé gái mặc hanbok bước vào từ hai bên rồi cùng cúi lạy dưới pháo hoa.
+Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hình chuyển động theo cách riêng. Ô tô lao qua và nhảy vọt, mèo rình cuộn len, cún con chạy theo quả bóng nảy, chim cánh cụt lạch bạch đi vào rồi trượt bằng bụng. Tên lửa bay giữa các vì sao, tàu hỏa nhả khói chạy qua, cá heo nhảy khỏi sóng, và một ngọn lửa lần lượt thắp các cây nến. Cú mèo bay đến, đậu trên cành ngó quanh rồi lại bay đi.
 
 ![Ảnh động ô tô vẽ bằng chấm chạy qua lại phía trên ô nhập và nhảy lên, bên dưới góc phải là dòng Toggle Effect : /zcar effect](images/effect.gif)
 
 ![Ảnh động cú mèo vẽ bằng chấm bay đến phía trên ô nhập, đậu trên cành ngó quanh rồi lại bay đi](images/effect-owl.gif)
-
-![Ảnh động bé trai và bé gái mặc hanbok vẽ bằng chấm bước vào từ hai bên, cúi lạy trên chiếu rồi đi ra](images/effect-sebae.gif)
 
 Hình chuyển động với tốc độ đều, dù dùng bao nhiêu token, và đổi theo ánh sáng. Ban đầu tính năng này bật; dùng `/zcar effect` để tắt và bật lại, như dòng ngay dưới hình cũng nhắc. [Hình nền](#hình-nền-cuộc-trò-chuyện) được bật tắt riêng. Hình được vẽ bằng các chấm như ánh sáng trên dòng trạng thái, còn trong terminal không có màu thì được vẽ thành hình bóng, chừa trống các chi tiết như mắt và cửa sổ. Hình chiếm tối đa tám dòng, kể cả dòng nhắc đó, và không hiện nếu còn dưới sáu dòng. Hiệu ứng chỉ hiện trong terminal và không có nút trong bảng cài đặt.
 
@@ -178,7 +172,6 @@ Khi mới cài đặt, chiếc ô tô hiện ở bốn hàng bên trái. `/zcar 
 | Cà phê `/zcar coffee` | Ly cà phê đã nguội | Bốc hơi | Sôi trào |
 | Bể cá `/zcar fish` | Cá nằm nghỉ dưới đáy | Bơi qua bơi lại | Bơi nhanh hơn, nhiều bọt khí hơn |
 | Tàu hỏa `/zcar train` | Chờ ở sân ga | Chạy và nhả khói | Chạy nhanh hơn, vệt khói dài hơn |
-| Lạy mừng năm mới `/zcar sebae` hoặc `/zcar bow` | Hai em đứng cạnh nhau trên chiếu | Đưa tay lên trán, quỳ xuống và cúi lạy sát đất | Lạy nhanh hơn, nhiều ánh lấp lánh hơn |
 
 `/zcar sign Hôm nay phát hành / không còn lỗi nào` đưa dòng chữ của riêng bạn lên bảng chữ. Khi làm việc, hai dòng cùng chạy lần lượt xuống, lên, sang trái, sang phải và dừng một chút ở giữa; khi nghỉ thì đứng yên ở giữa. Hai dòng dùng hai màu của các mục và, khác với các ánh sáng khác, không đổi màu theo trạng thái. Mỗi dòng tối đa 30 cột, chỉ viết một dòng cũng được. `/zcar sign` hiện lại chữ đã lưu.
 
@@ -352,7 +345,7 @@ Dấu `/` bắt đầu một dòng mới, và thay đổi sẽ hiện ra sau kho
 | `version` | Phiên bản Codex |
 
 - Màu: hai màu khác nhau trong `cyan teal amber blue purple pink`, hoặc `off`
-- Ánh sáng: `scanner` (mặc định), `kitt` / `car` (ô tô), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo), `puppy` (cún con), `owl` (cú mèo), `coffee` (cà phê), `fish` (bể cá), `train` (tàu hỏa), `sebae` / `bow` (lạy mừng năm mới) hoặc `sign` (bảng chữ)
+- Ánh sáng: `scanner` (mặc định), `kitt` / `car` (ô tô), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo), `puppy` (cún con), `owl` (cú mèo), `coffee` (cà phê), `fish` (bể cá), `train` (tàu hỏa) hoặc `sign` (bảng chữ)
 - `$zcar sign một / hai`: hiện chữ của riêng bạn trên bảng, một hoặc hai dòng, mỗi dòng tối đa 30 cột.
 - Những mục mà Codex không gửi giá trị sẽ hiện `0` hoặc `--`.
 

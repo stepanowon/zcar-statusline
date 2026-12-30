@@ -66,19 +66,13 @@ These are the pictures shown in the status line. How each one moves in each stat
 | **Coffee**<br>`/zcar coffee` | **Fish tank**<br>`/zcar fish` | **Train**<br>`/zcar train` | **Sign**<br>`/zcar sign` |
 | ![Animation: cold coffee starts to steam, boils over and calms down when the work ends](images/coffee.gif) | ![Animation: a fish leaves the sand to swim and sinks back when the work ends](images/fish.gif) | ![Animation: a steam train sets off, puffing smoke, and stops when the work ends](images/train.gif) | ![Animation: two lines of your own words pass over a sign, down, up, left and right](images/sign.gif) |
 
-| New Year's bow `/zcar sebae` |
-| :---: |
-| ![Animation: a boy and a girl in hanbok stand on a mat, make deep bows while the work goes on, and stand again when it ends](images/sebae.gif) |
-
 ### Effect above the prompt
 
-The figure of your light plays above the prompt, and each moves in its own way. The car races by and leaps, the cat stalks a ball of yarn, the puppy runs after a bouncing ball, and the penguin waddles in and slides off on its belly. The rocket weaves among the stars, the train passes under its smoke, dolphins leap out of the waves, and a flame hops from candle to candle and lights them. The owl flies in, looks about from a branch and flies off again. A boy and a girl in hanbok walk in from either side and make a deep bow together under fireworks.
+The figure of your light plays above the prompt, and each moves in its own way. The car races by and leaps, the cat stalks a ball of yarn, the puppy runs after a bouncing ball, and the penguin waddles in and slides off on its belly. The rocket weaves among the stars, the train passes under its smoke, dolphins leap out of the waves, and a flame hops from candle to candle and lights them. The owl flies in, looks about from a branch and flies off again.
 
 ![Animation of a car drawn in dots that drives to and fro above the prompt and leaps, with Toggle Effect : /zcar effect below it on the right](images/effect.gif)
 
 ![Animation of an owl drawn in dots that flies in above the prompt, looks about from a branch and flies off again](images/effect-owl.gif)
-
-![Animation of a boy and a girl in hanbok, drawn in dots, who walk in from either side, make a deep bow on a mat and go again](images/effect-sebae.gif)
 
 The figures move at a steady speed, however many tokens are used, and change along with the light. This is on at first; `/zcar effect` turns it off and on again, as the line below the figure says too. The [backdrop](#backdrop) is switched on its own. The figures are drawn in dots, as the lights in the status line are, and in a terminal without color as silhouettes, with eyes, windows and the like left open. They take up to eight rows, that line included, and do not show with fewer than six. The effect shows only in a terminal, and has no button in the pane.
 
@@ -178,7 +172,6 @@ A new installation starts with the car, in the left four rows. `/zcar fire` burn
 | Coffee `/zcar coffee` | Cold coffee in its glass | Steams | Boils over |
 | Fish tank `/zcar fish` | The fish rests on the sand | Swims to and fro | Swims faster, with more bubbles |
 | Train `/zcar train` | Waits at the platform | Runs, puffing smoke | Runs faster, with a longer trail of smoke |
-| New Year's bow `/zcar sebae` or `/zcar bow` | The two stand side by side on their mat | Raise their hands to the brow, kneel and bow to the floor | Bow faster, with more sparkles above them |
 
 `/zcar sign Ship it today / no bugs allowed` puts your own words on a sign. At work the two lines pass by together, down, up, left and right in turn, pausing in the middle; at rest they stay there. They take the two item colors, and unlike the other lights do not change color with what Claude is doing. A line holds up to 30 columns (East Asian letters take two), and one line alone will do. `/zcar sign` brings back the saved words.
 
@@ -352,7 +345,7 @@ A `/` starts a new line, and a change shows in about a second.
 | `version` | Codex version |
 
 - Colors: two different ones of `cyan teal amber blue purple pink`, or `off`
-- Light: `scanner` (the default), `kitt` / `car` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `puppy` (puppy), `owl` (owl), `coffee` (coffee), `fish` (fish tank), `train` (train), `sebae` / `bow` (New Year's bow) or `sign`
+- Light: `scanner` (the default), `kitt` / `car` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `puppy` (puppy), `owl` (owl), `coffee` (coffee), `fish` (fish tank), `train` (train) or `sign`
 - `$zcar sign one / two`: shows your own words on the sign, one or two lines of up to 30 columns each (East Asian letters take two).
 - Items Codex sends no value for show `0` or `--`.
 
