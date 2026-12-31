@@ -136,7 +136,7 @@ export const HOURGLASS_BACKDROP: Backdrop = {
         `<g fill="#ffdca0" filter="url(#soft)">${many(6, i => at(round(hash(i, 301) * WIDTH), round(880 + hash(i, 302) * 90), [`<ellipse class="drift" opacity="0.4" style="animation-delay:${round(-i * 2.3)}s" rx="120" ry="5"/>`]))}</g>`,
         at(
           RIGHT,
-          660,
+          766,
           [
             '<circle class="glow" r="430" fill="url(#light)"/><ellipse cy="256" rx="190" ry="20" fill="#1a1020" opacity="0.5"/>',
             '<g class="turn">',
@@ -151,7 +151,7 @@ export const HOURGLASS_BACKDROP: Backdrop = {
             // Sand blown up against its foot.
             '<path fill="#c08a58" d="M-230 262Q-130 226 -20 246T220 262Q0 292 -230 262Z"/>',
           ],
-          0.86,
+          0.43,
         ),
       ],
     ),
