@@ -154,6 +154,8 @@ async function registerCommand($: EngineInterface) {
     name: 'zcar',
     description: (await currentMessages($)).description,
     argumentHint: COMMAND_HINT,
+    // Typed while a turn runs, it does not wait for the turn to end.
+    immediate: true,
   })
 }
 

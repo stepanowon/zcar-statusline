@@ -15,6 +15,7 @@ import {
 import { configuredEffort } from './effort'
 import { readModelLimits } from './limits'
 import { readState } from './meter'
+import { followLayout } from './backdrop'
 import { loadLayout } from './settings'
 import type { Warnings } from './signal'
 import { readTotals, setCost } from './totals'
@@ -170,10 +171,12 @@ async function readAccount($: EngineInterface, chosen: ItemId[]) {
 /**
  * Reads what the chosen items are drawn from. The three sources are read side
  * by side, so that a slow one holds up neither the others nor the next reading.
+ * The backdrop follows the layout, as another session may have changed the light.
  */
 export async function gatherFacts($: EngineInterface) {
   const isEveryItemWanted = isPreviewing
-  const { lines } = await loadLayout($)
+  const layout = await loadLayout($)
+  const { lines } = layout
   const chosen = lines.flat()
   const wanted = new Set(isEveryItemWanted ? ITEM_IDS : chosen)
 
@@ -181,6 +184,7 @@ export async function gatherFacts($: EngineInterface) {
     readSession($, wanted),
     readGit($, wanted),
     readAccount($, chosen),
+    followLayout($, layout).catch(() => undefined),
   ])
 }
 

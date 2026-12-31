@@ -101,6 +101,50 @@ test('the backdrop follows the light, and is set anew if asked for again', async
   expect(asked).toEqual(['fire', 'penguin', 'penguin'])
 })
 
+test('the backdrop follows a light that another session chose', async ($, on) => {
+  const { clock } = richSession(on)
+  let layout: Record<string, unknown> = { ...SCANNER.layout, light: 'fire' }
+  on('store.get', (_, e) => ({ value: e.key === 'layout' ? layout : undefined }) as never)
+  on('store.set', () => ({ value: { isSet: true } }) as never)
+  emptyBand(on)
+  on('command.register', () => ({ value: { command: 'zcar' } }))
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  const asked = themes(on)
+  await $.session.start(START)
+  await clock.settle()
+  expect(asked).toEqual(['fire'])
+
+  layout = { ...layout, light: 'penguin' }
+  await clock.advance(10_000)
+  await clock.settle()
+  expect(asked).toEqual(['fire', 'penguin'])
+  // As long as nothing changes, another plugin's theme is left to stand.
+  await clock.advance(30_000)
+  await clock.settle()
+  expect(asked).toEqual(['fire', 'penguin'])
+
+  layout = { ...layout, hasBackdrop: false }
+  await clock.advance(10_000)
+  await clock.settle()
+  expect(asked).toEqual(['fire', 'penguin', 'clear'])
+})
+
+test('the command does not wait for a turn to end', async ($, on) => {
+  richSession(on)
+  mock.store(on)
+  emptyBand(on)
+  const immediate: unknown[] = []
+  on('command.register', (_, e) => {
+    immediate.push(e.immediate)
+
+    return { value: { command: 'zcar' } }
+  })
+  on('session.start', (_, e) => ({ cwd: e.cwd }))
+  themes(on)
+  await $.session.start(START)
+  expect(immediate).toEqual([true])
+})
+
 test('a scene goes on from any second, moving or still', () => {
   const scene = '<style>.a{animation:x 2s linear infinite}.b{animation-delay:-1s}.c{animation:y 9s linear -6s infinite}</style>'
   expect(setTime(scene, 2.5, true)).toBe(
