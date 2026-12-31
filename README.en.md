@@ -67,10 +67,8 @@ These are the pictures shown in the status line. How each one moves in each stat
 | ![Animation: a penguin waddles over the ice and stands in the middle when the work ends](images/penguin.gif) | ![Animation: a sleeping cat wakes to type on a keyboard and falls asleep again when the work ends](images/cat.gif) | ![Animation: a puppy asleep beside its ball wakes to run after it and falls asleep again when the work ends](images/puppy.gif) | ![Animation: an owl asleep on its branch wakes to look about and falls asleep again when the work ends](images/owl.gif) |
 | **Coffee**<br>`/zcar coffee` | **Fish tank**<br>`/zcar fish` | **Train**<br>`/zcar train` | **Sign**<br>`/zcar sign` |
 | ![Animation: cold coffee starts to steam, boils over and calms down when the work ends](images/coffee.gif) | ![Animation: a fish leaves the sand to swim and sinks back when the work ends](images/fish.gif) | ![Animation: a steam train sets off, puffing smoke, and stops when the work ends](images/train.gif) | ![Animation: two lines of your own words pass over a sign, down, up, left and right](images/sign.gif) |
-
-| Hourglass `/zcar hourglass` |
-| :---: |
-| ![Animation: the sand of an hourglass runs, then faster, and turns red above when little is left](images/hourglass.gif) |
+| **Hourglass**<br>`/zcar hourglass` | | | |
+| ![Animation: the sand of an hourglass runs, then faster, and turns red above when little is left](images/hourglass.gif) | | | |
 
 ### Effect above the prompt
 

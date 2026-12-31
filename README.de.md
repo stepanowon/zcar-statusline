@@ -67,10 +67,8 @@ Das sind die Bilder, die in der Statuszeile erscheinen. Wie sie sich in welchem 
 | ![Animation: Ein Pinguin watschelt über das Eis und bleibt in der Mitte stehen, wenn die Arbeit endet](images/penguin.gif) | ![Animation: Eine schlafende Katze wacht auf, tippt auf der Tastatur und schläft wieder ein, wenn die Arbeit endet](images/cat.gif) | ![Animation: Ein Welpe schläft neben seinem Ball, läuft ihm dann nach und schläft wieder ein, wenn die Arbeit endet](images/puppy.gif) | ![Animation: Eine schlafende Eule wacht auf ihrem Ast auf, schaut sich um und schläft wieder ein, wenn die Arbeit endet](images/owl.gif) |
 | **Kaffee**<br>`/zcar coffee` | **Aquarium**<br>`/zcar fish` | **Zug**<br>`/zcar train` | **Anzeigetafel**<br>`/zcar sign` |
 | ![Animation: Kalter Kaffee beginnt zu dampfen, kocht über und beruhigt sich, wenn die Arbeit endet](images/coffee.gif) | ![Animation: Ein Fisch schwimmt vom Sand los und sinkt zurück, wenn die Arbeit endet](images/fish.gif) | ![Animation: Ein Dampfzug fährt rauchend los und hält an, wenn die Arbeit endet](images/train.gif) | ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) |
-
-| Sanduhr `/zcar hourglass` |
-| :---: |
-| ![Animation: Der Sand einer Sanduhr rinnt, dann schneller, und wird oben rot, wenn wenig übrig ist](images/hourglass.gif) |
+| **Sanduhr**<br>`/zcar hourglass` | | | |
+| ![Animation: Der Sand einer Sanduhr rinnt, dann schneller, und wird oben rot, wenn wenig übrig ist](images/hourglass.gif) | | | |
 
 ### Effekt über dem Prompt
 

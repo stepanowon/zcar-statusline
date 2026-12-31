@@ -67,10 +67,8 @@ Mọi khung cảnh đều tối nên ứng dụng chuyển sang chế độ tố
 | ![Ảnh động: chim cánh cụt lạch bạch trên băng rồi đứng lại ở giữa khi công việc kết thúc](images/penguin.gif) | ![Ảnh động: chú mèo đang ngủ thức dậy gõ bàn phím rồi ngủ lại khi công việc kết thúc](images/cat.gif) | ![Ảnh động: chú cún con ngủ bên quả bóng thức dậy đuổi theo bóng rồi ngủ lại khi công việc kết thúc](images/puppy.gif) | ![Ảnh động: chú cú mèo đang ngủ trên cành thức dậy ngó quanh rồi ngủ lại khi công việc kết thúc](images/owl.gif) |
 | **Cà phê**<br>`/zcar coffee` | **Bể cá**<br>`/zcar fish` | **Tàu hỏa**<br>`/zcar train` | **Bảng chữ**<br>`/zcar sign` |
 | ![Ảnh động: ly cà phê nguội bốc hơi, sôi trào rồi lắng xuống khi công việc kết thúc](images/coffee.gif) | ![Ảnh động: chú cá rời đáy bể để bơi rồi chìm xuống lại khi công việc kết thúc](images/fish.gif) | ![Ảnh động: tàu hơi nước nhả khói chạy đi rồi dừng lại khi công việc kết thúc](images/train.gif) | ![Ảnh động: hai dòng chữ của riêng bạn chạy trên bảng chữ xuống, lên, sang trái và sang phải](images/sign.gif) |
-
-| Đồng hồ cát `/zcar hourglass` |
-| :---: |
-| ![Ảnh động: cát trong đồng hồ cát chảy, rồi nhanh hơn, và phần cát phía trên chuyển đỏ khi còn ít](images/hourglass.gif) |
+| **Đồng hồ cát**<br>`/zcar hourglass` | | | |
+| ![Ảnh động: cát trong đồng hồ cát chảy, rồi nhanh hơn, và phần cát phía trên chuyển đỏ khi còn ít](images/hourglass.gif) | | | |
 
 ### Hiệu ứng phía trên ô nhập
 

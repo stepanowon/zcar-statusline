@@ -67,10 +67,8 @@
 | ![动画：企鹅在冰面上摇摇摆摆地走，工作结束后站在中间](images/penguin.gif) | ![动画：睡着的猫醒来敲键盘，工作结束后又睡着](images/cat.gif) | ![动画：在球旁睡觉的小狗醒来追着弹跳的球跑，工作结束后又睡着](images/puppy.gif) | ![动画：在树枝上睡觉的猫头鹰醒来四处张望，工作结束后又睡着](images/owl.gif) |
 | **咖啡**<br>`/zcar coffee` | **鱼缸**<br>`/zcar fish` | **火车**<br>`/zcar train` | **电子屏**<br>`/zcar sign` |
 | ![动画：凉咖啡冒出热气，沸腾溢出，工作结束后平静下来](images/coffee.gif) | ![动画：在缸底休息的鱼游动起来，工作结束后又沉到缸底](images/fish.gif) | ![动画：停着的蒸汽火车冒着烟行驶，工作结束后停下](images/train.gif) | ![动画：电子屏上你自己写的两行文字依次向下、上、左、右移动](images/sign.gif) |
-
-| 沙漏 `/zcar hourglass` |
-| :---: |
-| ![动画：沙漏中的沙子流下，随后加快，上方所剩不多时变红](images/hourglass.gif) |
+| **沙漏**<br>`/zcar hourglass` | | | |
+| ![动画：沙漏中的沙子流下，随后加快，上方所剩不多时变红](images/hourglass.gif) | | | |
 
 ### 提示符上方的效果
 

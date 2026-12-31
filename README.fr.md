@@ -67,10 +67,8 @@ Ce sont les dessins affichés dans la ligne d'état. Leurs mouvements selon l'é
 | ![Animation : un manchot se dandine sur la glace et s'arrête au centre à la fin du travail](images/penguin.gif) | ![Animation : un chat endormi se réveille pour taper au clavier et se rendort à la fin du travail](images/cat.gif) | ![Animation : un chiot endormi à côté de sa balle se réveille pour courir après elle et se rendort à la fin du travail](images/puppy.gif) | ![Animation : un hibou endormi sur sa branche se réveille pour regarder autour de lui et se rendort à la fin du travail](images/owl.gif) |
 | **Café**<br>`/zcar coffee` | **Aquarium**<br>`/zcar fish` | **Train**<br>`/zcar train` | **Panneau**<br>`/zcar sign` |
 | ![Animation : un café froid se met à fumer, déborde et se calme à la fin du travail](images/coffee.gif) | ![Animation : un poisson quitte le sable pour nager et y redescend à la fin du travail](images/fish.gif) | ![Animation : un train à vapeur démarre en fumant et s'arrête à la fin du travail](images/train.gif) | ![Animation : deux lignes de votre propre texte défilent sur un panneau vers le bas, le haut, la gauche et la droite](images/sign.gif) |
-
-| Sablier `/zcar hourglass` |
-| :---: |
-| ![Animation : le sable d'un sablier s'écoule, puis plus vite, et devient rouge en haut quand il en reste peu](images/hourglass.gif) |
+| **Sablier**<br>`/zcar hourglass` | | | |
+| ![Animation : le sable d'un sablier s'écoule, puis plus vite, et devient rouge en haut quand il en reste peu](images/hourglass.gif) | | | |
 
 ### Effet au-dessus du prompt
 

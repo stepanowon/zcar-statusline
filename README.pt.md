@@ -67,10 +67,8 @@ São os desenhos que aparecem na linha de status. Como cada um se move em cada e
 | ![Animação: um pinguim anda gingando no gelo e para no centro quando o trabalho termina](images/penguin.gif) | ![Animação: um gato adormecido acorda para digitar e volta a dormir quando o trabalho termina](images/cat.gif) | ![Animação: um cachorrinho que dorme ao lado da bola acorda para correr atrás dela e volta a dormir quando o trabalho termina](images/puppy.gif) | ![Animação: uma coruja que dorme no galho acorda para olhar ao redor e volta a dormir quando o trabalho termina](images/owl.gif) |
 | **Café**<br>`/zcar coffee` | **Aquário**<br>`/zcar fish` | **Trem**<br>`/zcar train` | **Letreiro**<br>`/zcar sign` |
 | ![Animação: um café frio começa a soltar vapor, transborda e se acalma quando o trabalho termina](images/coffee.gif) | ![Animação: um peixe deixa a areia para nadar e volta ao fundo quando o trabalho termina](images/fish.gif) | ![Animação: um trem a vapor parte soltando fumaça e para quando o trabalho termina](images/train.gif) | ![Animação: duas linhas do seu próprio texto passam por um letreiro para baixo, para cima, para a esquerda e para a direita](images/sign.gif) |
-
-| Ampulheta `/zcar hourglass` |
-| :---: |
-| ![Animação: a areia de uma ampulheta escorre, depois mais rápido, e fica vermelha em cima quando resta pouca](images/hourglass.gif) |
+| **Ampulheta**<br>`/zcar hourglass` | | | |
+| ![Animação: a areia de uma ampulheta escorre, depois mais rápido, e fica vermelha em cima quando resta pouca](images/hourglass.gif) | | | |
 
 ### Efeito acima do prompt
 

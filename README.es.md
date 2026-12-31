@@ -67,10 +67,8 @@ Son los dibujos que aparecen en la línea de estado. Cómo se mueve cada uno en 
 | ![Animación: un pingüino camina balanceándose sobre el hielo y se queda en el centro cuando termina el trabajo](images/penguin.gif) | ![Animación: un gato dormido se despierta para teclear y vuelve a dormirse cuando termina el trabajo](images/cat.gif) | ![Animación: un cachorro dormido junto a su pelota se despierta para correr tras ella y vuelve a dormirse cuando termina el trabajo](images/puppy.gif) | ![Animación: un búho dormido en su rama se despierta para mirar a su alrededor y vuelve a dormirse cuando termina el trabajo](images/owl.gif) |
 | **Café**<br>`/zcar coffee` | **Acuario**<br>`/zcar fish` | **Tren**<br>`/zcar train` | **Letrero**<br>`/zcar sign` |
 | ![Animación: un café frío empieza a humear, se desborda y se calma cuando termina el trabajo](images/coffee.gif) | ![Animación: un pez deja la arena para nadar y vuelve al fondo cuando termina el trabajo](images/fish.gif) | ![Animación: un tren de vapor arranca echando humo y se detiene cuando termina el trabajo](images/train.gif) | ![Animación: dos líneas de tu propio texto pasan por un letrero hacia abajo, arriba, la izquierda y la derecha](images/sign.gif) |
-
-| Reloj de arena `/zcar hourglass` |
-| :---: |
-| ![Animación: la arena de un reloj cae, luego más rápido, y la de arriba se vuelve roja cuando queda poca](images/hourglass.gif) |
+| **Reloj de arena**<br>`/zcar hourglass` | | | |
+| ![Animación: la arena de un reloj cae, luego más rápido, y la de arriba se vuelve roja cuando queda poca](images/hourglass.gif) | | | |
 
 ### Efecto encima del prompt
 
