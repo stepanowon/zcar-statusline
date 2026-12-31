@@ -10,7 +10,7 @@ import {
   placeLines,
   toneColor,
 } from '../shared/display'
-import { type Facts, type Part, drawState } from '../shared/items'
+import { type Facts, type Part, drawState, limitLeft } from '../shared/items'
 import { OWN_LINES, SCENES } from '../shared/layout'
 import { color, shade } from '../shared/scanner'
 import type { Burning } from '../shared/scene'
@@ -154,6 +154,6 @@ export function render(
   return {
     type: 'row',
     props: { gap: 1 },
-    children: [drawFire(scene, fire, MAX_ROWS, room, isColorless, tint), body],
+    children: [drawFire(scene, fire, MAX_ROWS, room, isColorless, tint, limitLeft(facts)), body],
   }
 }

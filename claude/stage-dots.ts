@@ -3,6 +3,7 @@ import { CANDLE } from '../shared/candle'
 import { PAINTS as FUR } from '../shared/cat'
 import { COFFEE, COFFEE_MUG } from '../shared/coffee'
 import { BUBBLE, PAINTS as SCALES, SAND, SURFACE, WATER, WEED } from '../shared/fish'
+import { PAINTS as GLASS, glassOf } from '../shared/hourglass'
 import { PAINTS as BODY } from '../shared/kitt'
 import type { Light } from '../shared/layout'
 import { WHOLE as OWL, PAINTS as PLUMAGE } from '../shared/owl'
@@ -686,6 +687,48 @@ const greet: Play = (stage, time) => {
   twinkle(stage, time, 0)
 }
 
+/** The rows of a bulb of the hourglass, from its neck outwards. */
+const BULB = [0, 1, 3, 3]
+/** The dots it is high, and the columns from its middle to its edge. */
+const GLASS_HIGH = 10
+const GLASS_HALF = 5
+/** The seconds it stands, and those of them in which its sand runs. */
+const GLASS_SECONDS = 9
+const RUN_SECONDS = 8
+/** The columns it rolls with each quarter of a turn. */
+const QUARTER = 6
+
+/** The hourglass rolls in, stands until its sand has run through, and rolls on. */
+const pour: Play = (stage, time) => {
+  const middle = Math.floor(stage.columns / 2)
+  const { sat, off, isBack } = visit(time, 14, middle + GLASS_HALF + 1, GLASS_SECONDS)
+  const hasGround = stage.height > GLASS_HIGH
+  const low = hasGround ? 1 : 0
+  if (hasGround) stage.line(0, column => (hash(column, 3) > 0.25 ? GLASS.S : GLASS.L))
+  const run = sat === undefined ? 0 : Math.min(1, sat / RUN_SECONDS)
+  // Its sand is above as it comes, and below as it goes.
+  const isGoing = off !== 0 && off > 0 !== isBack
+  const { neck, partAt } = glassOf(BULB, isGoing ? 0 : 1 - run)
+  const turn = turnOf(off / QUARTER + 0.5, 4)
+  const flow = Math.floor(time * 8)
+  for (let x = -GLASS_HALF; x <= GLASS_HALF; x++) {
+    for (let up = 0; up < GLASS_HIGH + 1; up++) {
+      // The dot of the standing glass that comes to be here.
+      const [across, high] = [
+        [x, up],
+        [GLASS_HALF - up, x + GLASS_HALF],
+        [-x, GLASS_HIGH - 1 - up],
+        [up - GLASS_HALF, GLASS_HALF - 1 - x],
+      ][turn] as [number, number]
+      const part = partAt(across, high)
+      const isStream = part === 'I' && sat !== undefined && run < 1 && across === 0 && high < neck
+      const color = isStream ? ((high + flow) % 3 === 0 ? GLASS.L : GLASS.S) : part && GLASS[part]
+      stage.put(middle + off + x, low + up, color)
+    }
+  }
+  twinkle(stage, time, 0)
+}
+
 /** The columns of a lamp, with the gap after it. */
 const LAMP_COLUMNS = 4
 
@@ -733,6 +776,7 @@ const PLAYS: Record<Figure, Play> = {
   fish: swim,
   train: haul,
   sebae: greet,
+  hourglass: pour,
 }
 
 /**
@@ -757,6 +801,7 @@ const HOLES: Record<Figure, readonly (Rgb | undefined)[]> = {
   train: [LIVERY.G, RAIL],
   // Their eyes are seen on their faces, and their hands between their sleeves.
   sebae: [HANBOK.S, HANBOK.P, HANBOK.W, HANBOK.G],
+  hourglass: [GLASS.I],
 }
 
 /** The light at play in dots, as it is drawn in the status line. */

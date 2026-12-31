@@ -33,12 +33,12 @@ Instálalo en Claude Code con el comando siguiente. Los requisitos y otras forma
 
 ### Fondo de la conversación
 
-![Animación en la que los 15 fondos pasan uno a uno, cada uno con su comando](images/backdrops.webp)
+![Animación en la que los 16 fondos pasan uno a uno, cada uno con su comando](images/backdrops.webp)
 
 <h3><details>
 <summary>Ver todos</summary>
 
-![Los fondos de las 15 luces: una luz roja bajo una ciudad, un coche negro en una carretera del desierto, una hoguera, velas, delfines junto a un faro, un cohete, pingüinos, un gato en un tejado, un cachorro, un búho, una taza de café, peces, un tren de vapor, un niño y una niña que se inclinan en el patio de una casa coreana, y un letrero](images/backdrops.png)
+![Los fondos de las 16 luces: una luz roja bajo una ciudad, un coche negro en una carretera del desierto, una hoguera, velas, delfines junto a un faro, un cohete, pingüinos, un gato en un tejado, un cachorro, un búho, una taza de café, peces, un tren de vapor, un niño y una niña que se inclinan en el patio de una casa coreana, un reloj de arena en un desierto a la luz de la luna, y un letrero](images/backdrops.png)
 
 </details></h3>
 
@@ -68,13 +68,19 @@ Son los dibujos que aparecen en la línea de estado. Cómo se mueve cada uno en 
 | **Café**<br>`/zcar coffee` | **Acuario**<br>`/zcar fish` | **Tren**<br>`/zcar train` | **Letrero**<br>`/zcar sign` |
 | ![Animación: un café frío empieza a humear, se desborda y se calma cuando termina el trabajo](images/coffee.gif) | ![Animación: un pez deja la arena para nadar y vuelve al fondo cuando termina el trabajo](images/fish.gif) | ![Animación: un tren de vapor arranca echando humo y se detiene cuando termina el trabajo](images/train.gif) | ![Animación: dos líneas de tu propio texto pasan por un letrero hacia abajo, arriba, la izquierda y la derecha](images/sign.gif) |
 
+| Reloj de arena `/zcar hourglass` |
+| :---: |
+| ![Animación: la arena de un reloj cae, luego más rápido, y la de arriba se vuelve roja cuando queda poca](images/hourglass.gif) |
+
 ### Efecto encima del prompt
 
-La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El coche pasa a toda velocidad y salta, el gato acecha un ovillo, el cachorro corre tras una pelota que bota y el pingüino entra balanceándose y se desliza sobre la barriga. El cohete vuela entre las estrellas, el tren pasa echando humo, los delfines saltan de las olas y una llama enciende las velas una a una. El búho llega volando, mira a su alrededor desde una rama y se va volando.
+La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El coche pasa a toda velocidad y salta, el gato acecha un ovillo, el cachorro corre tras una pelota que bota y el pingüino entra balanceándose y se desliza sobre la barriga. El cohete vuela entre las estrellas, el tren pasa echando humo, los delfines saltan de las olas y una llama enciende las velas una a una. El búho llega volando, mira a su alrededor desde una rama y se va volando. El reloj de arena entra rodando, se queda en el centro hasta que cae toda la arena y se va rodando.
 
 ![Animación de un coche dibujado con puntos que va y viene encima del prompt y salta, con Toggle Effect : /zcar effect debajo a la derecha](images/effect.gif)
 
 ![Animación de un búho dibujado con puntos que llega volando encima del prompt, mira a su alrededor desde una rama y se va volando](images/effect-owl.gif)
+
+![Animación de un reloj de arena dibujado con puntos que entra rodando, deja caer toda su arena y se va rodando](images/effect-hourglass.gif)
 
 Las figuras se mueven a velocidad constante, sin importar cuántos tokens se usen, y cambian junto con la luz. Al principio está activado; `/zcar effect` lo desactiva y lo vuelve a activar, como indica también la línea bajo la figura. El [fondo](#fondo-de-la-conversación) se activa y desactiva por separado. Las figuras se dibujan con puntos, como las luces de la línea de estado, y en una terminal sin color como siluetas, con los ojos, las ventanas y otros detalles en hueco. Ocupan hasta ocho filas, incluida esa línea, y no aparecen con menos de seis. Solo aparece en una terminal y no tiene botón en el panel.
 
@@ -123,7 +129,7 @@ Escribe `/zcar` en Claude Code para abrir el panel de configuración. Los cambio
 | `Apagar los añadidos` | Apagar todos los elementos añadidos (tu propio `statusLine` se mantiene) |
 | `Ocultar tu línea de estado` / `Mostrar tu línea de estado` | Ocultar o mostrar la salida de tu propio `statusLine` |
 | `Colores: …` | Cambiar los dos colores que se alternan en los elementos |
-| `Luz: …` | Recorrer `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → sign → scanner` |
+| `Luz: …` | Recorrer `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → sign → scanner` |
 | `Avisar al terminar (1 min+): …` | Activar / desactivar el aviso al terminar un trabajo largo |
 | `Idioma: …` | Recorrer `auto` (el idioma del sistema) y los nueve idiomas |
 
@@ -174,6 +180,7 @@ Recién instalado aparece el coche, en las cuatro filas de la izquierda. `/zcar 
 | Café `/zcar coffee` | Café frío en su vaso | Humea | Hierve y se desborda |
 | Acuario `/zcar fish` | El pez descansa en la arena | Nada de un lado a otro | Nada más rápido, con más burbujas |
 | Tren `/zcar train` | Espera en el andén | Avanza echando humo | Va más rápido, con una estela de humo más larga |
+| Reloj de arena `/zcar hourglass` | La arena está quieta; la de arriba es lo que queda del límite de 5 h | La arena cae | Cae más rápido y saltan granos |
 
 `/zcar sign Hoy se publica / sin errores` pone tu propio texto en un letrero. Al trabajar, las dos líneas pasan juntas hacia abajo, arriba, la izquierda y la derecha, con una pausa en el centro; en reposo se quedan allí. Usan los dos colores de los elementos y, a diferencia de las otras luces, no cambian de color según el estado. Cada línea admite hasta 30 columnas, y basta con una sola. `/zcar sign` vuelve a mostrar el texto guardado.
 
@@ -279,7 +286,7 @@ Aunque no se esté ejecutando nada, el escáner se queda encendido para mostrar 
 
 El estado de la sesión, antes de `tok/s`, dice lo mismo con palabras: en el orden de la tabla, `waiting`, `ctx full`, `tool`, `done` y `5h low`; en los demás casos, `working` mientras trabaja o `idle` en reposo. Así también ves el estado junto al letrero, cuyos colores no cambian, y en una terminal con `NO_COLOR`. `tool` y su color permanecen un segundo después de terminar una herramienta, para que no parpadeen con herramientas breves seguidas.
 
-Cuando el contexto está lleno o supera el 90% de la ventana, o queda poco del límite de 5 horas, también cambia el dibujo: el coche enciende las luces de emergencia intermitentes, la vela se acorta y el cohete enciende el testigo de combustible con la llama débil. Al café le queda solo un sorbo, el acuario pierde agua y junto al tren parpadea una señal roja. En reposo las luces quedan fijas. Las demás luces solo avisan con el color y las palabras.
+Cuando el contexto está lleno o supera el 90% de la ventana, o queda poco del límite de 5 horas, también cambia el dibujo: el coche enciende las luces de emergencia intermitentes, la vela se acorta y el cohete enciende el testigo de combustible con la llama débil. Al café le queda solo un sorbo, el acuario pierde agua y junto al tren parpadea una señal roja. En reposo las luces quedan fijas. Las demás luces solo avisan con el color y las palabras. En el reloj de arena, la arena de arriba se vuelve roja cuando queda el 15 % o menos del límite de 5 horas.
 
 ### Qué se cuenta
 
@@ -347,7 +354,7 @@ Una `/` empieza una línea nueva, y los cambios se ven en cosa de un segundo.
 | `version` | Versión de Codex |
 
 - Colores: dos distintos de `cyan teal amber blue purple pink`, u `off`
-- Luz: `scanner` (predeterminado), `kitt` / `car` (coche), `fire`, `candle`, `wave` (olas), `rocket` (cohete), `penguin` (pingüino), `cat` (gato), `puppy` (cachorro), `owl` (búho), `coffee` (café), `fish` (acuario), `train` (tren) o `sign` (letrero)
+- Luz: `scanner` (predeterminado), `kitt` / `car` (coche), `fire`, `candle`, `wave` (olas), `rocket` (cohete), `penguin` (pingüino), `cat` (gato), `puppy` (cachorro), `owl` (búho), `coffee` (café), `fish` (acuario), `train` (tren), `hourglass` (reloj de arena) o `sign` (letrero)
 - `$zcar sign uno / dos`: muestra tus propias palabras en el letrero, en una o dos líneas de hasta 30 columnas cada una.
 - Los elementos para los que Codex no envía ningún valor muestran `0` o `--`.
 

@@ -4,6 +4,7 @@ import { CAT } from './cat'
 import { COFFEE_MUG } from './coffee'
 import { type ColorPair, isPair } from './colors'
 import { FISH_TANK } from './fish'
+import { HOURGLASS } from './hourglass'
 import { ITEM_IDS, type ItemId } from './items'
 import { KITT } from './kitt'
 import { ENGLISH, type Messages } from './messages'
@@ -40,6 +41,7 @@ export const LIGHTS = [
   'fish',
   'train',
   'sebae',
+  'hourglass',
   'sign',
 ] as const
 export type Light = (typeof LIGHTS)[number]
@@ -108,6 +110,7 @@ export const SCENES = {
   fish: FISH_TANK,
   train: TRAIN,
   sebae: SEBAE,
+  hourglass: HOURGLASS,
   sign: undefined,
 }
 

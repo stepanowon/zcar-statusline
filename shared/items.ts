@@ -175,6 +175,14 @@ export function isLimitLow(facts: Facts): boolean {
   return ahead !== undefined && ahead.outIn < Math.min(LIMIT_LOW_MS, ahead.left)
 }
 
+/** The share of the 5h limit that is left, 0 to 1; undefined while it is not known. */
+export function limitLeft(facts: Facts): number | undefined {
+  const one = limit(facts, 'five_hour')
+  if (!one || Date.parse(one.resetsAt ?? '') <= facts.now) return undefined
+
+  return Math.min(1, Math.max(0, 1 - one.percentUsed / 100))
+}
+
 /** The share of the window from which a scene warns, compacted there or not. */
 const CONTEXT_ALARM_PERCENT = 90
 

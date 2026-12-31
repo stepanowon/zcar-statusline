@@ -62,7 +62,7 @@ Du kannst es auch aus einem Klon verwenden. Führe `/skills reload` und dann `/z
 | `/zcar default` | Stellt alle Standardwerte wieder her |
 | `/zcar remove` | Nimmt die Statuszeile aus den Einstellungen |
 
-Figuren: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `sign`. Standard ist `cat`.
+Figuren: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `hourglass` `sign`. Standard ist `cat`.
 
 | Element | Anzeige |
 | --- | --- |

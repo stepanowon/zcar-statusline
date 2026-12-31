@@ -53,8 +53,10 @@ export function drawFire(
   room: number,
   isColorless: boolean,
   tint?: Tint,
+  /** The share of the 5h limit that is left, if it is known. */
+  left?: number,
 ): Node {
-  const moment = { time: timeOf(scene, fire), heat: fire.heat, tint }
+  const moment = { time: timeOf(scene, fire), heat: fire.heat, tint, left }
   const drawn = drawRows(drawCells(scene, rows, moment))
   if (!isColorless && countNodes(drawn) <= room) return drawn
 

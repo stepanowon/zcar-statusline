@@ -99,6 +99,8 @@ export type Moment = {
   /** The signal's color, which the flames take, if there is one. */
   tint?: Tint
   alarm?: Alarm
+  /** The share of the 5h limit that is left, 0 to 1; undefined until it is known. */
+  left?: number
 }
 
 /** Something that burns, drawn from what is seen at each point of it. */

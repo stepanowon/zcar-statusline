@@ -6,6 +6,7 @@ import { CANDLE_BACKDROP } from './backdrops/candle'
 import { CAT_BACKDROP } from './backdrops/cat'
 import { COFFEE_BACKDROP } from './backdrops/coffee'
 import { FISH_BACKDROP } from './backdrops/fish'
+import { HOURGLASS_BACKDROP } from './backdrops/hourglass'
 import type { Backdrop } from './backdrops/kit'
 import { KITT_BACKDROP } from './backdrops/kitt'
 import { OWL_BACKDROP } from './backdrops/owl'
@@ -34,6 +35,7 @@ export const BACKDROPS: Record<Light, Backdrop> = {
   fish: FISH_BACKDROP,
   train: TRAIN_BACKDROP,
   sebae: SEBAE_BACKDROP,
+  hourglass: HOURGLASS_BACKDROP,
   sign: SIGN_BACKDROP,
 }
 

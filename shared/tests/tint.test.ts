@@ -1,7 +1,7 @@
 import { expect, test } from 'claude-code/testing'
 
 import { CAMPFIRE } from '../campfire'
-import { type Facts, drawItem, isAlarming, isContextFull, isLimitLow, plain } from '../items'
+import { type Facts, drawItem, isAlarming, isContextFull, isLimitLow, limitLeft, plain } from '../items'
 import { hex } from '../rgb'
 import { color, halo } from '../scanner'
 import { FIRE_ROWS, drawCells } from '../scene'
@@ -141,6 +141,19 @@ test('the 5h limit is low from 90%, or half an hour before it runs out', () => {
   // Another limit is not the 5h one.
   expect(isLimitLow({ now: 0, limits: [{ kind: 'seven_day', percentUsed: 99 }], tokens: {} })).toBe(false)
   expect(isAlarming(after(4.9, 90))).toBe(true)
+})
+
+test('what is left of the 5h limit is told only while it is known', () => {
+  const facts = (percentUsed: number, kind = 'five_hour'): Facts => ({
+    now: 1000,
+    limits: [{ kind, percentUsed, resetsAt: new Date(2000).toISOString() }],
+    tokens: {},
+  })
+  expect(limitLeft(facts(25))).toBe(0.75)
+  expect(limitLeft(facts(130))).toBe(0)
+  expect(limitLeft(facts(25, 'seven_day'))).toBe(undefined)
+  expect(limitLeft({ ...facts(25), now: 3000 })).toBe(undefined)
+  expect(limitLeft({ now: 0, limits: [], tokens: {} })).toBe(undefined)
 })
 
 test('the picture warns from 90% of the context, before it is compacted later', () => {

@@ -1,7 +1,7 @@
 import type { EngineInterface, Register, Timer } from 'claude-code'
 
 import { drawFigures, drawLines, placeLines } from '../shared/display'
-import { type Facts, type ItemId, drawState, isAlarming } from '../shared/items'
+import { type Facts, type ItemId, drawState, isAlarming, limitLeft } from '../shared/items'
 import {
   LIGHTS,
   type Layout,
@@ -286,6 +286,7 @@ function drawLight<T>(
           heat: fire.heat,
           tint,
           alarm: readAlarm(isAlarming(facts)),
+          left: limitLeft(facts),
         })
       : undefined,
     sign:

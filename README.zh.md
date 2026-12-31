@@ -33,12 +33,12 @@
 
 ### 对话背景
 
-![15 种背景连同命令逐一横向切换的动画](images/backdrops.webp)
+![16 种背景连同命令逐一横向切换的动画](images/backdrops.webp)
 
 <h3><details>
 <summary>查看全部</summary>
 
-![15 种灯光的背景：城市下的红光、沙漠公路上的黑色汽车、篝火、蜡烛、灯塔与海豚、火箭、企鹅、屋顶上的猫、小狗、猫头鹰、咖啡杯、鱼、蒸汽火车、在韩屋院子里行大礼的男孩和女孩，以及电子屏](images/backdrops.png)
+![16 种灯光的背景：城市下的红光、沙漠公路上的黑色汽车、篝火、蜡烛、灯塔与海豚、火箭、企鹅、屋顶上的猫、小狗、猫头鹰、咖啡杯、鱼、蒸汽火车、在韩屋院子里行大礼的男孩和女孩、月光沙漠中的沙漏，以及电子屏](images/backdrops.png)
 
 </details></h3>
 
@@ -68,13 +68,19 @@
 | **咖啡**<br>`/zcar coffee` | **鱼缸**<br>`/zcar fish` | **火车**<br>`/zcar train` | **电子屏**<br>`/zcar sign` |
 | ![动画：凉咖啡冒出热气，沸腾溢出，工作结束后平静下来](images/coffee.gif) | ![动画：在缸底休息的鱼游动起来，工作结束后又沉到缸底](images/fish.gif) | ![动画：停着的蒸汽火车冒着烟行驶，工作结束后停下](images/train.gif) | ![动画：电子屏上你自己写的两行文字依次向下、上、左、右移动](images/sign.gif) |
 
+| 沙漏 `/zcar hourglass` |
+| :---: |
+| ![动画：沙漏中的沙子流下，随后加快，上方所剩不多时变红](images/hourglass.gif) |
+
 ### 提示符上方的效果
 
-所选灯光的形象会出现在提示符上方，各有各的动作：汽车飞驰并腾空跃起，猫走走停停地追毛线球，小狗追着弹跳的球跑，企鹅摇摇摆摆走几步后趴下滑行。火箭在星星间穿行，火车冒着烟驶过，海豚跃出波浪，火苗依次点亮蜡烛。猫头鹰飞来落在树枝上，四处张望后又飞走。
+所选灯光的形象会出现在提示符上方，各有各的动作：汽车飞驰并腾空跃起，猫走走停停地追毛线球，小狗追着弹跳的球跑，企鹅摇摇摆摆走几步后趴下滑行。火箭在星星间穿行，火车冒着烟驶过，海豚跃出波浪，火苗依次点亮蜡烛。猫头鹰飞来落在树枝上，四处张望后又飞走。沙漏滚进来，停在中间等沙子流完，再滚走。
 
 ![像素点绘制的汽车在提示符上方来回行驶并跃起，右下方显示 Toggle Effect : /zcar effect 的动画](images/effect.gif)
 
 ![像素点绘制的猫头鹰飞到提示符上方，落在树枝上四处张望后又飞走的动画](images/effect-owl.gif)
+
+![像素点绘制的沙漏滚进来，沙子流完后再滚走的动画](images/effect-hourglass.gif)
 
 无论使用多少令牌，速度都保持不变；更换灯光时形象也随之改变。默认开启，可用 `/zcar effect` 关闭或重新开启，形象下方也会显示关闭方法。[对话背景](#对话背景)则单独开关。形象与状态栏的灯光一样用像素点绘制，在关闭颜色的终端中则绘制为剪影，眼睛、窗户等细节留空。连同这行提示最多占八行，不足六行时不显示。仅在终端中显示，面板中没有按钮。
 
@@ -123,7 +129,7 @@ claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 | `关闭所有添加项` | 关闭所有已添加的项目（你自己的 `statusLine` 输出会保留） |
 | `隐藏原有状态栏` / `显示原有状态栏` | 隐藏 / 重新显示你自己的 `statusLine` 输出 |
 | `颜色: …` | 更换项目交替使用的两种颜色 |
-| `灯光: …` | 按 `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → sign → scanner` 的顺序切换 |
+| `灯光: …` | 按 `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → sign → scanner` 的顺序切换 |
 | `完成通知（1 分钟以上）: …` | 开启 / 关闭长时间任务的完成通知 |
 | `语言: …` | 在 `auto`（系统语言）和九种语言之间依次切换 |
 
@@ -174,6 +180,7 @@ claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 | 咖啡 `/zcar coffee` | 凉掉的咖啡 | 冒出热气 | 沸腾溢出 |
 | 鱼缸 `/zcar fish` | 鱼在缸底休息 | 左右游动 | 游得更快，气泡更多 |
 | 火车 `/zcar train` | 停在站台 | 冒着烟行驶 | 开得更快，烟拖得更长 |
+| 沙漏 `/zcar hourglass` | 沙子静止；上方的沙子是 5 小时限额的剩余量 | 沙子流下 | 流得更快，沙粒跃起 |
 
 输入 `/zcar sign 今天也加油 / 没有 bug 的一天`，电子屏上就会显示你自己的文字。工作时两行一起依次向下、上、左、右移动，并在中间短暂停留；空闲时停在中间。两行使用项目的两种颜色，与其他灯光不同，不随状态变色。每行最多 30 列（15 个汉字），只写一行也可以。`/zcar sign` 会重新显示已保存的文字。
 
@@ -279,7 +286,7 @@ claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 
 `tok/s` 前的会话状态用文字显示同样的状态：按表中从上到下的顺序为 `waiting`、`ctx full`、`tool`、`done`、`5h low`，其他情况下工作时为 `working`，空闲时为 `idle`。使用不变色的电子屏或 `NO_COLOR` 终端时，也能知道当前状态。为避免连续运行短工具时闪烁，`tool` 及其颜色会在工具结束后再保留 1 秒。
 
-当上下文已满或超过窗口的 90%，或 5 小时限额所剩不多时，图案也会变化：汽车闪烁双闪灯，蜡烛变短，火箭亮起燃油灯且火焰变弱。咖啡只剩杯底，鱼缸水位下降，火车旁的红色信号灯闪烁。空闲时灯保持点亮，不闪烁。其他灯光只用颜色和文字提示。
+当上下文已满或超过窗口的 90%，或 5 小时限额所剩不多时，图案也会变化：汽车闪烁双闪灯，蜡烛变短，火箭亮起燃油灯且火焰变弱。咖啡只剩杯底，鱼缸水位下降，火车旁的红色信号灯闪烁。空闲时灯保持点亮，不闪烁。其他灯光只用颜色和文字提示。沙漏则在 5 小时限额剩余 15% 或更少时，上方的沙子变红。
 
 ### 统计范围
 
@@ -347,7 +354,7 @@ codex plugin add zcar-statusline@zcar-statusline
 | `version` | Codex 版本 |
 
 - 颜色：从 `cyan teal amber blue purple pink` 中选两种不同的颜色，或 `off`
-- 灯光：`scanner`（默认）、`kitt` / `car`（汽车）、`fire`、`candle`、`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）、`puppy`（小狗）、`owl`（猫头鹰）、`coffee`（咖啡）、`fish`（鱼缸）、`train`（火车）或 `sign`（电子屏）
+- 灯光：`scanner`（默认）、`kitt` / `car`（汽车）、`fire`、`candle`、`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）、`puppy`（小狗）、`owl`（猫头鹰）、`coffee`（咖啡）、`fish`（鱼缸）、`train`（火车）、`hourglass`（沙漏）或 `sign`（电子屏）
 - `$zcar sign 第一行 / 第二行`：在电子屏上显示自己的文字，一行或两行，每行最多 30 列（15 个汉字）。
 - Codex 没有提供值的项目会显示 `0` 或 `--`。
 

@@ -62,7 +62,7 @@ Também dá para usar a partir de um clone. Execute `/skills reload` e depois `/
 | `/zcar default` | Restaura todos os padrões |
 | `/zcar remove` | Tira a linha de status das configurações |
 
-Figuras: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `sign`. O padrão é `cat`.
+Figuras: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `hourglass` `sign`. O padrão é `cat`.
 
 | Item | Mostra |
 | --- | --- |

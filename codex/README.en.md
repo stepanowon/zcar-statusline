@@ -70,7 +70,7 @@ It is a skill because a Codex plugin cannot add a slash command such as `/zcar`.
 
 - Items: a `/` starts a new line, up to four lines. Codex shows three rows of a status line at most, so items on the third and fourth lines follow the cost. `off` shows only the light, the tokens and the cost.
 - Colors: two different colors, or `off`. `cyan teal amber blue purple pink`
-- Light: `scanner` (the default), `fire` (campfire) or `candle`. The campfire and the candle take the left three rows, the items rows 1 and 2 on the right, and the tokens and cost row 3. `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `puppy` (puppy), `owl` (owl), `coffee` (coffee), `fish` (fish tank), `train` (train), `sebae` / `bow` (New Year's bow): they take the left three rows too. `kitt` / `car` (a car with the scanner in its nose) takes the left three rows too.
+- Light: `scanner` (the default), `fire` (campfire) or `candle`. The campfire and the candle take the left three rows, the items rows 1 and 2 on the right, and the tokens and cost row 3. `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `puppy` (puppy), `owl` (owl), `coffee` (coffee), `fish` (fish tank), `train` (train), `sebae` / `bow` (New Year's bow), `hourglass` (hourglass): they take the left three rows too. `kitt` / `car` (a car with the scanner in its nose) takes the left three rows too.
 - `$zcar sign one / two`: shows your own words on the sign, one or two lines of up to 30 columns each (East Asian letters take two).
 - Items Codex sends no value for show `0` or `--`.
 - `diff` is not shown if Git is older than 2.26: before reading it, zcar reads the Git config, which needs Git 2.26 or later.

@@ -5,6 +5,7 @@ import { CANDLE } from '../candle'
 import { CAT } from '../cat'
 import { COFFEE_MUG } from '../coffee'
 import { FISH_TANK } from '../fish'
+import { HOURGLASS, PAINTS as GLASS } from '../hourglass'
 import { SCENES } from '../layout'
 import { OWL } from '../owl'
 import { PENGUIN } from '../penguin'
@@ -110,6 +111,7 @@ for (const [name, scene] of Object.entries({
   FISH_TANK,
   TRAIN,
   SEBAE,
+  HOURGLASS,
 })) {
   test(`${name} moves at work and shows a signal, at rest as well`, () => {
     const frames = TIMES.map(time => JSON.stringify(drawCells(scene, FIRE_ROWS, { time, heat: 0.8 })))
@@ -304,8 +306,8 @@ test('some scenes warn in their pictures, at rest as well', () => {
   }
 })
 
-test('the puppy, the owl, the coffee, the fish, the train and the children stand still at rest', () => {
-  for (const scene of [PUPPY, OWL, COFFEE_MUG, FISH_TANK, TRAIN, SEBAE]) {
+test('the puppy, the owl, the coffee, the fish, the train, the children and the hourglass stand still at rest', () => {
+  for (const scene of [PUPPY, OWL, COFFEE_MUG, FISH_TANK, TRAIN, SEBAE, HOURGLASS]) {
     for (const draw of [drawCells, drawShades]) {
       for (const rows of [3, FIRE_ROWS]) {
         const asleep = JSON.stringify(draw(scene, rows, { time: 0, heat: 0 }))
@@ -430,6 +432,40 @@ test('the owl sleeps at rest, looks about at work, and beats its wings with many
     expect(all(1).some(one => one.includes('\\)___(/'))).toBe(true)
     expect(all(1).some(one => one.includes('@,@'))).toBe(true)
   }
+})
+
+test('the sand above is what is left of the 5h limit, and none is lost', () => {
+  for (const glass of [HOURGLASS, HOURGLASS.short!]) {
+    /** The dots of sand in the upper and the lower bulb at rest. */
+    const sandAt = (left?: number) => {
+      const at = glass.at({ time: 1, heat: 0, left })
+      const count = (from: number) =>
+        Array.from({ length: glass.rows * glass.columns }, (_, i) =>
+          at((i % glass.columns) - glass.columns / 2 + 0.5, from + Math.floor(i / glass.columns) + 0.5),
+        ).filter(rgb => [GLASS.S.join(), '255,92,64'].includes(String(rgb))).length
+
+      return [count(glass.rows), count(0)] as const
+    }
+    const [all, none] = sandAt(1)
+    expect(none).toBe(0)
+    expect(sandAt(0)).toEqual([0, all])
+    const shares = [1, 0.75, 0.5, 0.25, 0.1, 0]
+    const above = shares.map(left => sandAt(left)[0])
+    expect(above).toEqual([...above].sort((a, b) => b - a))
+    expect(shares.every(left => sandAt(left)[0] + sandAt(left)[1] === all)).toBe(true)
+    // However little is left, it is seen; not known, it is half.
+    expect(sandAt(0.001)[0]).toBe(1)
+    expect(sandAt()).toEqual(sandAt(0.5))
+    // The last of it warns by its color.
+    const colors = (left: number) => JSON.stringify(drawCells(glass, glass.rows, { time: 1, heat: 0, left }))
+    expect(colors(0.15)).toContain('#ff5c40')
+    expect(colors(0.2)).not.toContain('#ff5c40')
+  }
+  // Without color it is told as well.
+  const text = (left: number, rows: number) =>
+    drawShades(HOURGLASS, rows, { time: 1, heat: 0, left }).map(row => row.map(({ glyph }) => glyph).join(''))
+  expect(text(1, 4)).toEqual(['  _______  ', '  \\ooooo/  ', '   )   (   ', '  /_____\\  '])
+  expect(text(0.2, 3)).toEqual(['  _______  ', '  \\  o  /  ', '  /oooo_\\  '])
 })
 
 test('the children wait on their feet at rest, and bow to the floor at work', () => {
