@@ -15,6 +15,7 @@ import { ROCKET } from './rocket'
 import { SEBAE } from './sebae'
 import { type Sign, readSign } from './sign'
 import { TRAIN } from './train'
+import { VOLCANO } from './volcano'
 import { WAVE } from './wave'
 
 /** Lines with a row of their own, of the five the engine gives a status line. */
@@ -42,6 +43,7 @@ export const LIGHTS = [
   'train',
   'sebae',
   'hourglass',
+  'volcano',
   'sign',
 ] as const
 export type Light = (typeof LIGHTS)[number]
@@ -111,6 +113,7 @@ export const SCENES = {
   train: TRAIN,
   sebae: SEBAE,
   hourglass: HOURGLASS,
+  volcano: VOLCANO,
   sign: undefined,
 }
 

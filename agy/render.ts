@@ -1,6 +1,6 @@
 import { type ColorPair, type Tones, paint } from '../shared/colors'
 import { RATE_COLUMNS, SEPARATOR, drawFigures, figureValue, placeLines, toneColor } from '../shared/display'
-import { type Facts, type Part, drawState, limitLeft } from '../shared/items'
+import { type Facts, type Part, contextUsed, drawState, limitLeft } from '../shared/items'
 import { type Light, SCENES } from '../shared/layout'
 import { color, glow, shade } from '../shared/scanner'
 import { type Cell, type Moment, drawCells, drawShades, heatFor } from '../shared/scene'
@@ -134,6 +134,7 @@ export function render(view: View, config: Config, isColorless: boolean): string
     heat: isAwake ? heatFor(rate ?? 0) : 0,
     tint,
     left: limitLeft(facts),
+    used: contextUsed(facts),
   }
   const figures = drawFigures(rate, total, costUsd)
   const lines = [

@@ -2,6 +2,7 @@ import { expect, mock, test } from 'claude-code/testing'
 
 import { PAINTS as CAT } from '../../shared/cat'
 import { PAINTS as GLASS } from '../../shared/hourglass'
+import { PAINTS as ROCK } from '../../shared/volcano'
 import { PAINTS as KITT } from '../../shared/kitt'
 import { type Light, LIGHTS } from '../../shared/layout'
 import { PAINTS as OWL } from '../../shared/owl'
@@ -88,6 +89,7 @@ test('the figures have the colors they have in the status line, whichever way th
     ['train', TRAIN],
     ['sebae', HANBOK],
     ['hourglass', GLASS],
+    ['volcano', ROCK],
   ] as const) {
     const seen = colorsOf(light, 0)
     // Not every part is out here, such as eyes shut in sleep.

@@ -25,6 +25,7 @@ import {
 import { SEBAE } from '../sebae'
 import { tintFor } from '../tint'
 import { TRAIN } from '../train'
+import { PAINTS as ROCK, VOLCANO } from '../volcano'
 import { WAVE } from '../wave'
 
 const TIMES = Array.from({ length: 40 }, (_, i) => i * 0.37)
@@ -112,6 +113,7 @@ for (const [name, scene] of Object.entries({
   TRAIN,
   SEBAE,
   HOURGLASS,
+  VOLCANO,
 })) {
   test(`${name} moves at work and shows a signal, at rest as well`, () => {
     const frames = TIMES.map(time => JSON.stringify(drawCells(scene, FIRE_ROWS, { time, heat: 0.8 })))
@@ -306,8 +308,8 @@ test('some scenes warn in their pictures, at rest as well', () => {
   }
 })
 
-test('the puppy, the owl, the coffee, the fish, the train, the children and the hourglass stand still at rest', () => {
-  for (const scene of [PUPPY, OWL, COFFEE_MUG, FISH_TANK, TRAIN, SEBAE, HOURGLASS]) {
+test('the puppy, the owl, the coffee, the fish, the train, the children, the hourglass and the volcano stand still at rest', () => {
+  for (const scene of [PUPPY, OWL, COFFEE_MUG, FISH_TANK, TRAIN, SEBAE, HOURGLASS, VOLCANO]) {
     for (const draw of [drawCells, drawShades]) {
       for (const rows of [3, FIRE_ROWS]) {
         const asleep = JSON.stringify(draw(scene, rows, { time: 0, heat: 0 }))
@@ -466,6 +468,30 @@ test('the sand above is what is left of the 5h limit, and none is lost', () => {
     drawShades(HOURGLASS, rows, { time: 1, heat: 0, left }).map(row => row.map(({ glyph }) => glyph).join(''))
   expect(text(1, 4)).toEqual(['  _______  ', '  \\ooooo/  ', '   )   (   ', '  /_____\\  '])
   expect(text(0.2, 3)).toEqual(['  _______  ', '  \\  o  /  ', '  /oooo_\\  '])
+})
+
+test('the lava rises with the context, and runs over once it is nearly full', () => {
+  for (const mountain of [VOLCANO, VOLCANO.short!]) {
+    /** The dots of lava at rest. */
+    const lavaAt = (used?: number) => {
+      const at = mountain.at({ time: 1, heat: 0, used })
+
+      return Array.from({ length: mountain.rows * 2 * mountain.columns }, (_, i) =>
+        at((i % mountain.columns) - mountain.columns / 2 + 0.5, Math.floor(i / mountain.columns) + 0.5),
+      ).filter(rgb => [ROCK.V.join(), ROCK.L.join()].includes(String(rgb))).length
+    }
+    // However little is used, some is seen; not known, it is as in a new session.
+    expect(lavaAt(0)).toBe(1)
+    expect(lavaAt()).toBe(lavaAt(0.1))
+    const seen = [0, 0.2, 0.4, 0.6, 0.8].map(lavaAt)
+    expect(seen).toEqual([...new Set(seen)].sort((a, b) => a - b))
+    // More than the hollow gained: it is on the slopes as well.
+    expect(lavaAt(0.9) - lavaAt(0.89)).toBeGreaterThan(5)
+  }
+  const text = (used: number, rows: number) =>
+    drawShades(VOLCANO, rows, { time: 1, heat: 0, used }).map(row => row.map(({ glyph }) => glyph).join(''))
+  expect(text(0.1, 4)).toEqual(['       ~       ', '      / \\      ', '    _/   \\_    ', '  _/   o   \\_  '])
+  expect(text(1, 3)).toEqual(['       ~       ', '    */ooo\\*    ', '  */ooooooo\\*  '])
 })
 
 test('the children wait on their feet at rest, and bow to the floor at work', () => {

@@ -62,7 +62,7 @@ node zcar-statusline/agy/zcar.mjs install
 | `/zcar default` | すべて初期値に戻す |
 | `/zcar remove` | ステータスラインの登録を解除する |
 
-絵: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `hourglass` `sign`. 初期値は `cat` です。
+絵: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `hourglass` `volcano` `sign`. 初期値は `cat` です。
 
 | 項目 | 表示内容 |
 | --- | --- |

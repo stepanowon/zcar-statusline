@@ -62,7 +62,7 @@ También puedes usarlo desde un clon. Ejecuta `/skills reload` y luego `/zcar on
 | `/zcar default` | Restaura todos los valores predeterminados |
 | `/zcar remove` | Quita la línea de estado de la configuración |
 
-Figuras: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `hourglass` `sign`. La predeterminada es `cat`.
+Figuras: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `hourglass` `volcano` `sign`. La predeterminada es `cat`.
 
 | Elemento | Muestra |
 | --- | --- |

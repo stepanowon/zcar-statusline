@@ -62,7 +62,7 @@ node zcar-statusline/agy/zcar.mjs install
 | `/zcar default` | 모두 기본값으로 |
 | `/zcar remove` | 상태 줄 끄기(등록 해제) |
 
-형상: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `hourglass` `sign`. 기본값은 `cat`입니다.
+형상: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `hourglass` `volcano` `sign`. 기본값은 `cat`입니다.
 
 | 항목 | 표시 내용 |
 | --- | --- |

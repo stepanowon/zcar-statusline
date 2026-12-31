@@ -62,7 +62,7 @@ Bạn cũng có thể chạy từ bản sao của kho mã. Chạy `/skills reloa
 | `/zcar default` | Đưa tất cả về mặc định |
 | `/zcar remove` | Gỡ dòng trạng thái khỏi cài đặt |
 
-Các hình: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `hourglass` `sign`. Mặc định là `cat`.
+Các hình: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `hourglass` `volcano` `sign`. Mặc định là `cat`.
 
 | Mục | Nội dung |
 | --- | --- |

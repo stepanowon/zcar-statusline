@@ -224,3 +224,46 @@ export const fireflies = (count: number, x: number, y: number, spread: number, s
   many(count, i =>
     `<circle class="fly" cx="${round(x + (hash(i, seed) - 0.5) * spread)}" cy="${round(y + (hash(i, seed + 1) - 0.5) * spread * 0.8)}" r="${round(1.8 + hash(i, seed + 2) * 1.6)}" style="animation-delay:${round(-hash(i, seed + 3) * 18)}s"/>`,
   )
+
+/** The style of `palm`, and the paint of its trunk. */
+export const SWAY = `
+.sway{animation:sway 6s ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(3deg)}}
+`
+export const TRUNK =
+  '<linearGradient id="trunk" gradientUnits="userSpaceOnUse" x1="-10" y1="0" x2="14" y2="0"><stop offset="0" stop-color="#a87448"/><stop offset="1" stop-color="#5a3a2c"/></linearGradient>'
+
+/** The leaves of a palm: how far each is turned, how long it is, and whether it hangs to the left. */
+const LEAVES = [
+  [-62, 0.8, false],
+  [-62, 0.8, true],
+  [-34, 1, false],
+  [-34, 1, true],
+  [-6, 1.05, false],
+  [-6, 1.05, true],
+  [24, 0.85, false],
+  [24, 0.85, true],
+] as const
+const LEAF = 'M0 0C26 -34 84 -40 128 14L112 8L110 22L94 4L88 18L74 -2L66 12L54 -5L44 6L34 -5Z'
+
+/** A palm whose foot is at `x`, `y`, its top `lean` to the side; its crown sways. */
+export const palm = (x: number, y: number, height: number, lean: number, size: number, delay: number) =>
+  at(x, y, [
+    `<path fill="none" stroke="url(#trunk)" stroke-width="${round(17 * size)}" stroke-linecap="round" d="M0 0Q${round(lean * 0.1)} ${round(-height * 0.6)} ${lean} ${-height}"/>`,
+    `<path fill="none" stroke="#2c1a1c" stroke-width="${round(17 * size)}" stroke-dasharray="2 ${round(13 * size)}" opacity="0.45" d="M0 0Q${round(lean * 0.1)} ${round(-height * 0.6)} ${lean} ${-height}"/>`,
+    at(
+      lean,
+      -height,
+      [
+        `<g class="sway" style="animation-delay:${delay}s">${LEAVES.map(
+          ([turn, long, isLeft], i) =>
+            `<path fill="${i % 4 < 2 ? '#2f7a52' : '#1f5c44'}" transform="scale(${isLeft ? -long : long} ${long}) rotate(${turn})" d="${LEAF}"/>`,
+        ).join('')}<g fill="#8a5228"><circle cx="-9" cy="9" r="9"/><circle cx="8" cy="11" r="9"/><circle cy="17" r="8"/></g></g>`,
+      ],
+      size,
+    ),
+  ])
+
+/** Blades of grass that grow out of one place. */
+export const tuft = (x: number, y: number, size: number) =>
+  at(x, y, ['<path fill="#3d8a58" d="M-4 0Q-20 -26 -34 -34Q-14 -30 -2 -6Q-10 -40 -14 -56Q2 -36 3 -6Q8 -36 20 -50Q14 -26 8 -4Q20 -22 36 -26Q18 -12 12 0Z"/>'], size)

@@ -17,6 +17,7 @@ import { SCANNER_BACKDROP } from './backdrops/scanner'
 import { SEBAE_BACKDROP } from './backdrops/sebae'
 import { SIGN_BACKDROP } from './backdrops/sign'
 import { TRAIN_BACKDROP } from './backdrops/train'
+import { VOLCANO_BACKDROP } from './backdrops/volcano'
 import { WAVE_BACKDROP } from './backdrops/wave'
 
 /** What stands behind the conversation for each light. */
@@ -36,6 +37,7 @@ export const BACKDROPS: Record<Light, Backdrop> = {
   train: TRAIN_BACKDROP,
   sebae: SEBAE_BACKDROP,
   hourglass: HOURGLASS_BACKDROP,
+  volcano: VOLCANO_BACKDROP,
   sign: SIGN_BACKDROP,
 }
 

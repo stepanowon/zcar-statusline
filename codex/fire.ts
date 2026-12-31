@@ -1,4 +1,4 @@
-import { type Burning, type Cell, type Scene, drawCells, drawShades, timeOf } from '../shared/scene'
+import { type Burning, type Cell, type Moment, type Scene, drawCells, drawShades, timeOf } from '../shared/scene'
 import type { Tint } from '../shared/tint'
 import { type Node, countNodes } from './node'
 
@@ -53,10 +53,10 @@ export function drawFire(
   room: number,
   isColorless: boolean,
   tint?: Tint,
-  /** The share of the 5h limit that is left, if it is known. */
-  left?: number,
+  /** How much of the limits is left or used, as far as it is known. */
+  shares?: Pick<Moment, 'left' | 'used'>,
 ): Node {
-  const moment = { time: timeOf(scene, fire), heat: fire.heat, tint, left }
+  const moment = { time: timeOf(scene, fire), heat: fire.heat, tint, ...shares }
   const drawn = drawRows(drawCells(scene, rows, moment))
   if (!isColorless && countNodes(drawn) <= room) return drawn
 

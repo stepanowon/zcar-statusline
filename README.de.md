@@ -33,12 +33,12 @@ Installiere es in Claude Code mit dem folgenden Befehl. Voraussetzungen und ande
 
 ### Hintergrund der Unterhaltung
 
-![Animation, in der die 16 Hintergründe nacheinander vorbeiziehen, jeder mit seinem Befehl](images/backdrops.webp)
+![Animation, in der die 17 Hintergründe nacheinander vorbeiziehen, jeder mit seinem Befehl](images/backdrops.webp)
 
 <h3><details>
 <summary>Alle anzeigen</summary>
 
-![Die Hintergründe der 16 Lichter: ein rotes Licht unter einer Stadt, ein schwarzes Auto auf einer Wüstenstraße, ein Lagerfeuer, Kerzen, Delfine vor einem Leuchtturm, eine Rakete, Pinguine, eine Katze auf einem Dach, ein Welpe, eine Eule, eine Tasse Kaffee, Fische, eine Dampflok, ein Junge und ein Mädchen, die sich im Hof eines koreanischen Hauses verbeugen, eine Sanduhr in einer Wüste im Mondlicht und eine Anzeigetafel](images/backdrops.png)
+![Die Hintergründe der 17 Lichter: ein rotes Licht unter einer Stadt, ein schwarzes Auto auf einer Wüstenstraße, ein Lagerfeuer, Kerzen, Delfine vor einem Leuchtturm, eine Rakete, Pinguine, eine Katze auf einem Dach, ein Welpe, eine Eule, eine Tasse Kaffee, Fische, eine Dampflok, ein Junge und ein Mädchen, die sich im Hof eines koreanischen Hauses verbeugen, eine Sanduhr in einer Wüste im Mondlicht, Dinosaurier vor einem ausbrechenden Vulkan und eine Anzeigetafel](images/backdrops.png)
 
 </details></h3>
 
@@ -67,18 +67,20 @@ Das sind die Bilder, die in der Statuszeile erscheinen. Wie sie sich in welchem 
 | ![Animation: Ein Pinguin watschelt über das Eis und bleibt in der Mitte stehen, wenn die Arbeit endet](images/penguin.gif) | ![Animation: Eine schlafende Katze wacht auf, tippt auf der Tastatur und schläft wieder ein, wenn die Arbeit endet](images/cat.gif) | ![Animation: Ein Welpe schläft neben seinem Ball, läuft ihm dann nach und schläft wieder ein, wenn die Arbeit endet](images/puppy.gif) | ![Animation: Eine schlafende Eule wacht auf ihrem Ast auf, schaut sich um und schläft wieder ein, wenn die Arbeit endet](images/owl.gif) |
 | **Kaffee**<br>`/zcar coffee` | **Aquarium**<br>`/zcar fish` | **Zug**<br>`/zcar train` | **Anzeigetafel**<br>`/zcar sign` |
 | ![Animation: Kalter Kaffee beginnt zu dampfen, kocht über und beruhigt sich, wenn die Arbeit endet](images/coffee.gif) | ![Animation: Ein Fisch schwimmt vom Sand los und sinkt zurück, wenn die Arbeit endet](images/fish.gif) | ![Animation: Ein Dampfzug fährt rauchend los und hält an, wenn die Arbeit endet](images/train.gif) | ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) |
-| **Sanduhr**<br>`/zcar hourglass` | | | |
-| ![Animation: Der Sand einer Sanduhr rinnt, dann schneller, und wird oben rot, wenn wenig übrig ist](images/hourglass.gif) | | | |
+| **Sanduhr**<br>`/zcar hourglass` | **Vulkan**<br>`/zcar volcano` | | |
+| ![Animation: Der Sand einer Sanduhr rinnt, dann schneller, und wird oben rot, wenn wenig übrig ist](images/hourglass.gif) | ![Animation: Ein Vulkan raucht, die Lava steigt, er bricht aus, läuft über und beruhigt sich](images/volcano.gif) | | |
 
 ### Effekt über dem Prompt
 
-Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihre Art. Das Auto rast vorbei und springt, die Katze belauert ein Wollknäuel, der Welpe rennt einem hüpfenden Ball nach, und der Pinguin watschelt herein und rutscht auf dem Bauch davon. Die Rakete fliegt zwischen den Sternen, der Zug fährt unter seinem Rauch vorbei, Delfine springen aus den Wellen, und eine Flamme zündet die Kerzen der Reihe nach an. Die Eule fliegt herbei, schaut sich auf einem Ast um und fliegt wieder davon. Die Sanduhr rollt herein, bleibt in der Mitte stehen, bis ihr Sand durchgelaufen ist, und rollt weiter.
+Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihre Art. Das Auto rast vorbei und springt, die Katze belauert ein Wollknäuel, der Welpe rennt einem hüpfenden Ball nach, und der Pinguin watschelt herein und rutscht auf dem Bauch davon. Die Rakete fliegt zwischen den Sternen, der Zug fährt unter seinem Rauch vorbei, Delfine springen aus den Wellen, und eine Flamme zündet die Kerzen der Reihe nach an. Die Eule fliegt herbei, schaut sich auf einem Ast um und fliegt wieder davon. Die Sanduhr rollt herein, bleibt in der Mitte stehen, bis ihr Sand durchgelaufen ist, und rollt weiter. Der Vulkan füllt sich mit Lava, bis er ausbricht, schleudert Steine über den Boden, lässt die Lava hinablaufen und wird wieder still.
 
 ![Animation eines aus Punkten gezeichneten Autos, das über dem Prompt hin und her fährt und springt, rechts darunter Toggle Effect : /zcar effect](images/effect.gif)
 
 ![Animation einer aus Punkten gezeichneten Eule, die über dem Prompt herbeifliegt, sich auf einem Ast umschaut und wieder davonfliegt](images/effect-owl.gif)
 
 ![Animation einer aus Punkten gezeichneten Sanduhr, die hereinrollt, ihren Sand durchlaufen lässt und weiterrollt](images/effect-hourglass.gif)
+
+![Animation eines aus Punkten gezeichneten Vulkans, der ausbricht, Steine schleudert, Lava über den Boden laufen lässt und sich beruhigt](images/effect-volcano.gif)
 
 Die Figuren bewegen sich gleichmäßig schnell, egal wie viele Tokens verbraucht werden, und mit dem Licht wechselt auch die Figur. Das ist anfangs an; `/zcar effect` schaltet es aus und wieder ein, wie auch die Zeile unter der Figur sagt. Der [Hintergrund](#hintergrund-der-unterhaltung) wird für sich geschaltet. Die Figuren sind wie die Lichter der Statuszeile aus Punkten gezeichnet, in einem Terminal ohne Farbe als Silhouetten, in denen etwa Augen und Fenster frei bleiben. Sie nehmen bis zu acht Zeilen ein, diese Zeile mitgezählt, und erscheinen nicht bei weniger als sechs. Der Effekt erscheint nur im Terminal und hat keinen Knopf im Fenster der Einstellungen.
 
@@ -127,7 +129,7 @@ Gib in Claude Code `/zcar` ein, um das Einstellungsfenster zu öffnen. Änderung
 | `Hinzugefügte aus` | Alle hinzugefügten Elemente ausschalten (deine eigene `statusLine` bleibt) |
 | `Eigene Statuszeile ausblenden` / `Eigene Statuszeile einblenden` | Die Ausgabe deiner eigenen `statusLine`-Einstellung aus- oder einblenden |
 | `Farben: …` | Die beiden Farben ändern, die sich bei den Elementen abwechseln |
-| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → sign → scanner` |
+| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → sign → scanner` |
 | `Bei Abschluss melden (ab 1 min): …` | Die Meldung am Ende langer Arbeiten ein- / ausschalten |
 | `Sprache: …` | Der Reihe nach umschalten: `auto` (die Systemsprache) und die neun Sprachen |
 
@@ -179,6 +181,7 @@ Nach der Installation erscheint zunächst das Auto links über vier Zeilen. `/zc
 | Aquarium `/zcar fish` | Der Fisch ruht auf dem Sand | Schwimmt hin und her | Schwimmt schneller, mit mehr Blasen |
 | Zug `/zcar train` | Wartet am Bahnsteig | Fährt und stößt Rauch aus | Fährt schneller, mit einer längeren Rauchfahne |
 | Sanduhr `/zcar hourglass` | Der Sand steht still; oben liegt, was vom 5-Stunden-Limit übrig ist | Der Sand rinnt | Rinnt schneller, Körner springen hoch |
+| Vulkan `/zcar volcano` | Raucht nur; die Lava darin zeigt, wie viel vom Kontext belegt ist | Die Lava brodelt und spritzt aus dem Krater | Bricht aus, Lava läuft die Hänge hinab |
 
 `/zcar sign Heute wird geliefert / ganz ohne Bugs` zeigt deinen eigenen Text auf einer Anzeigetafel. Bei der Arbeit ziehen beide Zeilen gemeinsam nacheinander nach unten, oben, links und rechts durch und halten in der Mitte kurz an; in Ruhe bleiben sie dort stehen. Sie nehmen die beiden Farben der Elemente an und wechseln, anders als die übrigen Lichter, die Farbe nicht je nach Zustand. Eine Zeile fasst bis zu 30 Spalten, und eine einzige genügt. `/zcar sign` zeigt den gespeicherten Text wieder an.
 
@@ -284,7 +287,7 @@ Auch wenn nichts läuft, bleibt der Scanner an, um die Farbe zu zeigen, und die 
 
 Der Sitzungsstatus vor `tok/s` sagt dasselbe in Worten: in der Reihenfolge der Tabelle `waiting`, `ctx full`, `tool`, `done` und `5h low`, sonst `working` bei der Arbeit oder `idle` in Ruhe. So erkennst du den Zustand auch neben der Anzeigetafel, deren Farben sich nicht ändern, und in einem Terminal mit `NO_COLOR`. `tool` und seine Farbe bleiben nach dem Ende eines Werkzeugs noch eine Sekunde stehen, damit es bei kurzen Werkzeugen nicht flackert.
 
-Wenn der Kontext voll ist oder 90% des Fensters überschreitet oder das 5-Stunden-Limit knapp wird, ändert sich auch das Bild: Das Auto blinkt mit der Warnblinkanlage, die Kerze ist heruntergebrannt, und an der Rakete leuchtet die Tankanzeige, während ihre Flamme schwächer wird. Der Kaffee ist fast ausgetrunken, im Aquarium sinkt das Wasser, und neben dem Zug blinkt ein rotes Signal. In Ruhe leuchten die Lampen dauerhaft, statt zu blinken. Die anderen Lichter zeigen es nur mit Farbe und Worten. Bei der Sanduhr wird der obere Sand rot, sobald höchstens 15 % des 5-Stunden-Limits übrig sind.
+Wenn der Kontext voll ist oder 90% des Fensters überschreitet oder das 5-Stunden-Limit knapp wird, ändert sich auch das Bild: Das Auto blinkt mit der Warnblinkanlage, die Kerze ist heruntergebrannt, und an der Rakete leuchtet die Tankanzeige, während ihre Flamme schwächer wird. Der Kaffee ist fast ausgetrunken, im Aquarium sinkt das Wasser, und neben dem Zug blinkt ein rotes Signal. In Ruhe leuchten die Lampen dauerhaft, statt zu blinken. Die anderen Lichter zeigen es nur mit Farbe und Worten. Bei der Sanduhr wird der obere Sand rot, sobald höchstens 15 % des 5-Stunden-Limits übrig sind. Beim Vulkan läuft die Lava auch in Ruhe die Hänge hinab, sobald mindestens 90 % des Kontextfensters belegt sind.
 
 ### Was gezählt wird
 
@@ -352,7 +355,7 @@ Ein `/` beginnt eine neue Zeile, und eine Änderung erscheint nach etwa einer Se
 | `version` | Version von Codex |
 
 - Farben: zwei verschiedene aus `cyan teal amber blue purple pink` oder `off`
-- Licht: `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `puppy` (Welpe), `owl` (Eule), `coffee` (Kaffee), `fish` (Aquarium), `train` (Zug), `hourglass` (Sanduhr) oder `sign` (Anzeigetafel)
+- Licht: `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `puppy` (Welpe), `owl` (Eule), `coffee` (Kaffee), `fish` (Aquarium), `train` (Zug), `hourglass` (Sanduhr), `volcano` (Vulkan) oder `sign` (Anzeigetafel)
 - `$zcar sign eins / zwei`: zeigt deine eigenen Worte auf der Anzeigetafel, in einer oder zwei Zeilen mit je höchstens 30 Spalten.
 - Elemente, für die Codex keinen Wert sendet, zeigen `0` oder `--`.
 

@@ -1,5 +1,5 @@
 import { hash } from '../../shared/scene'
-import { BESIDE, type Backdrop, LEFT, TWINKLE, WIDTH, at, beside, blur, crescent, drawing, fill, linear, lower, many, radial, round, stars } from './kit'
+import { BESIDE, type Backdrop, LEFT, SWAY, TRUNK, TWINKLE, WIDTH, at, beside, blur, crescent, drawing, fill, linear, lower, many, palm, radial, round, stars, tuft } from './kit'
 
 /** Seconds from one turn of the glass to the next. */
 const LAP = 44
@@ -8,7 +8,7 @@ const MOON = 450
 
 // The sand is a block in each bulb that sinks or rises, and the bulb cuts it to
 // its shape. Turned over, the pile below lies as the sand above does at first.
-const STYLE = `${TWINKLE}${BESIDE}
+const STYLE = `${TWINKLE}${SWAY}${BESIDE}
 ${lower('moon', 150)}
 .turn{animation:turn ${LAP}s ease-in-out infinite}
 .above{animation:above ${LAP}s linear infinite}
@@ -18,7 +18,6 @@ ${lower('moon', 150)}
 .glow{animation:glow 5s ease-in-out infinite alternate}
 .drift{animation:drift 14s linear infinite}
 .walk{animation:walk 160s linear infinite}
-.sway{animation:sway 6s ease-in-out infinite alternate}
 .ripple{animation:ripple 5s ease-in-out infinite alternate}
 .step{animation:step 1.6s ease-in-out infinite alternate}
 @keyframes turn{0%,90%{transform:translateY(0) rotate(0deg)}92%{transform:translateY(-56px) rotate(0deg)}98%{transform:translateY(-56px) rotate(180deg)}to{transform:translateY(0) rotate(180deg)}}
@@ -29,7 +28,6 @@ ${lower('moon', 150)}
 @keyframes glow{from{opacity:0.7}to{opacity:1}}
 @keyframes drift{from{transform:translateX(-260px);opacity:0}25%,70%{opacity:0.5}to{transform:translateX(300px);opacity:0}}
 @keyframes walk{from{transform:translateX(-160px)}to{transform:translateX(1760px)}}
-@keyframes sway{from{transform:rotate(-2.5deg)}to{transform:rotate(3deg)}}
 @keyframes ripple{from{transform:translateX(-7px);opacity:0.45}to{transform:translateX(7px);opacity:0.9}}
 @keyframes step{from{transform:translateY(0)}to{transform:translateY(-3px)}}
 `
@@ -43,41 +41,6 @@ const camel = (x: number, delay: number) =>
   at(x, 0, [
     `<path class="step" style="animation-delay:${delay}s" d="M-24 -2L-22 -24C-24 -34 -16 -36 -11 -37C-8 -48 0 -48 3 -37C6 -48 14 -47 17 -36C24 -34 26 -42 28 -50L38 -51L39 -46L33 -44C32 -30 28 -24 20 -22L21 -2H18L15 -20H-14L-17 -2H-20L-19 -16L-21 -2Z"/>`,
   ])
-
-/** The leaves of a palm: how far each is turned, how long it is, and whether it hangs to the left. */
-const LEAVES = [
-  [-62, 0.8, false],
-  [-62, 0.8, true],
-  [-34, 1, false],
-  [-34, 1, true],
-  [-6, 1.05, false],
-  [-6, 1.05, true],
-  [24, 0.85, false],
-  [24, 0.85, true],
-] as const
-const LEAF = 'M0 0C26 -34 84 -40 128 14L112 8L110 22L94 4L88 18L74 -2L66 12L54 -5L44 6L34 -5Z'
-
-/** A palm whose foot is at `x`, `y`, its top `lean` to the side; its crown sways. */
-const palm = (x: number, y: number, height: number, lean: number, size: number, delay: number) =>
-  at(x, y, [
-    `<path fill="none" stroke="url(#trunk)" stroke-width="${round(17 * size)}" stroke-linecap="round" d="M0 0Q${round(lean * 0.1)} ${round(-height * 0.6)} ${lean} ${-height}"/>`,
-    `<path fill="none" stroke="#2c1a1c" stroke-width="${round(17 * size)}" stroke-dasharray="2 ${round(13 * size)}" opacity="0.45" d="M0 0Q${round(lean * 0.1)} ${round(-height * 0.6)} ${lean} ${-height}"/>`,
-    at(
-      lean,
-      -height,
-      [
-        `<g class="sway" style="animation-delay:${delay}s">${LEAVES.map(
-          ([turn, long, isLeft], i) =>
-            `<path fill="${i % 4 < 2 ? '#2f7a52' : '#1f5c44'}" transform="scale(${isLeft ? -long : long} ${long}) rotate(${turn})" d="${LEAF}"/>`,
-        ).join('')}<g fill="#8a5228"><circle cx="-9" cy="9" r="9"/><circle cx="8" cy="11" r="9"/><circle cy="17" r="8"/></g></g>`,
-      ],
-      size,
-    ),
-  ])
-
-/** Blades of grass that grow out of one place. */
-const tuft = (x: number, y: number, size: number) =>
-  at(x, y, ['<path fill="#3d8a58" d="M-4 0Q-20 -26 -34 -34Q-14 -30 -2 -6Q-10 -40 -14 -56Q2 -36 3 -6Q8 -36 20 -50Q14 -26 8 -4Q20 -22 36 -26Q18 -12 12 0Z"/>'], size)
 
 /** A pyramid on the horizon, the moon on its left side. */
 const pyramid = (x: number, foot: number, half: number, height: number) =>
@@ -97,7 +60,7 @@ export const HOURGLASS_BACKDROP: Backdrop = {
         linear('mid', [0, '#cc9460'], [1, '#6a4a50']),
         linear('near', [0, '#e2aa66'], [0.45, '#a06c48'], [1, '#4a3038']),
         linear('pool', [0, '#3f86a8'], [1, '#123a5c']),
-        '<linearGradient id="trunk" gradientUnits="userSpaceOnUse" x1="-10" y1="0" x2="14" y2="0"><stop offset="0" stop-color="#a87448"/><stop offset="1" stop-color="#5a3a2c"/></linearGradient>',
+        TRUNK,
         linear('sand', [0, '#ffdc8a'], [1, '#e09a3c']),
         '<linearGradient id="brass"><stop offset="0" stop-color="#6e4420"/><stop offset="0.35" stop-color="#e8b464"/><stop offset="1" stop-color="#5a3418"/></linearGradient>',
         '<linearGradient id="pane"><stop offset="0" stop-color="#cfe4ff" stop-opacity="0.34"/><stop offset="0.3" stop-color="#9cc0f0" stop-opacity="0.08"/><stop offset="1" stop-color="#cfe4ff" stop-opacity="0.26"/></linearGradient>',

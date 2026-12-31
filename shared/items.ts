@@ -159,6 +159,13 @@ function contextPercent(context: Facts['context']): number {
   return percent ?? (window ? (tokens / window) * 100 : 0)
 }
 
+/** The share of the context in use, 0 to 1; undefined while it is not known. */
+export function contextUsed({ context }: Facts): number | undefined {
+  if (context?.percent === undefined && !context?.window) return undefined
+
+  return Math.min(1, Math.max(0, contextPercent(context) / 100))
+}
+
 /** The share of the 5h limit from which it counts as nearly used up. */
 const LIMIT_LOW_PERCENT = 90
 /** It does as well if it will run out sooner than this, at the pace kept so far. */
