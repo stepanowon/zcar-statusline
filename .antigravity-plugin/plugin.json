@@ -1,7 +1,7 @@
 {
   "name": "zcar-statusline",
   "displayName": "zcar statusline",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "A status line for Antigravity CLI: a cat, an owl, a car, a campfire and other figures that take a new pose as the agent works, beside the model, context, weekly limit, Git and token speed. After installing, run /zcar on",
   "author": { "name": "stepanowon" },
   "homepage": "https://github.com/stepanowon/zcar-statusline",
