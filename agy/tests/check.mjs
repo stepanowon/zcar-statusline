@@ -274,3 +274,24 @@ test('a folder cannot send the terminal commands, and no email is kept', async (
   const kept = readdirSync(cache).filter(name => name.endsWith('.json')).map(name => readFileSync(join(cache, name), 'utf8')).join('')
   assert.doesNotMatch(kept, /example\.com/)
 })
+
+test('the compiled modules are kept, and the line is drawn where they cannot be', () => {
+  const show = () => {
+    const { status, stdout, stderr } = spawnSync(process.execPath, [join(root, 'agy/statusline.mjs')], {
+      input: JSON.stringify(payload()),
+      encoding: 'utf8',
+    })
+    assert.equal(status, 0, stderr)
+    assert.equal(stderr, '')
+    assert.match(strip(stdout), /Gemini/)
+  }
+  const compiled = join(cache, 'compiled')
+  show()
+  assert.ok(readdirSync(compiled).length > 0)
+  show()
+
+  // A file stands where the folder would go.
+  rmSync(compiled, { recursive: true })
+  writeFileSync(compiled, '')
+  show()
+})
