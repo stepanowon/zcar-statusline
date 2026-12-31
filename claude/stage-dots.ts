@@ -698,6 +698,38 @@ const RUN_SECONDS = 8
 /** The columns it rolls with each quarter of a turn. */
 const QUARTER = 6
 
+/** A palm, its crown as the wind lifts it and lets it go. */
+const PALM_CROWNS = [
+  ['  LLL   LLL  ', ' LPPPLPLPPPL ', 'LP  PPTPP  PL', 'P   PCTCP   P'],
+  [' LLLL   LLLL ', 'LPPPPLPLPPPPL', 'P   PPTPP   P', '   P CTC P   '],
+]
+const PALM_TRUNK = ['      T      ', '      R      ', '     T       ', '     R       ', '    TT       ']
+const PALM_PAINTS: Paints = {
+  L: [0x6c, 0xc8, 0x58],
+  P: [0x2c, 0x8c, 0x48],
+  C: [0x7c, 0x44, 0x1c],
+  T: [0xa8, 0x74, 0x48],
+  R: [0x80, 0x54, 0x34],
+}
+const PALM_HALF = 6
+/** The columns of the pool beside the palm on the left. */
+const POOL = 11
+
+/** Two palms on either side of the middle, and a pool, where there is room for them. */
+function oasis(stage: Dots, time: number, low: number) {
+  const { columns } = stage
+  const places = [Math.floor(columns * 0.18), Math.floor(columns * 0.83)]
+  // They keep clear of the glass as it stands.
+  if (places[0]! + PALM_HALF >= Math.floor(columns / 2) - GLASS_HALF - 1) return
+  places.forEach((place, i) => {
+    const isBack = i === 1
+    const crown = PALM_CROWNS[turnOf(time * 0.9 + i * 0.6, 2)]!
+    stage.sprite([...crown, ...PALM_TRUNK], place - PALM_HALF, low, PALM_PAINTS, isBack)
+  })
+  if (low === 0) return
+  for (let i = 0; i < POOL; i++) stage.put(places[0]! + 2 + i, 0, turnOf(i - time * 2, 4) === 0 ? SURFACE : WATER)
+}
+
 /** The hourglass rolls in, stands until its sand has run through, and rolls on. */
 const pour: Play = (stage, time) => {
   const middle = Math.floor(stage.columns / 2)
@@ -705,6 +737,7 @@ const pour: Play = (stage, time) => {
   const hasGround = stage.height > GLASS_HIGH
   const low = hasGround ? 1 : 0
   if (hasGround) stage.line(0, column => (hash(column, 3) > 0.25 ? GLASS.S : GLASS.L))
+  oasis(stage, time, low)
   const run = sat === undefined ? 0 : Math.min(1, sat / RUN_SECONDS)
   // Its sand is above as it comes, and below as it goes.
   const isGoing = off !== 0 && off > 0 !== isBack
