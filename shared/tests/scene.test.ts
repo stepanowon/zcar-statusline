@@ -4,6 +4,7 @@ import { CAMPFIRE } from '../campfire'
 import { CANDLE } from '../candle'
 import { CAT } from '../cat'
 import { COFFEE_MUG } from '../coffee'
+import { ECG } from '../ecg'
 import { FISH_TANK } from '../fish'
 import { HOURGLASS, PAINTS as GLASS } from '../hourglass'
 import { SCENES } from '../layout'
@@ -13,6 +14,7 @@ import { PUPPY } from '../puppy'
 import { ROCKET } from '../rocket'
 import { KITT } from '../kitt'
 import {
+  type Burning,
   FIRE_ROWS,
   type Scene,
   burn,
@@ -114,6 +116,7 @@ for (const [name, scene] of Object.entries({
   SEBAE,
   HOURGLASS,
   VOLCANO,
+  ECG,
 })) {
   test(`${name} moves at work and shows a signal, at rest as well`, () => {
     const frames = TIMES.map(time => JSON.stringify(drawCells(scene, FIRE_ROWS, { time, heat: 0.8 })))
@@ -308,8 +311,8 @@ test('some scenes warn in their pictures, at rest as well', () => {
   }
 })
 
-test('the puppy, the owl, the coffee, the fish, the train, the children, the hourglass and the volcano stand still at rest', () => {
-  for (const scene of [PUPPY, OWL, COFFEE_MUG, FISH_TANK, TRAIN, SEBAE, HOURGLASS, VOLCANO]) {
+test('the puppy, the owl, the coffee, the fish, the train, the children, the hourglass, the volcano and the heart stand still at rest', () => {
+  for (const scene of [PUPPY, OWL, COFFEE_MUG, FISH_TANK, TRAIN, SEBAE, HOURGLASS, VOLCANO, ECG]) {
     for (const draw of [drawCells, drawShades]) {
       for (const rows of [3, FIRE_ROWS]) {
         const asleep = JSON.stringify(draw(scene, rows, { time: 0, heat: 0 }))
@@ -492,6 +495,31 @@ test('the lava rises with the context, and runs over once it is nearly full', ()
     drawShades(VOLCANO, rows, { time: 1, heat: 0, used }).map(row => row.map(({ glyph }) => glyph).join(''))
   expect(text(0.1, 4)).toEqual(['       ~       ', '      / \\      ', '    _/   \\_    ', '  _/   o   \\_  '])
   expect(text(1, 3)).toEqual(['       ~       ', '    */ooo\\*    ', '  */ooooooo\\*  '])
+})
+
+test('the paper keeps the beats, closer and higher the more tokens, and is blank again at rest', () => {
+  let fire: Burning = { heat: 0, burnt: 0, swept: 0 }
+  /** Goes on for so many seconds, and tells the paper as it is then. */
+  const after = (seconds: number, isBusy: boolean, rate = 0) => {
+    for (let i = 0; i < seconds * 10; i++) fire = burn(fire, isBusy, rate, 100)
+
+    return fire.paper!.marks
+  }
+  const peaks = (marks: number[]) => marks.filter(mark => mark > 1)
+  const calm = after(8, true)
+  expect(peaks(calm).length).toBeLessThan(3)
+  expect(Math.max(...calm)).toBe(3)
+  // A moment later the calm beats are still there, beside the first hurried ones.
+  const turn = Array.from({ length: 20 }, () => after(0.1, true, 1e9))
+  expect(turn.some(marks => marks.includes(3) && Math.max(...marks) > 3)).toBe(true)
+  const hurried = after(5, true, 1e9)
+  expect(peaks(hurried).length).toBeGreaterThan(2)
+  expect(Math.max(...hurried)).toBe(5)
+  // The frames end once the fire is out; no beat may be left standing then.
+  while (fire.heat > 0) after(0.1, false)
+  expect(fire.paper!.marks.every(mark => mark === 0)).toBe(true)
+  const at = (moment: object) => JSON.stringify(drawCells(ECG, FIRE_ROWS, { time: 1, heat: 0, ...moment }))
+  expect(at({ paper: fire.paper })).toBe(at({}))
 })
 
 test('the children wait on their feet at rest, and bow to the floor at work', () => {

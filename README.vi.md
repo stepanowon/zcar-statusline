@@ -33,12 +33,12 @@ Cài đặt trong Claude Code bằng lệnh dưới đây. Yêu cầu và các c
 
 ### Hình nền cuộc trò chuyện
 
-![Ảnh động 17 hình nền lần lượt trượt qua, mỗi hình kèm lệnh của nó](images/backdrops.webp)
+![Ảnh động 18 hình nền lần lượt trượt qua, mỗi hình kèm lệnh của nó](images/backdrops.webp)
 
 <h3><details>
 <summary>Xem tất cả</summary>
 
-![Hình nền của 17 ánh sáng: ánh đỏ dưới thành phố, ô tô đen trên đường sa mạc, lửa trại, nến, cá heo bên hải đăng, tên lửa, chim cánh cụt, mèo trên mái nhà, cún con, cú mèo, tách cà phê, cá, tàu hơi nước, bé trai và bé gái cúi lạy trong sân nhà Hàn Quốc, đồng hồ cát trên sa mạc dưới trăng, khủng long ngắm núi lửa phun trào, và bảng chữ](images/backdrops.png)
+![Hình nền của 18 ánh sáng: ánh đỏ dưới thành phố, ô tô đen trên đường sa mạc, lửa trại, nến, cá heo bên hải đăng, tên lửa, chim cánh cụt, mèo trên mái nhà, cún con, cú mèo, tách cà phê, cá, tàu hơi nước, bé trai và bé gái cúi lạy trong sân nhà Hàn Quốc, đồng hồ cát trên sa mạc dưới trăng, khủng long ngắm núi lửa phun trào, gấu bông ngủ trong phòng bệnh cạnh máy theo dõi nhịp tim, và bảng chữ](images/backdrops.png)
 
 </details></h3>
 
@@ -67,12 +67,12 @@ Mọi khung cảnh đều tối nên ứng dụng chuyển sang chế độ tố
 | ![Ảnh động: chim cánh cụt lạch bạch trên băng rồi đứng lại ở giữa khi công việc kết thúc](images/penguin.gif) | ![Ảnh động: chú mèo đang ngủ thức dậy gõ bàn phím rồi ngủ lại khi công việc kết thúc](images/cat.gif) | ![Ảnh động: chú cún con ngủ bên quả bóng thức dậy đuổi theo bóng rồi ngủ lại khi công việc kết thúc](images/puppy.gif) | ![Ảnh động: chú cú mèo đang ngủ trên cành thức dậy ngó quanh rồi ngủ lại khi công việc kết thúc](images/owl.gif) |
 | **Cà phê**<br>`/zcar coffee` | **Bể cá**<br>`/zcar fish` | **Tàu hỏa**<br>`/zcar train` | **Bảng chữ**<br>`/zcar sign` |
 | ![Ảnh động: ly cà phê nguội bốc hơi, sôi trào rồi lắng xuống khi công việc kết thúc](images/coffee.gif) | ![Ảnh động: chú cá rời đáy bể để bơi rồi chìm xuống lại khi công việc kết thúc](images/fish.gif) | ![Ảnh động: tàu hơi nước nhả khói chạy đi rồi dừng lại khi công việc kết thúc](images/train.gif) | ![Ảnh động: hai dòng chữ của riêng bạn chạy trên bảng chữ xuống, lên, sang trái và sang phải](images/sign.gif) |
-| **Đồng hồ cát**<br>`/zcar hourglass` | **Núi lửa**<br>`/zcar volcano` | | |
-| ![Ảnh động: cát trong đồng hồ cát chảy, rồi nhanh hơn, và phần cát phía trên chuyển đỏ khi còn ít](images/hourglass.gif) | ![Ảnh động: núi lửa bốc khói, dung nham dâng lên, phun trào, tràn ra rồi lắng xuống](images/volcano.gif) | | |
+| **Đồng hồ cát**<br>`/zcar hourglass` | **Núi lửa**<br>`/zcar volcano` | **Điện tâm đồ**<br>`/zcar ecg` | |
+| ![Ảnh động: cát trong đồng hồ cát chảy, rồi nhanh hơn, và phần cát phía trên chuyển đỏ khi còn ít](images/hourglass.gif) | ![Ảnh động: núi lửa bốc khói, dung nham dâng lên, phun trào, tràn ra rồi lắng xuống](images/volcano.gif) | ![Ảnh động: trái tim đập bên đường điện tâm đồ, rồi nhanh hơn, và đường kẻ phẳng lại khi xong việc](images/ecg.gif) | |
 
 ### Hiệu ứng phía trên ô nhập
 
-Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hình chuyển động theo cách riêng. Ô tô lao qua và nhảy vọt, mèo rình cuộn len, cún con chạy theo quả bóng nảy, chim cánh cụt lạch bạch đi vào rồi trượt bằng bụng. Tên lửa bay giữa các vì sao, tàu hỏa nhả khói chạy qua, cá heo nhảy khỏi sóng, và một ngọn lửa lần lượt thắp các cây nến. Cú mèo bay đến, đậu trên cành ngó quanh rồi lại bay đi. Đồng hồ cát lăn vào, đứng giữa cho đến khi cát chảy hết rồi lăn đi. Núi lửa đầy dần dung nham đến khi phun trào, ném đá ra mặt đất, để dung nham chảy xuống rồi lại lặng yên.
+Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hình chuyển động theo cách riêng. Ô tô lao qua và nhảy vọt, mèo rình cuộn len, cún con chạy theo quả bóng nảy, chim cánh cụt lạch bạch đi vào rồi trượt bằng bụng. Tên lửa bay giữa các vì sao, tàu hỏa nhả khói chạy qua, cá heo nhảy khỏi sóng, và một ngọn lửa lần lượt thắp các cây nến. Cú mèo bay đến, đậu trên cành ngó quanh rồi lại bay đi. Đồng hồ cát lăn vào, đứng giữa cho đến khi cát chảy hết rồi lăn đi. Núi lửa đầy dần dung nham đến khi phun trào, ném đá ra mặt đất, để dung nham chảy xuống rồi lại lặng yên. Điện tâm đồ chạy ngang màn hình, vẽ một trái tim trên đường đi, rồi trái tim đầy lên và bắt đầu đập.
 
 ![Ảnh động ô tô vẽ bằng chấm chạy qua lại phía trên ô nhập và nhảy lên, bên dưới góc phải là dòng Toggle Effect : /zcar effect](images/effect.gif)
 
@@ -81,6 +81,8 @@ Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hì
 ![Ảnh động đồng hồ cát vẽ bằng chấm lăn vào, để cát chảy hết rồi lăn đi](images/effect-hourglass.gif)
 
 ![Ảnh động núi lửa vẽ bằng chấm phun trào, ném đá, để dung nham chảy trên mặt đất rồi lắng xuống](images/effect-volcano.gif)
+
+![Ảnh động điện tâm đồ vẽ bằng chấm chạy ngang, vẽ một trái tim rồi làm nó đập](images/effect-ecg.gif)
 
 Hình chuyển động với tốc độ đều, dù dùng bao nhiêu token, và đổi theo ánh sáng. Ban đầu tính năng này bật; dùng `/zcar effect` để tắt và bật lại, như dòng ngay dưới hình cũng nhắc. [Hình nền](#hình-nền-cuộc-trò-chuyện) được bật tắt riêng. Hình được vẽ bằng các chấm như ánh sáng trên dòng trạng thái, còn trong terminal không có màu thì được vẽ thành hình bóng, chừa trống các chi tiết như mắt và cửa sổ. Hình chiếm tối đa tám dòng, kể cả dòng nhắc đó, và không hiện nếu còn dưới sáu dòng. Hiệu ứng chỉ hiện trong terminal và không có nút trong bảng cài đặt.
 
@@ -129,7 +131,7 @@ Gõ `/zcar` trong Claude Code để mở bảng cài đặt. Thay đổi hiện 
 | `Tắt các mục đã thêm` | Tắt tất cả các mục đã thêm (`statusLine` của riêng bạn vẫn còn) |
 | `Ẩn dòng trạng thái của bạn` / `Hiện dòng trạng thái của bạn` | Ẩn hoặc hiện nội dung từ thiết lập `statusLine` của riêng bạn |
 | `Màu: …` | Đổi cặp màu tô xen kẽ cho các mục |
-| `Ánh sáng: …` | Chuyển lần lượt `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → sign → scanner` |
+| `Ánh sáng: …` | Chuyển lần lượt `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → sign → scanner` |
 | `Báo khi xong (từ 1 phút): …` | Bật / tắt thông báo khi công việc dài kết thúc |
 | `Ngôn ngữ: …` | Chuyển lần lượt giữa `auto` (ngôn ngữ hệ thống) và chín ngôn ngữ |
 
@@ -182,6 +184,7 @@ Khi mới cài đặt, chiếc ô tô hiện ở bốn hàng bên trái. `/zcar 
 | Tàu hỏa `/zcar train` | Chờ ở sân ga | Chạy và nhả khói | Chạy nhanh hơn, vệt khói dài hơn |
 | Đồng hồ cát `/zcar hourglass` | Cát đứng yên; phần cát phía trên là lượng còn lại của giới hạn 5 giờ | Cát chảy xuống | Chảy nhanh hơn, hạt cát bắn lên |
 | Núi lửa `/zcar volcano` | Chỉ bốc khói; dung nham bên trong là phần ngữ cảnh đã dùng | Dung nham sôi và bắn nhẹ từ miệng núi | Phun trào, dung nham chảy xuống sườn núi |
+| Điện tâm đồ `/zcar ecg` | Một đường phẳng | Trái tim đập, nhịp đều đặn trôi qua | Nhịp dày và cao hơn; những nhịp vừa qua vẫn còn thấy |
 
 `/zcar sign Hôm nay phát hành / không còn lỗi nào` đưa dòng chữ của riêng bạn lên bảng chữ. Khi làm việc, hai dòng cùng chạy lần lượt xuống, lên, sang trái, sang phải và dừng một chút ở giữa; khi nghỉ thì đứng yên ở giữa. Hai dòng dùng hai màu của các mục và, khác với các ánh sáng khác, không đổi màu theo trạng thái. Mỗi dòng tối đa 30 cột, chỉ viết một dòng cũng được. `/zcar sign` hiện lại chữ đã lưu.
 
@@ -355,7 +358,7 @@ Dấu `/` bắt đầu một dòng mới, và thay đổi sẽ hiện ra sau kho
 | `version` | Phiên bản Codex |
 
 - Màu: hai màu khác nhau trong `cyan teal amber blue purple pink`, hoặc `off`
-- Ánh sáng: `scanner` (mặc định), `kitt` / `car` (ô tô), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo), `puppy` (cún con), `owl` (cú mèo), `coffee` (cà phê), `fish` (bể cá), `train` (tàu hỏa), `hourglass` (đồng hồ cát), `volcano` (núi lửa) hoặc `sign` (bảng chữ)
+- Ánh sáng: `scanner` (mặc định), `kitt` / `car` (ô tô), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo), `puppy` (cún con), `owl` (cú mèo), `coffee` (cà phê), `fish` (bể cá), `train` (tàu hỏa), `hourglass` (đồng hồ cát), `volcano` (núi lửa), `ecg` (điện tâm đồ) hoặc `sign` (bảng chữ)
 - `$zcar sign một / hai`: hiện chữ của riêng bạn trên bảng, một hoặc hai dòng, mỗi dòng tối đa 30 cột.
 - Những mục mà Codex không gửi giá trị sẽ hiện `0` hoặc `--`.
 

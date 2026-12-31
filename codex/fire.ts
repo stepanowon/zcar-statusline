@@ -56,7 +56,7 @@ export function drawFire(
   /** How much of the limits is left or used, as far as it is known. */
   shares?: Pick<Moment, 'left' | 'used'>,
 ): Node {
-  const moment = { time: timeOf(scene, fire), heat: fire.heat, tint, ...shares }
+  const moment = { time: timeOf(scene, fire), heat: fire.heat, tint, paper: fire.paper, ...shares }
   const drawn = drawRows(drawCells(scene, rows, moment))
   if (!isColorless && countNodes(drawn) <= room) return drawn
 

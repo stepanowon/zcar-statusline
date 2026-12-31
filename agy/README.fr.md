@@ -62,7 +62,7 @@ Vous pouvez aussi l'utiliser depuis un clone. Lancez `/skills reload`, puis `/zc
 | `/zcar default` | Rétablit toutes les valeurs par défaut |
 | `/zcar remove` | Retire la ligne d'état des réglages |
 
-Figures: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `hourglass` `volcano` `sign`. La figure par défaut est `cat`.
+Figures: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `hourglass` `volcano` `ecg` `sign`. La figure par défaut est `cat`.
 
 | Élément | Affiche |
 | --- | --- |

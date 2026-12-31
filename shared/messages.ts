@@ -108,6 +108,7 @@ export const ENGLISH: Messages = {
     sebae: 'The children bow for the new year. /zcar scanner brings the scanner back.',
     hourglass: 'The hourglass is turned. /zcar scanner brings the scanner back.',
     volcano: 'The volcano is smoking. /zcar scanner brings the scanner back.',
+    ecg: 'The heart is beating. /zcar scanner brings the scanner back.',
     sign: 'The sign is up. /zcar sign one / two changes its words, /zcar scanner brings the scanner back.',
   },
   signLimits: max =>
@@ -175,6 +176,7 @@ export const MESSAGES: Record<Language, Messages> = {
       sebae: '한복을 입은 아이들이 새해 큰절을 올립니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
       hourglass: '모래시계를 뒤집었습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
       volcano: '화산에서 연기가 피어오릅니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
+      ecg: '심장이 뛰기 시작했습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
       sign: '전광판을 켰습니다. 문구는 /zcar sign 첫 줄 / 둘째 줄로 바꾸고, /zcar scanner로 스캐너로 돌아갑니다.',
     },
     signLimits: max =>
@@ -258,6 +260,7 @@ export const MESSAGES: Record<Language, Messages> = {
       sebae: '韓服の子どもたちが新年のお辞儀をします。/zcar scanner でスキャナーに戻ります。',
       hourglass: '砂時計をひっくり返しました。/zcar scanner でスキャナーに戻ります。',
       volcano: '火山から煙が上がっています。/zcar scanner でスキャナーに戻ります。',
+      ecg: '心臓が動き始めました。/zcar scanner でスキャナーに戻ります。',
       sign: '電光掲示板を点けました。文字は /zcar sign 1行目 / 2行目 で変更、/zcar scanner でスキャナーに戻ります。',
     },
     signLimits: max =>
@@ -341,6 +344,7 @@ export const MESSAGES: Record<Language, Messages> = {
       sebae: '穿韩服的孩子们正在行新年大礼。输入 /zcar scanner 可恢复扫描灯。',
       hourglass: '沙漏翻转了。输入 /zcar scanner 可恢复扫描灯。',
       volcano: '火山冒烟了。输入 /zcar scanner 可恢复扫描灯。',
+      ecg: '心脏开始跳动。输入 /zcar scanner 可恢复扫描灯。',
       sign: '电子屏已点亮。输入 /zcar sign 第一行 / 第二行 可更改文字，输入 /zcar scanner 可恢复扫描灯。',
     },
     signLimits: max =>
@@ -424,6 +428,7 @@ export const MESSAGES: Record<Language, Messages> = {
       sebae: 'Los niños hacen la reverencia de Año Nuevo. /zcar scanner recupera el escáner.',
       hourglass: 'El reloj de arena está en marcha. /zcar scanner recupera el escáner.',
       volcano: 'El volcán echa humo. /zcar scanner recupera el escáner.',
+      ecg: 'El corazón está latiendo. /zcar scanner recupera el escáner.',
       sign: 'El letrero está encendido. /zcar sign uno / dos cambia el texto y /zcar scanner recupera el escáner.',
     },
     signLimits: max =>
@@ -508,6 +513,7 @@ export const MESSAGES: Record<Language, Messages> = {
       sebae: 'As crianças fazem a reverência de Ano-Novo. /zcar scanner traz o scanner de volta.',
       hourglass: 'A ampulheta foi virada. /zcar scanner traz o scanner de volta.',
       volcano: 'O vulcão está soltando fumaça. /zcar scanner traz o scanner de volta.',
+      ecg: 'O coração está batendo. /zcar scanner traz o scanner de volta.',
       sign: 'O letreiro está aceso. /zcar sign um / dois muda o texto e /zcar scanner traz o scanner de volta.',
     },
     signLimits: max =>
@@ -592,6 +598,7 @@ export const MESSAGES: Record<Language, Messages> = {
       sebae: "Les enfants s'inclinent pour le Nouvel An. /zcar scanner rétablit le scanner.",
       hourglass: 'Le sablier est retourné. /zcar scanner rétablit le scanner.',
       volcano: 'Le volcan fume. /zcar scanner rétablit le scanner.',
+      ecg: 'Le cœur bat. /zcar scanner rétablit le scanner.',
       sign: 'Le panneau est allumé. /zcar sign un / deux change le texte, /zcar scanner rétablit le scanner.',
     },
     signLimits: max =>
@@ -677,6 +684,7 @@ export const MESSAGES: Record<Language, Messages> = {
       sebae: 'Die Kinder verbeugen sich zum neuen Jahr. /zcar scanner holt den Scanner zurück.',
       hourglass: 'Die Sanduhr ist umgedreht. /zcar scanner holt den Scanner zurück.',
       volcano: 'Der Vulkan raucht. /zcar scanner holt den Scanner zurück.',
+      ecg: 'Das Herz schlägt. /zcar scanner holt den Scanner zurück.',
       sign: 'Die Anzeigetafel leuchtet. /zcar sign eins / zwei ändert den Text, /zcar scanner holt den Scanner zurück.',
     },
     signLimits: max =>
@@ -760,6 +768,7 @@ export const MESSAGES: Record<Language, Messages> = {
       sebae: 'Các em nhỏ cúi lạy mừng năm mới. Gõ /zcar scanner để quay lại đèn quét.',
       hourglass: 'Đồng hồ cát đã được lật. Gõ /zcar scanner để quay lại đèn quét.',
       volcano: 'Núi lửa đang bốc khói. Gõ /zcar scanner để quay lại đèn quét.',
+      ecg: 'Trái tim đang đập. Gõ /zcar scanner để quay lại đèn quét.',
       sign: 'Bảng chữ đã bật. Gõ /zcar sign một / hai để đổi chữ, /zcar scanner để quay lại đèn quét.',
     },
     signLimits: max =>

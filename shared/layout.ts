@@ -3,6 +3,7 @@ import { CANDLE } from './candle'
 import { CAT } from './cat'
 import { COFFEE_MUG } from './coffee'
 import { type ColorPair, isPair } from './colors'
+import { ECG } from './ecg'
 import { FISH_TANK } from './fish'
 import { HOURGLASS } from './hourglass'
 import { ITEM_IDS, type ItemId } from './items'
@@ -44,6 +45,7 @@ export const LIGHTS = [
   'sebae',
   'hourglass',
   'volcano',
+  'ecg',
   'sign',
 ] as const
 export type Light = (typeof LIGHTS)[number]
@@ -114,6 +116,7 @@ export const SCENES = {
   sebae: SEBAE,
   hourglass: HOURGLASS,
   volcano: VOLCANO,
+  ecg: ECG,
   sign: undefined,
 }
 

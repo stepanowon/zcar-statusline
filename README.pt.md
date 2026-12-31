@@ -33,12 +33,12 @@ Instale no Claude Code com o comando abaixo. Os requisitos e outras formas de in
 
 ### Fundo da conversa
 
-![Animação em que os 17 fundos passam um a um, cada um com o seu comando](images/backdrops.webp)
+![Animação em que os 18 fundos passam um a um, cada um com o seu comando](images/backdrops.webp)
 
 <h3><details>
 <summary>Ver todos</summary>
 
-![Os fundos das 17 luzes: uma luz vermelha sob uma cidade, um carro preto em uma estrada no deserto, uma fogueira, velas, golfinhos junto a um farol, um foguete, pinguins, um gato no telhado, um cachorrinho, uma coruja, uma xícara de café, peixes, um trem a vapor, um menino e uma menina que se curvam no pátio de uma casa coreana, uma ampulheta em um deserto ao luar, dinossauros olhando um vulcão em erupção, e um letreiro](images/backdrops.png)
+![Os fundos das 18 luzes: uma luz vermelha sob uma cidade, um carro preto em uma estrada no deserto, uma fogueira, velas, golfinhos junto a um farol, um foguete, pinguins, um gato no telhado, um cachorrinho, uma coruja, uma xícara de café, peixes, um trem a vapor, um menino e uma menina que se curvam no pátio de uma casa coreana, uma ampulheta em um deserto ao luar, dinossauros olhando um vulcão em erupção, um urso de pelúcia dormindo no hospital ao lado do seu monitor cardíaco, e um letreiro](images/backdrops.png)
 
 </details></h3>
 
@@ -67,12 +67,12 @@ São os desenhos que aparecem na linha de status. Como cada um se move em cada e
 | ![Animação: um pinguim anda gingando no gelo e para no centro quando o trabalho termina](images/penguin.gif) | ![Animação: um gato adormecido acorda para digitar e volta a dormir quando o trabalho termina](images/cat.gif) | ![Animação: um cachorrinho que dorme ao lado da bola acorda para correr atrás dela e volta a dormir quando o trabalho termina](images/puppy.gif) | ![Animação: uma coruja que dorme no galho acorda para olhar ao redor e volta a dormir quando o trabalho termina](images/owl.gif) |
 | **Café**<br>`/zcar coffee` | **Aquário**<br>`/zcar fish` | **Trem**<br>`/zcar train` | **Letreiro**<br>`/zcar sign` |
 | ![Animação: um café frio começa a soltar vapor, transborda e se acalma quando o trabalho termina](images/coffee.gif) | ![Animação: um peixe deixa a areia para nadar e volta ao fundo quando o trabalho termina](images/fish.gif) | ![Animação: um trem a vapor parte soltando fumaça e para quando o trabalho termina](images/train.gif) | ![Animação: duas linhas do seu próprio texto passam por um letreiro para baixo, para cima, para a esquerda e para a direita](images/sign.gif) |
-| **Ampulheta**<br>`/zcar hourglass` | **Vulcão**<br>`/zcar volcano` | | |
-| ![Animação: a areia de uma ampulheta escorre, depois mais rápido, e fica vermelha em cima quando resta pouca](images/hourglass.gif) | ![Animação: um vulcão solta fumaça, a lava sobe, ele entra em erupção, transborda e se acalma](images/volcano.gif) | | |
+| **Ampulheta**<br>`/zcar hourglass` | **Vulcão**<br>`/zcar volcano` | **Eletrocardiograma**<br>`/zcar ecg` | |
+| ![Animação: a areia de uma ampulheta escorre, depois mais rápido, e fica vermelha em cima quando resta pouca](images/hourglass.gif) | ![Animação: um vulcão solta fumaça, a lava sobe, ele entra em erupção, transborda e se acalma](images/volcano.gif) | ![Animação: um coração bate ao lado do seu traçado, depois mais rápido, e a linha fica plana quando o trabalho termina](images/ecg.gif) | |
 
 ### Efeito acima do prompt
 
-A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O carro passa correndo e salta, o gato persegue um novelo, o cachorrinho corre atrás de uma bola que quica e o pinguim entra gingando e desliza de barriga. O foguete voa entre as estrelas, o trem passa soltando fumaça, golfinhos saltam das ondas e uma chama acende as velas uma a uma. A coruja chega voando, olha ao redor de um galho e vai embora voando. A ampulheta entra rolando, fica no centro até a areia escorrer toda e sai rolando. O vulcão se enche de lava até entrar em erupção, lança rochas pelo chão, deixa a lava escorrer e volta a se acalmar.
+A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O carro passa correndo e salta, o gato persegue um novelo, o cachorrinho corre atrás de uma bola que quica e o pinguim entra gingando e desliza de barriga. O foguete voa entre as estrelas, o trem passa soltando fumaça, golfinhos saltam das ondas e uma chama acende as velas uma a uma. A coruja chega voando, olha ao redor de um galho e vai embora voando. A ampulheta entra rolando, fica no centro até a areia escorrer toda e sai rolando. O vulcão se enche de lava até entrar em erupção, lança rochas pelo chão, deixa a lava escorrer e volta a se acalmar. O eletrocardiograma cruza a tela e desenha no caminho um coração, que se enche e começa a bater.
 
 ![Animação de um carro desenhado em pontos que vai e volta acima do prompt e salta, com Toggle Effect : /zcar effect abaixo à direita](images/effect.gif)
 
@@ -81,6 +81,8 @@ A figura da sua luz aparece acima do prompt, e cada uma se move do seu jeito. O 
 ![Animação de uma ampulheta desenhada em pontos que entra rolando, deixa escorrer toda a areia e sai rolando](images/effect-hourglass.gif)
 
 ![Animação de um vulcão desenhado em pontos que entra em erupção, lança rochas, deixa a lava correr pelo chão e se acalma](images/effect-volcano.gif)
+
+![Animação de um eletrocardiograma desenhado em pontos que cruza a tela, desenha um coração e o faz bater](images/effect-ecg.gif)
 
 As figuras movem-se em velocidade constante, não importa quantos tokens sejam usados, e mudam junto com a luz. Começa ativado; `/zcar effect` o desativa e ativa de novo, como diz também a linha abaixo da figura. O [fundo](#fundo-da-conversa) é ativado e desativado à parte. As figuras são desenhadas em pontos, como as luzes da linha de status, e, em um terminal sem cores, como silhuetas, com olhos, janelas e outros detalhes vazados. Ocupam até oito linhas, incluindo essa, e não aparecem com menos de seis. Só aparece em um terminal e não tem botão no painel.
 
@@ -129,7 +131,7 @@ Digite `/zcar` no Claude Code para abrir o painel de configuração. As mudança
 | `Desligar os adicionados` | Desligar todos os itens adicionados (seu próprio `statusLine` continua) |
 | `Ocultar sua linha de status` / `Mostrar sua linha de status` | Ocultar ou mostrar a saída do seu próprio `statusLine` |
 | `Cores: …` | Mudar as duas cores que se alternam nos itens |
-| `Luz: …` | Percorrer `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → sign → scanner` |
+| `Luz: …` | Percorrer `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → sign → scanner` |
 | `Avisar ao terminar (1 min+): …` | Ativar / desativar o aviso ao fim de um trabalho longo |
 | `Idioma: …` | Percorrer `auto` (o idioma do sistema) e os nove idiomas |
 
@@ -182,6 +184,7 @@ Logo após a instalação aparece o carro, nas quatro linhas da esquerda. `/zcar
 | Trem `/zcar train` | Espera na plataforma | Anda soltando fumaça | Anda mais rápido, com um rastro de fumaça maior |
 | Ampulheta `/zcar hourglass` | A areia está parada; a de cima é o que resta do limite de 5 h | A areia escorre | Escorre mais rápido, com grãos saltando |
 | Vulcão `/zcar volcano` | Só solta fumaça; a lava dentro dele é o contexto usado | A lava ferve e espirra da cratera | Entra em erupção e a lava desce pelas encostas |
+| Eletrocardiograma `/zcar ecg` | Uma linha plana | O coração bate e passam batimentos regulares | Os batimentos ficam mais próximos e altos; os de há pouco ainda aparecem |
 
 `/zcar sign Hoje tem entrega / sem nenhum bug` coloca seu próprio texto em um letreiro. Durante o trabalho, as duas linhas passam juntas para baixo, para cima, para a esquerda e para a direita, com uma pausa no centro; em repouso ficam ali. Elas usam as duas cores dos itens e, ao contrário das outras luzes, não mudam de cor conforme o estado. Cada linha tem até 30 colunas, e uma só já basta. `/zcar sign` mostra de novo o texto salvo.
 
@@ -355,7 +358,7 @@ Uma `/` começa uma nova linha, e as mudanças aparecem em cerca de um segundo.
 | `version` | Versão do Codex |
 
 - Cores: duas diferentes entre `cyan teal amber blue purple pink`, ou `off`
-- Luz: `scanner` (padrão), `kitt` / `car` (carro), `fire`, `candle`, `wave` (ondas), `rocket` (foguete), `penguin` (pinguim), `cat` (gato), `puppy` (cachorrinho), `owl` (coruja), `coffee` (café), `fish` (aquário), `train` (trem), `hourglass` (ampulheta), `volcano` (vulcão) ou `sign` (letreiro)
+- Luz: `scanner` (padrão), `kitt` / `car` (carro), `fire`, `candle`, `wave` (ondas), `rocket` (foguete), `penguin` (pinguim), `cat` (gato), `puppy` (cachorrinho), `owl` (coruja), `coffee` (café), `fish` (aquário), `train` (trem), `hourglass` (ampulheta), `volcano` (vulcão), `ecg` (eletrocardiograma) ou `sign` (letreiro)
 - `$zcar sign um / dois`: mostra suas próprias palavras no letreiro, em uma ou duas linhas de até 30 colunas cada.
 - Itens para os quais o Codex não envia valor mostram `0` ou `--`.
 

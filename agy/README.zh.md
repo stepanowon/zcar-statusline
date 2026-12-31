@@ -62,7 +62,7 @@ node zcar-statusline/agy/zcar.mjs install
 | `/zcar default` | 全部恢复默认值 |
 | `/zcar remove` | 从设置中移除状态栏 |
 
-图案: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `hourglass` `volcano` `sign`. 默认为 `cat`。
+图案: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `hourglass` `volcano` `ecg` `sign`. 默认为 `cat`。
 
 | 项目 | 显示内容 |
 | --- | --- |

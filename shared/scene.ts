@@ -1,3 +1,4 @@
+import { BLANK, type Paper, feed } from './paper'
 import { rateLevel } from './rate'
 import { type Ramp, type Rgb, hex, mix, ramp } from './rgb'
 import { type Tint, tintRamp, tintRgb } from './tint'
@@ -51,11 +52,12 @@ function paceFor(heat: number): number {
   return MIN_PACE + (MAX_PACE - MIN_PACE) * heat
 }
 
+/** How far the heat is from that of plain work to that of the most tokens, 0 to 1. */
+export const levelOf = (heat: number) => clamp((heat - BASE_HEAT) / (1 - BASE_HEAT))
+
 /** How far a light sweeps in a second: the more tokens, the farther. */
 function sweepFor(heat: number): number {
-  const level = clamp((heat - BASE_HEAT) / (1 - BASE_HEAT))
-
-  return MIN_SWEEP + (MAX_SWEEP - MIN_SWEEP) * level
+  return MIN_SWEEP + (MAX_SWEEP - MIN_SWEEP) * levelOf(heat)
 }
 
 /**
@@ -63,11 +65,19 @@ function sweepFor(heat: number): number {
  * sweeping light has passed. That is summed up here, as a light placed by the
  * time and its speed would jump whenever the speed changes.
  */
-export type Burning = { heat: number; burnt: number; swept: number }
+export type Burning = {
+  heat: number
+  burnt: number
+  swept: number
+  /** The heartbeat's paper, which keeps what went on. */
+  paper?: Paper
+}
+/** The heat above which a heart beats: early enough below it for its last beat to leave the paper. */
+const BEATING_HEAT = 0.35
 
 /** The fire `elapsed` milliseconds on; it catches faster than it dies down. */
 export function burn(
-  { heat, burnt, swept }: Burning,
+  { heat, burnt, swept, paper = BLANK }: Burning,
   isBusy: boolean,
   rate: number,
   elapsed: number,
@@ -80,6 +90,7 @@ export function burn(
     heat: isBusy || eased >= 0.04 ? eased : 0,
     burnt: burnt + (paceFor(eased) * elapsed) / 1000,
     swept: swept + (sweepFor(eased) * elapsed) / 1000,
+    paper: feed(paper, eased > BEATING_HEAT, levelOf(eased), elapsed),
   }
 }
 
@@ -103,6 +114,8 @@ export type Moment = {
   left?: number
   /** The share of the context in use, 0 to 1; undefined until it is known. */
   used?: number
+  /** The heartbeat's paper, where one is kept. */
+  paper?: Paper
 }
 
 /** Something that burns, drawn from what is seen at each point of it. */

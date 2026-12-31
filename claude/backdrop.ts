@@ -5,6 +5,7 @@ import { CAMPFIRE_BACKDROP } from './backdrops/campfire'
 import { CANDLE_BACKDROP } from './backdrops/candle'
 import { CAT_BACKDROP } from './backdrops/cat'
 import { COFFEE_BACKDROP } from './backdrops/coffee'
+import { ECG_BACKDROP } from './backdrops/ecg'
 import { FISH_BACKDROP } from './backdrops/fish'
 import { HOURGLASS_BACKDROP } from './backdrops/hourglass'
 import type { Backdrop } from './backdrops/kit'
@@ -38,6 +39,7 @@ export const BACKDROPS: Record<Light, Backdrop> = {
   sebae: SEBAE_BACKDROP,
   hourglass: HOURGLASS_BACKDROP,
   volcano: VOLCANO_BACKDROP,
+  ecg: ECG_BACKDROP,
   sign: SIGN_BACKDROP,
 }
 

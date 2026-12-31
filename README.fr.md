@@ -33,12 +33,12 @@ Installez-le dans Claude Code avec la commande ci-dessous. Les prérequis et les
 
 ### Arrière-plan de la conversation
 
-![Animation où les 17 arrière-plans défilent un à un, chacun avec sa commande](images/backdrops.webp)
+![Animation où les 18 arrière-plans défilent un à un, chacun avec sa commande](images/backdrops.webp)
 
 <h3><details>
 <summary>Tout afficher</summary>
 
-![Les arrière-plans des 17 lumières : une lumière rouge sous une ville, une voiture noire sur une route du désert, un feu de camp, des bougies, des dauphins près d'un phare, une fusée, des pingouins, un chat sur un toit, un chiot, un hibou, une tasse de café, des poissons, un train à vapeur, un garçon et une fille qui s'inclinent dans la cour d'une maison coréenne, un sablier dans un désert au clair de lune, des dinosaures devant un volcan en éruption, et un panneau](images/backdrops.png)
+![Les arrière-plans des 18 lumières : une lumière rouge sous une ville, une voiture noire sur une route du désert, un feu de camp, des bougies, des dauphins près d'un phare, une fusée, des pingouins, un chat sur un toit, un chiot, un hibou, une tasse de café, des poissons, un train à vapeur, un garçon et une fille qui s'inclinent dans la cour d'une maison coréenne, un sablier dans un désert au clair de lune, des dinosaures devant un volcan en éruption, un ours en peluche endormi à l'hôpital près de son moniteur cardiaque, et un panneau](images/backdrops.png)
 
 </details></h3>
 
@@ -67,12 +67,12 @@ Ce sont les dessins affichés dans la ligne d'état. Leurs mouvements selon l'é
 | ![Animation : un manchot se dandine sur la glace et s'arrête au centre à la fin du travail](images/penguin.gif) | ![Animation : un chat endormi se réveille pour taper au clavier et se rendort à la fin du travail](images/cat.gif) | ![Animation : un chiot endormi à côté de sa balle se réveille pour courir après elle et se rendort à la fin du travail](images/puppy.gif) | ![Animation : un hibou endormi sur sa branche se réveille pour regarder autour de lui et se rendort à la fin du travail](images/owl.gif) |
 | **Café**<br>`/zcar coffee` | **Aquarium**<br>`/zcar fish` | **Train**<br>`/zcar train` | **Panneau**<br>`/zcar sign` |
 | ![Animation : un café froid se met à fumer, déborde et se calme à la fin du travail](images/coffee.gif) | ![Animation : un poisson quitte le sable pour nager et y redescend à la fin du travail](images/fish.gif) | ![Animation : un train à vapeur démarre en fumant et s'arrête à la fin du travail](images/train.gif) | ![Animation : deux lignes de votre propre texte défilent sur un panneau vers le bas, le haut, la gauche et la droite](images/sign.gif) |
-| **Sablier**<br>`/zcar hourglass` | **Volcan**<br>`/zcar volcano` | | |
-| ![Animation : le sable d'un sablier s'écoule, puis plus vite, et devient rouge en haut quand il en reste peu](images/hourglass.gif) | ![Animation : un volcan fume, la lave monte, il entre en éruption, déborde puis se calme](images/volcano.gif) | | |
+| **Sablier**<br>`/zcar hourglass` | **Volcan**<br>`/zcar volcano` | **Électrocardiogramme**<br>`/zcar ecg` | |
+| ![Animation : le sable d'un sablier s'écoule, puis plus vite, et devient rouge en haut quand il en reste peu](images/hourglass.gif) | ![Animation : un volcan fume, la lave monte, il entre en éruption, déborde puis se calme](images/volcano.gif) | ![Animation : un cœur bat à côté de son tracé, puis plus vite, et la ligne devient plate à la fin du travail](images/ecg.gif) | |
 
 ### Effet au-dessus du prompt
 
-La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa façon. La voiture file et bondit, le chat guette une pelote de laine, le chiot court après une balle qui rebondit, et le pingouin arrive en se dandinant puis glisse sur le ventre. La fusée vole entre les étoiles, le train passe sous sa fumée, des dauphins sautent hors des vagues et une flamme allume les bougies une à une. Le hibou arrive en volant, regarde autour de lui depuis une branche, puis repart. Le sablier arrive en roulant, reste au milieu le temps que son sable s'écoule, puis repart en roulant. Le volcan se remplit de lave jusqu'à l'éruption, projette des roches au sol, laisse couler la lave puis se rendort.
+La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa façon. La voiture file et bondit, le chat guette une pelote de laine, le chiot court après une balle qui rebondit, et le pingouin arrive en se dandinant puis glisse sur le ventre. La fusée vole entre les étoiles, le train passe sous sa fumée, des dauphins sautent hors des vagues et une flamme allume les bougies une à une. Le hibou arrive en volant, regarde autour de lui depuis une branche, puis repart. Le sablier arrive en roulant, reste au milieu le temps que son sable s'écoule, puis repart en roulant. Le volcan se remplit de lave jusqu'à l'éruption, projette des roches au sol, laisse couler la lave puis se rendort. L'électrocardiogramme traverse l'écran et dessine en chemin un cœur, qui se remplit et se met à battre.
 
 ![Animation d'une voiture dessinée en points qui va et vient au-dessus du prompt et bondit, avec Toggle Effect : /zcar effect en dessous à droite](images/effect.gif)
 
@@ -81,6 +81,8 @@ La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa fa�
 ![Animation d'un sablier dessiné en points qui arrive en roulant, laisse couler tout son sable et repart](images/effect-hourglass.gif)
 
 ![Animation d'un volcan dessiné en points qui entre en éruption, projette des roches, laisse couler la lave au sol puis se calme](images/effect-volcano.gif)
+
+![Animation d'un électrocardiogramme dessiné en points qui traverse l'écran, dessine un cœur et le fait battre](images/effect-ecg.gif)
 
 Les figures avancent à vitesse constante, quel que soit le nombre de tokens utilisés, et changent avec la lumière. C'est activé au départ ; `/zcar effect` le désactive puis le réactive, comme le rappelle la ligne sous la figure. L'[arrière-plan](#arrière-plan-de-la-conversation) s'active et se désactive séparément. Les figures sont dessinées en points, comme les lumières de la ligne d'état, et, dans un terminal sans couleur, en silhouettes où les yeux, les fenêtres et d'autres détails restent vides. Elles prennent jusqu'à huit lignes, celle-ci comprise, et ne s'affichent pas avec moins de six. L'effet ne s'affiche que dans un terminal et n'a pas de bouton dans le panneau.
 
@@ -129,7 +131,7 @@ Saisissez `/zcar` dans Claude Code pour ouvrir le panneau de configuration. Les 
 | `Désactiver les ajouts` | Désactiver tous les éléments ajoutés (votre propre `statusLine` reste affiché) |
 | `Masquer votre ligne d'état` / `Afficher votre ligne d'état` | Masquer ou afficher la sortie de votre propre `statusLine` |
 | `Couleurs: …` | Changer les deux couleurs qui alternent sur les éléments |
-| `Lumière: …` | Parcourir `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → sign → scanner` |
+| `Lumière: …` | Parcourir `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → sign → scanner` |
 | `Notifier à la fin (1 min+): …` | Activer / désactiver la notification à la fin d'un long travail |
 | `Langue : …` | Parcourir `auto` (la langue du système) et les neuf langues |
 
@@ -182,6 +184,7 @@ Juste après l'installation, la voiture s'affiche sur les quatre rangées de gau
 | Train `/zcar train` | Attend à quai | Roule en crachant de la fumée | Roule plus vite, avec une plus longue traînée de fumée |
 | Sablier `/zcar hourglass` | Le sable est immobile ; celui du haut est ce qui reste de la limite de 5 h | Le sable s'écoule | S'écoule plus vite, des grains sautent |
 | Volcan `/zcar volcano` | Il fume seulement ; la lave à l'intérieur est la part du contexte utilisée | La lave bout et jaillit un peu du cratère | Entre en éruption, la lave coule sur ses pentes |
+| Électrocardiogramme `/zcar ecg` | Une ligne plate | Le cœur bat, des battements réguliers défilent | Les battements se resserrent et montent ; ceux d'il y a un instant restent visibles |
 
 `/zcar sign On livre ce soir / sans aucun bug` affiche votre propre texte sur un panneau. Pendant le travail, les deux lignes défilent ensemble vers le bas, le haut, la gauche puis la droite, avec une pause au centre ; au repos, elles y restent. Elles prennent les deux couleurs des éléments et, contrairement aux autres lumières, ne changent pas de couleur selon l'état. Une ligne compte 30 colonnes au plus, et une seule suffit. `/zcar sign` réaffiche le texte enregistré.
 
@@ -355,7 +358,7 @@ Un `/` commence une nouvelle ligne, et un changement apparaît au bout d'une sec
 | `version` | Version de Codex |
 
 - Couleurs : deux couleurs différentes parmi `cyan teal amber blue purple pink`, ou `off`
-- Lumière : `scanner` (par défaut), `kitt` / `car` (voiture), `fire` (feu de camp), `candle` (bougie), `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat), `puppy` (chiot), `owl` (hibou), `coffee` (café), `fish` (aquarium), `train` (train), `hourglass` (sablier), `volcano` (volcan) ou `sign` (panneau)
+- Lumière : `scanner` (par défaut), `kitt` / `car` (voiture), `fire` (feu de camp), `candle` (bougie), `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat), `puppy` (chiot), `owl` (hibou), `coffee` (café), `fish` (aquarium), `train` (train), `hourglass` (sablier), `volcano` (volcan), `ecg` (électrocardiogramme) ou `sign` (panneau)
 - `$zcar sign un / deux` : affiche vos propres mots sur le panneau, sur une ou deux lignes de 30 colonnes au plus chacune.
 - Les éléments pour lesquels Codex n'envoie pas de valeur affichent `0` ou `--`.
 

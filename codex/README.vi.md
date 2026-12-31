@@ -70,7 +70,7 @@ Dấu `/` bắt đầu một dòng mới, và thay đổi sẽ hiện ra sau kho
 
 - Các mục: dấu `/` bắt đầu một dòng mới, tối đa bốn dòng. Codex chỉ hiện tối đa ba hàng của dòng trạng thái, vì vậy các mục ở dòng thứ ba và thứ tư nằm tiếp sau chi phí. `off` chỉ hiện ánh đèn, token và chi phí.
 - Màu: hai màu khác nhau, hoặc `off`. `cyan teal amber blue purple pink`
-- Ánh sáng: `scanner` (mặc định), `fire` (lửa trại) hoặc `candle` (nến). Lửa trại và nến chiếm ba hàng bên trái, các mục ở hàng 1–2 bên phải, còn token và chi phí ở hàng 3. `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo), `puppy` (cún con), `owl` (cú mèo), `coffee` (cà phê), `fish` (bể cá), `train` (tàu hỏa), `sebae` / `bow` (lạy mừng năm mới), `hourglass` (đồng hồ cát), `volcano` (núi lửa): chúng cũng chiếm ba hàng bên trái. `kitt` / `car` (ô tô gắn đèn quét ở mũi xe) cũng chiếm ba hàng bên trái.
+- Ánh sáng: `scanner` (mặc định), `fire` (lửa trại) hoặc `candle` (nến). Lửa trại và nến chiếm ba hàng bên trái, các mục ở hàng 1–2 bên phải, còn token và chi phí ở hàng 3. `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo), `puppy` (cún con), `owl` (cú mèo), `coffee` (cà phê), `fish` (bể cá), `train` (tàu hỏa), `sebae` / `bow` (lạy mừng năm mới), `hourglass` (đồng hồ cát), `volcano` (núi lửa), `ecg` (điện tâm đồ): chúng cũng chiếm ba hàng bên trái. `kitt` / `car` (ô tô gắn đèn quét ở mũi xe) cũng chiếm ba hàng bên trái.
 - `$zcar sign một / hai`: hiện chữ của riêng bạn trên bảng, một hoặc hai dòng, mỗi dòng tối đa 30 cột.
 - Các mục mà Codex không gửi giá trị sẽ hiện `0` hoặc `--`.
 - Nếu Git cũ hơn 2.26 thì `diff` không hiển thị: trước khi đọc diff, zcar đọc cấu hình Git, việc này cần Git 2.26 trở lên.

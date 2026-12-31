@@ -33,12 +33,12 @@ Install it in Claude Code with the command below. Requirements and other ways to
 
 ### Backdrop
 
-![Animation in which the 17 backdrops slide by one at a time, each with its command](images/backdrops.webp)
+![Animation in which the 18 backdrops slide by one at a time, each with its command](images/backdrops.webp)
 
 <h3><details>
 <summary>Show all</summary>
 
-![The backdrops of the 17 lights: a red light below a city, a black car on a desert road, a campfire, candles, dolphins by a lighthouse, a rocket, penguins, a cat on a roof, a puppy, an owl, a cup of coffee, fish, a steam train, a boy and a girl bowing in the yard of a Korean house, an hourglass in a moonlit desert, dinosaurs watching a volcano erupt, and a sign](images/backdrops.png)
+![The backdrops of the 18 lights: a red light below a city, a black car on a desert road, a campfire, candles, dolphins by a lighthouse, a rocket, penguins, a cat on a roof, a puppy, an owl, a cup of coffee, fish, a steam train, a boy and a girl bowing in the yard of a Korean house, an hourglass in a moonlit desert, dinosaurs watching a volcano erupt, a teddy bear asleep in a hospital room beside its heart monitor, and a sign](images/backdrops.png)
 
 </details></h3>
 
@@ -67,12 +67,12 @@ These are the pictures shown in the status line. How each one moves in each stat
 | ![Animation: a penguin waddles over the ice and stands in the middle when the work ends](images/penguin.gif) | ![Animation: a sleeping cat wakes to type on a keyboard and falls asleep again when the work ends](images/cat.gif) | ![Animation: a puppy asleep beside its ball wakes to run after it and falls asleep again when the work ends](images/puppy.gif) | ![Animation: an owl asleep on its branch wakes to look about and falls asleep again when the work ends](images/owl.gif) |
 | **Coffee**<br>`/zcar coffee` | **Fish tank**<br>`/zcar fish` | **Train**<br>`/zcar train` | **Sign**<br>`/zcar sign` |
 | ![Animation: cold coffee starts to steam, boils over and calms down when the work ends](images/coffee.gif) | ![Animation: a fish leaves the sand to swim and sinks back when the work ends](images/fish.gif) | ![Animation: a steam train sets off, puffing smoke, and stops when the work ends](images/train.gif) | ![Animation: two lines of your own words pass over a sign, down, up, left and right](images/sign.gif) |
-| **Hourglass**<br>`/zcar hourglass` | **Volcano**<br>`/zcar volcano` | | |
-| ![Animation: the sand of an hourglass runs, then faster, and turns red above when little is left](images/hourglass.gif) | ![Animation: a volcano smokes, its lava rises, it erupts and runs over, and calms down](images/volcano.gif) | | |
+| **Hourglass**<br>`/zcar hourglass` | **Volcano**<br>`/zcar volcano` | **Heartbeat**<br>`/zcar ecg` | |
+| ![Animation: the sand of an hourglass runs, then faster, and turns red above when little is left](images/hourglass.gif) | ![Animation: a volcano smokes, its lava rises, it erupts and runs over, and calms down](images/volcano.gif) | ![Animation: a heart beats beside its trace, then faster, and the line goes flat when the work ends](images/ecg.gif) | |
 
 ### Effect above the prompt
 
-The figure of your light plays above the prompt, and each moves in its own way. The car races by and leaps, the cat stalks a ball of yarn, the puppy runs after a bouncing ball, and the penguin waddles in and slides off on its belly. The rocket weaves among the stars, the train passes under its smoke, dolphins leap out of the waves, and a flame hops from candle to candle and lights them. The owl flies in, looks about from a branch and flies off again. The hourglass rolls in, stands in the middle until its sand has run through, and rolls on. The volcano fills with lava until it erupts, flings rocks over the ground, lets the lava run down and falls quiet again.
+The figure of your light plays above the prompt, and each moves in its own way. The car races by and leaps, the cat stalks a ball of yarn, the puppy runs after a bouncing ball, and the penguin waddles in and slides off on its belly. The rocket weaves among the stars, the train passes under its smoke, dolphins leap out of the waves, and a flame hops from candle to candle and lights them. The owl flies in, looks about from a branch and flies off again. The hourglass rolls in, stands in the middle until its sand has run through, and rolls on. The volcano fills with lava until it erupts, flings rocks over the ground, lets the lava run down and falls quiet again. The heartbeat runs over the stage and draws a heart on its way, which fills up and begins to beat.
 
 ![Animation of a car drawn in dots that drives to and fro above the prompt and leaps, with Toggle Effect : /zcar effect below it on the right](images/effect.gif)
 
@@ -81,6 +81,8 @@ The figure of your light plays above the prompt, and each moves in its own way. 
 ![Animation of an hourglass drawn in dots that rolls in, lets its sand run through and rolls on](images/effect-hourglass.gif)
 
 ![Animation of a volcano drawn in dots that erupts, flings rocks and lets lava run over the ground, then calms down](images/effect-volcano.gif)
+
+![Animation of a heartbeat drawn in dots that runs across, draws a heart on its way and makes it beat](images/effect-ecg.gif)
 
 The figures move at a steady speed, however many tokens are used, and change along with the light. This is on at first; `/zcar effect` turns it off and on again, as the line below the figure says too. The [backdrop](#backdrop) is switched on its own. The figures are drawn in dots, as the lights in the status line are, and in a terminal without color as silhouettes, with eyes, windows and the like left open. They take up to eight rows, that line included, and do not show with fewer than six. The effect shows only in a terminal, and has no button in the pane.
 
@@ -129,7 +131,7 @@ Type `/zcar` in Claude Code to open the settings pane. Changes show in the statu
 | `Clear added items` | Turn all added items off; your own `statusLine` stays |
 | `Hide own status line` / `Show own status line` | Hide or show the output of your own `statusLine` setting |
 | `Colors: …` | Change the two colors the items take in turn |
-| `Light: …` | Step through `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → sign → scanner` |
+| `Light: …` | Step through `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → sign → scanner` |
 | `Notify when done (1m+): …` | Turn the notification at the end of long work on / off |
 | `Language: …` | Step through `auto` (the system language) and the nine languages |
 
@@ -182,6 +184,7 @@ A new installation starts with the car, in the left four rows. `/zcar fire` burn
 | Train `/zcar train` | Waits at the platform | Runs, puffing smoke | Runs faster, with a longer trail of smoke |
 | Hourglass `/zcar hourglass` | The sand is still; what is above is what is left of the 5h limit | The sand runs down | Runs faster, with grains leaping up |
 | Volcano `/zcar volcano` | Only smokes; the lava in it is how much of the context is used | The lava boils and spurts from the crater | Erupts, and lava runs down its slopes |
+| Heartbeat `/zcar ecg` | A flat line | The heart beats, and even beats pass by | Beats come closer and higher; those of a moment ago are still seen |
 
 `/zcar sign Ship it today / no bugs allowed` puts your own words on a sign. At work the two lines pass by together, down, up, left and right in turn, pausing in the middle; at rest they stay there. They take the two item colors, and unlike the other lights do not change color with what Claude is doing. A line holds up to 30 columns (East Asian letters take two), and one line alone will do. `/zcar sign` brings back the saved words.
 
@@ -355,7 +358,7 @@ A `/` starts a new line, and a change shows in about a second.
 | `version` | Codex version |
 
 - Colors: two different ones of `cyan teal amber blue purple pink`, or `off`
-- Light: `scanner` (the default), `kitt` / `car` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `puppy` (puppy), `owl` (owl), `coffee` (coffee), `fish` (fish tank), `train` (train), `hourglass` (hourglass), `volcano` (volcano) or `sign`
+- Light: `scanner` (the default), `kitt` / `car` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `puppy` (puppy), `owl` (owl), `coffee` (coffee), `fish` (fish tank), `train` (train), `hourglass` (hourglass), `volcano` (volcano), `ecg` (heartbeat) or `sign`
 - `$zcar sign one / two`: shows your own words on the sign, one or two lines of up to 30 columns each (East Asian letters take two).
 - Items Codex sends no value for show `0` or `--`.
 

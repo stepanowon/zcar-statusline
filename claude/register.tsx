@@ -290,6 +290,7 @@ function drawLight<T>(
           alarm: readAlarm(isAlarming(facts)),
           left: limitLeft(facts),
           used: contextUsed(facts),
+          paper: fire.paper,
         })
       : undefined,
     sign:
