@@ -1,5 +1,5 @@
 import { hash } from '../../shared/scene'
-import { type Backdrop, LEFT, RIGHT, TWINKLE, WIDTH, at, blur, crescent, drawing, fill, linear, lower, many, radial, round, stars } from './kit'
+import { BESIDE, type Backdrop, LEFT, TWINKLE, WIDTH, at, beside, blur, crescent, drawing, fill, linear, lower, many, radial, round, stars } from './kit'
 
 /** Seconds from one turn of the glass to the next. */
 const LAP = 44
@@ -8,7 +8,7 @@ const MOON = 450
 
 // The sand is a block in each bulb that sinks or rises, and the bulb cuts it to
 // its shape. Turned over, the pile below lies as the sand above does at first.
-const STYLE = `${TWINKLE}
+const STYLE = `${TWINKLE}${BESIDE}
 ${lower('moon', 150)}
 .turn{animation:turn ${LAP}s ease-in-out infinite}
 .above{animation:above ${LAP}s linear infinite}
@@ -134,10 +134,8 @@ export const HOURGLASS_BACKDROP: Backdrop = {
         `<path fill="none" stroke="#ffd9a0" stroke-width="2" opacity="0.18" d="M560 926Q720 936 900 914M300 968Q540 930 820 968M900 958Q1200 906 ${WIDTH} 940"/>`,
         // Sand that the wind takes along the ground.
         `<g fill="#ffdca0" filter="url(#soft)">${many(6, i => at(round(hash(i, 301) * WIDTH), round(880 + hash(i, 302) * 90), [`<ellipse class="drift" opacity="0.4" style="animation-delay:${round(-i * 2.3)}s" rx="120" ry="5"/>`]))}</g>`,
-        at(
-          RIGHT,
-          766,
-          [
+        beside('right', 766, [
+          at(0, 0, [
             '<circle class="glow" r="430" fill="url(#light)"/><ellipse cy="256" rx="190" ry="20" fill="#1a1020" opacity="0.5"/>',
             '<g class="turn">',
             `<g fill="#18203c" opacity="0.55">${bulbs}</g>`,
@@ -150,9 +148,8 @@ export const HOURGLASS_BACKDROP: Backdrop = {
             '</g>',
             // Sand blown up against its foot.
             '<path fill="#c08a58" d="M-230 262Q-130 226 -20 246T220 262Q0 292 -230 262Z"/>',
-          ],
-          0.43,
-        ),
+          ], 0.43),
+        ]),
       ],
     ),
 }

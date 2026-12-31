@@ -206,8 +206,9 @@ test('a part that changes its shape has the same steps in each, so that it never
   expect(shapes.filter(([, steps]) => new Set(steps).size !== 1)).toEqual([])
 })
 
-test('the children stand in the middle of the room beside the conversation', () => {
-  const style = BACKDROPS.sebae.draw([])
+for (const light of ['sebae', 'hourglass'] as const) test(`the figures of ${light} stand in the middle of the room beside the conversation`, () => {
+  const style = BACKDROPS[light].draw([])
+  expect(style).toContain('<g class="right">')
   /** How far the last rule for it that holds in this window moves a group. */
   const moved = (group: string, wide: number, high: number) => {
     let by = 0
