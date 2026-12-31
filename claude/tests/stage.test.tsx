@@ -1,5 +1,6 @@
 import { expect, mock, test } from 'claude-code/testing'
 
+import { PAINTS as POWER } from '../../shared/battery'
 import { PAINTS as CAT } from '../../shared/cat'
 import { PAINTS as PULSE } from '../../shared/ecg'
 import { PAINTS as GLASS } from '../../shared/hourglass'
@@ -12,6 +13,7 @@ import { PAINTS as PUPPY } from '../../shared/puppy'
 import { hex } from '../../shared/rgb'
 import { PAINTS as HANBOK } from '../../shared/sebae'
 import { PAINTS as TRAIN } from '../../shared/train'
+import { PAINTS as SKY } from '../../shared/weather'
 import { drawStage } from '../stage'
 import StageView from '../stage-view'
 import { BAND, BAND_PROPS, emptyBand, richSession, run } from './kit'
@@ -92,6 +94,8 @@ test('the figures have the colors they have in the status line, whichever way th
     ['hourglass', GLASS],
     ['volcano', ROCK],
     ['ecg', PULSE],
+    ['battery', POWER],
+    ['weather', SKY],
   ] as const) {
     const seen = colorsOf(light, 0)
     // Not every part is out here, such as eyes shut in sleep.

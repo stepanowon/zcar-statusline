@@ -33,12 +33,12 @@ Installiere es in Claude Code mit dem folgenden Befehl. Voraussetzungen und ande
 
 ### Hintergrund der Unterhaltung
 
-![Animation, in der die 18 Hintergründe nacheinander vorbeiziehen, jeder mit seinem Befehl](images/backdrops.webp)
+![Animation, in der die 20 Hintergründe nacheinander vorbeiziehen, jeder mit seinem Befehl](images/backdrops.webp)
 
 <h3><details>
 <summary>Alle anzeigen</summary>
 
-![Die Hintergründe der 18 Lichter: ein rotes Licht unter einer Stadt, ein schwarzes Auto auf einer Wüstenstraße, ein Lagerfeuer, Kerzen, Delfine vor einem Leuchtturm, eine Rakete, Pinguine, eine Katze auf einem Dach, ein Welpe, eine Eule, eine Tasse Kaffee, Fische, eine Dampflok, ein Junge und ein Mädchen, die sich im Hof eines koreanischen Hauses verbeugen, eine Sanduhr in einer Wüste im Mondlicht, Dinosaurier vor einem ausbrechenden Vulkan, ein schlafender Teddybär im Krankenzimmer neben seinem EKG-Monitor und eine Anzeigetafel](images/backdrops.png)
+![Die Hintergründe der 20 Lichter: ein rotes Licht unter einer Stadt, ein schwarzes Auto auf einer Wüstenstraße, ein Lagerfeuer, Kerzen, Delfine vor einem Leuchtturm, eine Rakete, Pinguine, eine Katze auf einem Dach, ein Welpe, eine Eule, eine Tasse Kaffee, Fische, eine Dampflok, ein Junge und ein Mädchen, die sich im Hof eines koreanischen Hauses verbeugen, eine Sanduhr in einer Wüste im Mondlicht, Dinosaurier vor einem ausbrechenden Vulkan, ein schlafender Teddybär im Krankenzimmer neben seinem EKG-Monitor, ein dösender Roboter an einer großen Batterie, ein Frosch mit Regenschirm im Gewitter und eine Anzeigetafel](images/backdrops.png)
 
 </details></h3>
 
@@ -67,12 +67,14 @@ Das sind die Bilder, die in der Statuszeile erscheinen. Wie sie sich in welchem 
 | ![Animation: Ein Pinguin watschelt über das Eis und bleibt in der Mitte stehen, wenn die Arbeit endet](images/penguin.gif) | ![Animation: Eine schlafende Katze wacht auf, tippt auf der Tastatur und schläft wieder ein, wenn die Arbeit endet](images/cat.gif) | ![Animation: Ein Welpe schläft neben seinem Ball, läuft ihm dann nach und schläft wieder ein, wenn die Arbeit endet](images/puppy.gif) | ![Animation: Eine schlafende Eule wacht auf ihrem Ast auf, schaut sich um und schläft wieder ein, wenn die Arbeit endet](images/owl.gif) |
 | **Kaffee**<br>`/zcar coffee` | **Aquarium**<br>`/zcar fish` | **Zug**<br>`/zcar train` | **Anzeigetafel**<br>`/zcar sign` |
 | ![Animation: Kalter Kaffee beginnt zu dampfen, kocht über und beruhigt sich, wenn die Arbeit endet](images/coffee.gif) | ![Animation: Ein Fisch schwimmt vom Sand los und sinkt zurück, wenn die Arbeit endet](images/fish.gif) | ![Animation: Ein Dampfzug fährt rauchend los und hält an, wenn die Arbeit endet](images/train.gif) | ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) |
-| **Sanduhr**<br>`/zcar hourglass` | **Vulkan**<br>`/zcar volcano` | **EKG**<br>`/zcar ecg` | |
-| ![Animation: Der Sand einer Sanduhr rinnt, dann schneller, und wird oben rot, wenn wenig übrig ist](images/hourglass.gif) | ![Animation: Ein Vulkan raucht, die Lava steigt, er bricht aus, läuft über und beruhigt sich](images/volcano.gif) | ![Animation: Ein Herz schlägt neben seiner Kurve, dann schneller, und die Linie wird flach, wenn die Arbeit endet](images/ecg.gif) | |
+| **Sanduhr**<br>`/zcar hourglass` | **Vulkan**<br>`/zcar volcano` | **EKG**<br>`/zcar ecg` | **Batterie**<br>`/zcar battery` |
+| ![Animation: Der Sand einer Sanduhr rinnt, dann schneller, und wird oben rot, wenn wenig übrig ist](images/hourglass.gif) | ![Animation: Ein Vulkan raucht, die Lava steigt, er bricht aus, läuft über und beruhigt sich](images/volcano.gif) | ![Animation: Ein Herz schlägt neben seiner Kurve, dann schneller, und die Linie wird flach, wenn die Arbeit endet](images/ecg.gif) | ![Animation: Die Zellen einer Batterie leuchten nacheinander auf, ein Blitz schlägt ein, die Ladung sinkt und wird rot](images/battery.gif) |
+| **Wetter**<br>`/zcar weather` | | | |
+| ![Animation: Auf Sonne folgen Wolken und Regen, dann ein Gewitter, und der Himmel wird rot, wenn das Limit knapp wird](images/weather.gif) | | | |
 
 ### Effekt über dem Prompt
 
-Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihre Art. Das Auto rast vorbei und springt, die Katze belauert ein Wollknäuel, der Welpe rennt einem hüpfenden Ball nach, und der Pinguin watschelt herein und rutscht auf dem Bauch davon. Die Rakete fliegt zwischen den Sternen, der Zug fährt unter seinem Rauch vorbei, Delfine springen aus den Wellen, und eine Flamme zündet die Kerzen der Reihe nach an. Die Eule fliegt herbei, schaut sich auf einem Ast um und fliegt wieder davon. Die Sanduhr rollt herein, bleibt in der Mitte stehen, bis ihr Sand durchgelaufen ist, und rollt weiter. Der Vulkan füllt sich mit Lava, bis er ausbricht, schleudert Steine über den Boden, lässt die Lava hinablaufen und wird wieder still. Das EKG läuft quer über die Fläche und zeichnet unterwegs ein Herz, das sich füllt und zu schlagen beginnt.
+Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihre Art. Das Auto rast vorbei und springt, die Katze belauert ein Wollknäuel, der Welpe rennt einem hüpfenden Ball nach, und der Pinguin watschelt herein und rutscht auf dem Bauch davon. Die Rakete fliegt zwischen den Sternen, der Zug fährt unter seinem Rauch vorbei, Delfine springen aus den Wellen, und eine Flamme zündet die Kerzen der Reihe nach an. Die Eule fliegt herbei, schaut sich auf einem Ast um und fliegt wieder davon. Die Sanduhr rollt herein, bleibt in der Mitte stehen, bis ihr Sand durchgelaufen ist, und rollt weiter. Der Vulkan füllt sich mit Lava, bis er ausbricht, schleudert Steine über den Boden, lässt die Lava hinablaufen und wird wieder still. Das EKG läuft quer über die Fläche und zeichnet unterwegs ein Herz, das sich füllt und zu schlagen beginnt. Die Batterie wird über ein Kabel geladen, sprüht Blitze, sobald sie voll ist, und schaltet die Lampen neben ihr nacheinander ein. Das Wetter wechselt von Sonne zu Regen und Gewitter und endet mit einem Regenbogen.
 
 ![Animation eines aus Punkten gezeichneten Autos, das über dem Prompt hin und her fährt und springt, rechts darunter Toggle Effect : /zcar effect](images/effect.gif)
 
@@ -83,6 +85,10 @@ Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihr
 ![Animation eines aus Punkten gezeichneten Vulkans, der ausbricht, Steine schleudert, Lava über den Boden laufen lässt und sich beruhigt](images/effect-volcano.gif)
 
 ![Animation eines aus Punkten gezeichneten EKGs, das quer durchläuft, unterwegs ein Herz zeichnet und es schlagen lässt](images/effect-ecg.gif)
+
+![Animation einer aus Punkten gezeichneten Batterie, die geladen wird, Blitze sprüht und die Lampen neben ihr einschaltet](images/effect-battery.gif)
+
+![Animation von Wetter aus Punkten: Sonne, Wolken, ein Gewitter und dann ein Regenbogen](images/effect-weather.gif)
 
 Die Figuren bewegen sich gleichmäßig schnell, egal wie viele Tokens verbraucht werden, und mit dem Licht wechselt auch die Figur. Das ist anfangs an; `/zcar effect` schaltet es aus und wieder ein, wie auch die Zeile unter der Figur sagt. Der [Hintergrund](#hintergrund-der-unterhaltung) wird für sich geschaltet. Die Figuren sind wie die Lichter der Statuszeile aus Punkten gezeichnet, in einem Terminal ohne Farbe als Silhouetten, in denen etwa Augen und Fenster frei bleiben. Sie nehmen bis zu acht Zeilen ein, diese Zeile mitgezählt, und erscheinen nicht bei weniger als sechs. Der Effekt erscheint nur im Terminal und hat keinen Knopf im Fenster der Einstellungen.
 
@@ -131,7 +137,7 @@ Gib in Claude Code `/zcar` ein, um das Einstellungsfenster zu öffnen. Änderung
 | `Hinzugefügte aus` | Alle hinzugefügten Elemente ausschalten (deine eigene `statusLine` bleibt) |
 | `Eigene Statuszeile ausblenden` / `Eigene Statuszeile einblenden` | Die Ausgabe deiner eigenen `statusLine`-Einstellung aus- oder einblenden |
 | `Farben: …` | Die beiden Farben ändern, die sich bei den Elementen abwechseln |
-| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → sign → scanner` |
+| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → battery → weather → sign → scanner` |
 | `Bei Abschluss melden (ab 1 min): …` | Die Meldung am Ende langer Arbeiten ein- / ausschalten |
 | `Sprache: …` | Der Reihe nach umschalten: `auto` (die Systemsprache) und die neun Sprachen |
 
@@ -185,6 +191,8 @@ Nach der Installation erscheint zunächst das Auto links über vier Zeilen. `/zc
 | Sanduhr `/zcar hourglass` | Der Sand steht still; oben liegt, was vom 5-Stunden-Limit übrig ist | Der Sand rinnt | Rinnt schneller, Körner springen hoch |
 | Vulkan `/zcar volcano` | Raucht nur; die Lava darin zeigt, wie viel vom Kontext belegt ist | Die Lava brodelt und spritzt aus dem Krater | Bricht aus, Lava läuft die Hänge hinab |
 | EKG `/zcar ecg` | Eine flache Linie | Das Herz schlägt, gleichmäßige Schläge ziehen vorbei | Die Schläge werden dichter und höher; die von eben bleiben noch zu sehen |
+| Batterie `/zcar battery` | Leuchtet sanft; die Ladung ist der restliche Kontext | Die Zellen leuchten nacheinander auf | Ein Blitz schlägt ein, die Zellen flackern schnell |
+| Wetter `/zcar weather` | Sonne am klaren Himmel; seine Farbe zeigt den Rest des 5-Stunden-Limits | Wolken ziehen vorbei, und es regnet | Ein Gewitter |
 
 `/zcar sign Heute wird geliefert / ganz ohne Bugs` zeigt deinen eigenen Text auf einer Anzeigetafel. Bei der Arbeit ziehen beide Zeilen gemeinsam nacheinander nach unten, oben, links und rechts durch und halten in der Mitte kurz an; in Ruhe bleiben sie dort stehen. Sie nehmen die beiden Farben der Elemente an und wechseln, anders als die übrigen Lichter, die Farbe nicht je nach Zustand. Eine Zeile fasst bis zu 30 Spalten, und eine einzige genügt. `/zcar sign` zeigt den gespeicherten Text wieder an.
 
@@ -290,7 +298,7 @@ Auch wenn nichts läuft, bleibt der Scanner an, um die Farbe zu zeigen, und die 
 
 Der Sitzungsstatus vor `tok/s` sagt dasselbe in Worten: in der Reihenfolge der Tabelle `waiting`, `ctx full`, `tool`, `done` und `5h low`, sonst `working` bei der Arbeit oder `idle` in Ruhe. So erkennst du den Zustand auch neben der Anzeigetafel, deren Farben sich nicht ändern, und in einem Terminal mit `NO_COLOR`. `tool` und seine Farbe bleiben nach dem Ende eines Werkzeugs noch eine Sekunde stehen, damit es bei kurzen Werkzeugen nicht flackert.
 
-Wenn der Kontext voll ist oder 90% des Fensters überschreitet oder das 5-Stunden-Limit knapp wird, ändert sich auch das Bild: Das Auto blinkt mit der Warnblinkanlage, die Kerze ist heruntergebrannt, und an der Rakete leuchtet die Tankanzeige, während ihre Flamme schwächer wird. Der Kaffee ist fast ausgetrunken, im Aquarium sinkt das Wasser, und neben dem Zug blinkt ein rotes Signal. In Ruhe leuchten die Lampen dauerhaft, statt zu blinken. Die anderen Lichter zeigen es nur mit Farbe und Worten. Bei der Sanduhr wird der obere Sand rot, sobald höchstens 15 % des 5-Stunden-Limits übrig sind. Beim Vulkan läuft die Lava auch in Ruhe die Hänge hinab, sobald mindestens 90 % des Kontextfensters belegt sind.
+Wenn der Kontext voll ist oder 90% des Fensters überschreitet oder das 5-Stunden-Limit knapp wird, ändert sich auch das Bild: Das Auto blinkt mit der Warnblinkanlage, die Kerze ist heruntergebrannt, und an der Rakete leuchtet die Tankanzeige, während ihre Flamme schwächer wird. Der Kaffee ist fast ausgetrunken, im Aquarium sinkt das Wasser, und neben dem Zug blinkt ein rotes Signal. In Ruhe leuchten die Lampen dauerhaft, statt zu blinken. Die anderen Lichter zeigen es nur mit Farbe und Worten. Bei der Sanduhr wird der obere Sand rot, sobald höchstens 15 % des 5-Stunden-Limits übrig sind. Beim Vulkan läuft die Lava auch in Ruhe die Hänge hinab, sobald mindestens 90 % des Kontextfensters belegt sind. Die Batterie wird orange, sobald höchstens 30 % des Kontextfensters übrig sind, und rot bei 10 %. Der Himmel beim Wetter geht von Blau über Orange zu Rot, je mehr vom 5-Stunden-Limit verbraucht ist.
 
 ### Was gezählt wird
 
@@ -358,7 +366,7 @@ Ein `/` beginnt eine neue Zeile, und eine Änderung erscheint nach etwa einer Se
 | `version` | Version von Codex |
 
 - Farben: zwei verschiedene aus `cyan teal amber blue purple pink` oder `off`
-- Licht: `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `puppy` (Welpe), `owl` (Eule), `coffee` (Kaffee), `fish` (Aquarium), `train` (Zug), `hourglass` (Sanduhr), `volcano` (Vulkan), `ecg` (EKG) oder `sign` (Anzeigetafel)
+- Licht: `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `puppy` (Welpe), `owl` (Eule), `coffee` (Kaffee), `fish` (Aquarium), `train` (Zug), `hourglass` (Sanduhr), `volcano` (Vulkan), `ecg` (EKG), `battery` (Batterie), `weather` (Wetter) oder `sign` (Anzeigetafel)
 - `$zcar sign eins / zwei`: zeigt deine eigenen Worte auf der Anzeigetafel, in einer oder zwei Zeilen mit je höchstens 30 Spalten.
 - Elemente, für die Codex keinen Wert sendet, zeigen `0` oder `--`.
 

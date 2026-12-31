@@ -1,3 +1,4 @@
+import { BATTERY } from './battery'
 import { CAMPFIRE } from './campfire'
 import { CANDLE } from './candle'
 import { CAT } from './cat'
@@ -18,6 +19,7 @@ import { type Sign, readSign } from './sign'
 import { TRAIN } from './train'
 import { VOLCANO } from './volcano'
 import { WAVE } from './wave'
+import { WEATHER } from './weather'
 
 /** Lines with a row of their own, of the five the engine gives a status line. */
 export const OWN_LINES = 3
@@ -46,6 +48,8 @@ export const LIGHTS = [
   'hourglass',
   'volcano',
   'ecg',
+  'battery',
+  'weather',
   'sign',
 ] as const
 export type Light = (typeof LIGHTS)[number]
@@ -117,6 +121,8 @@ export const SCENES = {
   hourglass: HOURGLASS,
   volcano: VOLCANO,
   ecg: ECG,
+  battery: BATTERY,
+  weather: WEATHER,
   sign: undefined,
 }
 

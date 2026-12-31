@@ -33,12 +33,12 @@ Instálalo en Claude Code con el comando siguiente. Los requisitos y otras forma
 
 ### Fondo de la conversación
 
-![Animación en la que los 18 fondos pasan uno a uno, cada uno con su comando](images/backdrops.webp)
+![Animación en la que los 20 fondos pasan uno a uno, cada uno con su comando](images/backdrops.webp)
 
 <h3><details>
 <summary>Ver todos</summary>
 
-![Los fondos de las 18 luces: una luz roja bajo una ciudad, un coche negro en una carretera del desierto, una hoguera, velas, delfines junto a un faro, un cohete, pingüinos, un gato en un tejado, un cachorro, un búho, una taza de café, peces, un tren de vapor, un niño y una niña que se inclinan en el patio de una casa coreana, un reloj de arena en un desierto a la luz de la luna, dinosaurios que miran un volcán en erupción, un oso de peluche dormido en el hospital junto a su monitor cardíaco, y un letrero](images/backdrops.png)
+![Los fondos de las 20 luces: una luz roja bajo una ciudad, un coche negro en una carretera del desierto, una hoguera, velas, delfines junto a un faro, un cohete, pingüinos, un gato en un tejado, un cachorro, un búho, una taza de café, peces, un tren de vapor, un niño y una niña que se inclinan en el patio de una casa coreana, un reloj de arena en un desierto a la luz de la luna, dinosaurios que miran un volcán en erupción, un oso de peluche dormido en el hospital junto a su monitor cardíaco, un robot que dormita junto a una gran batería, una rana con paraguas en la tormenta, y un letrero](images/backdrops.png)
 
 </details></h3>
 
@@ -67,12 +67,14 @@ Son los dibujos que aparecen en la línea de estado. Cómo se mueve cada uno en 
 | ![Animación: un pingüino camina balanceándose sobre el hielo y se queda en el centro cuando termina el trabajo](images/penguin.gif) | ![Animación: un gato dormido se despierta para teclear y vuelve a dormirse cuando termina el trabajo](images/cat.gif) | ![Animación: un cachorro dormido junto a su pelota se despierta para correr tras ella y vuelve a dormirse cuando termina el trabajo](images/puppy.gif) | ![Animación: un búho dormido en su rama se despierta para mirar a su alrededor y vuelve a dormirse cuando termina el trabajo](images/owl.gif) |
 | **Café**<br>`/zcar coffee` | **Acuario**<br>`/zcar fish` | **Tren**<br>`/zcar train` | **Letrero**<br>`/zcar sign` |
 | ![Animación: un café frío empieza a humear, se desborda y se calma cuando termina el trabajo](images/coffee.gif) | ![Animación: un pez deja la arena para nadar y vuelve al fondo cuando termina el trabajo](images/fish.gif) | ![Animación: un tren de vapor arranca echando humo y se detiene cuando termina el trabajo](images/train.gif) | ![Animación: dos líneas de tu propio texto pasan por un letrero hacia abajo, arriba, la izquierda y la derecha](images/sign.gif) |
-| **Reloj de arena**<br>`/zcar hourglass` | **Volcán**<br>`/zcar volcano` | **Electrocardiograma**<br>`/zcar ecg` | |
-| ![Animación: la arena de un reloj cae, luego más rápido, y la de arriba se vuelve roja cuando queda poca](images/hourglass.gif) | ![Animación: un volcán echa humo, la lava sube, entra en erupción, se desborda y se calma](images/volcano.gif) | ![Animación: un corazón late junto a su trazo, luego más rápido, y la línea se aplana al terminar el trabajo](images/ecg.gif) | |
+| **Reloj de arena**<br>`/zcar hourglass` | **Volcán**<br>`/zcar volcano` | **Electrocardiograma**<br>`/zcar ecg` | **Batería**<br>`/zcar battery` |
+| ![Animación: la arena de un reloj cae, luego más rápido, y la de arriba se vuelve roja cuando queda poca](images/hourglass.gif) | ![Animación: un volcán echa humo, la lava sube, entra en erupción, se desborda y se calma](images/volcano.gif) | ![Animación: un corazón late junto a su trazo, luego más rápido, y la línea se aplana al terminar el trabajo](images/ecg.gif) | ![Animación: las celdas de una batería brillan una tras otra, cae un rayo y la carga baja y se vuelve roja](images/battery.gif) |
+| **Tiempo**<br>`/zcar weather` | | | |
+| ![Animación: el sol da paso a nubes y lluvia, luego a una tormenta, y el cielo se vuelve rojo al agotarse el límite](images/weather.gif) | | | |
 
 ### Efecto encima del prompt
 
-La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El coche pasa a toda velocidad y salta, el gato acecha un ovillo, el cachorro corre tras una pelota que bota y el pingüino entra balanceándose y se desliza sobre la barriga. El cohete vuela entre las estrellas, el tren pasa echando humo, los delfines saltan de las olas y una llama enciende las velas una a una. El búho llega volando, mira a su alrededor desde una rama y se va volando. El reloj de arena entra rodando, se queda en el centro hasta que cae toda la arena y se va rodando. El volcán se llena de lava hasta entrar en erupción, lanza rocas por el suelo, deja correr la lava y vuelve a calmarse. El electrocardiograma cruza la pantalla y dibuja por el camino un corazón, que se llena y empieza a latir.
+La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El coche pasa a toda velocidad y salta, el gato acecha un ovillo, el cachorro corre tras una pelota que bota y el pingüino entra balanceándose y se desliza sobre la barriga. El cohete vuela entre las estrellas, el tren pasa echando humo, los delfines saltan de las olas y una llama enciende las velas una a una. El búho llega volando, mira a su alrededor desde una rama y se va volando. El reloj de arena entra rodando, se queda en el centro hasta que cae toda la arena y se va rodando. El volcán se llena de lava hasta entrar en erupción, lanza rocas por el suelo, deja correr la lava y vuelve a calmarse. El electrocardiograma cruza la pantalla y dibuja por el camino un corazón, que se llena y empieza a latir. La batería se carga por un cable, suelta chispas al llenarse y enciende una a una las bombillas de los lados. El tiempo pasa del sol a la lluvia y a la tormenta, y termina con un arcoíris.
 
 ![Animación de un coche dibujado con puntos que va y viene encima del prompt y salta, con Toggle Effect : /zcar effect debajo a la derecha](images/effect.gif)
 
@@ -83,6 +85,10 @@ La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El c
 ![Animación de un volcán dibujado con puntos que entra en erupción, lanza rocas, deja correr la lava por el suelo y se calma](images/effect-volcano.gif)
 
 ![Animación de un electrocardiograma dibujado con puntos que cruza la pantalla, dibuja un corazón y lo hace latir](images/effect-ecg.gif)
+
+![Animación de una batería dibujada con puntos que se carga, suelta chispas y enciende las bombillas de los lados](images/effect-battery.gif)
+
+![Animación del tiempo dibujado con puntos: sol, nubes, tormenta y después un arcoíris](images/effect-weather.gif)
 
 Las figuras se mueven a velocidad constante, sin importar cuántos tokens se usen, y cambian junto con la luz. Al principio está activado; `/zcar effect` lo desactiva y lo vuelve a activar, como indica también la línea bajo la figura. El [fondo](#fondo-de-la-conversación) se activa y desactiva por separado. Las figuras se dibujan con puntos, como las luces de la línea de estado, y en una terminal sin color como siluetas, con los ojos, las ventanas y otros detalles en hueco. Ocupan hasta ocho filas, incluida esa línea, y no aparecen con menos de seis. Solo aparece en una terminal y no tiene botón en el panel.
 
@@ -131,7 +137,7 @@ Escribe `/zcar` en Claude Code para abrir el panel de configuración. Los cambio
 | `Apagar los añadidos` | Apagar todos los elementos añadidos (tu propio `statusLine` se mantiene) |
 | `Ocultar tu línea de estado` / `Mostrar tu línea de estado` | Ocultar o mostrar la salida de tu propio `statusLine` |
 | `Colores: …` | Cambiar los dos colores que se alternan en los elementos |
-| `Luz: …` | Recorrer `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → sign → scanner` |
+| `Luz: …` | Recorrer `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → battery → weather → sign → scanner` |
 | `Avisar al terminar (1 min+): …` | Activar / desactivar el aviso al terminar un trabajo largo |
 | `Idioma: …` | Recorrer `auto` (el idioma del sistema) y los nueve idiomas |
 
@@ -185,6 +191,8 @@ Recién instalado aparece el coche, en las cuatro filas de la izquierda. `/zcar 
 | Reloj de arena `/zcar hourglass` | La arena está quieta; la de arriba es lo que queda del límite de 5 h | La arena cae | Cae más rápido y saltan granos |
 | Volcán `/zcar volcano` | Solo echa humo; la lava de dentro es el contexto usado | La lava hierve y salpica desde el cráter | Entra en erupción y la lava baja por las laderas |
 | Electrocardiograma `/zcar ecg` | Una línea plana | El corazón late y pasan latidos regulares | Los latidos se juntan y crecen; los de hace un momento aún se ven |
+| Batería `/zcar battery` | Luz tenue; la carga es el contexto que queda | Las celdas brillan una tras otra | Cae un rayo y las celdas parpadean deprisa |
+| Tiempo `/zcar weather` | Sol en un cielo despejado; su color es lo que queda del límite de 5 horas | Pasan nubes y llueve | Una tormenta con rayos |
 
 `/zcar sign Hoy se publica / sin errores` pone tu propio texto en un letrero. Al trabajar, las dos líneas pasan juntas hacia abajo, arriba, la izquierda y la derecha, con una pausa en el centro; en reposo se quedan allí. Usan los dos colores de los elementos y, a diferencia de las otras luces, no cambian de color según el estado. Cada línea admite hasta 30 columnas, y basta con una sola. `/zcar sign` vuelve a mostrar el texto guardado.
 
@@ -290,7 +298,7 @@ Aunque no se esté ejecutando nada, el escáner se queda encendido para mostrar 
 
 El estado de la sesión, antes de `tok/s`, dice lo mismo con palabras: en el orden de la tabla, `waiting`, `ctx full`, `tool`, `done` y `5h low`; en los demás casos, `working` mientras trabaja o `idle` en reposo. Así también ves el estado junto al letrero, cuyos colores no cambian, y en una terminal con `NO_COLOR`. `tool` y su color permanecen un segundo después de terminar una herramienta, para que no parpadeen con herramientas breves seguidas.
 
-Cuando el contexto está lleno o supera el 90% de la ventana, o queda poco del límite de 5 horas, también cambia el dibujo: el coche enciende las luces de emergencia intermitentes, la vela se acorta y el cohete enciende el testigo de combustible con la llama débil. Al café le queda solo un sorbo, el acuario pierde agua y junto al tren parpadea una señal roja. En reposo las luces quedan fijas. Las demás luces solo avisan con el color y las palabras. En el reloj de arena, la arena de arriba se vuelve roja cuando queda el 15 % o menos del límite de 5 horas. En el volcán, la lava se desborda por las laderas, también en reposo, cuando se usa el 90 % o más de la ventana de contexto.
+Cuando el contexto está lleno o supera el 90% de la ventana, o queda poco del límite de 5 horas, también cambia el dibujo: el coche enciende las luces de emergencia intermitentes, la vela se acorta y el cohete enciende el testigo de combustible con la llama débil. Al café le queda solo un sorbo, el acuario pierde agua y junto al tren parpadea una señal roja. En reposo las luces quedan fijas. Las demás luces solo avisan con el color y las palabras. En el reloj de arena, la arena de arriba se vuelve roja cuando queda el 15 % o menos del límite de 5 horas. En el volcán, la lava se desborda por las laderas, también en reposo, cuando se usa el 90 % o más de la ventana de contexto. La batería se vuelve ámbar cuando queda el 30 % o menos de la ventana de contexto, y roja con el 10 %. El cielo del tiempo pasa de azul a naranja y a rojo a medida que se gasta el límite de 5 horas.
 
 ### Qué se cuenta
 
@@ -358,7 +366,7 @@ Una `/` empieza una línea nueva, y los cambios se ven en cosa de un segundo.
 | `version` | Versión de Codex |
 
 - Colores: dos distintos de `cyan teal amber blue purple pink`, u `off`
-- Luz: `scanner` (predeterminado), `kitt` / `car` (coche), `fire`, `candle`, `wave` (olas), `rocket` (cohete), `penguin` (pingüino), `cat` (gato), `puppy` (cachorro), `owl` (búho), `coffee` (café), `fish` (acuario), `train` (tren), `hourglass` (reloj de arena), `volcano` (volcán), `ecg` (electrocardiograma) o `sign` (letrero)
+- Luz: `scanner` (predeterminado), `kitt` / `car` (coche), `fire`, `candle`, `wave` (olas), `rocket` (cohete), `penguin` (pingüino), `cat` (gato), `puppy` (cachorro), `owl` (búho), `coffee` (café), `fish` (acuario), `train` (tren), `hourglass` (reloj de arena), `volcano` (volcán), `ecg` (electrocardiograma), `battery` (batería), `weather` (tiempo) o `sign` (letrero)
 - `$zcar sign uno / dos`: muestra tus propias palabras en el letrero, en una o dos líneas de hasta 30 columnas cada una.
 - Los elementos para los que Codex no envía ningún valor muestran `0` o `--`.
 

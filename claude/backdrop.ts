@@ -1,6 +1,7 @@
 import type { EngineInterface, Timer } from 'claude-code'
 
 import type { Layout, Light } from '../shared/layout'
+import { BATTERY_BACKDROP } from './backdrops/battery'
 import { CAMPFIRE_BACKDROP } from './backdrops/campfire'
 import { CANDLE_BACKDROP } from './backdrops/candle'
 import { CAT_BACKDROP } from './backdrops/cat'
@@ -20,6 +21,7 @@ import { SIGN_BACKDROP } from './backdrops/sign'
 import { TRAIN_BACKDROP } from './backdrops/train'
 import { VOLCANO_BACKDROP } from './backdrops/volcano'
 import { WAVE_BACKDROP } from './backdrops/wave'
+import { WEATHER_BACKDROP } from './backdrops/weather'
 
 /** What stands behind the conversation for each light. */
 export const BACKDROPS: Record<Light, Backdrop> = {
@@ -40,6 +42,8 @@ export const BACKDROPS: Record<Light, Backdrop> = {
   hourglass: HOURGLASS_BACKDROP,
   volcano: VOLCANO_BACKDROP,
   ecg: ECG_BACKDROP,
+  battery: BATTERY_BACKDROP,
+  weather: WEATHER_BACKDROP,
   sign: SIGN_BACKDROP,
 }
 

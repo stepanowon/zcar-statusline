@@ -1,4 +1,5 @@
 import type { Light } from '../shared/layout'
+import { BATTERY_PLAY } from './plays/battery'
 import { CAMPFIRE_PLAY } from './plays/campfire'
 import { CANDLE_PLAY } from './plays/candle'
 import { CAT_PLAY } from './plays/cat'
@@ -17,6 +18,7 @@ import { SEBAE_PLAY } from './plays/sebae'
 import { TRAIN_PLAY } from './plays/train'
 import { VOLCANO_PLAY } from './plays/volcano'
 import { WAVE_PLAY } from './plays/wave'
+import { WEATHER_PLAY } from './plays/weather'
 
 /** All but the sign, whose words are letters. */
 type Figure = Exclude<Light, 'sign'>
@@ -40,6 +42,8 @@ const PLAYS: Record<Figure, Play> = {
   hourglass: HOURGLASS_PLAY,
   volcano: VOLCANO_PLAY,
   ecg: ECG_PLAY,
+  battery: BATTERY_PLAY,
+  weather: WEATHER_PLAY,
 }
 
 /** The light at play in dots, as it is drawn in the status line. */

@@ -109,6 +109,8 @@ export const ENGLISH: Messages = {
     hourglass: 'The hourglass is turned. /zcar scanner brings the scanner back.',
     volcano: 'The volcano is smoking. /zcar scanner brings the scanner back.',
     ecg: 'The heart is beating. /zcar scanner brings the scanner back.',
+    battery: 'The battery is charging. /zcar scanner brings the scanner back.',
+    weather: 'The sun is out. /zcar scanner brings the scanner back.',
     sign: 'The sign is up. /zcar sign one / two changes its words, /zcar scanner brings the scanner back.',
   },
   signLimits: max =>
@@ -177,6 +179,8 @@ export const MESSAGES: Record<Language, Messages> = {
       hourglass: '모래시계를 뒤집었습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
       volcano: '화산에서 연기가 피어오릅니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
       ecg: '심장이 뛰기 시작했습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
+      battery: '배터리를 충전합니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
+      weather: '해가 떴습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
       sign: '전광판을 켰습니다. 문구는 /zcar sign 첫 줄 / 둘째 줄로 바꾸고, /zcar scanner로 스캐너로 돌아갑니다.',
     },
     signLimits: max =>
@@ -261,6 +265,8 @@ export const MESSAGES: Record<Language, Messages> = {
       hourglass: '砂時計をひっくり返しました。/zcar scanner でスキャナーに戻ります。',
       volcano: '火山から煙が上がっています。/zcar scanner でスキャナーに戻ります。',
       ecg: '心臓が動き始めました。/zcar scanner でスキャナーに戻ります。',
+      battery: 'バッテリーを充電しています。/zcar scanner でスキャナーに戻ります。',
+      weather: '太陽が出ました。/zcar scanner でスキャナーに戻ります。',
       sign: '電光掲示板を点けました。文字は /zcar sign 1行目 / 2行目 で変更、/zcar scanner でスキャナーに戻ります。',
     },
     signLimits: max =>
@@ -345,6 +351,8 @@ export const MESSAGES: Record<Language, Messages> = {
       hourglass: '沙漏翻转了。输入 /zcar scanner 可恢复扫描灯。',
       volcano: '火山冒烟了。输入 /zcar scanner 可恢复扫描灯。',
       ecg: '心脏开始跳动。输入 /zcar scanner 可恢复扫描灯。',
+      battery: '电池正在充电。输入 /zcar scanner 可恢复扫描灯。',
+      weather: '太阳出来了。输入 /zcar scanner 可恢复扫描灯。',
       sign: '电子屏已点亮。输入 /zcar sign 第一行 / 第二行 可更改文字，输入 /zcar scanner 可恢复扫描灯。',
     },
     signLimits: max =>
@@ -429,6 +437,8 @@ export const MESSAGES: Record<Language, Messages> = {
       hourglass: 'El reloj de arena está en marcha. /zcar scanner recupera el escáner.',
       volcano: 'El volcán echa humo. /zcar scanner recupera el escáner.',
       ecg: 'El corazón está latiendo. /zcar scanner recupera el escáner.',
+      battery: 'La batería se está cargando. /zcar scanner recupera el escáner.',
+      weather: 'Ha salido el sol. /zcar scanner recupera el escáner.',
       sign: 'El letrero está encendido. /zcar sign uno / dos cambia el texto y /zcar scanner recupera el escáner.',
     },
     signLimits: max =>
@@ -514,6 +524,8 @@ export const MESSAGES: Record<Language, Messages> = {
       hourglass: 'A ampulheta foi virada. /zcar scanner traz o scanner de volta.',
       volcano: 'O vulcão está soltando fumaça. /zcar scanner traz o scanner de volta.',
       ecg: 'O coração está batendo. /zcar scanner traz o scanner de volta.',
+      battery: 'A bateria está carregando. /zcar scanner traz o scanner de volta.',
+      weather: 'O sol apareceu. /zcar scanner traz o scanner de volta.',
       sign: 'O letreiro está aceso. /zcar sign um / dois muda o texto e /zcar scanner traz o scanner de volta.',
     },
     signLimits: max =>
@@ -599,6 +611,8 @@ export const MESSAGES: Record<Language, Messages> = {
       hourglass: 'Le sablier est retourné. /zcar scanner rétablit le scanner.',
       volcano: 'Le volcan fume. /zcar scanner rétablit le scanner.',
       ecg: 'Le cœur bat. /zcar scanner rétablit le scanner.',
+      battery: 'La batterie se recharge. /zcar scanner rétablit le scanner.',
+      weather: 'Le soleil est là. /zcar scanner rétablit le scanner.',
       sign: 'Le panneau est allumé. /zcar sign un / deux change le texte, /zcar scanner rétablit le scanner.',
     },
     signLimits: max =>
@@ -685,6 +699,8 @@ export const MESSAGES: Record<Language, Messages> = {
       hourglass: 'Die Sanduhr ist umgedreht. /zcar scanner holt den Scanner zurück.',
       volcano: 'Der Vulkan raucht. /zcar scanner holt den Scanner zurück.',
       ecg: 'Das Herz schlägt. /zcar scanner holt den Scanner zurück.',
+      battery: 'Die Batterie wird geladen. /zcar scanner holt den Scanner zurück.',
+      weather: 'Die Sonne scheint. /zcar scanner holt den Scanner zurück.',
       sign: 'Die Anzeigetafel leuchtet. /zcar sign eins / zwei ändert den Text, /zcar scanner holt den Scanner zurück.',
     },
     signLimits: max =>
@@ -769,6 +785,8 @@ export const MESSAGES: Record<Language, Messages> = {
       hourglass: 'Đồng hồ cát đã được lật. Gõ /zcar scanner để quay lại đèn quét.',
       volcano: 'Núi lửa đang bốc khói. Gõ /zcar scanner để quay lại đèn quét.',
       ecg: 'Trái tim đang đập. Gõ /zcar scanner để quay lại đèn quét.',
+      battery: 'Pin đang sạc. Gõ /zcar scanner để quay lại đèn quét.',
+      weather: 'Trời nắng rồi. Gõ /zcar scanner để quay lại đèn quét.',
       sign: 'Bảng chữ đã bật. Gõ /zcar sign một / hai để đổi chữ, /zcar scanner để quay lại đèn quét.',
     },
     signLimits: max =>

@@ -1,5 +1,6 @@
 import { expect, test } from 'claude-code/testing'
 
+import { BATTERY, PAINTS as POWER } from '../battery'
 import { CAMPFIRE } from '../campfire'
 import { CANDLE } from '../candle'
 import { CAT } from '../cat'
@@ -29,6 +30,7 @@ import { tintFor } from '../tint'
 import { TRAIN } from '../train'
 import { PAINTS as ROCK, VOLCANO } from '../volcano'
 import { WAVE } from '../wave'
+import { PAINTS as SKY, WEATHER, skyColor } from '../weather'
 
 const TIMES = Array.from({ length: 40 }, (_, i) => i * 0.37)
 const inked = (heat: number, time: number) =>
@@ -117,6 +119,8 @@ for (const [name, scene] of Object.entries({
   HOURGLASS,
   VOLCANO,
   ECG,
+  BATTERY,
+  WEATHER,
 })) {
   test(`${name} moves at work and shows a signal, at rest as well`, () => {
     const frames = TIMES.map(time => JSON.stringify(drawCells(scene, FIRE_ROWS, { time, heat: 0.8 })))
@@ -495,6 +499,60 @@ test('the lava rises with the context, and runs over once it is nearly full', ()
     drawShades(VOLCANO, rows, { time: 1, heat: 0, used }).map(row => row.map(({ glyph }) => glyph).join(''))
   expect(text(0.1, 4)).toEqual(['       ~       ', '      / \\      ', '    _/   \\_    ', '  _/   o   \\_  '])
   expect(text(1, 3)).toEqual(['       ~       ', '    */ooo\\*    ', '  */ooooooo\\*  '])
+})
+
+test('the charge is what is left of the context, and turns amber and then red', () => {
+  for (const battery of [BATTERY, BATTERY.short!]) {
+    /** The dots with charge at work, by color. */
+    const chargeAt = (used?: number) => {
+      // A step in which no cell gleams, as all of them have been through.
+      const at = battery.at({ time: 0, heat: 0, used })
+      const seen = Array.from({ length: battery.rows * 2 * battery.columns }, (_, i) =>
+        String(at((i % battery.columns) - battery.columns / 2 + 0.5, Math.floor(i / battery.columns) + 0.5)),
+      )
+      const others = [undefined, POWER.F, POWER.E, POWER.N, POWER.I].map(String)
+      const charge = seen.filter(rgb => !others.includes(rgb))
+
+      return { dots: charge.length, colors: new Set(charge) }
+    }
+    const left = [0, 0.2, 0.4, 0.6, 0.8, 0.95].map(used => chargeAt(used).dots)
+    expect(left).toEqual([...new Set(left)].sort((a, b) => b - a))
+    // However little is left, some is seen; not known, it is as in a new session.
+    expect(chargeAt(1).dots).toBeGreaterThan(0)
+    expect(chargeAt()).toEqual(chargeAt(0.1))
+    const colorAt = (used: number) => [...chargeAt(used).colors].join(' ')
+    expect(colorAt(0.69)).toBe(colorAt(0))
+    expect(new Set([0, 0.7, 0.9].map(colorAt)).size).toBe(3)
+    expect(colorAt(0.89)).toBe(colorAt(0.7))
+  }
+  const text = (used: number, rows: number) =>
+    drawShades(BATTERY, rows, { time: 1, heat: 0, used }).map(row => row.map(({ glyph }) => glyph).join(''))
+  expect(text(0, 4)).toEqual([' ______________  ', '|== == == == ==|)', '|== == == == ==|)', '|______________| '])
+  expect(text(0.7, 3)).toEqual([' ______________  ', '|== =          |)', '|______________| '])
+})
+
+test('the sky tells what is left of the 5h limit, and the weather how much is used now', () => {
+  for (const weather of [WEATHER, WEATHER.short!]) {
+    const colorsAt = (heat: number, left?: number) =>
+      TIMES.map(time => {
+        const at = weather.at({ time, heat, left })
+
+        return Array.from({ length: weather.rows * 2 * weather.columns }, (_, i) =>
+          String(at((i % weather.columns) - weather.columns / 2 + 0.5, Math.floor(i / weather.columns) + 0.5)),
+        )
+      }).flat()
+    const has = (seen: string[], ...rgbs: (readonly number[])[]) => rgbs.map(rgb => seen.includes(String(rgb)))
+    // Not known, the day is as clear as with all of it left.
+    expect(colorsAt(0)).toEqual(colorsAt(0, 1))
+    for (const left of [1, 0.5, 0.25, 0.1, 0]) expect(has(colorsAt(0, left), skyColor(left))).toEqual([true])
+    const kinds = [SKY.S, SKY.C, SKY.W, SKY.T, SKY.L]
+    expect(has(colorsAt(0), ...kinds)).toEqual([true, false, false, false, false])
+    expect(has(colorsAt(heatFor(0)), ...kinds)).toEqual([true, true, true, false, false])
+    expect(has(colorsAt(1), ...kinds)).toEqual([false, false, true, true, true])
+  }
+  // Blue by day, and ever redder.
+  const [day, dusk, night] = [skyColor(1), skyColor(0.25), skyColor(0.1)]
+  expect(day[2] > day[0] && dusk[0] > dusk[2] && night[1] < dusk[1]).toBe(true)
 })
 
 test('the paper keeps the beats, closer and higher the more tokens, and is blank again at rest', () => {
