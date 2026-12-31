@@ -177,6 +177,10 @@ export function reorder(lines: ItemId[][], id: ItemId, by: -1 | 1): ItemId[][] {
   )
 }
 
+/** The lines as `parseLines` reads them, or `off` if there is nothing on them. */
+export const spellLines = (lines: ItemId[][]) =>
+  lines.map(line => line.join(' ')).join(' / ').replace(/[\s/]+$/, '') || 'off'
+
 /** An item once, now always shown before the figures: still taken, but left out. */
 const FORMER_ITEM = 'state'
 

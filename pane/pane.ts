@@ -1,9 +1,9 @@
-import { render, clean, style, widthOf } from '../agy/render'
+import { clean, render, style } from '../agy/render'
 import { type ColorPair, nextPair } from '../shared/colors'
 import { type Facts, type ItemId, drawItem, plain } from '../shared/items'
 import { LIGHTS, type Light, MAX_LINES, cycle, isItem, reorder } from '../shared/layout'
 import type { Messages } from '../shared/messages'
-import { SIGN_COLUMNS, type Sign, lettersOf, readSign } from '../shared/sign'
+import { SIGN_COLUMNS, type Sign, lettersOf, readSign, widthOf } from '../shared/sign'
 
 export type Settings = {
   lines: ItemId[][]

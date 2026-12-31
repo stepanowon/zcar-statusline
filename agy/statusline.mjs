@@ -6,6 +6,7 @@ import '../codex/resolve.mjs'
 
 const { readConfig } = await import('./config.ts')
 const { draw } = await import('./draw.ts')
+const { parseJson } = await import('../shared/json.ts')
 
-const payload = JSON.parse(readFileSync(0, 'utf8').replace(/^\uFEFF/, ''))
+const payload = parseJson(readFileSync(0, 'utf8'))
 process.stdout.write(`${(await draw(payload, Date.now(), readConfig())).join('\n')}\n`)

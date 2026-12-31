@@ -8,6 +8,10 @@ export type Sign = string[]
 const SIGN_LINES = 2
 /** The widest a line may be, so that the items beside it keep some room. */
 export const SIGN_COLUMNS = 30
+/** Why a sign was not taken, for where there is room for one line alone. */
+export const SIGN_LIMITS = `The sign takes 1 or 2 lines of up to ${SIGN_COLUMNS} columns`
+/** Shown until the person writes a sign: how to, where `/zcar` is a command. */
+export const SAMPLE_SIGN: Sign = ['Your words here', '/zcar sign one / two']
 
 /** Seconds of burning that the words take to come, stand and leave. */
 const PASS = 6
@@ -34,7 +38,7 @@ export const lettersOf = (text: string) =>
         : 1,
   }))
 
-const widthOf = (text: string) =>
+export const widthOf = (text: string) =>
   lettersOf(text).reduce((sum, { columns }) => sum + columns, 0)
 
 /** Without what would move the cursor or turn the text around, or the quotes. */

@@ -4,8 +4,9 @@ import { dirname, join } from 'node:path'
 
 import { COLORS, type ColorPair, DEFAULT_COLORS, parseColors } from '../shared/colors'
 import type { ItemId } from '../shared/items'
-import { LIGHTS, type Light, parseLines, readLight } from '../shared/layout'
-import { SIGN_COLUMNS, type Sign, readSign } from '../shared/sign'
+import { parseJson } from '../shared/json'
+import { LIGHTS, type Light, parseLines, readLight, spellLines } from '../shared/layout'
+import { SIGN_LIMITS, type Sign, readSign } from '../shared/sign'
 
 /** The items agy sends something for. */
 export const ITEMS: ItemId[] = [
@@ -34,6 +35,9 @@ export const DEFAULTS: Config = {
 const fileOf = () =>
   process.env.ZCAR_AGY_CONFIG || join(homedir(), '.gemini', 'antigravity-cli', 'zcar.json')
 
+/** What the file holds; throws without one, or if it is not JSON. */
+const readFile = () => parseJson(readFileSync(fileOf(), 'utf8'))
+
 function readItems(text: string): { lines: ItemId[][] } | { error: string } {
   if (text === 'off') return { lines: [] }
   const lines = parseLines(text)
@@ -50,15 +54,14 @@ function readWords(text: string): Pick<Config, 'light' | 'sign'> | { error: stri
 
   return sign
     ? { light: 'sign', sign }
-    : { error: `The sign takes 1 or 2 lines of up to ${SIGN_COLUMNS} columns` }
+    : { error: SIGN_LIMITS }
 }
 
 /** What is saved; the default stands in for a setting that cannot be used. */
 export function readConfig(): Config {
   let saved: Partial<Record<'items' | 'colors' | 'light' | 'sign', unknown>> | null
   try {
-    // Some Windows editors open a file with a byte order mark.
-    saved = JSON.parse(readFileSync(fileOf(), 'utf8').replace(/^\uFEFF/, ''))
+    saved = readFile() as typeof saved
   } catch {
     return DEFAULTS
   }
@@ -77,7 +80,7 @@ export function readConfig(): Config {
 
 /** The settings as the file and `/zcar` spell them. */
 const spell = ({ lines, colors, light, sign }: Config) => ({
-  items: lines.map(line => line.join(' ')).join(' / ').replace(/[\s/]+$/, '') || 'off',
+  items: spellLines(lines),
   colors: colors?.join(' ') ?? 'off',
   light,
   ...(sign && { sign }),
@@ -87,7 +90,7 @@ const spell = ({ lines, colors, light, sign }: Config) => ({
 function isBroken(): boolean {
   if (!existsSync(fileOf())) return false
   try {
-    JSON.parse(readFileSync(fileOf(), 'utf8').replace(/^\uFEFF/, ''))
+    readFile()
     return false
   } catch {
     return true

@@ -3,6 +3,8 @@ import { homedir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { parseJson } from '../shared/json'
+
 type Answer = { text: string; isOk: boolean }
 type Settings = Record<string, unknown>
 
@@ -17,13 +19,14 @@ const fileOf = () =>
 function readSettings(): Settings | undefined {
   let text: string
   try {
-    text = readFileSync(fileOf(), 'utf8').replace(/^\uFEFF/, '')
+    text = readFileSync(fileOf(), 'utf8')
   } catch (error) {
     return (error as NodeJS.ErrnoException).code === 'ENOENT' ? {} : undefined
   }
+  // A byte order mark alone is trimmed away too.
   if (text.trim() === '') return {}
   try {
-    const settings: unknown = JSON.parse(text)
+    const settings = parseJson(text)
 
     return typeof settings === 'object' && settings !== null && !Array.isArray(settings)
       ? (settings as Settings)

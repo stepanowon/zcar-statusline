@@ -4,7 +4,8 @@ import { dirname } from 'node:path'
 import { parseCommand } from '../claude/command'
 import { COLORS } from '../shared/colors'
 import { CLAUDE_ONLY_IDS, ITEM_IDS } from '../shared/items'
-import { LIGHTS, type Layout } from '../shared/layout'
+import { parseJson } from '../shared/json'
+import { LIGHTS, type Layout, spellLines } from '../shared/layout'
 import { ENGLISH } from '../shared/messages'
 import { configPath, readConfig, readConfigFile } from './config'
 
@@ -24,9 +25,7 @@ function spell({ light, sign, lines, ...rest }: Partial<Layout>): Saved {
   return {
     ...(light && { light }),
     ...(sign && { sign }),
-    ...(lines && {
-      items: lines.map(line => line.join(' ')).join(' / ').replace(/[\s/]+$/, '') || 'off',
-    }),
+    ...(lines && { items: spellLines(lines) }),
     // Undefined colors turn them off; without the key nothing changes.
     ...('colors' in rest && { colors: rest.colors?.join(' ') ?? 'off' }),
   }
@@ -69,7 +68,7 @@ export function runCommand(typed: string): Answer {
 function save(json: string | undefined, change: Saved): string | undefined {
   let saved: unknown
   try {
-    saved = JSON.parse((json ?? '{}').replace(/^\uFEFF/, ''))
+    saved = parseJson(json ?? '{}')
   } catch {
     saved = undefined
   }

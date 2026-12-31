@@ -1,7 +1,8 @@
 import type { Light } from '../shared/layout'
 import { type Rgb, hex } from '../shared/rgb'
 import { lettersOf } from '../shared/sign'
-import { type Run, drawDotStage } from './stage-dots'
+import type { Run } from './plays/kit'
+import { drawDotStage } from './stage-dots'
 
 /** The rows the effect takes above the prompt, how to turn it off in the last. */
 export const EFFECT_ROWS = 8

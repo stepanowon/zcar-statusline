@@ -4,7 +4,7 @@ import { type Facts, type Part, contextUsed, drawState, limitLeft } from '../sha
 import { type Light, SCENES } from '../shared/layout'
 import { color, glow, shade } from '../shared/scanner'
 import { type Cell, type Moment, drawCells, drawShades, heatFor } from '../shared/scene'
-import { drawSign, lettersOf } from '../shared/sign'
+import { SAMPLE_SIGN, drawSign, widthOf } from '../shared/sign'
 import type { Tint } from '../shared/tint'
 import type { Config } from './config'
 
@@ -25,8 +25,6 @@ const STEP = 1.3
 const LONG_STEP = 2.7
 /** The speed whose afterglow the scanner has, as in Codex. */
 const GLOW = 20
-/** Shown until the person writes a sign: how to. */
-const SAMPLE_SIGN = ['Your words here', '/zcar sign one / two']
 /** The figure is left out where the items would have fewer columns than this. */
 const MIN_ITEM_COLUMNS = 40
 const TONES: Tones = { success: '#3fb950', warning: '#d29922', error: '#f0443a' }
@@ -46,9 +44,6 @@ export function style(text: string, color?: string, back?: string, isBold = fals
 
   return codes.length > 0 ? `\x1b[${codes.join(';')}m${text}${RESET}` : text
 }
-
-export const widthOf = (text: string) =>
-  lettersOf(text).reduce((sum, { columns }) => sum + columns, 0)
 
 /** A line of items; those from the first that does not fit are left out. */
 function drawLine(items: Part[][], line: number, room: number, colors: ColorPair | undefined, isColorless: boolean): string {

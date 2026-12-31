@@ -19,7 +19,7 @@ import {
   drawShades,
   timeOf,
 } from '../shared/scene'
-import { drawSign } from '../shared/sign'
+import { SAMPLE_SIGN, drawSign } from '../shared/sign'
 import { estimateTokens, inputTokens, totalTokens } from '../shared/usage'
 import { BACKDROPS, drawBackdrop, followLayout, moveBackdrop, showBackdrop } from './backdrop'
 import { drawBand } from './band'
@@ -73,8 +73,6 @@ const POLL_MS = 10_000
 const PANE = 'zcar-items'
 /** This plugin's name, by which it knows its own backdrop from another's. */
 const PLUGIN = 'zcar-statusline'
-/** Shown until the person writes a sign: how to. */
-const SAMPLE_SIGN = ['Your words here', '/zcar sign one / two']
 
 let poll: Timer | undefined
 let isColorless: boolean | undefined

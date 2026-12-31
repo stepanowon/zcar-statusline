@@ -4,6 +4,7 @@ import { join } from 'node:path'
 
 import { type ColorPair, DEFAULT_COLORS, parseColors } from '../shared/colors'
 import { CLAUDE_ONLY_IDS, type ItemId } from '../shared/items'
+import { parseJson } from '../shared/json'
 import {
   DEFAULT_LIGHT,
   LIGHTS,
@@ -12,7 +13,7 @@ import {
   parseLines,
   readLight,
 } from '../shared/layout'
-import { SIGN_COLUMNS, type Sign, readSign } from '../shared/sign'
+import { SIGN_LIMITS, type Sign, readSign } from '../shared/sign'
 
 export type Config = {
   lines: ItemId[][]
@@ -40,8 +41,7 @@ export function readConfig(json: string | undefined): Config {
 
   let saved: Partial<Record<'items' | 'colors' | 'light' | 'sign', unknown>> | null
   try {
-    // Some Windows editors open a file with a byte order mark.
-    saved = JSON.parse(json.replace(/^\uFEFF/, ''))
+    saved = parseJson(json) as typeof saved
   } catch {
     return { ...SUGGESTED_CONFIG, error: 'zcar.json is not valid JSON' }
   }
@@ -71,7 +71,7 @@ export function readConfig(json: string | undefined): Config {
       ...fallback,
       lines,
       colors: pair.colors,
-      error: `The sign takes 1 or 2 lines of up to ${SIGN_COLUMNS} columns`,
+      error: SIGN_LIMITS,
     }
   }
 
