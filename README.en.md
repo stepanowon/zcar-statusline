@@ -74,21 +74,11 @@ These are the pictures shown in the status line. How each one moves in each stat
 
 ### Effect above the prompt
 
-The figure of your light plays above the prompt, and each moves in its own way. The car races by and leaps, the cat stalks a ball of yarn, the puppy runs after a bouncing ball, and the penguin waddles in and slides off on its belly. The rocket weaves among the stars, the train passes under its smoke, dolphins leap out of the waves, and a flame hops from candle to candle and lights them. The owl flies in, looks about from a branch and flies off again. The hourglass rolls in, stands in the middle until its sand has run through, and rolls on. The volcano fills with lava until it erupts, flings rocks over the ground, lets the lava run down and falls quiet again. The heartbeat runs over the stage and draws a heart on its way, which fills up and begins to beat. The battery is charged along a wire, flashes once it is full, and lights the lamps beside it one by one. The weather goes from sun to rain to a storm, and ends with a rainbow.
+The figure of your light plays above the prompt, and each moves in its own way. The car races by and leaps. The owl flies in, looks about from a branch and flies off again.
 
 ![Animation of a car drawn in dots that drives to and fro above the prompt and leaps, with Toggle Effect : /zcar effect below it on the right](images/effect.gif)
 
 ![Animation of an owl drawn in dots that flies in above the prompt, looks about from a branch and flies off again](images/effect-owl.gif)
-
-![Animation of an hourglass drawn in dots that rolls in, lets its sand run through and rolls on](images/effect-hourglass.gif)
-
-![Animation of a volcano drawn in dots that erupts, flings rocks and lets lava run over the ground, then calms down](images/effect-volcano.gif)
-
-![Animation of a heartbeat drawn in dots that runs across, draws a heart on its way and makes it beat](images/effect-ecg.gif)
-
-![Animation of a battery drawn in dots that is charged, flashes and lights the lamps beside it](images/effect-battery.gif)
-
-![Animation of weather drawn in dots: the sun, clouds, a thunderstorm and then a rainbow](images/effect-weather.gif)
 
 The figures move at a steady speed, however many tokens are used, and change along with the light. This is on at first; `/zcar effect` turns it off and on again, as the line below the figure says too. The [backdrop](#backdrop) is switched on its own. The figures are drawn in dots, as the lights in the status line are, and in a terminal without color as silhouettes, with eyes, windows and the like left open. They take up to eight rows, that line included, and do not show with fewer than six. The effect shows only in a terminal, and has no button in the pane.
 

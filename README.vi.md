@@ -74,21 +74,11 @@ Mọi khung cảnh đều tối nên ứng dụng chuyển sang chế độ tố
 
 ### Hiệu ứng phía trên ô nhập
 
-Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hình chuyển động theo cách riêng. Ô tô lao qua và nhảy vọt, mèo rình cuộn len, cún con chạy theo quả bóng nảy, chim cánh cụt lạch bạch đi vào rồi trượt bằng bụng. Tên lửa bay giữa các vì sao, tàu hỏa nhả khói chạy qua, cá heo nhảy khỏi sóng, và một ngọn lửa lần lượt thắp các cây nến. Cú mèo bay đến, đậu trên cành ngó quanh rồi lại bay đi. Đồng hồ cát lăn vào, đứng giữa cho đến khi cát chảy hết rồi lăn đi. Núi lửa đầy dần dung nham đến khi phun trào, ném đá ra mặt đất, để dung nham chảy xuống rồi lại lặng yên. Điện tâm đồ chạy ngang màn hình, vẽ một trái tim trên đường đi, rồi trái tim đầy lên và bắt đầu đập. Pin được sạc qua dây điện, tóe tia điện khi đầy rồi lần lượt thắp các bóng đèn hai bên. Thời tiết chuyển từ nắng sang mưa, rồi giông bão, và kết thúc bằng cầu vồng.
+Hình của ánh sáng bạn chọn sẽ hiện phía trên ô nhập, mỗi hình chuyển động theo cách riêng. Ô tô lao qua và nhảy vọt. Cú mèo bay đến, đậu trên cành ngó quanh rồi lại bay đi.
 
 ![Ảnh động ô tô vẽ bằng chấm chạy qua lại phía trên ô nhập và nhảy lên, bên dưới góc phải là dòng Toggle Effect : /zcar effect](images/effect.gif)
 
 ![Ảnh động cú mèo vẽ bằng chấm bay đến phía trên ô nhập, đậu trên cành ngó quanh rồi lại bay đi](images/effect-owl.gif)
-
-![Ảnh động đồng hồ cát vẽ bằng chấm lăn vào, để cát chảy hết rồi lăn đi](images/effect-hourglass.gif)
-
-![Ảnh động núi lửa vẽ bằng chấm phun trào, ném đá, để dung nham chảy trên mặt đất rồi lắng xuống](images/effect-volcano.gif)
-
-![Ảnh động điện tâm đồ vẽ bằng chấm chạy ngang, vẽ một trái tim rồi làm nó đập](images/effect-ecg.gif)
-
-![Ảnh động viên pin vẽ bằng chấm được sạc, tóe tia điện và thắp các bóng đèn hai bên](images/effect-battery.gif)
-
-![Ảnh động thời tiết vẽ bằng chấm: mặt trời, mây, giông bão rồi cầu vồng](images/effect-weather.gif)
 
 Hình chuyển động với tốc độ đều, dù dùng bao nhiêu token, và đổi theo ánh sáng. Ban đầu tính năng này bật; dùng `/zcar effect` để tắt và bật lại, như dòng ngay dưới hình cũng nhắc. [Hình nền](#hình-nền-cuộc-trò-chuyện) được bật tắt riêng. Hình được vẽ bằng các chấm như ánh sáng trên dòng trạng thái, còn trong terminal không có màu thì được vẽ thành hình bóng, chừa trống các chi tiết như mắt và cửa sổ. Hình chiếm tối đa tám dòng, kể cả dòng nhắc đó, và không hiện nếu còn dưới sáu dòng. Hiệu ứng chỉ hiện trong terminal và không có nút trong bảng cài đặt.
 

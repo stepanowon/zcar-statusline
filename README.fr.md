@@ -74,21 +74,11 @@ Ce sont les dessins affichés dans la ligne d'état. Leurs mouvements selon l'é
 
 ### Effet au-dessus du prompt
 
-La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa façon. La voiture file et bondit, le chat guette une pelote de laine, le chiot court après une balle qui rebondit, et le pingouin arrive en se dandinant puis glisse sur le ventre. La fusée vole entre les étoiles, le train passe sous sa fumée, des dauphins sautent hors des vagues et une flamme allume les bougies une à une. Le hibou arrive en volant, regarde autour de lui depuis une branche, puis repart. Le sablier arrive en roulant, reste au milieu le temps que son sable s'écoule, puis repart en roulant. Le volcan se remplit de lave jusqu'à l'éruption, projette des roches au sol, laisse couler la lave puis se rendort. L'électrocardiogramme traverse l'écran et dessine en chemin un cœur, qui se remplit et se met à battre. La batterie se charge par un câble, jette des éclairs une fois pleine et allume une à une les ampoules voisines. La météo passe du soleil à la pluie puis à l'orage, et finit par un arc-en-ciel.
+La figure de votre lumière sort au-dessus du prompt, et chacune bouge à sa façon. La voiture file et bondit. Le hibou arrive en volant, regarde autour de lui depuis une branche, puis repart.
 
 ![Animation d'une voiture dessinée en points qui va et vient au-dessus du prompt et bondit, avec Toggle Effect : /zcar effect en dessous à droite](images/effect.gif)
 
 ![Animation d'un hibou dessiné en points qui arrive en volant au-dessus du prompt, regarde autour de lui depuis une branche, puis repart](images/effect-owl.gif)
-
-![Animation d'un sablier dessiné en points qui arrive en roulant, laisse couler tout son sable et repart](images/effect-hourglass.gif)
-
-![Animation d'un volcan dessiné en points qui entre en éruption, projette des roches, laisse couler la lave au sol puis se calme](images/effect-volcano.gif)
-
-![Animation d'un électrocardiogramme dessiné en points qui traverse l'écran, dessine un cœur et le fait battre](images/effect-ecg.gif)
-
-![Animation d'une batterie dessinée en points qui se charge, jette des éclairs et allume les ampoules voisines](images/effect-battery.gif)
-
-![Animation de la météo dessinée en points : soleil, nuages, orage puis arc-en-ciel](images/effect-weather.gif)
 
 Les figures avancent à vitesse constante, quel que soit le nombre de tokens utilisés, et changent avec la lumière. C'est activé au départ ; `/zcar effect` le désactive puis le réactive, comme le rappelle la ligne sous la figure. L'[arrière-plan](#arrière-plan-de-la-conversation) s'active et se désactive séparément. Les figures sont dessinées en points, comme les lumières de la ligne d'état, et, dans un terminal sans couleur, en silhouettes où les yeux, les fenêtres et d'autres détails restent vides. Elles prennent jusqu'à huit lignes, celle-ci comprise, et ne s'affichent pas avec moins de six. L'effet ne s'affiche que dans un terminal et n'a pas de bouton dans le panneau.
 

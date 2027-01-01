@@ -74,21 +74,11 @@ Das sind die Bilder, die in der Statuszeile erscheinen. Wie sie sich in welchem 
 
 ### Effekt über dem Prompt
 
-Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihre Art. Das Auto rast vorbei und springt, die Katze belauert ein Wollknäuel, der Welpe rennt einem hüpfenden Ball nach, und der Pinguin watschelt herein und rutscht auf dem Bauch davon. Die Rakete fliegt zwischen den Sternen, der Zug fährt unter seinem Rauch vorbei, Delfine springen aus den Wellen, und eine Flamme zündet die Kerzen der Reihe nach an. Die Eule fliegt herbei, schaut sich auf einem Ast um und fliegt wieder davon. Die Sanduhr rollt herein, bleibt in der Mitte stehen, bis ihr Sand durchgelaufen ist, und rollt weiter. Der Vulkan füllt sich mit Lava, bis er ausbricht, schleudert Steine über den Boden, lässt die Lava hinablaufen und wird wieder still. Das EKG läuft quer über die Fläche und zeichnet unterwegs ein Herz, das sich füllt und zu schlagen beginnt. Die Batterie wird über ein Kabel geladen, sprüht Blitze, sobald sie voll ist, und schaltet die Lampen neben ihr nacheinander ein. Das Wetter wechselt von Sonne zu Regen und Gewitter und endet mit einem Regenbogen.
+Die Figur deines Lichts erscheint über dem Prompt, und jede bewegt sich auf ihre Art. Das Auto rast vorbei und springt. Die Eule fliegt herbei, schaut sich auf einem Ast um und fliegt wieder davon.
 
 ![Animation eines aus Punkten gezeichneten Autos, das über dem Prompt hin und her fährt und springt, rechts darunter Toggle Effect : /zcar effect](images/effect.gif)
 
 ![Animation einer aus Punkten gezeichneten Eule, die über dem Prompt herbeifliegt, sich auf einem Ast umschaut und wieder davonfliegt](images/effect-owl.gif)
-
-![Animation einer aus Punkten gezeichneten Sanduhr, die hereinrollt, ihren Sand durchlaufen lässt und weiterrollt](images/effect-hourglass.gif)
-
-![Animation eines aus Punkten gezeichneten Vulkans, der ausbricht, Steine schleudert, Lava über den Boden laufen lässt und sich beruhigt](images/effect-volcano.gif)
-
-![Animation eines aus Punkten gezeichneten EKGs, das quer durchläuft, unterwegs ein Herz zeichnet und es schlagen lässt](images/effect-ecg.gif)
-
-![Animation einer aus Punkten gezeichneten Batterie, die geladen wird, Blitze sprüht und die Lampen neben ihr einschaltet](images/effect-battery.gif)
-
-![Animation von Wetter aus Punkten: Sonne, Wolken, ein Gewitter und dann ein Regenbogen](images/effect-weather.gif)
 
 Die Figuren bewegen sich gleichmäßig schnell, egal wie viele Tokens verbraucht werden, und mit dem Licht wechselt auch die Figur. Das ist anfangs an; `/zcar effect` schaltet es aus und wieder ein, wie auch die Zeile unter der Figur sagt. Der [Hintergrund](#hintergrund-der-unterhaltung) wird für sich geschaltet. Die Figuren sind wie die Lichter der Statuszeile aus Punkten gezeichnet, in einem Terminal ohne Farbe als Silhouetten, in denen etwa Augen und Fenster frei bleiben. Sie nehmen bis zu acht Zeilen ein, diese Zeile mitgezählt, und erscheinen nicht bei weniger als sechs. Der Effekt erscheint nur im Terminal und hat keinen Knopf im Fenster der Einstellungen.
 

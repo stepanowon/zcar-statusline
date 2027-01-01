@@ -74,21 +74,11 @@ Son los dibujos que aparecen en la línea de estado. Cómo se mueve cada uno en 
 
 ### Efecto encima del prompt
 
-La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El coche pasa a toda velocidad y salta, el gato acecha un ovillo, el cachorro corre tras una pelota que bota y el pingüino entra balanceándose y se desliza sobre la barriga. El cohete vuela entre las estrellas, el tren pasa echando humo, los delfines saltan de las olas y una llama enciende las velas una a una. El búho llega volando, mira a su alrededor desde una rama y se va volando. El reloj de arena entra rodando, se queda en el centro hasta que cae toda la arena y se va rodando. El volcán se llena de lava hasta entrar en erupción, lanza rocas por el suelo, deja correr la lava y vuelve a calmarse. El electrocardiograma cruza la pantalla y dibuja por el camino un corazón, que se llena y empieza a latir. La batería se carga por un cable, suelta chispas al llenarse y enciende una a una las bombillas de los lados. El tiempo pasa del sol a la lluvia y a la tormenta, y termina con un arcoíris.
+La figura de tu luz sale encima del prompt y cada una se mueve a su manera. El coche pasa a toda velocidad y salta. El búho llega volando, mira a su alrededor desde una rama y se va volando.
 
 ![Animación de un coche dibujado con puntos que va y viene encima del prompt y salta, con Toggle Effect : /zcar effect debajo a la derecha](images/effect.gif)
 
 ![Animación de un búho dibujado con puntos que llega volando encima del prompt, mira a su alrededor desde una rama y se va volando](images/effect-owl.gif)
-
-![Animación de un reloj de arena dibujado con puntos que entra rodando, deja caer toda su arena y se va rodando](images/effect-hourglass.gif)
-
-![Animación de un volcán dibujado con puntos que entra en erupción, lanza rocas, deja correr la lava por el suelo y se calma](images/effect-volcano.gif)
-
-![Animación de un electrocardiograma dibujado con puntos que cruza la pantalla, dibuja un corazón y lo hace latir](images/effect-ecg.gif)
-
-![Animación de una batería dibujada con puntos que se carga, suelta chispas y enciende las bombillas de los lados](images/effect-battery.gif)
-
-![Animación del tiempo dibujado con puntos: sol, nubes, tormenta y después un arcoíris](images/effect-weather.gif)
 
 Las figuras se mueven a velocidad constante, sin importar cuántos tokens se usen, y cambian junto con la luz. Al principio está activado; `/zcar effect` lo desactiva y lo vuelve a activar, como indica también la línea bajo la figura. El [fondo](#fondo-de-la-conversación) se activa y desactiva por separado. Las figuras se dibujan con puntos, como las luces de la línea de estado, y en una terminal sin color como siluetas, con los ojos, las ventanas y otros detalles en hueco. Ocupan hasta ocho filas, incluida esa línea, y no aparecen con menos de seis. Solo aparece en una terminal y no tiene botón en el panel.
 
