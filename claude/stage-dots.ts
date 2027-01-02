@@ -15,6 +15,7 @@ import { PUPPY_PLAY } from './plays/puppy'
 import { ROCKET_PLAY } from './plays/rocket'
 import { SCANNER_PLAY } from './plays/scanner'
 import { SEBAE_PLAY } from './plays/sebae'
+import { SHEEP_PLAY } from './plays/sheep'
 import { TRAIN_PLAY } from './plays/train'
 import { VOLCANO_PLAY } from './plays/volcano'
 import { WAVE_PLAY } from './plays/wave'
@@ -44,6 +45,7 @@ const PLAYS: Record<Figure, Play> = {
   ecg: ECG_PLAY,
   battery: BATTERY_PLAY,
   weather: WEATHER_PLAY,
+  sheep: SHEEP_PLAY,
 }
 
 /** The light at play in dots, as it is drawn in the status line. */

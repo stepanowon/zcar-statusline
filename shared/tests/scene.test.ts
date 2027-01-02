@@ -27,6 +27,7 @@ import {
 } from '../scene'
 import { SEBAE } from '../sebae'
 import { tintFor } from '../tint'
+import { FENCE, PAINTS as FLEECE, SHEEP } from '../sheep'
 import { TRAIN } from '../train'
 import { PAINTS as ROCK, VOLCANO } from '../volcano'
 import { WAVE } from '../wave'
@@ -121,6 +122,7 @@ for (const [name, scene] of Object.entries({
   ECG,
   BATTERY,
   WEATHER,
+  SHEEP,
 })) {
   test(`${name} moves at work and shows a signal, at rest as well`, () => {
     const frames = TIMES.map(time => JSON.stringify(drawCells(scene, FIRE_ROWS, { time, heat: 0.8 })))
@@ -315,8 +317,8 @@ test('some scenes warn in their pictures, at rest as well', () => {
   }
 })
 
-test('the puppy, the owl, the coffee, the fish, the train, the children, the hourglass, the volcano and the heart stand still at rest', () => {
-  for (const scene of [PUPPY, OWL, COFFEE_MUG, FISH_TANK, TRAIN, SEBAE, HOURGLASS, VOLCANO, ECG]) {
+test('the puppy, the owl, the coffee, the fish, the train, the children, the hourglass, the volcano, the heart and the sheep stand still at rest', () => {
+  for (const scene of [PUPPY, OWL, COFFEE_MUG, FISH_TANK, TRAIN, SEBAE, HOURGLASS, VOLCANO, ECG, SHEEP]) {
     for (const draw of [drawCells, drawShades]) {
       for (const rows of [3, FIRE_ROWS]) {
         const asleep = JSON.stringify(draw(scene, rows, { time: 0, heat: 0 }))
@@ -529,6 +531,35 @@ test('the charge is what is left of the context, and turns amber and then red', 
     drawShades(BATTERY, rows, { time: 1, heat: 0, used }).map(row => row.map(({ glyph }) => glyph).join(''))
   expect(text(0, 4)).toEqual([' ______________  ', '|== == == == ==|)', '|== == == == ==|)', '|______________| '])
   expect(text(0.7, 3)).toEqual([' ______________  ', '|== =          |)', '|______________| '])
+})
+
+test('the sheep walks at work, and leaps over the fences without touching them with many tokens', () => {
+  for (const sheep of [SHEEP, SHEEP.short!]) {
+    const rowsAt = (time: number, heat: number) => {
+      const at = sheep.at({ time, heat })
+
+      return Array.from({ length: sheep.rows * 2 }, (_, y) =>
+        Array.from({ length: sheep.columns }, (_, x) => String(at(x - sheep.columns / 2 + 0.5, y + 0.5))),
+      )
+    }
+    const has = (row: string[], rgb: readonly number[]) => row.includes(String(rgb))
+    // Plain work has no fences, and it is always on its feet.
+    for (const time of TIMES) {
+      const rows = rowsAt(time, heatFor(0))
+      expect(rows.some(row => has(row, FENCE))).toBe(false)
+      expect(has(rows[1]!, FLEECE.N!)).toBe(true)
+    }
+    const frames = Array.from({ length: 200 }, (_, i) => rowsAt(i / 10, 1))
+    const fenced = frames.filter(rows => has(rows[1]!, FENCE))
+    expect(fenced.length).toBeGreaterThan(20)
+    for (const rows of fenced) {
+      // The whole fence is seen: the sheep is above it, or beside it on its feet.
+      expect(has(rows[2]!, FENCE)).toBe(true)
+      const at = rows[1]!.indexOf(String(FENCE))
+      expect(has(rows[1]!, FLEECE.N!)).toBe(at > 12)
+    }
+    expect(frames.some(rows => has(rows[1]!, FLEECE.N!))).toBe(true)
+  }
 })
 
 test('the sky tells what is left of the 5h limit, and the weather how much is used now', () => {

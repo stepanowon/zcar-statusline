@@ -33,12 +33,12 @@ Cài đặt trong Claude Code bằng lệnh dưới đây. Yêu cầu và các c
 
 ### Hình nền cuộc trò chuyện
 
-![Ảnh động 20 hình nền lần lượt trượt qua, mỗi hình kèm lệnh của nó](images/backdrops.webp)
+![Ảnh động 21 hình nền lần lượt trượt qua, mỗi hình kèm lệnh của nó](images/backdrops.webp)
 
 <h3><details>
 <summary>Xem tất cả</summary>
 
-![Hình nền của 20 ánh sáng: ánh đỏ dưới thành phố, ô tô đen trên đường sa mạc, lửa trại, nến, cá heo bên hải đăng, tên lửa, chim cánh cụt, mèo trên mái nhà, cún con, cú mèo, tách cà phê, cá, tàu hơi nước, bé trai và bé gái cúi lạy trong sân nhà Hàn Quốc, đồng hồ cát trên sa mạc dưới trăng, khủng long ngắm núi lửa phun trào, gấu bông ngủ trong phòng bệnh cạnh máy theo dõi nhịp tim, rô-bốt ngủ gật bên viên pin lớn, ếch che ô trong cơn giông, và bảng chữ](images/backdrops.png)
+![Hình nền của 21 ánh sáng: ánh đỏ dưới thành phố, ô tô đen trên đường sa mạc, lửa trại, nến, cá heo bên hải đăng, tên lửa, chim cánh cụt, mèo trên mái nhà, cún con, cú mèo, tách cà phê, cá, tàu hơi nước, bé trai và bé gái cúi lạy trong sân nhà Hàn Quốc, đồng hồ cát trên sa mạc dưới trăng, khủng long ngắm núi lửa phun trào, gấu bông ngủ trong phòng bệnh cạnh máy theo dõi nhịp tim, rô-bốt ngủ gật bên viên pin lớn, ếch che ô trong cơn giông, cừu đỏ lúc bình minh bên lồng đèn 2027, và bảng chữ](images/backdrops.png)
 
 </details></h3>
 
@@ -69,8 +69,8 @@ Mọi khung cảnh đều tối nên ứng dụng chuyển sang chế độ tố
 | ![Ảnh động: ly cà phê nguội bốc hơi, sôi trào rồi lắng xuống khi công việc kết thúc](images/coffee.gif) | ![Ảnh động: chú cá rời đáy bể để bơi rồi chìm xuống lại khi công việc kết thúc](images/fish.gif) | ![Ảnh động: tàu hơi nước nhả khói chạy đi rồi dừng lại khi công việc kết thúc](images/train.gif) | ![Ảnh động: hai dòng chữ của riêng bạn chạy trên bảng chữ xuống, lên, sang trái và sang phải](images/sign.gif) |
 | **Đồng hồ cát**<br>`/zcar hourglass` | **Núi lửa**<br>`/zcar volcano` | **Điện tâm đồ**<br>`/zcar ecg` | **Pin**<br>`/zcar battery` |
 | ![Ảnh động: cát trong đồng hồ cát chảy, rồi nhanh hơn, và phần cát phía trên chuyển đỏ khi còn ít](images/hourglass.gif) | ![Ảnh động: núi lửa bốc khói, dung nham dâng lên, phun trào, tràn ra rồi lắng xuống](images/volcano.gif) | ![Ảnh động: trái tim đập bên đường điện tâm đồ, rồi nhanh hơn, và đường kẻ phẳng lại khi xong việc](images/ecg.gif) | ![Ảnh động: các ô pin lần lượt sáng lên, tia sét đánh xuống, rồi mức pin giảm và chuyển đỏ](images/battery.gif) |
-| **Thời tiết**<br>`/zcar weather` | | | |
-| ![Ảnh động: trời nắng chuyển mây và mưa, rồi giông bão, và bầu trời đỏ dần khi giới hạn sắp hết](images/weather.gif) | | | |
+| **Thời tiết**<br>`/zcar weather` | **Cừu đỏ**<br>`/zcar sheep` | | |
+| ![Ảnh động: trời nắng chuyển mây và mưa, rồi giông bão, và bầu trời đỏ dần khi giới hạn sắp hết](images/weather.gif) | ![Ảnh động: chú cừu đỏ đang ngủ thức dậy đi trên cỏ, nhảy qua hàng rào, rồi ngủ lại khi xong việc](images/sheep.gif) | | |
 
 ### Hiệu ứng phía trên ô nhập
 
@@ -127,7 +127,7 @@ Gõ `/zcar` trong Claude Code để mở bảng cài đặt. Thay đổi hiện 
 | `Tắt các mục đã thêm` | Tắt tất cả các mục đã thêm (`statusLine` của riêng bạn vẫn còn) |
 | `Ẩn dòng trạng thái của bạn` / `Hiện dòng trạng thái của bạn` | Ẩn hoặc hiện nội dung từ thiết lập `statusLine` của riêng bạn |
 | `Màu: …` | Đổi cặp màu tô xen kẽ cho các mục |
-| `Ánh sáng: …` | Chuyển lần lượt `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → battery → weather → sign → scanner` |
+| `Ánh sáng: …` | Chuyển lần lượt `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → battery → weather → sheep → sign → scanner` |
 | `Báo khi xong (từ 1 phút): …` | Bật / tắt thông báo khi công việc dài kết thúc |
 | `Ngôn ngữ: …` | Chuyển lần lượt giữa `auto` (ngôn ngữ hệ thống) và chín ngôn ngữ |
 
@@ -183,6 +183,7 @@ Khi mới cài đặt, chiếc ô tô hiện ở bốn hàng bên trái. `/zcar 
 | Điện tâm đồ `/zcar ecg` | Một đường phẳng | Trái tim đập, nhịp đều đặn trôi qua | Nhịp dày và cao hơn; những nhịp vừa qua vẫn còn thấy |
 | Pin `/zcar battery` | Sáng dịu; mức pin là phần ngữ cảnh còn lại | Các ô lần lượt sáng lên | Tia sét đánh xuống, các ô nhấp nháy nhanh |
 | Thời tiết `/zcar weather` | Trời quang có nắng; màu trời là phần còn lại của giới hạn 5 giờ | Mây trôi và mưa rơi | Giông bão có sấm sét |
+| Cừu đỏ `/zcar sheep` | Chú cừu mừng năm 2027, năm cừu đỏ, ngủ trên cỏ | Đi trên cỏ | Nhảy qua hàng rào |
 
 `/zcar sign Hôm nay phát hành / không còn lỗi nào` đưa dòng chữ của riêng bạn lên bảng chữ. Khi làm việc, hai dòng cùng chạy lần lượt xuống, lên, sang trái, sang phải và dừng một chút ở giữa; khi nghỉ thì đứng yên ở giữa. Hai dòng dùng hai màu của các mục và, khác với các ánh sáng khác, không đổi màu theo trạng thái. Mỗi dòng tối đa 30 cột, chỉ viết một dòng cũng được. `/zcar sign` hiện lại chữ đã lưu.
 
@@ -356,7 +357,7 @@ Dấu `/` bắt đầu một dòng mới, và thay đổi sẽ hiện ra sau kho
 | `version` | Phiên bản Codex |
 
 - Màu: hai màu khác nhau trong `cyan teal amber blue purple pink`, hoặc `off`
-- Ánh sáng: `scanner` (mặc định), `kitt` / `car` (ô tô), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo), `puppy` (cún con), `owl` (cú mèo), `coffee` (cà phê), `fish` (bể cá), `train` (tàu hỏa), `hourglass` (đồng hồ cát), `volcano` (núi lửa), `ecg` (điện tâm đồ), `battery` (pin), `weather` (thời tiết) hoặc `sign` (bảng chữ)
+- Ánh sáng: `scanner` (mặc định), `kitt` / `car` (ô tô), `fire` (lửa trại), `candle` (nến), `wave` (sóng biển), `rocket` (tên lửa), `penguin` (chim cánh cụt), `cat` (mèo), `puppy` (cún con), `owl` (cú mèo), `coffee` (cà phê), `fish` (bể cá), `train` (tàu hỏa), `hourglass` (đồng hồ cát), `volcano` (núi lửa), `ecg` (điện tâm đồ), `battery` (pin), `weather` (thời tiết), `sheep` (cừu đỏ) hoặc `sign` (bảng chữ)
 - `$zcar sign một / hai`: hiện chữ của riêng bạn trên bảng, một hoặc hai dòng, mỗi dòng tối đa 30 cột.
 - Những mục mà Codex không gửi giá trị sẽ hiện `0` hoặc `--`.
 

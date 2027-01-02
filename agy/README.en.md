@@ -62,7 +62,7 @@ You can also run it from a clone. Run `/skills reload`, then `/zcar on`. If you 
 | `/zcar default` | Brings back every default |
 | `/zcar remove` | Takes the status line out of the settings |
 
-Figures: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `hourglass` `volcano` `ecg` `battery` `weather` `sign`. The default is `cat`.
+Figures: `scanner` `kitt` (`car`) `fire` `candle` `wave` `rocket` `penguin` `cat` `puppy` `owl` `coffee` `fish` `train` `sebae` (`bow`) `hourglass` `volcano` `ecg` `battery` `weather` `sheep` `sign`. The default is `cat`.
 
 | Item | Shows |
 | --- | --- |

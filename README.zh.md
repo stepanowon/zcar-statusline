@@ -33,12 +33,12 @@
 
 ### 对话背景
 
-![20 种背景连同命令逐一横向切换的动画](images/backdrops.webp)
+![21 种背景连同命令逐一横向切换的动画](images/backdrops.webp)
 
 <h3><details>
 <summary>查看全部</summary>
 
-![20 种灯光的背景：城市下的红光、沙漠公路上的黑色汽车、篝火、蜡烛、灯塔与海豚、火箭、企鹅、屋顶上的猫、小狗、猫头鹰、咖啡杯、鱼、蒸汽火车、在韩屋院子里行大礼的男孩和女孩、月光沙漠中的沙漏、观看火山喷发的恐龙、夜间病房里熟睡的玩具熊和心电监护仪、靠着大电池充电打盹的机器人、暴风雨中撑伞的青蛙，以及电子屏](images/backdrops.png)
+![21 种灯光的背景：城市下的红光、沙漠公路上的黑色汽车、篝火、蜡烛、灯塔与海豚、火箭、企鹅、屋顶上的猫、小狗、猫头鹰、咖啡杯、鱼、蒸汽火车、在韩屋院子里行大礼的男孩和女孩、月光沙漠中的沙漏、观看火山喷发的恐龙、夜间病房里熟睡的玩具熊和心电监护仪、靠着大电池充电打盹的机器人、暴风雨中撑伞的青蛙、新年日出山坡上的红羊与 2027 灯笼，以及电子屏](images/backdrops.png)
 
 </details></h3>
 
@@ -69,8 +69,8 @@
 | ![动画：凉咖啡冒出热气，沸腾溢出，工作结束后平静下来](images/coffee.gif) | ![动画：在缸底休息的鱼游动起来，工作结束后又沉到缸底](images/fish.gif) | ![动画：停着的蒸汽火车冒着烟行驶，工作结束后停下](images/train.gif) | ![动画：电子屏上你自己写的两行文字依次向下、上、左、右移动](images/sign.gif) |
 | **沙漏**<br>`/zcar hourglass` | **火山**<br>`/zcar volcano` | **心电图**<br>`/zcar ecg` | **电池**<br>`/zcar battery` |
 | ![动画：沙漏中的沙子流下，随后加快，上方所剩不多时变红](images/hourglass.gif) | ![动画：火山冒烟，熔岩上升，喷发并溢出，随后平息](images/volcano.gif) | ![动画：心脏跳动，心电图随之流动并加快，工作结束后变平](images/ecg.gif) | ![动画：电池的格子依次闪亮，闪电划过，电量减少后变红](images/battery.gif) |
-| **天气**<br>`/zcar weather` | | | |
-| ![动画：晴空转多云下雨，再到雷暴，限额减少时天空变红](images/weather.gif) | | | |
+| **天气**<br>`/zcar weather` | **红羊**<br>`/zcar sheep` | | |
+| ![动画：晴空转多云下雨，再到雷暴，限额减少时天空变红](images/weather.gif) | ![动画：熟睡的红羊在草地上行走，跃过栅栏，工作结束后再次入睡](images/sheep.gif) | | |
 
 ### 提示符上方的效果
 
@@ -127,7 +127,7 @@ claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 | `关闭所有添加项` | 关闭所有已添加的项目（你自己的 `statusLine` 输出会保留） |
 | `隐藏原有状态栏` / `显示原有状态栏` | 隐藏 / 重新显示你自己的 `statusLine` 输出 |
 | `颜色: …` | 更换项目交替使用的两种颜色 |
-| `灯光: …` | 按 `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → battery → weather → sign → scanner` 的顺序切换 |
+| `灯光: …` | 按 `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → battery → weather → sheep → sign → scanner` 的顺序切换 |
 | `完成通知（1 分钟以上）: …` | 开启 / 关闭长时间任务的完成通知 |
 | `语言: …` | 在 `auto`（系统语言）和九种语言之间依次切换 |
 
@@ -183,6 +183,7 @@ claude plugin install zcar-statusline --marketplace stepanowon/zcar-statusline
 | 心电图 `/zcar ecg` | 一条平线 | 心脏跳动，规律的心跳流过 | 心跳更密更高，刚才的走势仍可看到 |
 | 电池 `/zcar battery` | 柔和地亮着，电量为剩余上下文 | 格子依次闪亮 | 闪电划过，格子快速闪烁 |
 | 天气 `/zcar weather` | 晴空和太阳，天空颜色表示 5 小时限额的剩余量 | 云朵飘过，下起雨 | 雷暴 |
+| 红羊 `/zcar sheep` | 为纪念 2027 红羊年而来的羊在草地上睡觉 | 在草地上行走 | 跃过栅栏 |
 
 输入 `/zcar sign 今天也加油 / 没有 bug 的一天`，电子屏上就会显示你自己的文字。工作时两行一起依次向下、上、左、右移动，并在中间短暂停留；空闲时停在中间。两行使用项目的两种颜色，与其他灯光不同，不随状态变色。每行最多 30 列（15 个汉字），只写一行也可以。`/zcar sign` 会重新显示已保存的文字。
 
@@ -356,7 +357,7 @@ codex plugin add zcar-statusline@zcar-statusline
 | `version` | Codex 版本 |
 
 - 颜色：从 `cyan teal amber blue purple pink` 中选两种不同的颜色，或 `off`
-- 灯光：`scanner`（默认）、`kitt` / `car`（汽车）、`fire`、`candle`、`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）、`puppy`（小狗）、`owl`（猫头鹰）、`coffee`（咖啡）、`fish`（鱼缸）、`train`（火车）、`hourglass`（沙漏）、`volcano`（火山）、`ecg`（心电图）、`battery`（电池）、`weather`（天气）或 `sign`（电子屏）
+- 灯光：`scanner`（默认）、`kitt` / `car`（汽车）、`fire`、`candle`、`wave`（海浪）、`rocket`（火箭）、`penguin`（企鹅）、`cat`（猫）、`puppy`（小狗）、`owl`（猫头鹰）、`coffee`（咖啡）、`fish`（鱼缸）、`train`（火车）、`hourglass`（沙漏）、`volcano`（火山）、`ecg`（心电图）、`battery`（电池）、`weather`（天气）、`sheep`（红羊）或 `sign`（电子屏）
 - `$zcar sign 第一行 / 第二行`：在电子屏上显示自己的文字，一行或两行，每行最多 30 列（15 个汉字）。
 - Codex 没有提供值的项目会显示 `0` 或 `--`。
 

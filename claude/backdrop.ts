@@ -17,6 +17,7 @@ import { PUPPY_BACKDROP } from './backdrops/puppy'
 import { ROCKET_BACKDROP } from './backdrops/rocket'
 import { SCANNER_BACKDROP } from './backdrops/scanner'
 import { SEBAE_BACKDROP } from './backdrops/sebae'
+import { SHEEP_BACKDROP } from './backdrops/sheep'
 import { SIGN_BACKDROP } from './backdrops/sign'
 import { TRAIN_BACKDROP } from './backdrops/train'
 import { VOLCANO_BACKDROP } from './backdrops/volcano'
@@ -44,6 +45,7 @@ export const BACKDROPS: Record<Light, Backdrop> = {
   ecg: ECG_BACKDROP,
   battery: BATTERY_BACKDROP,
   weather: WEATHER_BACKDROP,
+  sheep: SHEEP_BACKDROP,
   sign: SIGN_BACKDROP,
 }
 

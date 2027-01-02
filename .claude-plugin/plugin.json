@@ -1,7 +1,7 @@
 {
   "name": "zcar-statusline",
   "version": "0.40.0",
-  "description": "A KITT-style scanner, a campfire, a candle, waves, a rocket, a penguin, a cat, a puppy, an owl, a coffee, a fish tank, a train, children bowing for the new year, an hourglass, a volcano, a heartbeat, a battery, the weather or a sign with your own words in the status line, livelier the more tokens the last 5 seconds used",
+  "description": "A KITT-style scanner, a campfire, a candle, waves, a rocket, a penguin, a cat, a puppy, an owl, a coffee, a fish tank, a train, children bowing for the new year, an hourglass, a volcano, a heartbeat, a battery, the weather, the red sheep of 2027 or a sign with your own words in the status line, livelier the more tokens the last 5 seconds used",
   "author": {
     "name": "stepanowon"
   },

@@ -33,12 +33,12 @@ Instálalo en Claude Code con el comando siguiente. Los requisitos y otras forma
 
 ### Fondo de la conversación
 
-![Animación en la que los 20 fondos pasan uno a uno, cada uno con su comando](images/backdrops.webp)
+![Animación en la que los 21 fondos pasan uno a uno, cada uno con su comando](images/backdrops.webp)
 
 <h3><details>
 <summary>Ver todos</summary>
 
-![Los fondos de las 20 luces: una luz roja bajo una ciudad, un coche negro en una carretera del desierto, una hoguera, velas, delfines junto a un faro, un cohete, pingüinos, un gato en un tejado, un cachorro, un búho, una taza de café, peces, un tren de vapor, un niño y una niña que se inclinan en el patio de una casa coreana, un reloj de arena en un desierto a la luz de la luna, dinosaurios que miran un volcán en erupción, un oso de peluche dormido en el hospital junto a su monitor cardíaco, un robot que dormita junto a una gran batería, una rana con paraguas en la tormenta, y un letrero](images/backdrops.png)
+![Los fondos de las 21 luces: una luz roja bajo una ciudad, un coche negro en una carretera del desierto, una hoguera, velas, delfines junto a un faro, un cohete, pingüinos, un gato en un tejado, un cachorro, un búho, una taza de café, peces, un tren de vapor, un niño y una niña que se inclinan en el patio de una casa coreana, un reloj de arena en un desierto a la luz de la luna, dinosaurios que miran un volcán en erupción, un oso de peluche dormido en el hospital junto a su monitor cardíaco, un robot que dormita junto a una gran batería, una rana con paraguas en la tormenta, una oveja roja al amanecer con farolillos que dicen 2027, y un letrero](images/backdrops.png)
 
 </details></h3>
 
@@ -69,8 +69,8 @@ Son los dibujos que aparecen en la línea de estado. Cómo se mueve cada uno en 
 | ![Animación: un café frío empieza a humear, se desborda y se calma cuando termina el trabajo](images/coffee.gif) | ![Animación: un pez deja la arena para nadar y vuelve al fondo cuando termina el trabajo](images/fish.gif) | ![Animación: un tren de vapor arranca echando humo y se detiene cuando termina el trabajo](images/train.gif) | ![Animación: dos líneas de tu propio texto pasan por un letrero hacia abajo, arriba, la izquierda y la derecha](images/sign.gif) |
 | **Reloj de arena**<br>`/zcar hourglass` | **Volcán**<br>`/zcar volcano` | **Electrocardiograma**<br>`/zcar ecg` | **Batería**<br>`/zcar battery` |
 | ![Animación: la arena de un reloj cae, luego más rápido, y la de arriba se vuelve roja cuando queda poca](images/hourglass.gif) | ![Animación: un volcán echa humo, la lava sube, entra en erupción, se desborda y se calma](images/volcano.gif) | ![Animación: un corazón late junto a su trazo, luego más rápido, y la línea se aplana al terminar el trabajo](images/ecg.gif) | ![Animación: las celdas de una batería brillan una tras otra, cae un rayo y la carga baja y se vuelve roja](images/battery.gif) |
-| **Tiempo**<br>`/zcar weather` | | | |
-| ![Animación: el sol da paso a nubes y lluvia, luego a una tormenta, y el cielo se vuelve rojo al agotarse el límite](images/weather.gif) | | | |
+| **Tiempo**<br>`/zcar weather` | **Oveja roja**<br>`/zcar sheep` | | |
+| ![Animación: el sol da paso a nubes y lluvia, luego a una tormenta, y el cielo se vuelve rojo al agotarse el límite](images/weather.gif) | ![Animación: una oveja roja dormida camina por la hierba, salta vallas y vuelve a dormirse al terminar el trabajo](images/sheep.gif) | | |
 
 ### Efecto encima del prompt
 
@@ -127,7 +127,7 @@ Escribe `/zcar` en Claude Code para abrir el panel de configuración. Los cambio
 | `Apagar los añadidos` | Apagar todos los elementos añadidos (tu propio `statusLine` se mantiene) |
 | `Ocultar tu línea de estado` / `Mostrar tu línea de estado` | Ocultar o mostrar la salida de tu propio `statusLine` |
 | `Colores: …` | Cambiar los dos colores que se alternan en los elementos |
-| `Luz: …` | Recorrer `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → battery → weather → sign → scanner` |
+| `Luz: …` | Recorrer `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → battery → weather → sheep → sign → scanner` |
 | `Avisar al terminar (1 min+): …` | Activar / desactivar el aviso al terminar un trabajo largo |
 | `Idioma: …` | Recorrer `auto` (el idioma del sistema) y los nueve idiomas |
 
@@ -183,6 +183,7 @@ Recién instalado aparece el coche, en las cuatro filas de la izquierda. `/zcar 
 | Electrocardiograma `/zcar ecg` | Una línea plana | El corazón late y pasan latidos regulares | Los latidos se juntan y crecen; los de hace un momento aún se ven |
 | Batería `/zcar battery` | Luz tenue; la carga es el contexto que queda | Las celdas brillan una tras otra | Cae un rayo y las celdas parpadean deprisa |
 | Tiempo `/zcar weather` | Sol en un cielo despejado; su color es lo que queda del límite de 5 horas | Pasan nubes y llueve | Una tormenta con rayos |
+| Oveja roja `/zcar sheep` | La oveja de 2027, año de la oveja roja, duerme en la hierba | Camina por la hierba | Salta vallas |
 
 `/zcar sign Hoy se publica / sin errores` pone tu propio texto en un letrero. Al trabajar, las dos líneas pasan juntas hacia abajo, arriba, la izquierda y la derecha, con una pausa en el centro; en reposo se quedan allí. Usan los dos colores de los elementos y, a diferencia de las otras luces, no cambian de color según el estado. Cada línea admite hasta 30 columnas, y basta con una sola. `/zcar sign` vuelve a mostrar el texto guardado.
 
@@ -356,7 +357,7 @@ Una `/` empieza una línea nueva, y los cambios se ven en cosa de un segundo.
 | `version` | Versión de Codex |
 
 - Colores: dos distintos de `cyan teal amber blue purple pink`, u `off`
-- Luz: `scanner` (predeterminado), `kitt` / `car` (coche), `fire`, `candle`, `wave` (olas), `rocket` (cohete), `penguin` (pingüino), `cat` (gato), `puppy` (cachorro), `owl` (búho), `coffee` (café), `fish` (acuario), `train` (tren), `hourglass` (reloj de arena), `volcano` (volcán), `ecg` (electrocardiograma), `battery` (batería), `weather` (tiempo) o `sign` (letrero)
+- Luz: `scanner` (predeterminado), `kitt` / `car` (coche), `fire`, `candle`, `wave` (olas), `rocket` (cohete), `penguin` (pingüino), `cat` (gato), `puppy` (cachorro), `owl` (búho), `coffee` (café), `fish` (acuario), `train` (tren), `hourglass` (reloj de arena), `volcano` (volcán), `ecg` (electrocardiograma), `battery` (batería), `weather` (tiempo), `sheep` (oveja roja) o `sign` (letrero)
 - `$zcar sign uno / dos`: muestra tus propias palabras en el letrero, en una o dos líneas de hasta 30 columnas cada una.
 - Los elementos para los que Codex no envía ningún valor muestran `0` o `--`.
 

@@ -33,12 +33,12 @@ Installez-le dans Claude Code avec la commande ci-dessous. Les prérequis et les
 
 ### Arrière-plan de la conversation
 
-![Animation où les 20 arrière-plans défilent un à un, chacun avec sa commande](images/backdrops.webp)
+![Animation où les 21 arrière-plans défilent un à un, chacun avec sa commande](images/backdrops.webp)
 
 <h3><details>
 <summary>Tout afficher</summary>
 
-![Les arrière-plans des 20 lumières : une lumière rouge sous une ville, une voiture noire sur une route du désert, un feu de camp, des bougies, des dauphins près d'un phare, une fusée, des pingouins, un chat sur un toit, un chiot, un hibou, une tasse de café, des poissons, un train à vapeur, un garçon et une fille qui s'inclinent dans la cour d'une maison coréenne, un sablier dans un désert au clair de lune, des dinosaures devant un volcan en éruption, un ours en peluche endormi à l'hôpital près de son moniteur cardiaque, un robot assoupi près d'une grande batterie, une grenouille sous un parapluie dans l'orage, et un panneau](images/backdrops.png)
+![Les arrière-plans des 21 lumières : une lumière rouge sous une ville, une voiture noire sur une route du désert, un feu de camp, des bougies, des dauphins près d'un phare, une fusée, des pingouins, un chat sur un toit, un chiot, un hibou, une tasse de café, des poissons, un train à vapeur, un garçon et une fille qui s'inclinent dans la cour d'une maison coréenne, un sablier dans un désert au clair de lune, des dinosaures devant un volcan en éruption, un ours en peluche endormi à l'hôpital près de son moniteur cardiaque, un robot assoupi près d'une grande batterie, une grenouille sous un parapluie dans l'orage, un mouton rouge au lever du soleil avec des lanternes marquées 2027, et un panneau](images/backdrops.png)
 
 </details></h3>
 
@@ -69,8 +69,8 @@ Ce sont les dessins affichés dans la ligne d'état. Leurs mouvements selon l'é
 | ![Animation : un café froid se met à fumer, déborde et se calme à la fin du travail](images/coffee.gif) | ![Animation : un poisson quitte le sable pour nager et y redescend à la fin du travail](images/fish.gif) | ![Animation : un train à vapeur démarre en fumant et s'arrête à la fin du travail](images/train.gif) | ![Animation : deux lignes de votre propre texte défilent sur un panneau vers le bas, le haut, la gauche et la droite](images/sign.gif) |
 | **Sablier**<br>`/zcar hourglass` | **Volcan**<br>`/zcar volcano` | **Électrocardiogramme**<br>`/zcar ecg` | **Batterie**<br>`/zcar battery` |
 | ![Animation : le sable d'un sablier s'écoule, puis plus vite, et devient rouge en haut quand il en reste peu](images/hourglass.gif) | ![Animation : un volcan fume, la lave monte, il entre en éruption, déborde puis se calme](images/volcano.gif) | ![Animation : un cœur bat à côté de son tracé, puis plus vite, et la ligne devient plate à la fin du travail](images/ecg.gif) | ![Animation : les cellules d'une batterie brillent tour à tour, un éclair frappe, puis la charge baisse et devient rouge](images/battery.gif) |
-| **Météo**<br>`/zcar weather` | | | |
-| ![Animation : le soleil laisse place aux nuages et à la pluie, puis à l'orage, et le ciel rougit quand la limite s'épuise](images/weather.gif) | | | |
+| **Météo**<br>`/zcar weather` | **Mouton rouge**<br>`/zcar sheep` | | |
+| ![Animation : le soleil laisse place aux nuages et à la pluie, puis à l'orage, et le ciel rougit quand la limite s'épuise](images/weather.gif) | ![Animation : un mouton rouge endormi marche dans l'herbe, saute des clôtures et se rendort une fois le travail fini](images/sheep.gif) | | |
 
 ### Effet au-dessus du prompt
 
@@ -127,7 +127,7 @@ Saisissez `/zcar` dans Claude Code pour ouvrir le panneau de configuration. Les 
 | `Désactiver les ajouts` | Désactiver tous les éléments ajoutés (votre propre `statusLine` reste affiché) |
 | `Masquer votre ligne d'état` / `Afficher votre ligne d'état` | Masquer ou afficher la sortie de votre propre `statusLine` |
 | `Couleurs: …` | Changer les deux couleurs qui alternent sur les éléments |
-| `Lumière: …` | Parcourir `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → battery → weather → sign → scanner` |
+| `Lumière: …` | Parcourir `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → battery → weather → sheep → sign → scanner` |
 | `Notifier à la fin (1 min+): …` | Activer / désactiver la notification à la fin d'un long travail |
 | `Langue : …` | Parcourir `auto` (la langue du système) et les neuf langues |
 
@@ -183,6 +183,7 @@ Juste après l'installation, la voiture s'affiche sur les quatre rangées de gau
 | Électrocardiogramme `/zcar ecg` | Une ligne plate | Le cœur bat, des battements réguliers défilent | Les battements se resserrent et montent ; ceux d'il y a un instant restent visibles |
 | Batterie `/zcar battery` | Lueur douce ; la charge est le contexte restant | Les cellules brillent l'une après l'autre | Un éclair frappe et les cellules clignotent vite |
 | Météo `/zcar weather` | Soleil et ciel dégagé ; sa couleur indique ce qui reste de la limite de 5 heures | Des nuages passent et il pleut | Un orage avec des éclairs |
+| Mouton rouge `/zcar sheep` | Le mouton de 2027, année du mouton rouge, dort dans l'herbe | Marche dans l'herbe | Saute des clôtures |
 
 `/zcar sign On livre ce soir / sans aucun bug` affiche votre propre texte sur un panneau. Pendant le travail, les deux lignes défilent ensemble vers le bas, le haut, la gauche puis la droite, avec une pause au centre ; au repos, elles y restent. Elles prennent les deux couleurs des éléments et, contrairement aux autres lumières, ne changent pas de couleur selon l'état. Une ligne compte 30 colonnes au plus, et une seule suffit. `/zcar sign` réaffiche le texte enregistré.
 
@@ -356,7 +357,7 @@ Un `/` commence une nouvelle ligne, et un changement apparaît au bout d'une sec
 | `version` | Version de Codex |
 
 - Couleurs : deux couleurs différentes parmi `cyan teal amber blue purple pink`, ou `off`
-- Lumière : `scanner` (par défaut), `kitt` / `car` (voiture), `fire` (feu de camp), `candle` (bougie), `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat), `puppy` (chiot), `owl` (hibou), `coffee` (café), `fish` (aquarium), `train` (train), `hourglass` (sablier), `volcano` (volcan), `ecg` (électrocardiogramme), `battery` (batterie), `weather` (météo) ou `sign` (panneau)
+- Lumière : `scanner` (par défaut), `kitt` / `car` (voiture), `fire` (feu de camp), `candle` (bougie), `wave` (vagues), `rocket` (fusée), `penguin` (manchot), `cat` (chat), `puppy` (chiot), `owl` (hibou), `coffee` (café), `fish` (aquarium), `train` (train), `hourglass` (sablier), `volcano` (volcan), `ecg` (électrocardiogramme), `battery` (batterie), `weather` (météo), `sheep` (mouton rouge) ou `sign` (panneau)
 - `$zcar sign un / deux` : affiche vos propres mots sur le panneau, sur une ou deux lignes de 30 colonnes au plus chacune.
 - Les éléments pour lesquels Codex n'envoie pas de valeur affichent `0` ou `--`.
 

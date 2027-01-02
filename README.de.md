@@ -33,12 +33,12 @@ Installiere es in Claude Code mit dem folgenden Befehl. Voraussetzungen und ande
 
 ### Hintergrund der Unterhaltung
 
-![Animation, in der die 20 Hintergründe nacheinander vorbeiziehen, jeder mit seinem Befehl](images/backdrops.webp)
+![Animation, in der die 21 Hintergründe nacheinander vorbeiziehen, jeder mit seinem Befehl](images/backdrops.webp)
 
 <h3><details>
 <summary>Alle anzeigen</summary>
 
-![Die Hintergründe der 20 Lichter: ein rotes Licht unter einer Stadt, ein schwarzes Auto auf einer Wüstenstraße, ein Lagerfeuer, Kerzen, Delfine vor einem Leuchtturm, eine Rakete, Pinguine, eine Katze auf einem Dach, ein Welpe, eine Eule, eine Tasse Kaffee, Fische, eine Dampflok, ein Junge und ein Mädchen, die sich im Hof eines koreanischen Hauses verbeugen, eine Sanduhr in einer Wüste im Mondlicht, Dinosaurier vor einem ausbrechenden Vulkan, ein schlafender Teddybär im Krankenzimmer neben seinem EKG-Monitor, ein dösender Roboter an einer großen Batterie, ein Frosch mit Regenschirm im Gewitter und eine Anzeigetafel](images/backdrops.png)
+![Die Hintergründe der 21 Lichter: ein rotes Licht unter einer Stadt, ein schwarzes Auto auf einer Wüstenstraße, ein Lagerfeuer, Kerzen, Delfine vor einem Leuchtturm, eine Rakete, Pinguine, eine Katze auf einem Dach, ein Welpe, eine Eule, eine Tasse Kaffee, Fische, eine Dampflok, ein Junge und ein Mädchen, die sich im Hof eines koreanischen Hauses verbeugen, eine Sanduhr in einer Wüste im Mondlicht, Dinosaurier vor einem ausbrechenden Vulkan, ein schlafender Teddybär im Krankenzimmer neben seinem EKG-Monitor, ein dösender Roboter an einer großen Batterie, ein Frosch mit Regenschirm im Gewitter, ein rotes Schaf bei Sonnenaufgang unter Laternen mit der Zahl 2027 und eine Anzeigetafel](images/backdrops.png)
 
 </details></h3>
 
@@ -69,8 +69,8 @@ Das sind die Bilder, die in der Statuszeile erscheinen. Wie sie sich in welchem 
 | ![Animation: Kalter Kaffee beginnt zu dampfen, kocht über und beruhigt sich, wenn die Arbeit endet](images/coffee.gif) | ![Animation: Ein Fisch schwimmt vom Sand los und sinkt zurück, wenn die Arbeit endet](images/fish.gif) | ![Animation: Ein Dampfzug fährt rauchend los und hält an, wenn die Arbeit endet](images/train.gif) | ![Animation: Zwei Zeilen eigener Text ziehen auf einer Anzeigetafel nach unten, oben, links und rechts durch](images/sign.gif) |
 | **Sanduhr**<br>`/zcar hourglass` | **Vulkan**<br>`/zcar volcano` | **EKG**<br>`/zcar ecg` | **Batterie**<br>`/zcar battery` |
 | ![Animation: Der Sand einer Sanduhr rinnt, dann schneller, und wird oben rot, wenn wenig übrig ist](images/hourglass.gif) | ![Animation: Ein Vulkan raucht, die Lava steigt, er bricht aus, läuft über und beruhigt sich](images/volcano.gif) | ![Animation: Ein Herz schlägt neben seiner Kurve, dann schneller, und die Linie wird flach, wenn die Arbeit endet](images/ecg.gif) | ![Animation: Die Zellen einer Batterie leuchten nacheinander auf, ein Blitz schlägt ein, die Ladung sinkt und wird rot](images/battery.gif) |
-| **Wetter**<br>`/zcar weather` | | | |
-| ![Animation: Auf Sonne folgen Wolken und Regen, dann ein Gewitter, und der Himmel wird rot, wenn das Limit knapp wird](images/weather.gif) | | | |
+| **Wetter**<br>`/zcar weather` | **Rotes Schaf**<br>`/zcar sheep` | | |
+| ![Animation: Auf Sonne folgen Wolken und Regen, dann ein Gewitter, und der Himmel wird rot, wenn das Limit knapp wird](images/weather.gif) | ![Animation: Ein schlafendes rotes Schaf läuft über die Wiese, springt über Zäune und schläft nach der Arbeit wieder ein](images/sheep.gif) | | |
 
 ### Effekt über dem Prompt
 
@@ -127,7 +127,7 @@ Gib in Claude Code `/zcar` ein, um das Einstellungsfenster zu öffnen. Änderung
 | `Hinzugefügte aus` | Alle hinzugefügten Elemente ausschalten (deine eigene `statusLine` bleibt) |
 | `Eigene Statuszeile ausblenden` / `Eigene Statuszeile einblenden` | Die Ausgabe deiner eigenen `statusLine`-Einstellung aus- oder einblenden |
 | `Farben: …` | Die beiden Farben ändern, die sich bei den Elementen abwechseln |
-| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → battery → weather → sign → scanner` |
+| `Licht: …` | Der Reihe nach umschalten: `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → battery → weather → sheep → sign → scanner` |
 | `Bei Abschluss melden (ab 1 min): …` | Die Meldung am Ende langer Arbeiten ein- / ausschalten |
 | `Sprache: …` | Der Reihe nach umschalten: `auto` (die Systemsprache) und die neun Sprachen |
 
@@ -183,6 +183,7 @@ Nach der Installation erscheint zunächst das Auto links über vier Zeilen. `/zc
 | EKG `/zcar ecg` | Eine flache Linie | Das Herz schlägt, gleichmäßige Schläge ziehen vorbei | Die Schläge werden dichter und höher; die von eben bleiben noch zu sehen |
 | Batterie `/zcar battery` | Leuchtet sanft; die Ladung ist der restliche Kontext | Die Zellen leuchten nacheinander auf | Ein Blitz schlägt ein, die Zellen flackern schnell |
 | Wetter `/zcar weather` | Sonne am klaren Himmel; seine Farbe zeigt den Rest des 5-Stunden-Limits | Wolken ziehen vorbei, und es regnet | Ein Gewitter |
+| Rotes Schaf `/zcar sheep` | Das Schaf zum Jahr des roten Schafs 2027 schläft im Gras | Läuft über die Wiese | Springt über Zäune |
 
 `/zcar sign Heute wird geliefert / ganz ohne Bugs` zeigt deinen eigenen Text auf einer Anzeigetafel. Bei der Arbeit ziehen beide Zeilen gemeinsam nacheinander nach unten, oben, links und rechts durch und halten in der Mitte kurz an; in Ruhe bleiben sie dort stehen. Sie nehmen die beiden Farben der Elemente an und wechseln, anders als die übrigen Lichter, die Farbe nicht je nach Zustand. Eine Zeile fasst bis zu 30 Spalten, und eine einzige genügt. `/zcar sign` zeigt den gespeicherten Text wieder an.
 
@@ -356,7 +357,7 @@ Ein `/` beginnt eine neue Zeile, und eine Änderung erscheint nach etwa einer Se
 | `version` | Version von Codex |
 
 - Farben: zwei verschiedene aus `cyan teal amber blue purple pink` oder `off`
-- Licht: `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `puppy` (Welpe), `owl` (Eule), `coffee` (Kaffee), `fish` (Aquarium), `train` (Zug), `hourglass` (Sanduhr), `volcano` (Vulkan), `ecg` (EKG), `battery` (Batterie), `weather` (Wetter) oder `sign` (Anzeigetafel)
+- Licht: `scanner` (Standard), `kitt` / `car` (Auto), `fire` (Lagerfeuer), `candle` (Kerze), `wave` (Wellen), `rocket` (Rakete), `penguin` (Pinguin), `cat` (Katze), `puppy` (Welpe), `owl` (Eule), `coffee` (Kaffee), `fish` (Aquarium), `train` (Zug), `hourglass` (Sanduhr), `volcano` (Vulkan), `ecg` (EKG), `battery` (Batterie), `weather` (Wetter), `sheep` (rotes Schaf) oder `sign` (Anzeigetafel)
 - `$zcar sign eins / zwei`: zeigt deine eigenen Worte auf der Anzeigetafel, in einer oder zwei Zeilen mit je höchstens 30 Spalten.
 - Elemente, für die Codex keinen Wert sendet, zeigen `0` oder `--`.
 

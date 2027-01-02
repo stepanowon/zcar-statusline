@@ -33,12 +33,12 @@ Claude Code에서 아래 명령으로 설치합니다. 요구 사항과 다른 �
 
 ### 대화 배경
 
-![20가지 배경이 명령과 함께 하나씩 옆으로 넘어가는 애니메이션](images/backdrops.webp)
+![21가지 배경이 명령과 함께 하나씩 옆으로 넘어가는 애니메이션](images/backdrops.webp)
 
 <h3><details>
 <summary>전체 보기</summary>
 
-![불빛 20가지의 배경: 도시의 붉은 빛, 사막 도로의 검은 차, 모닥불, 촛불, 등대 앞의 돌고래, 로켓, 펭귄, 지붕 위 고양이, 강아지, 부엉이, 커피잔, 물고기, 증기 기관차, 한옥 마당에서 세배하는 소년과 소녀, 달빛 사막의 모래시계, 분출하는 화산을 바라보는 공룡들, 밤 병실에서 자는 곰 인형과 심전도 모니터, 커다란 배터리로 충전하며 조는 로봇, 폭풍우 속에서 우산을 쓴 개구리, 전광판](images/backdrops.png)
+![불빛 21가지의 배경: 도시의 붉은 빛, 사막 도로의 검은 차, 모닥불, 촛불, 등대 앞의 돌고래, 로켓, 펭귄, 지붕 위 고양이, 강아지, 부엉이, 커피잔, 물고기, 증기 기관차, 한옥 마당에서 세배하는 소년과 소녀, 달빛 사막의 모래시계, 분출하는 화산을 바라보는 공룡들, 밤 병실에서 자는 곰 인형과 심전도 모니터, 커다란 배터리로 충전하며 조는 로봇, 폭풍우 속에서 우산을 쓴 개구리, 새해 해돋이 언덕의 붉은 양과 2027 등불, 전광판](images/backdrops.png)
 
 </details></h3>
 
@@ -69,8 +69,8 @@ Claude Code에서 아래 명령으로 설치합니다. 요구 사항과 다른 �
 | ![식은 커피에서 김이 오르고 끓어 넘치다가 작업이 끝나자 잦아드는 애니메이션](images/coffee.gif) | ![바닥에서 쉬던 물고기가 헤엄치다가 작업이 끝나자 다시 바닥으로 내려가는 애니메이션](images/fish.gif) | ![서 있던 증기 기관차가 연기를 뿜으며 달리다가 작업이 끝나자 멈추는 애니메이션](images/train.gif) | ![직접 쓴 두 줄 문구가 아래, 위, 왼쪽, 오른쪽으로 지나가는 전광판 애니메이션](images/sign-ko.gif) |
 | **모래시계**<br>`/zcar hourglass` | **화산**<br>`/zcar volcano` | **심전도**<br>`/zcar ecg` | **배터리**<br>`/zcar battery` |
 | ![모래시계의 모래가 흘러내리다가 빨라지고, 위쪽 모래가 조금 남자 빨갛게 바뀌는 애니메이션](images/hourglass.gif) | ![화산이 연기를 내다가 용암이 차오르고, 분출해 비탈로 흘러내린 뒤 잦아드는 애니메이션](images/volcano.gif) | ![심장이 뛰고 심전도가 흐르다가 박동이 빨라지고, 작업이 끝나자 평평해지는 애니메이션](images/ecg.gif) | ![배터리 칸이 차례로 반짝이다가 번개가 치고, 충전량이 줄어 빨갛게 바뀌는 애니메이션](images/battery.gif) |
-| **날씨**<br>`/zcar weather` | | | |
-| ![맑은 하늘에 구름이 끼고 비가 오다가 폭풍이 치고, 한도가 줄자 하늘이 붉어지는 애니메이션](images/weather.gif) | | | |
+| **날씨**<br>`/zcar weather` | **붉은 양**<br>`/zcar sheep` | | |
+| ![맑은 하늘에 구름이 끼고 비가 오다가 폭풍이 치고, 한도가 줄자 하늘이 붉어지는 애니메이션](images/weather.gif) | ![자던 붉은 양이 풀밭을 걷다가 울타리를 뛰어넘고, 작업이 끝나자 다시 잠드는 애니메이션](images/sheep.gif) | | |
 
 ### 프롬프트 위 효과
 
@@ -127,7 +127,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | `추가 항목 모두 끄기` | 추가한 항목 모두 끄기 (기존 `statusLine` 출력은 남습니다) |
 | `기존 상태 줄 숨기기` / `기존 상태 줄 보이기` | 기존 `statusLine` 출력 숨기기 / 다시 보이기 |
 | `색: …` | 항목에 번갈아 칠할 두 색 조합 바꾸기 |
-| `불빛: …` | `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → battery → weather → sign → scanner` 순서로 바꾸기 |
+| `불빛: …` | `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → battery → weather → sheep → sign → scanner` 순서로 바꾸기 |
 | `완료 알림(1분 이상): …` | 긴 작업의 완료 알림 켜기 / 끄기 |
 | `언어: …` | `auto`(시스템 언어)와 9개 언어를 차례로 바꾸기 |
 
@@ -183,6 +183,7 @@ Claude Code에서 `/zcar`를 입력하면 설정 패널이 열립니다. 바꾼 
 | 심전도 `/zcar ecg` | 평평한 선 | 심장이 뛰고 일정한 박동이 흐름 | 박동이 촘촘하고 높아짐. 방금 전까지의 흐름도 남음 |
 | 배터리 `/zcar battery` | 은은하게 켜져 있음. 충전량은 남은 컨텍스트 | 칸이 차례로 반짝임 | 번개가 치고 칸이 빠르게 깜빡임 |
 | 날씨 `/zcar weather` | 맑은 하늘과 해. 하늘색은 5시간 한도의 남은 양 | 구름이 흐르고 비가 옴 | 번개를 동반한 폭풍 |
+| 붉은 양 `/zcar sheep` | 2027년 붉은 양의 해를 기념하는 양이 풀밭에서 잠 | 풀밭을 걸음 | 울타리를 뛰어넘음 |
 
 `/zcar sign 오늘도 화이팅 / 버그 없는 하루`처럼 입력하면 직접 쓴 문구가 전광판에 나옵니다. 작업 중에는 두 줄이 함께 아래, 위, 왼쪽, 오른쪽으로 차례로 지나가며 가운데에서 잠시 멈추고, 쉴 때는 가운데에 서 있습니다. 두 줄은 [항목 색](#항목-색)의 두 색으로 칠해지며, 다른 불빛과 달리 상태에 따라 색이 바뀌지 않습니다. 한 줄은 최대 30칸(한글은 15자)이고, 한 줄만 적어도 됩니다. `/zcar sign`은 저장된 문구를 다시 띄웁니다.
 
@@ -356,7 +357,7 @@ Codex를 다시 시작하고 `/statusline` → **Choose a status line provider**
 | `version` | Codex 버전 |
 
 - 색상: `cyan teal amber blue purple pink` 중 서로 다른 두 가지 또는 `off`
-- 불빛: `scanner`(기본값), `kitt` / `car`(자동차), `fire`(모닥불), `candle`(촛불), `wave`(파도), `rocket`(로켓), `penguin`(펭귄), `cat`(고양이), `puppy`(강아지), `owl`(부엉이), `coffee`(커피잔), `fish`(어항), `train`(기차), `hourglass`(모래시계), `volcano`(화산), `ecg`(심전도), `battery`(배터리), `weather`(날씨), `sign`(전광판)
+- 불빛: `scanner`(기본값), `kitt` / `car`(자동차), `fire`(모닥불), `candle`(촛불), `wave`(파도), `rocket`(로켓), `penguin`(펭귄), `cat`(고양이), `puppy`(강아지), `owl`(부엉이), `coffee`(커피잔), `fish`(어항), `train`(기차), `hourglass`(모래시계), `volcano`(화산), `ecg`(심전도), `battery`(배터리), `weather`(날씨), `sheep`(붉은 양), `sign`(전광판)
 - `$zcar sign 첫 줄 / 둘째 줄`: 전광판에 직접 쓴 문구를 한두 줄로 보여 줍니다. 한 줄은 최대 30칸(한글은 15자)입니다.
 - Codex가 값을 보내지 않은 항목은 `0`이나 `--`로 표시됩니다.
 

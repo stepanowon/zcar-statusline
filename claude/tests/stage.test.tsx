@@ -12,6 +12,7 @@ import { PAINTS as PENGUIN } from '../../shared/penguin'
 import { PAINTS as PUPPY } from '../../shared/puppy'
 import { hex } from '../../shared/rgb'
 import { PAINTS as HANBOK } from '../../shared/sebae'
+import { PAINTS as FLEECE } from '../../shared/sheep'
 import { PAINTS as TRAIN } from '../../shared/train'
 import { PAINTS as SKY } from '../../shared/weather'
 import { drawStage } from '../stage'
@@ -96,6 +97,7 @@ test('the figures have the colors they have in the status line, whichever way th
     ['ecg', PULSE],
     ['battery', POWER],
     ['weather', SKY],
+    ['sheep', FLEECE],
   ] as const) {
     const seen = colorsOf(light, 0)
     // Not every part is out here, such as eyes shut in sleep.
@@ -125,6 +127,18 @@ test('the stars do not touch the owl', () => {
     )
     expect(touched).toBe(false)
   }
+})
+
+test('the sheep leaves the year behind it, and takes it along on its way back', () => {
+  /** The dots of the year's gold in the rows over the grass where no horn is. */
+  const goldAt = (time: number) =>
+    draw('sheep', time)
+      .flat()
+      .reduce((sum, { text, color, back }) => sum + (color === '#f4c450' || back === '#f4c450' ? text.length : 0), 0)
+  // It comes in, has gone past the year, and has been back.
+  expect(goldAt(0)).toBe(0)
+  expect(goldAt(6.5) > 60).toBe(true)
+  expect(goldAt(13.3)).toBe(0)
 })
 
 const TERMINAL = { ...BAND, surface: 'terminal' } as const

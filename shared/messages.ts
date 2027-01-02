@@ -111,6 +111,7 @@ export const ENGLISH: Messages = {
     ecg: 'The heart is beating. /zcar scanner brings the scanner back.',
     battery: 'The battery is charging. /zcar scanner brings the scanner back.',
     weather: 'The sun is out. /zcar scanner brings the scanner back.',
+    sheep: 'The red sheep of 2027 is here. /zcar scanner brings the scanner back.',
     sign: 'The sign is up. /zcar sign one / two changes its words, /zcar scanner brings the scanner back.',
   },
   signLimits: max =>
@@ -181,6 +182,7 @@ export const MESSAGES: Record<Language, Messages> = {
       ecg: '심장이 뛰기 시작했습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
       battery: '배터리를 충전합니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
       weather: '해가 떴습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
+      sheep: '2027년 붉은 양이 찾아왔습니다. /zcar scanner를 입력하면 스캐너로 돌아갑니다.',
       sign: '전광판을 켰습니다. 문구는 /zcar sign 첫 줄 / 둘째 줄로 바꾸고, /zcar scanner로 스캐너로 돌아갑니다.',
     },
     signLimits: max =>
@@ -267,6 +269,7 @@ export const MESSAGES: Record<Language, Messages> = {
       ecg: '心臓が動き始めました。/zcar scanner でスキャナーに戻ります。',
       battery: 'バッテリーを充電しています。/zcar scanner でスキャナーに戻ります。',
       weather: '太陽が出ました。/zcar scanner でスキャナーに戻ります。',
+      sheep: '2027年の赤い羊がやって来ました。/zcar scanner でスキャナーに戻ります。',
       sign: '電光掲示板を点けました。文字は /zcar sign 1行目 / 2行目 で変更、/zcar scanner でスキャナーに戻ります。',
     },
     signLimits: max =>
@@ -353,6 +356,7 @@ export const MESSAGES: Record<Language, Messages> = {
       ecg: '心脏开始跳动。输入 /zcar scanner 可恢复扫描灯。',
       battery: '电池正在充电。输入 /zcar scanner 可恢复扫描灯。',
       weather: '太阳出来了。输入 /zcar scanner 可恢复扫描灯。',
+      sheep: '2027年的红羊来了。输入 /zcar scanner 可恢复扫描灯。',
       sign: '电子屏已点亮。输入 /zcar sign 第一行 / 第二行 可更改文字，输入 /zcar scanner 可恢复扫描灯。',
     },
     signLimits: max =>
@@ -439,6 +443,7 @@ export const MESSAGES: Record<Language, Messages> = {
       ecg: 'El corazón está latiendo. /zcar scanner recupera el escáner.',
       battery: 'La batería se está cargando. /zcar scanner recupera el escáner.',
       weather: 'Ha salido el sol. /zcar scanner recupera el escáner.',
+      sheep: 'Ha llegado la oveja roja de 2027. /zcar scanner recupera el escáner.',
       sign: 'El letrero está encendido. /zcar sign uno / dos cambia el texto y /zcar scanner recupera el escáner.',
     },
     signLimits: max =>
@@ -526,6 +531,7 @@ export const MESSAGES: Record<Language, Messages> = {
       ecg: 'O coração está batendo. /zcar scanner traz o scanner de volta.',
       battery: 'A bateria está carregando. /zcar scanner traz o scanner de volta.',
       weather: 'O sol apareceu. /zcar scanner traz o scanner de volta.',
+      sheep: 'A ovelha vermelha de 2027 chegou. /zcar scanner traz o scanner de volta.',
       sign: 'O letreiro está aceso. /zcar sign um / dois muda o texto e /zcar scanner traz o scanner de volta.',
     },
     signLimits: max =>
@@ -613,6 +619,7 @@ export const MESSAGES: Record<Language, Messages> = {
       ecg: 'Le cœur bat. /zcar scanner rétablit le scanner.',
       battery: 'La batterie se recharge. /zcar scanner rétablit le scanner.',
       weather: 'Le soleil est là. /zcar scanner rétablit le scanner.',
+      sheep: 'Le mouton rouge de 2027 est là. /zcar scanner rétablit le scanner.',
       sign: 'Le panneau est allumé. /zcar sign un / deux change le texte, /zcar scanner rétablit le scanner.',
     },
     signLimits: max =>
@@ -701,6 +708,7 @@ export const MESSAGES: Record<Language, Messages> = {
       ecg: 'Das Herz schlägt. /zcar scanner holt den Scanner zurück.',
       battery: 'Die Batterie wird geladen. /zcar scanner holt den Scanner zurück.',
       weather: 'Die Sonne scheint. /zcar scanner holt den Scanner zurück.',
+      sheep: 'Das rote Schaf von 2027 ist da. /zcar scanner holt den Scanner zurück.',
       sign: 'Die Anzeigetafel leuchtet. /zcar sign eins / zwei ändert den Text, /zcar scanner holt den Scanner zurück.',
     },
     signLimits: max =>
@@ -787,6 +795,7 @@ export const MESSAGES: Record<Language, Messages> = {
       ecg: 'Trái tim đang đập. Gõ /zcar scanner để quay lại đèn quét.',
       battery: 'Pin đang sạc. Gõ /zcar scanner để quay lại đèn quét.',
       weather: 'Trời nắng rồi. Gõ /zcar scanner để quay lại đèn quét.',
+      sheep: 'Chú cừu đỏ của năm 2027 đã đến. Gõ /zcar scanner để quay lại đèn quét.',
       sign: 'Bảng chữ đã bật. Gõ /zcar sign một / hai để đổi chữ, /zcar scanner để quay lại đèn quét.',
     },
     signLimits: max =>

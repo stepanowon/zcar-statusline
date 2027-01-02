@@ -15,6 +15,7 @@ import { PENGUIN } from './penguin'
 import { PUPPY } from './puppy'
 import { ROCKET } from './rocket'
 import { SEBAE } from './sebae'
+import { SHEEP } from './sheep'
 import { type Sign, readSign } from './sign'
 import { TRAIN } from './train'
 import { VOLCANO } from './volcano'
@@ -50,6 +51,7 @@ export const LIGHTS = [
   'ecg',
   'battery',
   'weather',
+  'sheep',
   'sign',
 ] as const
 export type Light = (typeof LIGHTS)[number]
@@ -123,6 +125,7 @@ export const SCENES = {
   ecg: ECG,
   battery: BATTERY,
   weather: WEATHER,
+  sheep: SHEEP,
   sign: undefined,
 }
 

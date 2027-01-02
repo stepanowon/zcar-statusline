@@ -33,12 +33,12 @@ Install it in Claude Code with the command below. Requirements and other ways to
 
 ### Backdrop
 
-![Animation in which the 20 backdrops slide by one at a time, each with its command](images/backdrops.webp)
+![Animation in which the 21 backdrops slide by one at a time, each with its command](images/backdrops.webp)
 
 <h3><details>
 <summary>Show all</summary>
 
-![The backdrops of the 20 lights: a red light below a city, a black car on a desert road, a campfire, candles, dolphins by a lighthouse, a rocket, penguins, a cat on a roof, a puppy, an owl, a cup of coffee, fish, a steam train, a boy and a girl bowing in the yard of a Korean house, an hourglass in a moonlit desert, dinosaurs watching a volcano erupt, a teddy bear asleep in a hospital room beside its heart monitor, a robot dozing beside a great battery, a frog under an umbrella in a storm, and a sign](images/backdrops.png)
+![The backdrops of the 21 lights: a red light below a city, a black car on a desert road, a campfire, candles, dolphins by a lighthouse, a rocket, penguins, a cat on a roof, a puppy, an owl, a cup of coffee, fish, a steam train, a boy and a girl bowing in the yard of a Korean house, an hourglass in a moonlit desert, dinosaurs watching a volcano erupt, a teddy bear asleep in a hospital room beside its heart monitor, a robot dozing beside a great battery, a frog under an umbrella in a storm, a red sheep at sunrise with lanterns that read 2027, and a sign](images/backdrops.png)
 
 </details></h3>
 
@@ -69,8 +69,8 @@ These are the pictures shown in the status line. How each one moves in each stat
 | ![Animation: cold coffee starts to steam, boils over and calms down when the work ends](images/coffee.gif) | ![Animation: a fish leaves the sand to swim and sinks back when the work ends](images/fish.gif) | ![Animation: a steam train sets off, puffing smoke, and stops when the work ends](images/train.gif) | ![Animation: two lines of your own words pass over a sign, down, up, left and right](images/sign.gif) |
 | **Hourglass**<br>`/zcar hourglass` | **Volcano**<br>`/zcar volcano` | **Heartbeat**<br>`/zcar ecg` | **Battery**<br>`/zcar battery` |
 | ![Animation: the sand of an hourglass runs, then faster, and turns red above when little is left](images/hourglass.gif) | ![Animation: a volcano smokes, its lava rises, it erupts and runs over, and calms down](images/volcano.gif) | ![Animation: a heart beats beside its trace, then faster, and the line goes flat when the work ends](images/ecg.gif) | ![Animation: the cells of a battery gleam in turn, a bolt strikes, and the charge runs low and turns red](images/battery.gif) |
-| **Weather**<br>`/zcar weather` | | | |
-| ![Animation: the sun gives way to clouds and rain, then to a storm, and the sky turns red as the limit runs out](images/weather.gif) | | | |
+| **Weather**<br>`/zcar weather` | **Red sheep**<br>`/zcar sheep` | | |
+| ![Animation: the sun gives way to clouds and rain, then to a storm, and the sky turns red as the limit runs out](images/weather.gif) | ![Animation: a sleeping red sheep walks over the grass, leaps over fences, and falls asleep again once the work is done](images/sheep.gif) | | |
 
 ### Effect above the prompt
 
@@ -127,7 +127,7 @@ Type `/zcar` in Claude Code to open the settings pane. Changes show in the statu
 | `Clear added items` | Turn all added items off; your own `statusLine` stays |
 | `Hide own status line` / `Show own status line` | Hide or show the output of your own `statusLine` setting |
 | `Colors: …` | Change the two colors the items take in turn |
-| `Light: …` | Step through `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → battery → weather → sign → scanner` |
+| `Light: …` | Step through `kitt → fire → candle → wave → rocket → penguin → cat → puppy → owl → coffee → fish → train → sebae → hourglass → volcano → ecg → battery → weather → sheep → sign → scanner` |
 | `Notify when done (1m+): …` | Turn the notification at the end of long work on / off |
 | `Language: …` | Step through `auto` (the system language) and the nine languages |
 
@@ -183,6 +183,7 @@ A new installation starts with the car, in the left four rows. `/zcar fire` burn
 | Heartbeat `/zcar ecg` | A flat line | The heart beats, and even beats pass by | Beats come closer and higher; those of a moment ago are still seen |
 | Battery `/zcar battery` | Softly lit; the charge is how much of the context is left | The cells gleam one after the other | A bolt strikes, and the cells flicker fast |
 | Weather `/zcar weather` | The sun in a clear sky; its color is how much of the 5-hour limit is left | Clouds drift by and it rains | A thunderstorm |
+| Red sheep `/zcar sheep` | The sheep for 2027, the year of the red sheep, sleeps on the grass | Walks over the grass | Leaps over fences |
 
 `/zcar sign Ship it today / no bugs allowed` puts your own words on a sign. At work the two lines pass by together, down, up, left and right in turn, pausing in the middle; at rest they stay there. They take the two item colors, and unlike the other lights do not change color with what Claude is doing. A line holds up to 30 columns (East Asian letters take two), and one line alone will do. `/zcar sign` brings back the saved words.
 
@@ -356,7 +357,7 @@ A `/` starts a new line, and a change shows in about a second.
 | `version` | Codex version |
 
 - Colors: two different ones of `cyan teal amber blue purple pink`, or `off`
-- Light: `scanner` (the default), `kitt` / `car` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `puppy` (puppy), `owl` (owl), `coffee` (coffee), `fish` (fish tank), `train` (train), `hourglass` (hourglass), `volcano` (volcano), `ecg` (heartbeat), `battery` (battery), `weather` (weather) or `sign`
+- Light: `scanner` (the default), `kitt` / `car` (car), `fire`, `candle`, `wave` (waves), `rocket` (rocket), `penguin` (penguin), `cat` (cat), `puppy` (puppy), `owl` (owl), `coffee` (coffee), `fish` (fish tank), `train` (train), `hourglass` (hourglass), `volcano` (volcano), `ecg` (heartbeat), `battery` (battery), `weather` (weather), `sheep` (red sheep) or `sign`
 - `$zcar sign one / two`: shows your own words on the sign, one or two lines of up to 30 columns each (East Asian letters take two).
 - Items Codex sends no value for show `0` or `--`.
 
